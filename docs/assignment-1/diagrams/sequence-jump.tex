@@ -1,0 +1,15 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\seqhead{0}{Player}\seqhead{3.1}{InputRouter}\seqhead{6.2}{PlayerMotor}\seqhead{9.3}{RunStats}\seqhead{12.4}{HUD}
+\seqmsg{0}{3.1}{-1.7}{Press Jump}
+\seqmsg{3.1}{6.2}{-3.0}{BeginCharge}
+\draw[dline] (6.2,-4.3)--node[dlabel,above=2pt]{Charge fraction $q$}(12.4,-4.3);
+\seqmsg{0}{3.1}{-5.6}{Release pointer}
+\seqmsg{3.1}{6.2}{-6.9}{Release($d,q$)}
+\node[dbox,fill=white,text width=31mm] at (6.2,-8.7) {Next fixed step:\\set velocity once};
+\seqmsg{6.2}{9.3}{-10.6}{JumpLaunched}
+\end{tikzpicture}
+\caption{Charge-and-release sequence. Message labels have dedicated rows; simulation work is shown as a separate note.}
+\label{fig:sequence-jump}
+\end{figure}

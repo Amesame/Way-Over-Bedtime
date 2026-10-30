@@ -1,0 +1,23 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[dbox] (local) at (0,0) {LocalProfile\\profileId};
+\node[dbox] (settings) at (7,0) {Settings\\profileId (unique)};
+\node[dbox] (snapshot) at (0,-3.2) {RunSnapshot\\runId};
+\node[dbox] (result) at (7,-3.2) {CompletedRun\\runId};
+\node[dbox,text width=44mm] (course) at (3.5,-6.5) {CourseDefinition\\courseId + physicsVersion};
+\node[dbox] (remote) at (0,-10) {RemoteProfile\\remoteProfileId};
+\node[dbox] (submission) at (7,-10) {SubmittedRun\\runId};
+\draw[dline] (local)--node[dlabel,above]{1 : 1}(settings);
+\draw[dline] (local)--node[dlabel,left]{1 : 0..1}(snapshot);
+\draw[dline] (local.south east)--++(0,-.7)-|node[dlabel,pos=.35,above]{1 : 0..50}(result.north);
+\draw[dline] (snapshot.south)--++(0,-1.2)-|node[dlabel,pos=.3,above]{many : 1}([xshift=-10mm]course.north);
+\draw[dline] (result.south)--++(0,-1.2)-|node[dlabel,pos=.3,above]{many : 1}([xshift=10mm]course.north);
+\draw[dline] (remote)--node[dlabel,above]{1 : many}(submission);
+\draw[dline,dashed] (result.east)--(10,-3.2)--node[dlabel,right]{optional\\upload}(10,-10)--(submission.east);
+\draw[muted,dashed] (-2,-8.2)--(9,-8.2);
+\node[dlabel] at (3.5,-8.2) {Local data above / remote data below (Should)};
+\end{tikzpicture}
+\caption{Logical data relationships. Counts refer to local retained history; the personal best may be retained separately. Dashed upload indicates a transfer, not a foreign key.}
+\label{fig:data-model}
+\end{figure}

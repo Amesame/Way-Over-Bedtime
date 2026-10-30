@@ -1,0 +1,25 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[dbox] (menu) at (0,0) {S1 Main menu};
+\node[dbox] (confirm) at (0,-2.7) {S8 Confirm\\replacement};
+\node[dbox] (game) at (0,-5.4) {S2 Gameplay};
+\node[dbox] (result) at (0,-8.1) {S6 Results};
+\node[dbox] (rank) at (0,-10.8) {S5 Leaderboard};
+\node[dbox] (tut) at (-6,0) {S7 Tutorial};
+\node[dbox] (save) at (6,0) {S9 Save recovery};
+\node[dbox] (pause) at (6,-5.4) {S3 Pause};
+\node[dbox] (settings) at (6,-8.1) {S4 Settings};
+\draw[dline,{Latex}-{Latex}] (tut)--(menu);
+\draw[dline,{Latex}-{Latex}] (menu)--(save);
+\draw[dline] (menu)--node[dlabel,left]{New Game}(confirm);
+\draw[dline] (confirm)--node[dlabel,left]{Confirm}(game);
+\draw[dline] (game)--node[dlabel,left]{Summit}(result);
+\draw[dline] (result)--node[dlabel,left]{Opt in}(rank);
+\draw[dline,{Latex}-{Latex}] (game)--node[dlabel,text width=16mm,above=2pt]{Pause /\\Resume}(pause);
+\draw[dline,{Latex}-{Latex}] (pause)--(settings);
+\draw[dline] (save.south)--(6,-2.7)--node[dlabel,above]{Reset}(confirm.east);
+\end{tikzpicture}
+\caption{Main screen transitions. Bidirectional arrows indicate a return route; contextual menu shortcuts are described in the screen inventory.}
+\label{fig:navigation}
+\end{figure}

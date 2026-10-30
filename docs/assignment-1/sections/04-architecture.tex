@@ -1,0 +1,63 @@
+\section{System architecture design}
+\label{sec:architecture}
+\subsection{Overall architecture}
+\input{diagrams/architecture}
+
+Offline gameplay depends only on packaged content and local storage. The ranking service is a separately deployable Should feature, with a health check and migration instructions. Disable its entry points if it is deferred through baseline change control; do not leave buttons that appear functional but do nothing.
+
+\subsection{In-app layers and responsibilities}
+Use a small layered architecture adapted to Unity rather than applying a desktop UI pattern to physics. MonoBehaviours handle engine events and rendering; plain C\# classes contain rules and data. Application services coordinate use cases through interfaces. Infrastructure implements storage and HTTP interfaces. Domain code does not depend on scenes, Unity UI, HTTP, or the database.
+\begin{longtable}{L{12mm}L{43mm}L{96mm}}
+\caption{Application component responsibilities}\\
+\toprule ID & Component & Responsibility and dependency boundary\\\midrule\endfirsthead
+\toprule ID & Component & Responsibility and dependency boundary\\\midrule\endhead
+C1 & InputRouter & Own pointer IDs, convert touch/keyboard events into commands, cancel all held states on pause. Does not move the Rigidbody directly.\\
+C2 & PlayerMotor + JumpModel & Apply grounded/charging/airborne state transitions; calculate launches in a pure class; update Rigidbody2D in fixed steps. Collision adapter reports grounded/wall/ceiling contact.\\
+C3 & RunController + RunStats & Own run state, active-time clock, jump/fall counts, summit transition, pause and replacement. Prevent duplicate completion events.\\
+C4 & CourseController + CameraRig & Load versioned course data, spawn/collision bounds and summit trigger; follow player within viewport limits.\\
+C5 & ScreenRouter + Presenters & Render S1--S9, charge feedback, notices and button states. Observe application events; do not own persistent state.\\
+C6 & SaveService + JsonSaveRepository & Capture immutable DTOs on the main thread; validate, serialize, write and recover primary/backup saves through ISaveRepository. Serialize writes in one queue.\\
+C7 & SettingsService + Feedback & Apply/persist audio, scale and reduced motion; optional mirrored controls/haptics.\\
+C8 & TutorialController & Use an isolated practice context; advance prompts; write tutorial flag only.\\
+C9 & LeaderboardService + HttpClient & Should: consent, anonymous credentials, outbox, bounded retries, cache and result mapping through ILeaderboardClient.\\
+C10 & Ranking API + database & Should: validate/authenticate requests, upsert best results, deterministic ordering, rate limits, expiry and deletion.\\\bottomrule
+\end{longtable}
+Suggested folders: \texttt{Assets/Game/Domain}, \texttt{Application}, \texttt{Infrastructure}, \texttt{Presentation}, \texttt{Scenes}, \texttt{Prefabs}, \texttt{Data}, and \texttt{Tests}. Use assembly definitions to enforce dependency direction. Keep vendor packages outside these folders.
+
+\subsection{Technology choices and alternatives}
+\par\noindent
+\Needspace{5\baselineskip}
+\captionof{table}{Technology choices and tradeoffs}
+\begin{tabularx}{\textwidth}{L{36mm}Y}
+\toprule Choice & Rationale / tradeoff\\\midrule
+Unity 6, C\#, URP 2D & Matches the initialized repository and provides a unified 2D authoring/build workflow. Heavier than a native UI app, but suited to collision-based gameplay.\\
+Input System + uGUI & Map multi-touch and editor keyboard through one command boundary; use anchored canvases for HUD/menu. A native Android UI toolkit would require a separate game/UI bridge.\\
+Rigidbody2D + fixed-step motor & Provides collision handling without writing an entire physics engine. Fixed-step inputs are repeatable within tolerances; do not promise cross-device deterministic replays.\\
+JSON local files & Small readable schema, simple migration and backup. A local SQL database is unnecessary for one active run and a bounded result history.\\
+Node.js/Express + PostgreSQL (Should) & Small REST service with relational uniqueness and transactions; extra hosting/maintenance cost is isolated from core play. Pin exact supported versions when the service starts.\\
+PrimeTween (optional) & Existing package can animate menu transitions; reduced motion bypasses decoration. It must not determine physics or gameplay timing.\\\bottomrule
+\end{tabularx}\par
+
+\clearpage
+\subsection{State management}
+\input{diagrams/states}
+
+Inside Playing, the player transitions Grounded $\rightarrow$ Charging $\rightarrow$ Airborne $\rightarrow$ Grounded. Walking off an edge transitions directly to Airborne. Release while Charging sets velocity once. Pause during Charging cancels charge; pause during Airborne retains the physical snapshot. UI animation uses unscaled time while physics and the active-run timer are suspended. Resume consumes no gameplay command from the tap that closed the overlay.
+
+\clearpage
+\subsection{Sequence: charged jump}
+\input{diagrams/sequence-jump}
+
+Input events are timestamped and consumed once in the simulation queue. A charge cancellation removes any pending release for that pointer. Landing emits a separate event to schedule saving and update statistics.
+
+\clearpage
+\subsection{Sequence: background, save and continue}
+\input{diagrams/sequence-save}
+
+On relaunch, validate the stored snapshot before showing the overlay. If the process dies before the background write completes, use the last committed periodic save. File-system replacement behavior must be verified on Android; the backup provides recovery if replacement is interrupted.
+
+\clearpage
+\subsection{Sequence: opt-in result submission (Should)}
+\input{diagrams/sequence-ranking}
+
+A lost acknowledgement leaves the outbox item pending. Retrying the same run ID returns the same stored result instead of inserting another row. If the original score differs, the API returns a conflict.

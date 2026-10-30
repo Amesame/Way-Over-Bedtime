@@ -1,0 +1,103 @@
+\section{Data and API design}
+\label{sec:data}
+\subsection{Logical data model}
+\input{diagrams/data-model}
+
+Cardinalities express logical relationships, not necessarily separate local files. \texttt{progress.json} contains the local profile, active snapshot, completed history and per-course personal best; \texttt{settings.json} stores preferences separately. Keep the most recent 50 detailed completed results plus the best result per course version even if it ages out of that history. Online profile identity is independent of local identity so deleting online data does not erase local progress.
+
+\subsection{Data dictionary and invariants}
+\begin{longtable}{L{37mm}L{49mm}L{65mm}}
+\caption{Data dictionary and validation rules}\\
+\toprule Entity & Fields / types & Validation and ownership\\\midrule\endfirsthead
+\toprule Entity & Fields / types & Validation and ownership\\\midrule\endhead
+LocalProfile & profileId: UUID; tutorialSeen: bool; personalBests: map & One installation-local profile; survives New Game, removed by clear app data.\\
+CourseDefinition & courseId: string; physicsVersion: int; contentVersion: int; bounds/spawn/summit; jump constants & Packaged immutable data; a changed course geometry increments contentVersion and courseId version suffix. A changed physics configuration increments physicsVersion.\\
+RunSnapshot & runId: UUID; courseId; physicsVersion; state; position/velocity: float pairs; grounded: bool; activeMs/jumps/falls: integers; bestHeight: float & Finite coordinates inside course bounds plus small collision tolerance; counters nonnegative; counter bounds checked; charging restored neutral.\\
+Airborne episode & departureY: float; fallCounted: bool & Saved with snapshot to avoid counting the same descent twice after resuming. On grounded load, reset this episode.\\
+CompletedRun & runId; courseId; physicsVersion; activeMs; jumps; falls; completedAtUtc & Immutable after completion; timestamp is display metadata, not ranking evidence. Active duration uses monotonic simulation time.\\
+Settings & schemaVersion; music/sfx: floats [0,1]; controlScale: [1,1.4]; reducedMotion/mirror/haptics: bool & Missing optional fields receive defaults. Invalid ranges are corrected with a notice.\\
+Outbox item (Should) & runId; immutable result; consentAtUtc; attemptCount; status & At most 20 pending submissions. If full, show a notice and require cancellation of an older item before another opt-in. No silent loss.\\
+Leaderboard cache & course/version; fetchedAtUtc; top entries & Keep up to three course/version lists; 24-hour cache TTL. Label stale/offline; after expiry show offline empty state.\\
+RemoteProfile & id; generatedAlias; refreshTokenHash; expiresAt & Server owns ID/alias; no editable names in baseline. Inactive profiles and owned runs expire after 30 days without refresh.\\
+SubmittedRun & runId PK; profileId FK; courseId; physicsVersion; activeMs; jumps; falls; acceptedAt & Server validates bounds, ownership and uniqueness; FK deletes cascade. Tokens are never stored in this table.\\\bottomrule
+\end{longtable}
+Remote indexes cover \texttt{(courseId, physicsVersion, activeMs, jumps, runId)} and \texttt{profileId}. Select each profile's best result using the same ordering, then return the first 20. Ties are broken by run UUID in ascending lexical order so responses are stable. Course/physics combinations are server allowlisted. Client-supplied aliases or profile IDs are not accepted as authority.
+
+\subsection{Local save format and lifecycle}
+\begin{lstlisting}
+{
+  "schemaVersion": 1,
+  "generation": 42,
+  "savedAtUtc": "2026-10-28T09:15:00Z",
+  "profile": {"profileId": "<uuid>", "tutorialSeen": true},
+  "activeRun": {
+    "runId": "<uuid>", "courseId": "tower-v1", "physicsVersion": 1,
+    "state": "Airborne", "x": 2.5, "y": 12.0,
+    "vx": 5.0, "vy": -3.0, "grounded": false,
+    "activeMs": 125000, "jumps": 18, "falls": 3,
+    "bestHeight": 14.5, "departureY": 13.0, "fallCounted": false
+  },
+  "completedRuns": [], "personalBests": {}
+}
+\end{lstlisting}
+The example illustrates structure only; angle-bracket UUID placeholders are replaced by valid UUIDs at runtime. Snapshotting reads all physics values on the main thread at a simulation boundary. Serialize an immutable copy off the main thread through a single-writer queue, discarding superseded periodic requests while retaining the newest state. On pause/completion, flush that queue when the OS permits it. A completed snapshot and its personal-best update are committed together.
+
+Write \texttt{progress.tmp}, flush, parse and validate it, retain the previous valid \texttt{progress.bak}, and replace \texttt{progress.json}. Use monotonically increasing generation numbers. On startup choose the highest-generation valid compatible candidate among primary and backup; only promote a temporary candidate if complete and validated. Keep bad files for diagnosis until the player confirms reset. This is protection against interrupted writes, not cryptographic tamper prevention.
+
+Schema v1 is the initial format. Future readers migrate explicitly supported older versions using a backed-up copy; unknown future schemas open S9 with an incompatibility explanation. A mismatched course/physics version does not silently place a character in new geometry. Offer a new run while preserving the old file until confirmation. Settings use the same temporary-write/backup mechanism, independently of progress.
+
+\subsection{Optional REST API contract}
+All paths are relative to the configured HTTPS origin, for example \nolinkurl{https://example.invalid/v1}. The placeholder is not a deployed service. JSON requests use UTF-8, \texttt{Content-Type} set to \texttt{application/json}, and a 16 KB body limit. Protected routes require an \texttt{Authorization} header containing \texttt{Bearer} and the access token. All response examples are illustrative.
+
+\begin{longtable}{L{42mm}L{59mm}L{50mm}}
+\caption{Optional REST endpoint contract}\\
+\toprule Method / route & Request & Success response\\\midrule\endfirsthead
+\toprule Method / route & Request & Success response\\\midrule\endhead
+POST /v1/guests & Empty object; only after consent. & 201: profileId, generated alias, accessToken, expiresIn=900, refreshToken.\\
+POST /v1/sessions/refresh & refreshToken string; rotate on successful use. & 200: new accessToken, expiresIn=900, rotated refreshToken.\\
+PUT /v1/runs/\{runId\} & UUID path; courseId, physicsVersion, activeMs, jumps, falls, completed=true. & 201 on creation; 200 on identical retry. Returns runId and status=accepted.\\
+GET /v1/leaderboard & Query courseId, physicsVersion and limit (1--20; default 20); no token needed. & 200: courseId, physicsVersion, generatedAtUtc, entries array (possibly empty).\\
+DELETE /v1/me & Valid access token; no body. & 204: profile, credentials and submitted results deleted in one transaction.\\
+GET /health & No body; deployment monitoring only. & 200: status=ok; 503 when database unavailable.\\\bottomrule
+\end{longtable}
+Guest credentials are random, server-issued values. Access tokens expire after 15 minutes; refresh credentials expire after 30 days of inactivity and are rotated on use. Store only a hash of the refresh credential server-side. On Android, persist credentials using an Android Keystore-backed encrypted storage adapter in app-private storage; never put them in PlayerPrefs or the progress JSON. Losing/expiring the credential creates a new anonymous identity only after explanation; abandoned remote data is removed by the retention job. Local results remain unaffected. Refresh races are serialized by C9.
+
+Submission validation requires a supported course/physics version, completed=true, positive activeMs no greater than 604800000 (seven active days), jumps in [1,1000000], and falls in [0,1000000]. A designer-reviewed minimum completion time per course is set after the first full-course traversal; do not invent an anti-cheat threshold before the route exists. Plausible forged values can still pass. Duplicate run IDs are accepted only for the same owner and identical payload; otherwise return 409. Parameterized SQL and transactions enforce ownership and uniqueness.
+
+\begin{lstlisting}
+PUT /v1/runs/7e5e7188-8740-4e13-9f54-cd01add080af
+Authorization: Bearer <access-token>
+{"courseId":"tower-v1","physicsVersion":1,"activeMs":245600,
+ "jumps":91,"falls":12,"completed":true}
+
+HTTP/1.1 201 Created
+{"runId":"7e5e7188-8740-4e13-9f54-cd01add080af","status":"accepted"}
+
+GET /v1/leaderboard?courseId=tower-v1&physicsVersion=1&limit=20
+HTTP/1.1 200 OK
+{"courseId":"tower-v1","physicsVersion":1,
+ "generatedAtUtc":"2026-10-28T09:15:00Z",
+ "entries":[{"rank":1,"alias":"Climber-4821",
+             "activeMs":245600,"jumps":91,"falls":12}]}
+
+HTTP/1.1 422 Unprocessable Entity
+{"error":{"code":"INVALID_SCORE","message":"Run data is invalid.",
+          "requestId":"<server-generated-id>"}}
+\end{lstlisting}
+
+\par\noindent
+\Needspace{5\baselineskip}
+\captionof{table}{API error handling}
+\begin{tabularx}{\textwidth}{L{16mm}L{46mm}Y}
+\toprule HTTP & Code & Client behavior\\\midrule
+400 & BAD\_REQUEST & Explain invalid request; log request ID without secrets; no automatic retry.\\
+401 & SESSION\_EXPIRED & Refresh once; if refresh fails, show session recovery with local data preserved.\\
+403 & NOT\_OWNER & Reject operation; never overwrite another profile's run.\\
+404 & COURSE\_NOT\_FOUND & Explain that this course/version is not ranked.\\
+409 & RUN\_CONFLICT & Preserve local result; stop retrying this submission.\\
+413 & BODY\_TOO\_LARGE & Treat as client defect; no automatic retry.\\
+422 & INVALID\_SCORE & Show rejection; allow return to local results.\\
+429 & RATE\_LIMITED & Respect Retry-After; do not retry continuously in background.\\
+500/503 & SERVER\_ERROR / UNAVAILABLE & Show service unavailable; keep opted-in outbox item.\\\bottomrule
+\end{tabularx}\par
+Server defaults: 60 authenticated requests/minute/profile, 10 guest creations/hour/IP, and 120 public leaderboard reads/minute/IP; staging limits are documented and configurable for shared campus networks. Missing connectivity is a client status, not an HTTP response. The first failure is shown immediately after a maximum five-second request timeout. Retry is explicit or triggered once on foreground return, with at most three attempts and 1/2/4-second delays; 429 uses the server delay instead. No retry loop runs while backgrounded. DELETE must show a failure if it cannot reach the server; it must not claim deletion merely because local credentials were cleared.

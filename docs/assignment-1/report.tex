@@ -1,0 +1,94 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[left=25mm,right=21mm,top=30mm,bottom=25mm,headheight=30pt,headsep=8mm]{geometry}
+\usepackage{microtype,graphicx,array,booktabs,longtable,tabularx,enumitem,amsmath}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage{listings,fancyhdr,titlesec,xurl,setspace,lastpage,caption,float,etoolbox,needspace}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=MidnightBlue,citecolor=black]{hyperref}
+\definecolor{ink}{HTML}{17263D}
+\definecolor{accent}{HTML}{E9B85B}
+\definecolor{mist}{HTML}{EEF3F8}
+\definecolor{muted}{HTML}{53647B}
+\definecolor{sage}{HTML}{A9D3BF}
+\hypersetup{pdftitle={MobileJumpKing -- Assignment 1 Specification},pdfauthor={Project team -- details pending},pdfsubject={Mobile Development course project}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\begin{tabular}{@{}m{10mm}l@{}}
+\includegraphics[width=8mm]{assets/hcmut-logo.png} &
+\begin{tabular}{@{}l@{}}\footnotesize\bfseries Ho Chi Minh City University of Technology\\
+\footnotesize Faculty of Computer Science and Engineering\end{tabular}
+\end{tabular}}
+\fancyfoot[L]{\footnotesize Mobile Development --- Assignment 1}
+\fancyfoot[R]{\footnotesize Page \thepage\ of \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\titleformat{\section}{\Large\bfseries}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.7em}{}
+\setstretch{1.15}
+\captionsetup{font=small,labelfont=bf,skip=8pt}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\AtBeginEnvironment{longtable}{\small\setstretch{1.05}}
+\AtBeginEnvironment{tabularx}{\small\setstretch{1.05}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=*}
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\must}{\textbf{Must}}
+\newcommand{\should}{\textbf{Should}}
+\newcommand{\pending}{\textit{Pending team validation}}
+\newcommand{\req}[4]{\subsubsection*{#1 --- #2 [#3]}\textbf{Requirement and acceptance criteria.} #4}
+\newcommand{\uc}[6]{\subsubsection*{#1 --- #2}\textbf{Actor and precondition:} #3\par\textbf{Main flow:} #4\par\textbf{Exceptions:} #5\par\textbf{Postcondition:} #6}
+\tikzset{box/.style={draw=ink,rounded corners,fill=mist,align=center,font=\small,minimum height=10mm,text width=33mm},arr/.style={-{Latex},thick,draw=ink},ucase/.style={ellipse,draw=ink,fill=mist,align=center,font=\small,text width=29mm,minimum height=12mm}}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{muted},backgroundcolor=\color{mist},showstringspaces=false}
+\input{diagrams/styles}
+\begin{document}
+\hypersetup{pageanchor=false}
+\input{cover}
+
+\hypersetup{pageanchor=true}
+\section*{Document control and reading guide}
+\addcontentsline{toc}{section}{Document control and reading guide}
+The course project grade is split equally between Assignment 1 (specification) and Assignment 2 (implementation). The seven numbered sections below follow criteria 1.1--1.7 of the supplied grading rubric. Appendices provide the delivery plan, acceptance-test catalogue, and submission checklist.
+
+\par\noindent
+\begin{tabularx}{\textwidth}{L{28mm}Y}
+\toprule Item & Status / interpretation\\\midrule
+Baseline & Draft 0.2 (format and diagram revision, 30 October 2026). Team review and instructor feedback are still required before freezing version 1.0.\\
+Evidence & Workspace inspection and cited desk research are completed. Interviews, usability sessions, device measurements, and implementation tests are planned.\\
+Language & English. Course, instructor and student details remain explicit placeholders; the faculty designation is provisional.\\
+Current code & Unity 6000.3.8f1, 2D URP scaffold, input asset, vendor packages, and a camera/light sample scene. No authored gameplay was found during this review.\\
+Version history & Git commits \texttt{ed726ae} and \texttt{07bf54d} record initial setup. This report is a proposed design, not a record of completed gameplay.\\
+\bottomrule
+\end{tabularx}\par
+\textbf{Format revision.} Version 0.2 adopts HCMUT course-report presentation using an institutional cover, university logo, academic headers and numbered figures/tables~\cite{hcmut-template,hcmut-brand}. Layout references and logo provenance are documented in \texttt{SOURCES.md}. The referenced report templates are community templates rather than a course-issued mandatory format. The provisional faculty is Computer Science and Engineering.
+
+This is an independent educational game specification, not an official port of Nexile's game. Features, user studies and performance results remain proposed or pending as labelled.
+
+\textbf{Reading convention.} FR identifies a functional requirement, NFR a measurable quality requirement, UC a use case, S a screen, C an architecture component, and AT an acceptance test. ``Must'' defines the required baseline; ``Should'' defines planned lower-priority work; ``Could'' is optional; ``Won't'' is outside this submission. Numeric gameplay values are proposed design constants, not observations about the original game.
+
+\textbf{AI assistance declaration (draft).} An AI assistant helped structure this specification, propose requirements and diagrams, and prepare the LaTeX source. The team must review the design, verify references, revise it to reflect actual decisions, declare the assistance in the final submission, and be able to explain the work. Add the course-required tool/version details and each member's actual contribution before submission.
+\clearpage
+\begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\clearpage
+\begingroup\small\setlength{\parskip}{0pt}\listoffigures\endgroup
+\clearpage
+\begingroup\small\setlength{\parskip}{0pt}\listoftables\endgroup
+\clearpage
+\input{sections/01-problem}
+\clearpage\input{sections/02-requirements}
+\clearpage\input{sections/03-quality}
+\clearpage\input{sections/04-architecture}
+\clearpage\input{sections/05-data-api}
+\clearpage\input{sections/06-ui}
+\clearpage\input{sections/07-traceability}
+\clearpage\appendix
+\input{sections/08-delivery}
+\clearpage\input{references}
+\end{document}
