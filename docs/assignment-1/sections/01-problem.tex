@@ -1,67 +1,16 @@
 \section{Problem analysis and requirements elicitation}
 \label{sec:problem}
-\subsection{Problem statement and intended value}
-Precision platforming depends on consistent input and understandable failure. On a phone, a player's fingers obscure part of the display, physical buttons are absent, and calls or app switching can interrupt a jump. A mobile adaptation must make charge duration and direction predictable while protecting progress when the operating system suspends the application.
+\subsection{Problem and product scope}
+Way Over Bedtime is a single-player suspense, reflex and stealth microgame for Android and iOS, built with Unity and URP 2D. The player secretly uses a phone under bedcovers, attacks the Panda boss and listens for a parent. The player must stash the phone and pretend to sleep throughout inspection. The mobile adaptation makes holding a real phone part of this interaction through natural touch gestures.
 
-MobileJumpKing proposes a single-player, landscape Android game in which a small climber ascends an original vertical tower. The player selects a direction, holds Jump to charge, and releases to launch. Airborne steering is disabled. Missing a platform causes a physical fall through earlier parts of the course; there is no automatic reset to the highest platform reached. The goal is to reach the summit and improve personal completion statistics.
+The team will reuse the existing game in the sibling \texttt{Way-Over-Bedtime} repository: its bedroom, Rabbit/Panda presentation, parent animation, audio, eyelids and win/death flow. The Mobile Development work is gesture recognition, mobile layout, haptics, lifecycle handling, settings, device builds and validation. The game has no virtual movement pad or gameplay action buttons.
 
-The intended value is a compact, learnable control scheme with demanding mastery, offline play, reliable interruption handling, and a clear sense of vertical progress. This is a product hypothesis; user interviews and usability trials must validate it.
+\subsection{Stakeholders and elicitation evidence}
+Players need readable warning cues and predictable gestures. The development team needs a feasible reuse boundary; the instructor needs measurable requirements, a reproducible build and evidence of individual contributions. Testers need deterministic timing and observable outcomes.
 
-\subsection{Scope and success conditions}
-The required product includes one authored course with three visual zones and at least 30 reachable platforms, a separate safe tutorial, touch controls, a main menu, pause/settings screens, local saves, statistics, a completion screen, and an Android APK. The course has one summit and one consistent physics configuration. Art, audio, and level layout will be original or appropriately licensed and credited.
+Provisional persona P1 is a student playing short sessions with frequent app interruptions. P2 is a stealth-game enthusiast who values timing and tension. P3 plays with muted audio and needs redundant visual/haptic warnings. These are hypotheses, not interviewed participants.
 
-An anonymous online leaderboard is a Should feature, isolated from offline play. Multiplayer, advertisements, purchases, user-generated levels, cloud save synchronization, iOS distribution, and advanced anti-cheat are excluded from the baseline. The team should confirm with the instructor whether a network service is compulsory for the generic integration criterion; if required, promote the leaderboard to Must through the change process in Section~\ref{sec:trace} before freezing the baseline.
+Completed analysis consists of reading the supplied mobile Markdown/PDF specification, the course rubric and the source scripts. The source already implements 60 boss health, one-second attack cooldown, random parent checks and result scenes. It still uses separate input actions for phone holding and power. No claim of real interviews, competitor testing or on-device performance is made. Before baseline approval, conduct five short interviews and five tutorial trials; record gesture confusion, accidental attacks and comprehension of the two hiding conditions with participant consent.
 
-Success means all Must acceptance tests pass, the full course is traversable, the Android build can be reproduced from the README, and representative users can explain and perform a charged jump after the tutorial. Performance targets are defined in Section~\ref{sec:quality}; none are claimed as achieved.
-
-\subsection{Stakeholders and provisional personas}
-\begin{longtable}{L{30mm}L{56mm}L{65mm}}
-\caption{Stakeholders and their needs}\\
-\toprule Stakeholder & Need / interest & How the design addresses it\\\midrule\endfirsthead
-\toprule Stakeholder & Need / interest & How the design addresses it\\\midrule\endhead
-Player & Responsive controls; fair challenge; progress survives interruptions. & Clear charge meter, fixed simulation, automatic saves, resume overlay.\\
-Course instructor & Testable scope, justified design, reproducible build and evidence. & Stable IDs, acceptance tests, architecture diagrams and traceability.\\
-Development team & Feasible work split, tunable mechanics, easy debugging. & Small component boundaries, data-driven jump constants, six-week milestone plan.\\
-Tester / peer reviewer & Repeatable scenarios and observable outcomes. & Recorded device/build metadata and an explicit test catalogue.\\
-Service operator (Should) & Small, maintainable backend with limited personal data. & Anonymous profiles, bounded API calls and explicit data deletion.\\\bottomrule
-\end{longtable}
-\textbf{Persona P1 --- short-session player (hypothetical).} A university student plays for 5--15 minutes between activities, often offline, and frequently switches apps. Needs a quick Continue action, readable controls, and safe interruption handling. Motivates FR-01, FR-05, FR-06 and NFR-03.
-
-\textbf{Persona P2 --- mastery-oriented player (hypothetical).} A platform-game enthusiast repeats runs and compares completion time and jump count. Needs consistent launches, understandable falls, and local records. Motivates FR-02, FR-03, FR-07 and FR-10.
-
-\textbf{Persona P3 --- player needing larger controls (hypothetical).} A player finds small targets or low-contrast labels difficult and may prefer a mirrored layout. Needs scalable touch controls, visible text, and redundant feedback. Motivates FR-08, FR-11 and NFR-06. These personas are design hypotheses, not summaries of conducted interviews.
-
-\subsection{Completed desk research and design implications}
-Desk research on 28 October 2026 used the developer/publisher's Steam description of \emph{Jump King} and official Android and Unity documentation. This provides a documented source of requirements without fabricating survey responses.
-\begin{longtable}{L{40mm}L{53mm}L{58mm}}
-\caption{Desk research and design implications}\\
-\toprule Evidence & Observation & Proposed response\\\midrule\endfirsthead
-\toprule Evidence & Observation & Proposed response\\\midrule\endhead
-Nexile's game description~\cite{jumpking} & Charging and releasing determines the leap; a miss can cause a long fall. & Retain charge/release timing and physical loss of height; teach the rule explicitly (FR-02--04).\\
-Nexile's game description~\cite{jumpking} & Airborne commitment and automatic saving are part of the described experience. & Ignore steering after launch; persist current progress rather than highest-ever position (FR-03, FR-06).\\
-Android accessibility guidance~\cite{android-access} & Interactive targets should be at least 48 dp; ordinary text should have at least 4.5:1 contrast. & Use large separated targets, readable labels, and measurable UI checks (NFR-06).\\
-Unity storage API~\cite{unity-save} & Unity exposes a platform-dependent persistent data location. & Put versioned save files there and test lifecycle recovery on device (C6, FR-06).\\\bottomrule
-\end{longtable}
-\textbf{Competitor interpretation.} The source game demonstrates a coherent risk/reward loop built around committing to a jump. It does not establish whether the proposed on-screen control arrangement is usable. Our proposed differentiation is a deliberately small mobile course, a touch tutorial, configurable button size, and explicit interruption recovery. No claim is made that an official mobile version does or does not exist.
-
-\subsection{Planned elicitation and validation protocol}
-Before baseline approval, recruit six consenting adult students: three with platform-game experience and three with little experience. Use participant codes P01--P06 and avoid collecting unnecessary personal details. Conduct a 10-minute interview followed by a 10-minute prototype walkthrough. This is a convenience sample; its findings cannot establish market-wide demand.
-\begin{enumerate}
-\item Ask about usual session length, connectivity, devices, interruptions, and previous experiences with difficult games.
-\item Ask participants to explain what holding and releasing Jump should do before showing instructions.
-\item Observe Start, Tutorial, Pause, Resume, Settings, and Continue tasks using the clickable PDF prototype; test real jump timing only once the Unity prototype exists.
-\item Ask which control side and button size feels comfortable, and whether height loss feels understandable.
-\item Record task completion, mis-taps, explanation of the jump rule, and comments about fairness; do not infer timing quality from static mockups.
-\end{enumerate}
-\textbf{Validation target.} At least five of six participants should identify charge/release and reach the first three tutorial platforms within three minutes in the playable prototype without help. Report the observed result even if the target is missed; revise controls or teaching and repeat with the reason recorded.
-
-\par\noindent
-\Needspace{5\baselineskip}
-\captionof{table}{Planned elicitation artifacts}
-\begin{tabularx}{\textwidth}{L{27mm}Y}
-\toprule Evidence artifact & Required contents\\\midrule
-Interview log & Participant code, date, consent, device, answers, anonymized observations.\\
-Findings register & Observation, frequency within this sample, interpretation, linked FR/NFR, decision.\\
-Prototype report & Tasks, success/failure, mis-taps, elapsed time, screenshots with permission, changes.\\
-Current status & Not conducted. No percentages or participant quotations are presented as findings.\\\bottomrule
-\end{tabularx}\par
+\subsection{Scope boundary}
+Must scope includes one bedroom encounter, the Panda battle, parent cycle, touch tutorial, menus/results, sensory feedback, interruption handling and Android/iOS build configurations. Android APK is the primary course demonstration; iOS build/install evidence requires an available macOS/Xcode environment and device. Multiplayer, accounts, cloud saves, advertisements and leaderboards are outside the supplied game scope. The rubric explicitly rewards real backend integration in A02; an offline game therefore leaves that criterion unresolved. Record instructor agreement on applicability or approve a separately specified service before freezing A01, rather than inventing a backend requirement.

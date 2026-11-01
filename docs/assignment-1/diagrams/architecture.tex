@@ -1,22 +1,15 @@
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}
-\node[dbox,text width=48mm] (ui) at (0,0) {Presentation\\Screens, HUD and input adapters};
-\node[dbox,text width=48mm] (app) at (0,-2.5) {Application services\\Run, settings and leaderboard};
-\node[dbox] (domain) at (-4,-5.3) {Domain rules\\Jump model / statistics};
-\node[dbox] (storage) at (0,-5.3) {Local storage adapter\\JSON + backup};
-\node[dbox] (http) at (4,-5.3) {Network adapter\\Ranking client\\(optional)};
-\node[dbox] (api) at (4,-8.5) {Ranking API\\Node.js / Express};
-\node[dbox] (db) at (4,-10.9) {PostgreSQL\\Profiles / results};
-\draw[dline] (ui)--node[dlabel,right]{commands / state}(app);
-\draw[dline] (app.south west)--++(0,-.6)-| (domain.north);
-\draw[dline] (app.south)--(storage.north);
-\draw[dline] (app.south east)--++(0,-.6)-| (http.north);
-\draw[dline,dashed] (http)--node[dlabel,right]{HTTPS\\Should only}(api);
-\draw[dline] (api)--node[dlabel,right]{validated queries}(db);
-\draw[ink,dashed,rounded corners] (-6.1,1) rectangle (6.1,-6.5);
-\node[dlabel,font=\small\bfseries] at (-3.8,1) {Android / Unity application};
+\begin{tikzpicture}[node distance=7mm]
+\node[dbox,text width=110mm] (n0) {Device touch / OS lifecycle};
+\node[dbox,text width=110mm,below=of n0] (n1) {C1 Gesture manager and C5 UI/lifecycle};
+\draw[dline] (n0) -- (n1);
+\node[dbox,text width=110mm,below=of n1] (n2) {C2 Player state and C3 parent/session controller};
+\draw[dline] (n1) -- (n2);
+\node[dbox,text width=110mm,below=of n2] (n3) {C4 Visuals, camera, audio and platform haptics};
+\draw[dline] (n2) -- (n3);
+\node[dbox,text width=110mm,below=of n3] (n4) {C6 Local preferences (via C5); no backend};
+\draw[dline] (n3) -- (n4);
 \end{tikzpicture}
-\caption{Layered application with an isolated optional ranking service. Solid arrows show calls or dependencies; the dashed connection is network traffic.}
-\label{fig:architecture}
+\caption{Unity component boundaries and presentation flow.}
 \end{figure}

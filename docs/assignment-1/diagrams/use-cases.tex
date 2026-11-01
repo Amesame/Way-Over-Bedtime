@@ -1,34 +1,13 @@
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}
-\draw[ink,dashed,rounded corners] (1,-7) rectangle (8.4,1.3);
-\node[font=\small\bfseries] at (4.7,.95) {Gameplay use cases};
-\node[dactor] (p) at (-1.3,-3) {Player};
-\node[dcase] (u1) at (4.7,-.4) {UC-01\\Start / continue};
-\node[dcase] (u2) at (4.7,-2.3) {UC-02\\Climb / fall};
-\node[dcase] (u3) at (4.7,-4.2) {UC-03\\Pause / resume};
-\node[dcase] (u4) at (4.7,-6.1) {UC-04\\Complete run};
-\node[dactor] (os) at (10.5,-4.2) {Android OS};
-\foreach \n in {u1,u2,u3,u4}{\draw[ink,line width=.6pt] (p.east)--(\n.west);}
-\draw[ink,line width=.6pt] (os.west)--(u3.east);
+\begin{tikzpicture}[node distance=7mm]
+\node[dbox,text width=110mm] (n0) {Player};
+\node[dbox,text width=110mm,below=of n0] (n1) {UC-01 Start/tutorial; UC-05 Preferences};
+\draw[dline] (n0) -- (n1);
+\node[dbox,text width=110mm,below=of n1] (n2) {UC-02 Attack Panda; UC-03 Hide from parent};
+\draw[dline] (n1) -- (n2);
+\node[dbox,text width=110mm,below=of n2] (n3) {UC-04 Interrupt/resume};
+\draw[dline] (n2) -- (n3);
 \end{tikzpicture}
-\caption{Player and operating-system participation in core gameplay.}
-\label{fig:usecase-gameplay}
-\end{figure}
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}
-\draw[ink,dashed,rounded corners] (1,-7) rectangle (8.4,1.3);
-\node[font=\small\bfseries] at (4.7,.95) {Supporting use cases};
-\node[dactor] (p) at (-1.3,-3) {Player};
-\node[dcase] (u5) at (4.7,-.4) {UC-05\\Change settings};
-\node[dcase] (u6) at (4.7,-2.3) {UC-06\\Practice};
-\node[dcase] (u7) at (4.7,-4.2) {UC-07\\View / submit rank};
-\node[dcase] (u8) at (4.7,-6.1) {UC-08\\Recover save};
-\node[dactor] (service) at (10.5,-4.2) {Ranking service\\(Should)};
-\foreach \n in {u5,u6,u7,u8}{\draw[ink,line width=.6pt] (p.east)--(\n.west);}
-\draw[ink,line width=.6pt] (service.west)--(u7.east);
-\end{tikzpicture}
-\caption{Supporting interactions; ranking is the only external service.}
-\label{fig:usecase-support}
+\caption{Player use cases (all actions belong to the player).}
 \end{figure}

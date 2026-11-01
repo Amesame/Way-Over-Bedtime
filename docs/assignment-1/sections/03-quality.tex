@@ -1,36 +1,16 @@
 \section{Non-functional requirements and mobile constraints}
 \label{sec:quality}
-These are acceptance targets to measure in Assignment 2, not measured results. The release APK is the subject of performance checks; editor measurements are diagnostic only.
-\begin{longtable}{L{17mm}L{77mm}L{57mm}}
-\caption{Quality requirements and verification methods}\\
-\toprule ID & Measurable requirement & Verification method\\\midrule\endfirsthead
-\toprule ID & Measurable requirement & Verification method\\\midrule\endhead
-NFR-01 & On the reference device, at least 95\% of frames finish within 20 ms during a scripted 10-minute traversal; none exceed 100 ms outside scene transitions. Target rendering is 60 fps. & Capture frame timing on an Android release build after a two-minute warmup; record median, p95, worst frame and thermal state.\\
-NFR-02 & Visible charge response occurs within 100 ms of touch in at least 19 of 20 trials. Identical fixed-step jump inputs at 30/60 render fps differ by at most 0.05 world units at the landing point. & High-frame-rate camera or instrumented input timestamps; repeat three charge durations ten times on a flat test arena. Unity physics is not assumed bit-identical across devices.\\
-NFR-03 & Tutorial, gameplay, settings, saves and local records work in airplane mode. No network request is required to start/continue. & Fresh install and subsequent launch offline; traverse tutorial and save/restore a run.\\
-NFR-04 & Cold start to an interactive menu within 5 s and Continue to resume overlay within 3 s in 9 of 10 trials on reference hardware. & Force-stop between cold trials; record installed release version, storage and timings.\\
-NFR-05 & Successful periodic saving limits sudden-kill loss to 5 s of active play. A truncated primary save recovers from a valid backup. A save write must not stall a frame over 100 ms. & Kill at varied phases; corrupt a copy of primary/backup; inject write failures; compare saved timestamps and state.\\
-NFR-06 & All interactive targets at least 48 dp, with 8 dp separation where adjacent; body text at least 16 sp-equivalent and contrast at least 4.5:1. No essential signal relies only on color/audio. & Inspect physical density and scaled bounds on device; measure contrast; test mute, reduced motion, 140\% controls and safe-area insets.\\
-NFR-07 & Supported baseline: Android API 26+, ARM64, 3 GB RAM, OpenGL ES 3.0-capable hardware. Landscape phone aspect ratios 16:9--20:9; no clipped UI. & Install and play on API 26 and a recent available Android device/emulator; use at least one real phone for touch/performance. Document tested OS/model exactly.\\
-NFR-08 & Release APK at most 150 MB; peak resident memory target at most 350 MB during the traversal. No polling network loop, and no simulation/audio while backgrounded. & Measure APK and process memory, background CPU/audio, and 20-minute battery drain under fixed brightness. Record drain rather than inventing a universal battery-life promise.\\
-NFR-09 & No dangerous runtime permissions for the offline game. Online traffic uses HTTPS; credentials are absent from save JSON, logs and source control. & Inspect final manifest and repository, deny optional permissions if any are introduced, inspect credential storage and network failures.\\
-NFR-10 & Should service: show loading within 100 ms; total request timeout 5 s; cached/empty offline state within 6 s. At 20 concurrent clients, p95 response below 1 s in the defined staging environment. & Inject offline/timeout/HTTP errors; record server hardware, dataset and a bounded load-test report.\\
-NFR-11 & All Must FRs map to acceptance tests; domain logic is testable without scenes. A clean checkout can produce an installable APK using the README. & Review matrix, run EditMode/PlayMode checks, build on a second development machine where available.\\\bottomrule
+All values are targets from the supplied specification or proposed measurable acceptance thresholds, not achieved results.
+\begin{longtable}{L{22mm}L{127mm}}
+\toprule ID & Requirement and measurement\\\midrule
+NFR-01 & Target 60 FPS; in a ten-minute encounter on a recorded reference device, at least 95\% of frames take at most 16.7 ms. Record thermal state and profiler data.\\
+NFR-02 & Touch-to-visible-response 95th percentile at most 100 ms over 30 recorded gestures; cold launch to menu at most 5 seconds over five launches.\\
+NFR-03 & Full core gameplay works in airplane mode with no account or server. Background for 30 seconds during each phase: timers and health remain unchanged until resume.\\
+NFR-04 & Android minimum API 26, specified target API 34 or higher, IL2CPP and ARM64; iOS minimum 13.0 and ARM64. These are project targets, not claims of current store submission compliance. Validate compatibility with the selected Unity/toolchain before build freeze.\\
+NFR-05 & LandscapeLeft/Right only; Canvas Scaler uses Scale With Screen Size, 1920 by 1080 reference and match 0.5. HUD/help use Screen.safeArea; gestures use the full physical display. Check 16:9 and 20:9 layouts in both rotations.\\
+NFR-06 & Essential warnings have audio, visual and supported haptic equivalents. Menu targets at least 48 logical pixels; text contrast at least 4.5:1. Explicitly document the two-finger accessibility limitation.\\
+NFR-07 & No personal-data collection or camera, microphone, location or contact permissions. Request only platform capabilities needed for vibration. No credentials or secrets in the build/repository.\\
+NFR-08 & Use ASTC textures, compressed music/ambience (Vorbis/AAC) and low-latency PCM/ADPCM SFX as appropriate. Proposed peak memory budget 400 MB; record ten-minute memory and battery measurements on named hardware. No game timers/audio/haptics run in background.\\
+\bottomrule
 \end{longtable}
-
-\subsection{Reference device and measurement protocol}
-Before implementation, designate one physical Android reference phone with at least 4 GB RAM, a 60 Hz display and a mid-range chipset. Record model, SoC, OS, display resolution, storage availability and battery health in the test report; the device has not yet been supplied. The minimum supported device and reference performance device are distinct: run correctness/compatibility checks on the minimum configuration and performance gates on the agreed reference phone. Reject an unsupported device gracefully or narrow the supported list through a documented decision.
-
-Disable charging during battery trials, fix brightness at 50\%, close unrelated applications, use the same course route, and run three trials. List environmental differences rather than comparing inconsistent results. Test a notch/cutout layout and a 20:9 phone; letterbox the game viewport and anchor controls within \texttt{Screen.safeArea}.
-
-\subsection{Platform, interruption and storage constraints}
-Use the repository's Unity 6000.3.8f1 editor and its compatible Android toolchain. The current project minimum SDK is 25; the proposed API 26 floor is a deliberate scope decision, to be confirmed on hardware and logged when implemented. Unity's engine compatibility is a prerequisite, not proof that this game meets its own performance targets~\cite{unity-android}. Set a unique application identifier before producing distributed saves or APKs. Pin package versions or commit hashes, including the currently moving Git dependency, to make the build reproducible.
-
-Landscape orientation is fixed for gameplay. Android Back opens Pause during play, returns through menu hierarchy elsewhere, and requests confirmation before exiting from the main menu. Phone calls, screen locking and audio-focus loss pause audio and gameplay. Never rely on a quit callback to save: Android may terminate a background process without it.
-
-Save game data in the application's persistent directory~\cite{unity-save}. Uninstall/clear-data removes local progress; there is no cloud restore in this scope. Present this limitation in settings/help. Optional Internet access requires manifest configuration but no invented sign-in or storage permission dialog.
-
-\subsection{Security and accessibility limits}
-Offline saves are user-controlled data, validated for type, range and compatibility, not trusted competitive evidence. The optional leaderboard performs basic consistency validation and rate limiting, but cannot establish honest play without server-authoritative simulation. It is labelled as an unverified classroom ranking. No email, password, contacts, location or advertising ID is required.
-
-The game provides large targets, visual feedback, scalable controls, reduced motion and independent audio controls. These choices follow applicable Android guidance~\cite{android-access}. Full accessibility for blind players or one-switch play is not claimed; conducting an accessibility walkthrough and recording limitations remains required.
+The reference Android and iOS devices must be recorded before acceptance testing. A device lacking vibration must still support the visual/audio cues. Detailed haptic patterns need a platform adapter; a basic vibration call alone does not demonstrate pattern compliance.

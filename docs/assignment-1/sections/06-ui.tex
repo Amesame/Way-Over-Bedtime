@@ -1,161 +1,31 @@
-\section{UI/UX design and mockups}
+\section{UI/UX and interactive report mockups}
 \label{sec:ui}
-\subsection{Screen inventory and navigation}
-\par\noindent
-\Needspace{5\baselineskip}
-\captionof{table}{Screen inventory and exits}
-\begin{tabularx}{\textwidth}{L{10mm}L{38mm}Y}
-\toprule ID & Screen & Purpose / exits\\\midrule
-S1 & Main menu & Continue, New Game, Tutorial, Settings, Leaderboard; destructive replacement routes through S8.\\
-S2 & Gameplay and HUD & Current/best height, active time, charge, controls, pause; summit opens S6.\\
-S3 & Pause / resume overlay & Resume, Settings, save-and-return to Menu; foreground recovery always lands here.\\
-S4 & Settings & Audio, control size, reduced motion; Should: mirroring, haptics and online-profile deletion. Return preserves origin.\\
-S5 & Leaderboard (Should) & Ranking list, disclosure, loading/empty/offline/error variants, Retry and Menu.\\
-S6 & Results & Completion time/jumps/falls, personal record, Menu, New Game, opt-in submission.\\
-S7 & Tutorial & Contextual steps and safe practice; Skip/Finish returns to Menu.\\
-S8 & Confirmation & Explain what will be replaced/deleted; explicit Confirm and Cancel.\\
-S9 & Save recovery & Distinguish corrupted, incompatible and unwritable saves; retry, backup recovery, or explicit reset.\\\bottomrule
-\end{tabularx}\par
-\clearpage
 \input{diagrams/navigation}
+\hypertarget{menu}{}\subsection{S1 Menu and S2 tutorial}
+\begin{center}\fcolorbox{ink}{mist}{\parbox{.85\textwidth}{\centering\Large Way Over Bedtime\par\normalsize A Unity mobile stealth microgame\par
+\hyperlink{play}{[Start Night]}\quad\hyperlink{tutorial}{[Tutorial]}\quad\hyperlink{settings}{[Settings]}}}\end{center}
+\hypertarget{tutorial}{}Tutorial: swipe up to retrieve; tap the phone to attack; swipe down to stash; hold two fingers until the parent leaves. A staged practice encounter introduces each gesture. \hyperlink{play}{[Try night]} \hyperlink{menu}{[Back]}
 
-Additional menu routes to Settings and Ranking are omitted from the diagram for readability. New installations can start without S8. On a completed save, S1 links to Results. Continue validates data and then opens the paused overlay; fresh runs enter gameplay directly after loading.
+\hypertarget{play}{}\subsection{S3 Landscape bedroom}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[ink] (0,0) rectangle (14,7.875);
+\draw[white,dashed] (.4,.4) rectangle (13.6,7.475);
+\node[text=white,anchor=west] at (.7,7) {\hyperlink{tutorial}{? Tutorial}};
+\node[text=white,anchor=east] at (13.2,7) {Panda health: 60/60};
+\fill[muted] (1,2) rectangle (4,6);
+\node[text=white,align=center] at (2.5,4) {Doorway\\Parent silhouette};
+\fill[accent] (9,1.3) rectangle (12.8,5.6);
+\node[align=center,text width=3cm] at (10.9,3.4) {Virtual phone\\Rabbit vs. Panda\\Single tap: hit\\Swipe up: retrieve\\Swipe down: stash};
+\node[text=white,align=center] at (5.1,.9) {Two-finger hold anywhere: close eyes\\Stash first, then hold throughout inspection};
+\end{tikzpicture}
+\end{center}
+The dashed boundary illustrates safe-area HUD placement, not a gesture boundary. No virtual gameplay buttons are displayed. Swipes begin in the right/lower region; two-finger holds work anywhere. The closed-eye state blacks out the scene while audio/haptics communicate inspection. Door shadows and vignette pulses communicate the approach before closing eyes. Health and hit flash reinforce accepted attacks; cooldown rejects extra taps without queued damage.
 
-\subsection{Visual specification and touch layout}
-Use a dark navy world/HUD palette (\#17263D), warm gold primary actions (\#E9B85B), pale panels (\#EEF3F8), and sage progress indicators (\#A9D3BF). Pair color with text or icons. Use a readable sans-serif for controls and statistics; reserve decorative title lettering for branding. Body text starts at 16 sp-equivalent and action labels at 18 sp-equivalent; verify actual device scaling rather than assuming Unity canvas pixels equal dp.
+\hypertarget{settings}{}\subsection{S4 Pause/settings}
+Audio: music and effects sliders; haptics toggle; optional reduced-flash setting. On focus loss show ``Night paused''; \hyperlink{play}{[Resume]} starts the preparation countdown. \hyperlink{menu}{[End night]} requires confirmation and discards only this in-memory night. Saving failure displays ``Settings apply now but could not be saved'' with retry. \hyperlink{menu}{[Back to menu]}
 
-Design the game viewport at 16:9 with a bottom control band. Keep platforms needed for landing above the thumb-obscured region. Direction controls sit on the left, Jump on the right, Pause at top right. All targets are at least 48 dp; Jump is intended to be 80 dp or larger. Apply safe-area padding, 8 dp control gaps and scalable hit areas. Additional width on 20:9 displays is letterboxed/decorative and does not change the visible course. Enlarged controls reflow within their allocated band. Menu layouts follow Android principles for clear hierarchy and explicit destructive confirmation while retaining game-specific styling~\cite{android-access}.
+\subsection{S5 Victory and S6 defeat}
+Victory: ``Panda defeated!'' Defeat: ``Caught awake!'' Both offer \hyperlink{play}{[Retry]} and \hyperlink{menu}{[Menu]}. The jumpscare is a transient full-screen state preceding defeat, not a navigation destination. Loading shows a progress indicator; missing required scene/assets show retry/menu. First launch uses defaults and tutorial guidance; there is no empty leaderboard or network-loading screen.
 
-\subsection{Loading, empty, error and interruption states}
-\begin{longtable}{L{31mm}L{68mm}L{52mm}}
-\caption{Secondary interface states and recovery actions}\\
-\toprule Context & Visible message / behavior & Available recovery\\\midrule\endfirsthead
-\toprule Context & Visible message / behavior & Available recovery\\\midrule\endhead
-S1: no save & Continue disabled; ``No saved run yet.'' & New Game or Tutorial.\\
-S1: loading & Non-blocking visual progress; ``Loading course...''; prevent duplicate start taps. & If load fails, Retry or Menu; never remain on an indefinite spinner.\\
-S3: interruption & ``Paused -- tap Resume when ready.'' Clear charge indicator. & Resume or Menu after save.\\
-S5: loading & Skeleton rows; ``Loading rankings...'' & Back remains available; five-second timeout.\\
-S5: empty & ``No completed runs for this course yet.'' & Back; play a run.\\
-S5: offline/cache & ``Offline -- saved rankings from [time].'' & Retry; display cache age; after 24 hours use offline empty state.\\
-S5: server failure & ``Rankings unavailable. Your local progress is safe.'' & Retry or Menu; keep pending result visible.\\
-S6: pending upload & ``Submission pending'' distinct from ``Submitted.'' & Retry / cancel pending submission; local results remain.\\
-S9: bad primary & ``Recovered the previous save. Some recent progress may be missing.'' & Continue from backup.\\
-S9: both invalid & ``This save cannot be read.'' & Retry, Menu, or Reset through S8.\\
-S9: newer schema & ``This save requires a compatible game version.'' & Menu; preserve file; explicit reset only after confirmation.\\
-S2/S3: write failure & ``Progress is not saved. Free storage and retry.'' & Retry; explicit Leave Without Saving when exiting.\\\bottomrule
-\end{longtable}
-
-\subsection{Clickable screen prototype}
-The following styled vector mockups are embedded in the PDF and require no external assets. Click the labelled buttons to navigate between screens in a PDF viewer that supports internal links. Start at \hyperlink{screen-menu}{\textbf{S1 Main menu}}. Suggested walkthrough: Tutorial $\rightarrow$ Menu $\rightarrow$ New Game $\rightarrow$ Confirm $\rightarrow$ Gameplay $\rightarrow$ Pause $\rightarrow$ Settings, then visit Results, Leaderboard and recovery states. The gameplay preview links to Results for review convenience; the implemented game reaches Results only through the summit trigger.
-
-This is a navigation prototype, not a playable physics simulation. Sliders, tutorial progression, live statistics and control scaling are specified but not executed by the PDF. The geometric world/character are original layout placeholders; final illustrations and animation frames remain a production task. UI copy and hierarchy are proposed and must be checked with participants.
-
-\newcommand{\btn}[5]{\node[fill=accent,rounded corners=3pt,minimum height=7mm,text width=#3cm,align=center,font=\small\bfseries,inner sep=4pt] at (#1,#2) {\hyperlink{#5}{\textcolor{ink}{#4}}};}
-\newcommand{\labelat}[4]{\node[text=#4,anchor=west,font=\small,align=left] at (#1,#2) {#3};}
-\newcommand{\world}{%
-\fill[muted!65!ink] (1,1.6) rectangle (2.5,5.5);\fill[muted!45!ink] (3,1.6) rectangle (4.4,6.2);
-\fill[muted!55!ink] (11,1.6) rectangle (12.4,5.3);\fill[muted!40!ink] (13,1.6) rectangle (14.8,6.5);
-\foreach \x/\y/\w in {1/2/3,5/3/2.7,9/4.3/2.4,5.5/5.6/2.8,1.5/6.6/2.4}{\fill[sage] (\x,\y) rectangle ++(\w,.18);\fill[muted] (\x,\y-.32) rectangle ++(\w,.32);}
-\fill[accent,rounded corners=1pt] (6.1,3.18) rectangle (6.5,3.85);\fill[mist] (6.12,3.64) rectangle (6.48,3.85);
-}
-\newcommand{\screen}[4]{%
-\begin{center}\sffamily\hypertarget{#1}{}%
-\begin{tikzpicture}[x=.88cm,y=.88cm]
-\fill[ink,rounded corners=10pt] (0,0) rectangle (16,8.4);
-\draw[muted,line width=1pt,rounded corners=10pt] (0,0) rectangle (16,8.4);
-\fill[ink!75!black] (.25,.25) rectangle (15.75,1.3);
-\labelat{.6}{7.9}{\textbf{MOBILE JUMP KING}}{mist}
-\node[text=accent,anchor=east,font=\small] at (15.4,7.9) {#2};
-#4
-\end{tikzpicture}\par\captionof{figure}{#2. #3}\end{center}}
-\clearpage
-\screen{screen-menu}{S1 -- Main menu}{Returning-player example; Continue is disabled when no valid run exists.}{%
-\labelat{1}{6.5}{\Huge\bfseries One more leap.}{mist}
-\labelat{1}{5.4}{An original tower. A climb worth learning.}{sage}
-\labelat{1}{4.4}{Saved run: Tower / 12.0 m\\Best height: 14.5 m}{mist}
-\btn{11.8}{6.3}{4.2}{Continue}{screen-pause}
-\btn{11.8}{5.1}{4.2}{New Game}{screen-confirm}
-\btn{11.8}{3.9}{4.2}{Tutorial}{screen-tutorial}
-\btn{11.8}{2.7}{4.2}{Settings}{screen-settings}
-\btn{3}{.75}{3.5}{Leaderboard}{screen-ranking}
-\labelat{8}{.75}{Offline play available}{sage}}
-
-\screen{screen-tutorial}{S7 -- Tutorial}{Safe practice is isolated from the saved run.}{%
-\world
-\fill[ink!85!black,rounded corners=4pt] (7.8,5.4) rectangle (15,7.2);
-\labelat{8.1}{6.7}{\textbf{STEP 2 OF 4}}{accent}
-\labelat{8.1}{6.05}{Hold Jump to charge.\\Release to leap.}{mist}
-\btn{2}{.75}{1.2}{Left}{screen-tutorial}\btn{4}{.75}{1.2}{Right}{screen-tutorial}
-\btn{12.9}{.75}{2.8}{Jump}{screen-tutorial}
-\btn{13}{3.4}{2.8}{Finish / Skip}{screen-menu}}
-\clearpage
-\screen{screen-game}{S2 -- Gameplay}{Charge feedback, statistics and controls; ``Preview results'' is a prototype link only.}{%
-\world
-\labelat{.7}{7.05}{Height 12.0 m | Best 14.5 m | 02:05}{mist}
-\btn{13.9}{7}{2}{Pause}{screen-pause}
-\fill[muted] (6,1.7) rectangle (10,1.95);\fill[accent] (6,1.7) rectangle (8,1.95);
-\labelat{6}{2.3}{CHARGE 50\%}{mist}
-\btn{2}{.75}{1.2}{Left}{screen-game}\btn{4}{.75}{1.2}{Right}{screen-game}\btn{12.9}{.75}{2.8}{Jump}{screen-game}
-\node[font=\scriptsize] at (8,.75) {\hyperlink{screen-results}{\textcolor{mist}{Preview results}}};}
-
-\screen{screen-pause}{S3 -- Paused}{Used for player pause, app interruption, and Continue before simulation resumes.}{%
-\world\fill[ink,opacity=.85] (.3,1.4) rectangle (15.7,7.4);
-\labelat{6.4}{6.6}{\Large\bfseries Paused}{mist}
-\labelat{4.7}{5.7}{Your next jump can wait.}{sage}
-\btn{8}{4.5}{5}{Resume}{screen-game}
-\btn{8}{3.3}{5}{Settings}{screen-settings}
-\btn{8}{2.1}{5}{Save and return to Menu}{screen-menu}
-\labelat{5.5}{.75}{Saved just now}{sage}}
-\clearpage
-\screen{screen-settings}{S4 -- Settings}{Sliders/toggles illustrate defaults. Production Back returns to the actual originating screen.}{%
-\labelat{1}{6.8}{\Large\bfseries Make it comfortable}{mist}
-\foreach \y/\name/\value in {5.6/Music/70,4.6/Sound effects/80,3.6/Control size/100}{%
-\labelat{1}{\y}{\name}{mist}\fill[muted] (5,\y-.1) rectangle (10.5,\y+.1);\fill[accent] (5,\y-.1) rectangle (8.5,\y+.1);\labelat{11}{\y}{\value\%}{mist}}
-\labelat{1}{2.6}{Reduced motion: OFF \quad Mirror controls: OFF (Should)}{mist}
-\labelat{1}{1.8}{Vibration: OFF (Should) \quad Restore defaults}{sage}
-\btn{2.6}{.75}{3.5}{Back to Pause}{screen-pause}\btn{7.1}{.75}{3.5}{Back to Menu}{screen-menu}
-\node[font=\scriptsize] at (12.4,.75) {\hyperlink{screen-confirm}{\textcolor{mist}{Delete online profile (Should)}}};}
-
-\screen{screen-results}{S6 -- Summit reached}{Local results remain available even if an opted-in submission fails.}{%
-\labelat{4.9}{6.8}{\Large\bfseries Summit reached!}{accent}
-\labelat{4.9}{5.9}{A new personal best}{sage}
-\fill[mist,rounded corners=5pt] (3,2.8) rectangle (13,5.3);
-\labelat{3.5}{4.65}{\textbf{Time} \quad 04:05.600}{ink}
-\labelat{3.5}{3.85}{\textbf{Jumps} \quad 91 \qquad \textbf{Falls} \quad 12}{ink}
-\labelat{3}{2.15}{Online submission shares an anonymous alias and run statistics.}{mist}
-\btn{3}{.75}{3.6}{Menu}{screen-menu}\btn{8}{.75}{3.6}{New Game}{screen-confirm}\btn{13}{.75}{3.6}{Agree and submit}{screen-ranking}}
-\clearpage
-\screen{screen-ranking}{S5 -- Leaderboard}{Illustrative sample rows, not actual player results; course and physics versions are explicit.}{%
-\labelat{1}{6.9}{\Large\bfseries Tower v1 / Physics v1}{mist}
-\labelat{1}{6.1}{Unverified classroom ranking -- sample data}{accent}
-\fill[mist,rounded corners=5pt] (1,2) rectangle (15,5.6);
-\labelat{1.5}{5.05}{\textbf{Rank \qquad Climber \hspace{35mm} Time \qquad Jumps}}{ink}
-\labelat{1.5}{4.25}{1 \qquad\quad Climber-4821 \hspace{23mm} 04:05.600 \quad 91}{ink}
-\labelat{1.5}{3.45}{2 \qquad\quad Climber-7104 \hspace{23mm} 04:38.210 \quad 103}{ink}
-\labelat{1.5}{2.65}{3 \qquad\quad Climber-2190 \hspace{23mm} 05:01.830 \quad 118}{ink}
-\btn{3}{.75}{3.6}{Menu}{screen-menu}\btn{8}{.75}{3.6}{Refresh}{screen-ranking}
-\btn{13}{.75}{3.6}{Preview offline}{screen-offline}}
-
-\screen{screen-offline}{S5 -- Offline / empty}{No usable cache; cached rankings would show their capture time.}{%
-\labelat{4.5}{6.2}{\Large\bfseries You're offline}{mist}
-\labelat{3.7}{5.1}{No saved rankings are available.}{sage}
-\labelat{3.7}{4.3}{Your local progress is safe. Keep climbing.}{mist}
-\btn{8}{2.8}{5}{Retry connection}{screen-ranking}
-\btn{8}{.75}{5}{Back to Menu}{screen-menu}}
-\clearpage
-\screen{screen-confirm}{S8 -- Confirm replacement}{Example: replacing a run. Deletion/reset reuse the layout with action-specific consequences and destinations.}{%
-\fill[mist,rounded corners=5pt] (2,2) rectangle (14,7);
-\labelat{2.7}{6.2}{\Large\bfseries Start a new run?}{ink}
-\labelat{2.7}{5.1}{Your current run will be replaced.}{ink}
-\labelat{2.7}{4.35}{Personal bests and settings will be kept.}{muted}
-\btn{5}{2.9}{3.6}{Cancel}{screen-menu}\btn{11}{2.9}{3.6}{Start new run}{screen-game}
-\labelat{3.6}{.75}{Destructive actions always name the consequence.}{mist}}
-
-\screen{screen-recovery}{S9 -- Save recovery}{Example: neither primary nor backup is readable. An incompatible version uses different copy and retains the file.}{%
-\labelat{3.9}{6.4}{\Large\bfseries We couldn't read this save}{mist}
-\labelat{3.9}{5.3}{Retry, or start fresh after confirmation.}{sage}
-\labelat{3.9}{4.5}{Your settings and personal bests are kept when valid.}{mist}
-\btn{8}{3.3}{5}{Retry reading save}{screen-recovery}
-\btn{8}{2.2}{5}{Reset with confirmation}{screen-confirm}
-\btn{8}{.75}{5}{Return to Menu}{screen-menu}}
-\textbf{Prototype limitation.} S8 is drawn as a new-run confirmation; deletion/reset links reuse that page as a layout demonstration only. The implementation must provide the distinct messages and actions specified above. Prototype self-links (Jump, Retry, Refresh) indicate interactive affordances, not simulated execution.
+These PDF links form a navigation prototype; gestures and timing need a runnable Unity prototype. The bedroom illustration is a layout specification, not a claim of finished high-fidelity art. Reuse the existing bedroom sprites and validate contrast, notches, text sizing and finger occlusion on devices. Obtain real tutorial/usability feedback before final visual approval.

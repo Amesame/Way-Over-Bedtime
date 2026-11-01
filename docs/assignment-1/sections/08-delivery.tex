@@ -1,79 +1,27 @@
-\section{Implementation plan for Assignment 2}
+\section{Implementation roadmap}
 \label{sec:plan}
-The following six-week schedule is relative to the agreed kickoff date, not an asserted course deadline. It assumes a small student team sharing gameplay, UI/content, and data/quality work. Assign named owners only after confirming the actual team; one person may cover more than one responsibility. Complete the offline vertical slice before committing effort to ranking.
-\begin{longtable}{L{15mm}L{46mm}L{61mm}L{25mm}}
-\caption{Six-week implementation roadmap}\\
-\toprule Stage & Work & Exit evidence / dependency & Role\\\midrule\endfirsthead
-\toprule Stage & Work & Exit evidence / dependency & Role\\\midrule\endhead
-Week 1 & Review A01; interview/prototype tasks; choose reference phone; pin packages; organize layers; make an empty Android build. & Approved baseline, elicitation notes, device record, reproducible APK install. The build gate is addressed early. & All; build owner\\
-Week 2 & Implement input router, charge model, movement/collisions and a small physics arena. & AT-02/03 pass on device; touch cancellation and 30/60 fps comparisons recorded. & Gameplay\\
-Week 3 & Build tutorial and one complete course with zones/platforms; add camera, run timer, counters and summit. & Full traversal recording; AT-04/07/09; first playable mid-term APK. & Gameplay + content\\
-Week 4 & Implement menus, pause lifecycle, settings, snapshot saves, backup recovery and confirmation flows. & AT-01/05/06/08/13; suspend/kill/storage-failure evidence; no core blockers. & UI + data\\
-Week 5 & Complete Must polish; if core gate passes, add optional API, ranking UI, secure credentials and failure handling. & AT-10/11/14; backend deployed only for accepted Should scope; no offline regression. & Data + UI\\
-Week 6 & Run complete acceptance suite, performance checks and user validation; fix defects; finalize docs and rehearse demo. & AT-12/15; signed release APK, build instructions, test report, change log, contribution record and demo script. & All\\\bottomrule
-\end{longtable}
-\textbf{Dependency order.} Baseline/build $\rightarrow$ jump model $\rightarrow$ complete course $\rightarrow$ reliable saves and UI $\rightarrow$ optional network service $\rightarrow$ acceptance and delivery. Initial unit checks start in Week 2 and continue with each component; testing is not postponed until Week 6.
+Week 1: record source/asset provenance, confirm scope and devices, inventory Unity/package versions and produce an initial Android build. Week 2: integrate gesture recognition and test priority/cancellation on a real phone. Week 3: connect reused battle, parent, audio and visual systems; correct timing, health normalization and terminal guards. Week 4: add haptics, tutorial, settings, safe areas and lifecycle behavior; produce a mid-term playable build. Week 5: run usability, Android/iOS compatibility and performance checks; resolve defects. Week 6: execute acceptance suite, prepare reproducible build instructions, contribution evidence and oral demo. Dates and named owners remain to be assigned by the team.
 
-\subsection{Work breakdown and review rules}
-\begin{enumerate}
-\item Establish a \texttt{Game} source root and component assembly boundaries; retain original vendor directories. Configure unique Android identifier, compatible toolchain and exact package locks.
-\item Implement C1/C2 with a flat test arena before adding art. Store jump constants in a versioned configuration; freeze the rules before sizing the course.
-\item Build C3/C4 and tutorial context; author the route with reproducible reachable jumps, then add collision, summit and camera edge checks.
-\item Implement C6 with corruption and interruption cases before relying on Continue. Add C5/C7 menus and confirmation states using the mockup inventory.
-\item Add C8 onboarding and conduct user sessions; use evidence to adjust labels/control layout while preserving the physics baseline or logging changes.
-\item Implement C9/C10 only after Must acceptance is stable. Check idempotency, token handling, deletion, retention and offline behavior on a deployed staging instance.
-\item Produce a release build, record test results against IDs, and document source/build steps on a clean checkout.
-\end{enumerate}
-Use short-lived feature branches and peer review where team size permits. Each feature change cites its FR IDs and relevant tests. Record author/reviewer and actual contributions; do not fabricate commit history or assign contributions based solely on the planned roles.
-
-\subsection{Risks, mitigations and scope decisions}
-\par\noindent
-\Needspace{5\baselineskip}
-\captionof{table}{Delivery risks and mitigations}
-\begin{tabularx}{\textwidth}{L{37mm}Y L{26mm}}
-\toprule Risk & Mitigation / trigger & Owner role\\\midrule
-Touch controls feel unfair & Prototype on real phones in Week 2; measure accidental releases and latency; adjust layout using observations. & Gameplay / UI\\
-Physics changes invalidate levels & Version constants and course together; re-run reachability traversal after a change. & Gameplay / content\\
-App kill corrupts progress & Single-writer snapshots, backup validation, frequent saves and fault-injection checks. & Data\\
-Course takes too long to finish & Maintain the 30-platform/three-zone baseline; cut optional skins and second course first. & Content\\
-Backend consumes schedule & Gate on completed Must features; confirm network grading expectations before baseline approval. & Project lead\\
-No suitable Android device & Reserve a physical reference phone in Week 1; document any narrowed support or unavailable measurements. & Quality\\
-Build breaks near deadline & Install an APK in Week 1 and at each milestone; pin dependencies and record toolchain. & Build owner\\
-Unreviewed generated material & Review every source/claim and require each member to explain their implemented components. & All\\\bottomrule
-\end{tabularx}\par
-
-\section{Acceptance-test catalogue and evidence template}
+\section{Acceptance-test catalogue}
 \label{sec:tests}
-All tests below currently have status \textbf{Not run}. They are planned acceptance procedures, not an implementation test report. Each FR's full acceptance text remains authoritative; split cases into subcases during implementation rather than dropping clauses.
-\begin{longtable}{L{15mm}L{103mm}L{33mm}}
-\caption{Planned acceptance-test catalogue}\\
-\toprule ID & Procedure and expected outcome & Evidence / level\\\midrule\endfirsthead
-\toprule ID & Procedure and expected outcome & Evidence / level\\\midrule\endhead
-AT-01 & Fresh install: Continue disabled. Start, pause, relaunch and Continue: correct run restored behind pause overlay. Confirm/cancel New Game: only confirm replaces active run. Completed run opens Results. & Device recording; PlayMode navigation.\\
-AT-02 & Test charge at 0/0.4/0.8/1.6 s; expected vertical launch 4/8/12/12 and horizontal $5d$. Check all directions, both pressed, drag capture, multiple pointers, cancellation, airborne press and repeated release. Exactly one launch or no launch as specified. & Pure C\# unit tests plus device multi-touch.\\
-AT-03 & Flat landing, wall and ceiling collision, walking off edge, long fall and bottom floor. Airborne controls do not steer; no extra jumps. Compare 30/60 render fps trajectories under identical fixed-step commands. & PlayMode traces; numeric tolerances.\\
-AT-04 & Count 30+ platforms in three zones; record full base-to-summit traversal; follow a fall across zone boundaries. No blocked route or invisible required landing; camera respects bounds. & Full-course video; content checklist.\\
-AT-05 & Pause during grounded, charging and falling states; background/foreground, lock/unlock, Back and focus loss. Simulation/time freeze; no auto-jump on resume; save failure during Menu action offers explicit choices. & Device lifecycle matrix.\\
-AT-06 & Interrupt temporary writes, truncate primary, corrupt both copies, use future schema and wrong course version, simulate disk-write failure. Correct backup/notice/confirmation; valid data preserved; normal kill loss within 5 s. & Storage unit tests and on-device kill trials.\\
-AT-07 & Count launches and long descents manually; resume mid-fall without double counting. Enter summit twice: one completion. Paused time excluded; personal best tie-break correct; New Game and tutorial preserve records. & Domain tests plus timed recording.\\
-AT-08 & Change every setting, relaunch, restore defaults, and test mute/reduced motion/control enlargement. Preferences persist; no overlap, unintended run reset, or automatic resume. & UI screenshots and settings tests.\\
-AT-09 & Finish and skip tutorial, then replay with an existing run. Main run remains unchanged. Conduct six-participant study and report actual five-of-six target result without fabrication. & Tutorial checks; anonymized study report.\\
-AT-10 & Verify guest/session lifecycle, ordering/ties/version filtering, identical duplicate PUT, conflicting PUT, wrong-owner write, expiry/refresh, delete and retention. Inject timeout/offline/401/429/503; outbox stays bounded; no offline gameplay dependency. & API integration tests and device recording (Should).\\
-AT-11 & Mirror controls, relaunch, enable/disable haptics; try a device without vibration. No input meaning change or missing-device error. & Device checklist (Should).\\
-AT-12 & Run the NFR-01/02/04/08 protocols, log build/device, frame/input/startup/memory/package/battery data and compare with targets. & Reproducible measurements; raw captures.\\
-AT-13 & Check target dimensions, spacing, contrast, text, safe areas and control scale at 16:9/20:9; verify minimum/current OS installation. Record accessibility limits. & Device screenshots and measurement sheet.\\
-AT-14 & Review manifest and secrets; confirm HTTPS rejection of insecure endpoints, token isolation, invalid JSON/score handling, SQL parameterization and rate limiting. & Security review with findings/resolutions.\\
-AT-15 & Follow README from clean checkout; install APK; play tutorial, save/continue and finish via normal play. Verify all Must FRs have recorded passing cases and demo members can explain code. & Build log, APK checksum, acceptance report.\\\bottomrule
+Every test is currently \textbf{Not run}. Record build/commit, device/OS, tester/date, inputs, expected/actual result, evidence and defect/retest links.
+\begin{longtable}{L{18mm}L{131mm}}
+\toprule Test & Procedure and expected outcome\\\midrule
+AT-01 & Start/retry from all menus/results; health resets to 60 and phone is stowed/off. Tutorial and settings remain reachable.\\
+AT-02 & Swipe at 79, 80 and 81 pixels in both directions, inside/outside origin region. Boundary accepts at 80; wrong region rejects; accepted swipe triggers once, synchronizes power/music and never attacks.\\
+AT-03 & Add/remove second and third fingers anywhere. Two or more closes eyes and suppresses single-finger actions. Returning to one cannot finish an old swipe/tap; canceled touches do nothing.\\
+AT-04 & Tap inside/outside phone, while hidden, at cooldown times 0.99/1.00 s and after a swipe. Exactly 60 valid hits win once; health bar starts full and reaches zero; rapid taps never queue hits.\\
+AT-05 & Use controlled random intervals 10 and 15 s; verify 4-second warning and 5-second continuous inspection. Release one finger or expose phone at start/middle/end of inspection: caught immediately. Fully safe hold survives.\\
+AT-06 & Verify all audio/visual/haptic events, including muted/unsupported-haptics cases. Failure triggers one scream/jumpscare, 1.5-second vibration and DeathScene after 2 s; no later win or parent callback.\\
+AT-07 & Complete/skip/replay tutorial; change settings and restart. Corrupt primary/backup JSON and simulate write failure: recover or show defaults/error notice without crashing.\\
+AT-08 & Background/lock during playing, warning, inspection and cooldown. No elapsed gameplay while paused. Resume countdown permits safe finger preparation; stale contacts cannot attack. Kill/relaunch returns to menu.\\
+AT-09 & Toggle comfort options; feedback changes but phase timing and safety conditions remain unchanged (Should).\\
+AT-10 & Execute all NFR protocols: profiler/input timing, airplane mode, memory/battery, both landscape orientations, notches, platform installs, permissions and clean build. Report unavailable device coverage explicitly.\\
+\bottomrule
 \end{longtable}
-\textbf{Test record template:} test/subcase ID; requirement ID; commit/build; tester; date; device/OS; preconditions/data; steps; expected outcome; actual outcome; Pass/Fail/Blocked; evidence path; defect link; retest result. A failure is not converted to a pass by changing the specification without an approved change entry.
+Use unit tests for gesture classification, cooldown, phase transitions and preference validation; Unity PlayMode tests for integration; physical-device trials for multi-touch, lifecycle, audio and haptics. Time assertions allow one rendered-frame scheduling tolerance.
 
-\section{Submission readiness checklist}
-\begin{enumerate}
-\item Complete team/course fields and review the AI assistance declaration against the course policy.
-\item Approve scope and device targets; confirm whether the optional backend must become required.
-\item Add actual interview/usability evidence or explicitly explain the remaining validation limits; keep provisional personas labelled.
-\item Review all mockups and PDF links; replace prototype-only copy and confirm destructive-action messages before implementation.
-\item Freeze A01 v1.0, retain this draft, and maintain the A02 change log with rationales.
-\item For A02, submit the reproducible APK/build instructions, executed acceptance report, actual contributions and demo plan. The rubric caps A02 at 40/100 if the app cannot build and run from the repo using its README.
-\end{enumerate}
-\textbf{Proposed demo (6--8 minutes).} Show fresh launch and tutorial; demonstrate short/full charge and a fall; background/continue; change a setting; present saved results from a legitimately completed run; if implemented, demonstrate ranking and offline fallback. Show the architecture/test report and have each member explain their own changes. A debug-only summit shortcut can aid development but is not evidence of a traversable release course.
+\section{Submission checklist and demonstration}
+Complete cover fields and AI declaration; credit the friend's existing implementation and all asset authors/licenses; record each member's mobile contributions separately. Freeze the reviewed specification and keep the A02 change log. Provide an installable APK, iOS build status, exact Unity/package versions, clean-checkout instructions, actual test results and known limitations. The rubric caps A02 at 40/100 when the app cannot build/run from repository instructions.
+
+Demo: show tutorial, swipe/tap controls, a survived inspection, a deliberate failure, victory from a legitimate run, muted warnings, background/resume and persistent settings. Each member explains the components they changed. No executed results or original authorship of reused work should be implied without evidence.

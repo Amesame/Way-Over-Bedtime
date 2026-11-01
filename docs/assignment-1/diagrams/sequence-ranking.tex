@@ -1,15 +1,15 @@
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}
-\seqhead{0}{Player}\seqhead{3.1}{Results UI}\seqhead{6.2}{Ranking client}\seqhead{9.3}{Ranking API}\seqhead{12.4}{Database}
-\seqmsg{0}{3.1}{-1.7}{Consent and submit}
-\seqmsg{3.1}{6.2}{-3.2}{Queue result\\in local outbox}
-\seqmsg{6.2}{9.3}{-4.7}{PUT run ID\\and access token}
-\seqmsg{9.3}{12.4}{-6.2}{Validate; insert\\in transaction}
-\seqreturn{12.4}{9.3}{-7.7}{Existing / inserted}
-\seqreturn{9.3}{6.2}{-9.2}{Acknowledgement}
-\seqmsg{6.2}{3.1}{-10.7}{Clear outbox item;\\show status}
+\begin{tikzpicture}[node distance=7mm]
+\node[dbox,text width=110mm] (n0) {C3 timer expires; C4 plays footsteps and four pulses};
+\node[dbox,text width=110mm,below=of n0] (n1) {After 4 s, C3 begins 5 s inspection};
+\draw[dline] (n0) -- (n1);
+\node[dbox,text width=110mm,below=of n1] (n2) {Each frame: C1 updates fingers; C3 evaluates phone and eyes};
+\draw[dline] (n1) -- (n2);
+\node[dbox,text width=110mm,below=of n2] (n3) {Unsafe: latch defeat, stop cycle, play jumpscare; load DeathScene after 2 s};
+\draw[dline] (n2) -- (n3);
+\node[dbox,text width=110mm,below=of n3] (n4) {Safe until end: parent leaves and C3 schedules next 10--15 s interval};
+\draw[dline] (n3) -- (n4);
 \end{tikzpicture}
-\caption{Opt-in ranking submission. Retrying an acknowledged or interrupted request uses the same run ID.}
-\label{fig:sequence-ranking}
+\caption{Parent inspection sequence.}
 \end{figure}
