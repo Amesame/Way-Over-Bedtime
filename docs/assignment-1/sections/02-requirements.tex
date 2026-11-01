@@ -31,6 +31,32 @@ Defeat delay & 2 s after the jumpscare begins, then the defeat scene.\\
 Resume preparation & 3 s frozen preparation with hands placed before the simulation continues.\\\bottomrule
 \end{tabularx}\par
 
+\subsection{Prioritisation and scope decisions}
+\par\noindent
+\Needspace{8\baselineskip}
+\captionof{table}{Impact and effort of the candidate work}
+\begin{tabularx}{\textwidth}{L{31mm}Y L{28mm}}
+\toprule Quadrant & Work & Decision\\\midrule
+High impact, low effort & Gesture classification, parent-timing correction, health normalisation, terminal latch & First, Week 2--3\\
+High impact, high effort & Lifecycle pause with preparation resume, haptic patterns, staged tutorial & Planned, Week 4\\
+Low impact, low effort & Comfort options, copy and art polish & If schedule allows, Week 5\\
+Low impact, high effort & Accounts, leaderboards, additional nights, iOS CI automation & Excluded from this release\\\bottomrule
+\end{tabularx}\par
+
+\subsection{User stories}
+\par\noindent
+\Needspace{10\baselineskip}
+\captionof{table}{User stories and their acceptance links}
+\begin{tabularx}{\textwidth}{L{11mm}Y L{24mm}}
+\toprule ID & Story & Links\\\midrule
+US-01 & As a player in a dark room, I want to hide the phone with one swipe so that I can react to footsteps without looking for a button. & FR-02, FR-05; AT-02, AT-05\\
+US-02 & As a player lying under the covers, I want to close my eyes by holding two fingers anywhere so that I do not have to aim while hiding. & FR-03; AT-03\\
+US-03 & As a player attacking the Panda, I want a rejected tap to be obvious so that I understand the cooldown instead of assuming lost damage. & FR-04; AT-04\\
+US-04 & As a player interrupted by a call, I want a resume countdown so that I can place both fingers before the inspection continues. & FR-08; AT-08\\
+US-05 & As a player with the sound off, I want visual and haptic warnings so that I can survive without audio. & FR-06; NFR-06; AT-06\\
+US-06 & As a returning player, I want my volume and haptic settings remembered so that I do not reconfigure them each night. & FR-07; AT-07\\\bottomrule
+\end{tabularx}\par
+
 \subsection{Requirements and acceptance criteria}
 \req{FR-01}{Start and navigate}{Must}{On launch, the menu offers Start Night, Tutorial and Settings. Start Night initialises Panda health to 60, the phone stowed and powered off, eyes open, no cooldown and no terminal state, then enters the bedroom. Retry from victory or defeat starts an identical fresh night. Tutorial, settings, victory and defeat are reachable from the menu or the relevant result state. A scene or asset that fails to load shows an explicit Retry and Menu choice instead of an indefinite loading state. Loading never implies gameplay has started.}
 \req{FR-02}{Retrieve and stash the phone}{Must}{A single finger whose press begins inside the generation region and whose vertical travel reaches at least 80 physical pixels issues exactly one swipe command: upward retrieves and powers the phone, downward stashes and powers it off. Phone music follows the phone state. A swipe never deals damage, even when it finishes over the phone. Repeating the current state is idempotent and causes no animation restart, audio double-start or cooldown change. A press that exceeds 80 pixels of travel without meeting the vertical rule is discarded rather than treated as a tap. Cancelled touches and touches that became multi-touch issue no command.}

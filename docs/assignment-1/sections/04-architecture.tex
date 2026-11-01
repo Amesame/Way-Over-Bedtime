@@ -2,7 +2,16 @@
 \label{sec:architecture}
 \subsection{Overall structure}
 The application is a single Unity scene group with five runtime layers and no server. The operating system delivers touches and lifecycle events; a gesture layer classifies them; a session layer owns night state and safety evaluation; presentation layers render the bedroom, phone and feedback; a small preference store persists settings. Dependencies point inward: session and gesture logic do not reference scenes, audio components or platform haptics, so they can be tested without a device.
-\input{diagrams/architecture}
+\input{diagrams/architecture}\par\noindent
+\Needspace{7\baselineskip}
+\captionof{table}{Mapping to the course's three-layer model}
+\begin{tabularx}{\textwidth}{L{34mm}L{37mm}Y}
+\toprule Layer & Components & Responsibility\\\midrule
+Presentation & C4, C5 & Bedroom, phone and eyelid rendering, audio, haptic calls, menus, tutorial, settings and safe-area layout.\\
+Business logic & C1, C2, C3 & Gesture classification, phone/eye state, health, cooldown, phase timing, safety evaluation and terminal latch.\\
+Data & C6, GameConfig & Validated preference record with backup, and the read-only configuration asset that defines all timing and health constants.\\\bottomrule
+\end{tabularx}\par\medskip
+
 Reuse is deliberate. The existing project already contains the bedroom, Rabbit and Panda presentation, parent animation, audio and the win/death flow, and rewriting them would consume the schedule without improving the mobile product. The Mobile Development work is the boundary around that game: gesture recognition, session rules, lifecycle, haptics, layout, settings and builds.
 
 \subsection{Components and responsibilities}

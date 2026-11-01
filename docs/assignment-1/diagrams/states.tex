@@ -1,5 +1,5 @@
 % State machine: night phases, pause preparation, safe return, terminal latches.
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,
   st/.style={dbox,text width=26mm,minimum height=12mm,font=\fontsize{8.5}{10.5}\selectfont},
@@ -21,7 +21,7 @@
 \draw[dline] (0.15,-1.6) -- (0.52,-1.6);
 
 \draw[dline] (3.48,-1.6) -- (4.72,-1.6);
-\node[el,text width=12mm] at (4.10,-1.22) {start\\night};
+\node[el,text width=10mm] at (4.10,-1.08) {start};
 \draw[dline] (7.68,-1.6) -- (8.92,-1.6);
 \node[el,text width=14mm] at (8.30,-1.22) {10--15 s};
 \draw[dline] (11.88,-1.6) -- (12.92,-1.6);
@@ -32,27 +32,27 @@
 \node[el,text width=15mm] at (3.55,-2.55) {health 0};
 
 % pause and resume (two parallel verticals)
-\draw[dline] (6.55,-2.35) -- (6.55,-4.15);
-\node[el,anchor=west,text width=16mm] at (6.70,-3.05) {focus\\loss};
-\draw[dline] (5.90,-4.15) -- (5.90,-2.35);
-\node[el,anchor=east,text width=17mm] at (5.75,-3.05) {resume\\3 s prep};
+\draw[dline] (6.60,-2.45) -- (6.60,-4.06);
+\node[el,anchor=west,text width=16mm] at (6.76,-3.00) {focus\\loss};
+\draw[dline] (5.80,-4.06) -- (5.80,-2.45);
+\node[el,anchor=east,text width=17mm] at (5.64,-3.00) {resume\\3 s prep};
 
 % inspection outcomes
 \draw[dline] (13.85,-2.35) -- (11.50,-4.15);
-\node[el,text width=15mm] at (12.35,-3.55) {5 s safe};
+\node[el,text width=11mm,anchor=east] at (12.55,-3.42) {5 s safe};
 \draw[dline] (14.40,-2.35) -- (14.40,-4.15);
-\node[el,anchor=east,text width=22mm] at (14.25,-2.95) {any unsafe\\frame};
+\node[el,anchor=west,text width=15mm] at (14.55,-3.05) {any\\unsafe\\frame};
 
 % safe return
 \draw[dline] (9.90,-4.15) -- (7.65,-2.35);
-\node[el,text width=20mm] at (9.05,-3.72) {parent leaves};
+\node[el,anchor=west,text width=18mm] at (9.60,-3.92) {parent leaves};
 
 % jumpscare then defeat
 \draw[dline] (14.40,-5.65) -- (14.40,-7.05);
 \node[el,anchor=west,text width=10mm] at (14.55,-6.40) {2 s};
 
-\node[draw=sage,fill=sage!25,rounded corners=2pt,align=center,text width=138mm,
-      inner sep=4pt,font=\fontsize{8.5}{10.5}\selectfont] at (7.9,-8.75)
+\node[draw=sage,fill=sage!25,rounded corners=2pt,align=center,text width=140mm,
+      inner sep=4pt,font=\fontsize{8.5}{10.5}\selectfont] at (7.9,-9.15)
   {\textbf{Terminal latch.} Victory and Defeat accept no gameplay input: Retry starts a fresh
    session and Menu returns to S1. Jumpscare precedes Defeat and cannot be re-entered.};
 \end{tikzpicture}

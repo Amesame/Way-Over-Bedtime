@@ -1,5 +1,5 @@
 % Data model: read-only config, in-memory session, preference record and files.
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,
   ent/.style={dbox,font=\fontsize{8.5}{10.5}\selectfont,text width=56mm,minimum height=13mm},
@@ -20,12 +20,12 @@
 \node[ent] (record) at (12.6,-4.7)
   {\textbf{Preferences record}\\one per installation $\cdot$ volumes,\\haptics, tutorialSeen, flags};
 
-\draw[dline] (7.08,-1.9) -- (9.52,-1.9);
+\draw[dline] (7.05,-1.9) -- (9.55,-1.9);
 \node[card] at (7.35,-1.65) {1};
 \node[card] at (9.25,-1.65) {1};
 \node[rel,text width=22mm] at (8.3,-2.35) {configures\\at launch};
 
-\draw[dline,{Latex[length=2.2mm]}-{Latex[length=2.2mm]}] (7.42,-4.7) -- (9.52,-4.7);
+\draw[dline,{Latex[length=2.2mm]}-{Latex[length=2.2mm]}] (7.55,-4.7) -- (9.55,-4.7);
 \node[card] at (7.65,-4.45) {1};
 \node[card] at (9.25,-4.45) {1};
 \node[rel,text width=20mm] at (8.5,-5.15) {caches /\\validates};
@@ -39,19 +39,19 @@
 \node[ent,text width=56mm] (backup) at (12.6,-8.25)
   {\textbf{prefs.json.bak} (backup)\\last valid copy retained};
 
-\draw[dline] (4.20,-5.35) -- (4.20,-7.52);
-\node[card] at (4.02,-5.62) {1};
-\node[card] at (4.02,-7.25) {1};
-\node[rel,text width=31mm,anchor=east] at (3.95,-6.05)
-  {save: temp file,\\then replace};
-\draw[dline,dashed] (5.00,-7.52) -- (5.00,-5.35);
-\node[rel,text width=31mm,anchor=west] at (5.25,-6.05)
-  {load: validate, else\\backup, else defaults};
+\draw[dline] (4.20,-5.62) -- (4.20,-7.35);
+\draw[dline,dashed] (5.00,-7.35) -- (5.00,-5.62);
+\node[card] at (4.36,-5.95) {1};
+\node[card] at (4.36,-7.02) {1};
+\node[rel,align=left,text width=70mm,anchor=west,font=\fontsize{7.5}{9}\selectfont]
+  at (6.45,-6.98)
+  {\textbf{save:} write \texttt{prefs.tmp}, validate, replace primary\\
+   \textbf{load:} validate primary, else backup, else defaults};
 
-\draw[dline,dashed] (7.42,-8.25) -- (9.52,-8.25);
-\node[card] at (7.55,-8.02) {1};
-\node[card] at (9.20,-8.02) {0..1};
-\node[rel,text width=20mm] at (8.45,-8.55) {previous\\valid copy};
+\draw[dline,dashed] (7.65,-8.25) -- (9.55,-8.25);
+\node[card] at (7.78,-8.02) {1};
+\node[card] at (9.32,-8.02) {0..1};
+\node[rel,text width=18mm] at (8.55,-8.78) {previous\\valid copy};
 
 \node[draw=sage,fill=sage!25,rounded corners=2pt,align=center,text width=146mm,
       inner sep=4pt,font=\fontsize{9}{11}\selectfont] at (8.1,-10.75)

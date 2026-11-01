@@ -12,6 +12,16 @@ This section specifies the presentation layer and provides a vector review proto
 \smallskip
 \noindent{\footnotesize Ink is the night ground; gold marks the primary action or the current warning; mist carries readable copy; slate separates secondary structure; sage marks a safe or correctly held state. Colour is never the only carrier of meaning.\par}
 
+\par\noindent
+\Needspace{7\baselineskip}
+\captionof{table}{Design fidelity of the artefacts in this section}
+\begin{tabularx}{\textwidth}{L{26mm}L{58mm}Y}
+\toprule Artefact & What it fixes & What it deliberately does not show\\\midrule
+Wireframe & Structure and content hierarchy only. & Not produced separately; the mockups below carry the structure.\\
+Mockup & Colour, typography, spacing, states and copy at exact layout. & Interaction, timing, audio and persistence.\\
+Prototype & The clickable route between prepared pages in this PDF. & Gestures, physics, network or data changes; every link is a review aid.\\\bottomrule
+\end{tabularx}\par\medskip
+
 One reusable art macro, \texttt{\textbackslash bedroomart}, draws the shared moonlit bedroom used by every screen: the window and moon, the open doorway with the parent silhouette, the bed and covers, and the phone screen showing the Rabbit--Panda duel with a full 60-point Panda bar. Mockups vary only the phone state (active, stowed or absent), the parent state (doorway, warning or inspection) and the interface overlays, so state differences remain comparable. The art is a layout specification, not a claim of finished sprite, animation or audio production.
 
 % ---------------------------------------------------------------------------
@@ -370,28 +380,37 @@ The bedroom is the only gameplay screen. The phone is the attack surface; there 
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
   \uicanvas
-  \bedroomart{none}{inspect}
-  \fill[ink!96!black] (0,0) rectangle (16,9);%
-  \fill[ink!90!black] (0,9) .. controls (5,7.45) and (11,7.45) .. (16,9) -- (16,9) -- (0,9) -- cycle;%
-  \fill[ink!90!black] (0,0) .. controls (5,1.55) and (11,1.55) .. (16,0) -- (16,0) -- (0,0) -- cycle;%
-  \draw[muted!45,line width=1pt] (0,8.1) .. controls (5,7.65) and (11,7.65) .. (16,8.1);%
-  \draw[muted!45,line width=1pt] (0,0.9) .. controls (5,1.35) and (11,1.35) .. (16,0.9);%
+  \fill[ink] (0,0) rectangle (16,9);
+  % Closed eyelids: soft arcs that frame the blackout without hiding the cues.
+  \fill[muted!22!ink] (0,9) .. controls (4,7.55) and (12,7.55) .. (16,9) -- (16,9) -- (0,9) -- cycle;
+  \fill[muted!22!ink] (0,0) .. controls (4,1.45) and (12,1.45) .. (16,0) -- (16,0) -- (0,0) -- cycle;
+  \draw[muted!60,line width=1pt] (0,7.85) .. controls (4,7.5) and (12,7.5) .. (16,7.85);
+  \draw[muted!60,line width=1pt] (0,1.35) .. controls (4,1.7) and (12,1.7) .. (16,1.35);
   \uisafearea
-  \node[uibtnghost,minimum width=1.05cm,minimum height=1.05cm,inner sep=0pt] at (1.05,8.0) {\uilink{ui-s4-pause}{\fontsize{7}{7}\selectfont\textbf{II}}};%
-  \node[uibanner] at (8,8.1) {INSPECTION};
-  \draw[mist,opacity=.85,line width=.8pt] (7.55,1.55) circle (.29);%
-  \fill[mist,opacity=.10] (7.55,1.55) circle (.29);%
-  \draw[mist,opacity=.85,line width=.8pt] (8.55,1.8) circle (.29);%
-  \fill[mist,opacity=.10] (8.55,1.8) circle (.29);%
-  \node[fill=sage,text=ink,rounded corners=2pt,font=\fontsize{5.6}{6.6}\selectfont\bfseries,inner sep=3pt] at (8.05,2.55) {2 FINGERS HELD};
-  \fill[accent] (2.75,1.55) -- (2.95,1.55) -- (3.15,1.75) -- (3.15,2.05) -- (2.95,2.25) -- (2.75,2.25) -- cycle;%
-  \draw[accent,line width=.6pt] (3.22,1.65) .. controls (3.4,1.78) and (3.4,2.02) .. (3.22,2.15);%
-  \draw[accent,line width=.6pt] (3.32,1.5) .. controls (3.6,1.72) and (3.6,2.08) .. (3.32,2.3);%
-  \node[font=\fontsize{4.6}{5.4}\selectfont,text=mist!70] at (3.05,1.12) {Audio cue};
-  \draw[mist!70,line width=.55pt,rounded corners=1.5pt] (12.45,1.5) rectangle (12.85,2.25);%
-  \draw[sage,line width=.6pt] (12.3,1.65) .. controls (12.15,1.78) and (12.15,1.97) .. (12.3,2.1);%
-  \draw[sage,line width=.6pt] (12.98,1.65) .. controls (13.13,1.78) and (13.13,1.97) .. (12.98,2.1);%
-  \node[font=\fontsize{4.6}{5.4}\selectfont,text=mist!70] at (12.75,1.12) {Haptic cue};
+  % Top status row, inside the safe area.
+  \node[uibtnghost,minimum width=1.05cm,minimum height=1.05cm,inner sep=0pt] at (1.15,8.05)
+    {\uilink{ui-s4-pause}{\fontsize{7}{7}\selectfont\textbf{II}}};
+  \node[uibanner] at (7.0,8.05) {INSPECTION \textbullet{} EYES CLOSED};
+  \node[draw=accent,line width=.6pt,rounded corners=2pt,text=accent,
+        font=\fontsize{6.4}{7.4}\selectfont\bfseries,inner sep=3pt] at (13.5,8.05) {3.2 s LEFT};
+  % Central contact card.
+  \fill[ink!86!black,rounded corners=4pt] (3.05,3.15) rectangle (12.95,6.55);
+  \draw[muted!45,line width=.5pt,rounded corners=4pt] (3.05,3.15) rectangle (12.95,6.55);
+  \node[font=\fontsize{8}{9.5}\selectfont\bfseries,text=mist] at (8,6.15) {Two fingers held};
+  \node[font=\fontsize{5.4}{6.4}\selectfont,text=sage] at (8,5.72) {phone stowed \textbullet{} eyes shut};
+  \foreach \x/\l in {6.15/left,9.85/right}{%
+    \draw[mist,opacity=.9,line width=.9pt] (\x,4.85) circle (.42);
+    \fill[mist,opacity=.12] (\x,4.85) circle (.42);
+    \node[font=\fontsize{4.8}{5.6}\selectfont,text=mist!70] at (\x,4.18) {\l\ finger};}
+  \node[fill=sage,text=ink,rounded corners=2pt,font=\fontsize{5.6}{6.6}\selectfont\bfseries,inner sep=3pt]
+    at (8,3.62) {SAFE FRAME};
+  % Bottom cue strip: what replaces vision while the eyes are closed.
+  \foreach \x/\a/\b in {3.4/Audio/breathing tick,8.05/Haptic/low tick,12.7/Visual/none}{%
+    \draw[muted!55,line width=.5pt,rounded corners=2.5pt] (\x-1.85,2.12) rectangle (\x+1.85,3.0);
+    \node[font=\fontsize{5.4}{6.4}\selectfont\bfseries,text=accent] at (\x,2.74) {\a};
+    \node[font=\fontsize{5}{6}\selectfont,text=mist!80] at (\x,2.38) {\b};}
+  \node[font=\fontsize{5.4}{6.4}\selectfont,text=mist!80] at (8,1.02)
+    {Keep both fingers held until the door closes and the room is quiet.};
 \end{tikzpicture}
 \end{center}
 \captionof{figure}{S3, inspection with eyes closed: safe. The eyelids black out the room, the two rings show the held contacts and the sage chip confirms the two-finger condition. Audio and supported haptic cues replace vision; the phone is stowed and no scene detail is revealed.}

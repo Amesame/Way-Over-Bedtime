@@ -1,5 +1,5 @@
 % Layered component diagram: device boundary, Unity application, local storage.
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm]
 % ---------------------------------------------------------------- boundaries
@@ -42,42 +42,38 @@
   {\textbf{Preferences JSON}\\primary + last-valid backup};
 
 % ---------------------------------------------------------------- interfaces
-\draw[dline] (3.0,-2.05) -- (3.0,-3.85);
-\node[dlabel,anchor=west,align=left,text width=30mm,font=\fontsize{8}{9.5}\selectfont]
-  at (3.15,-2.42) {touch phases,\\finger IDs};
-\draw[dline] (9.0,-2.05) -- (9.0,-3.85);
-\node[dlabel,anchor=west,align=left,text width=34mm,font=\fontsize{8}{9.5}\selectfont]
-  at (9.15,-2.42) {focus, pause,\\safe-area insets};
+\draw[dline] (3.0,-2.40) -- (3.0,-3.65);
+\draw[dline] (9.0,-2.40) -- (9.0,-3.65);
 
-\draw[dline] (3.0,-5.4) -- (3.2,-6.65);
-\node[dlabel,anchor=west,text width=33mm,align=left,font=\fontsize{8.5}{10}\selectfont]
-  at (3.35,-5.95) {gesture commands: retrieve,\\stash, tap, eyes};
-\draw[dline] (6.00,-7.4) -- (8.20,-7.4);
-\node[dlabel,text width=17mm,align=center,font=\fontsize{7}{8.5}\selectfont] at (7.1,-7.72)
+\draw[dline] (3.0,-5.55) -- (3.2,-6.45);
+\node[dlabel,anchor=west,text width=33mm,align=left,font=\fontsize{8}{9.5}\selectfont]
+  at (3.38,-6.02) {gesture commands:\\retrieve, stash, tap, eyes};
+\draw[dline] (6.25,-7.40) -- (7.95,-7.40);
+\node[dlabel,text width=17mm,align=center,font=\fontsize{7}{8.5}\selectfont] at (7.10,-7.76)
   {TryAttack()\\healthChanged()};
-\draw[dline] (9.4,-5.4) -- (10.8,-6.65);
-\node[dlabel,anchor=west,text width=36mm,align=left,font=\fontsize{8.5}{10}\selectfont]
-  at (10.25,-5.55) {screen flow, pause, terminal\\latch to S5/S6};
+\draw[dline] (9.40,-5.55) -- (10.80,-6.45);
+\node[dlabel,anchor=west,text width=34mm,align=left,font=\fontsize{8}{9.5}\selectfont]
+  at (11.00,-6.05) {screen flow, pause,\\terminal latch to S5/S6};
 
-\draw[dline] (3.2,-8.15) -- (4.3,-9.6);
-\node[dlabel,text width=32mm,align=right,anchor=east,font=\fontsize{8.5}{10}\selectfont]
-  at (4.15,-8.85) {state, health, strike};
-\draw[dline] (11.0,-8.15) -- (11.6,-9.6);
-\node[dlabel,text width=34mm,anchor=west,font=\fontsize{8.5}{10}\selectfont]
-  at (11.75,-8.85) {warning, inspection,\\jumpscare and win cues};
+\draw[dline] (3.20,-8.35) -- (4.30,-9.40);
+\node[dlabel,text width=30mm,align=right,anchor=east,font=\fontsize{8}{9.5}\selectfont]
+  at (3.35,-8.85) {state, health, strike};
+\draw[dline] (11.00,-8.35) -- (11.60,-9.40);
+\node[dlabel,anchor=west,text width=32mm,font=\fontsize{8}{9.5}\selectfont]
+  at (11.78,-8.85) {warning, inspection,\\jumpscare and win cues};
 
-\draw[dline] (11.40,-4.6) -- (15.45,-4.6) -- (15.45,-13.5) -- (15.10,-13.5);
+\draw[dline] (11.65,-4.60) -- (15.55,-4.60) -- (15.55,-13.50) -- (15.36,-13.50);
 \node[dlabel,align=center,text width=40mm,font=\fontsize{8}{9.5}\selectfont]
-  at (13.55,-4.25) {SavePreferences() / Load()};
+  at (13.60,-4.28) {SavePreferences() / Load()};
 
-\draw[dline] (9.42,-13.25) -- (6.88,-13.25);
-\node[font=\fontsize{8}{9}\selectfont,text=muted] at (9.15,-13.02) {1};
-\node[font=\fontsize{8}{9}\selectfont,text=muted] at (7.15,-13.02) {1};
-\node[dlabel,font=\fontsize{8}{9.5}\selectfont] at (8.15,-13.02) {save};
-\draw[dline,dashed] (6.88,-13.75) -- (9.42,-13.75);
-\node[dlabel,font=\fontsize{8}{9.5}\selectfont] at (8.15,-14.02) {load};
-\node[font=\fontsize{8}{9}\selectfont,text=muted] at (7.15,-13.98) {1};
-\node[font=\fontsize{8}{9}\selectfont,text=muted] at (9.15,-13.98) {1};
+\draw[dline] (9.48,-13.25) -- (6.94,-13.25);
+\node[font=\fontsize{8}{9}\selectfont,text=muted] at (9.30,-13.02) {1};
+\node[font=\fontsize{8}{9}\selectfont,text=muted] at (7.10,-13.02) {1};
+\node[dlabel,font=\fontsize{8}{9.5}\selectfont] at (8.20,-13.02) {save};
+\draw[dline,dashed] (6.94,-13.75) -- (9.48,-13.75);
+\node[dlabel,font=\fontsize{8}{9.5}\selectfont] at (8.20,-14.02) {load};
+\node[font=\fontsize{8}{9}\selectfont,text=muted] at (7.10,-13.98) {1};
+\node[font=\fontsize{8}{9}\selectfont,text=muted] at (9.30,-13.98) {1};
 
 \node[draw=sage,fill=sage!25,rounded corners=2pt,align=center,text width=150mm,
       inner sep=4pt,font=\fontsize{9}{11}\selectfont] at (8.1,-15.85)

@@ -2,6 +2,17 @@
 \label{sec:quality}
 Every value below is an acceptance target or a measurement method, not an achieved result. Measurements use the release build; editor values are diagnostic only. A measurement that cannot be taken on available hardware is reported as \emph{Blocked} with the missing hardware named, never as a pass.
 
+\subsection{Quality pillars}
+\par\noindent
+\Needspace{8\baselineskip}
+\captionof{table}{Course quality pillars and their evidence in this project}
+\begin{tabularx}{\textwidth}{L{36mm}Y L{34mm}}
+\toprule Pillar & How the product addresses it & Verification\\\midrule
+User experience & One gesture per action, four-second warning with redundant cues, explicit pause and preparation resume, no virtual buttons. & FR-01--FR-09; AT-01--AT-09\\
+Security and privacy & Offline by design: no account, no personal data, no network permission; only local preferences are stored. & NFR-07; AT-10\\
+Product goals & One complete encounter with reproducible builds, attributable reuse and measurable acceptance. & Sections~\ref{sec:plan} and~\ref{sec:tests}\\\bottomrule
+\end{tabularx}\par
+
 \begin{longtable}{L{17mm}L{79mm}L{54mm}}
 \caption{Quality requirements and verification methods}\\
 \toprule ID & Requirement & Verification\\\midrule\endfirsthead

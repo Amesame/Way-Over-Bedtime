@@ -16,6 +16,20 @@ Multiplayer, accounts, cloud saves, advertisements, additional nights and online
 
 Success means every Must acceptance clause passes on the reference device, the encounter can be completed and deliberately failed through the tutorial-taught gestures, the Android APK can be reproduced from the README, and the reused and newly written components are individually attributable.
 
+\subsection{Product definition}
+\par\noindent
+\Needspace{8\baselineskip}
+\captionof{table}{Idea initiation: problem, users, category and unique selling point}
+\begin{tabularx}{\textwidth}{L{30mm}Y}
+\toprule Element & Statement\\\midrule
+Problem & Mobile horror games simulate tension with virtual controls. The handset itself, which the player is physically holding in bed, is not part of the fiction.\\
+Target users & Students and young adults playing short sessions, stealth and horror players, and players who keep the device muted or have weak vibration.\\
+Category & Single-player suspense, reflex and stealth microgame; offline; landscape.\\
+Unique selling point & The phone is the prop. Swiping retrieves or hides it, a single tap attacks through the virtual screen, and holding two fingers means pretending to sleep. There is no virtual button or gamepad.\\
+Minimum viable product & One complete night: tutorial, Panda battle, parent cycle, pause/settings, victory and defeat, and a reproducible Android build. Additional nights and cosmetics are post-MVP.\\
+Evidence status & Derived from the supplied mobile specification and source inspection. No interviews or market data support the demand claim; it is a design hypothesis.\\\bottomrule
+\end{tabularx}\par
+
 \subsection{Stakeholders and personas}
 \begin{longtable}{L{30mm}L{56mm}L{65mm}}
 \caption{Stakeholders and their needs}\\
@@ -55,6 +69,19 @@ The source inspection also shows an action-based input layer bound to keyboard a
 A single-player horror encounter and an anonymous online leaderboard pull in opposite directions. The leaderboard would add a reason to expose the phone during an inspection, introduce account and network states into a scene whose tension depends on silence and inactivity, and require personal data handling that the product does not otherwise need. The product therefore omits ranking, accounts and remote storage. This is a product decision recorded in the change log, not an outstanding question.
 
 The same reasoning excludes a virtual gamepad: the design depends on the physical phone being the object under the covers. Two-finger eye closure is also a deliberate constraint. It is generous in area but excludes one-handed and some assistive-input use, and this limitation is stated rather than claimed as accessible.
+
+\subsection{Positioning assessment}
+\par\noindent
+\Needspace{9\baselineskip}
+\captionof{table}{Internal and external assessment of the proposal}
+\begin{tabularx}{\textwidth}{L{37mm}Y}
+\toprule Quadrant & Assessment\\\midrule
+Strengths (internal) & The gesture vocabulary follows the fiction, the scope is one encounter, and the bedroom, character and audio assets already exist.\\
+Weaknesses (internal) & The two-finger hold excludes one-handed and some assistive input; there is no social or ranking loop; haptics depend on hardware.\\
+Opportunities (external) & Short, replayable sessions suit mobile use; silent-mode design reaches players who cannot use audio; the same Unity project supports Android and iOS.\\
+Threats (external) & Jumpscares require age-rating and store-policy care; other short horror titles compete for attention; gesture timing must be learned before the first inspection.\\\bottomrule
+\end{tabularx}\par\medskip
+This is the team's reasoned assessment against the quality pillars in Section~\ref{sec:quality}; it is not a measured SWOT or market study.
 
 \subsection{Validation strategy and evidence limits}
 Validation is specification-driven. Every Must requirement carries deterministic acceptance clauses in Appendix~\ref{sec:tests}, executed on a physical device for multi-touch, lifecycle, audio and haptics, with unit and PlayMode tests for gesture classification, cooldown and phase transitions. Timing assertions allow one rendered-frame tolerance.

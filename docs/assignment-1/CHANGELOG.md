@@ -2,6 +2,29 @@
 
 Entries describe changes to the report and its LaTeX source. The game has not been migrated or measured; no entry claims an executed test or a measured result.
 
+## Version 0.4.1 — 1 November 2026
+
+Layout and guidance pass after review of the rendered PDF and the course slides.
+
+### Fixed
+
+- Architecture figure: removed redundant labels that crossed the device-boundary line, moved the remaining interface labels off the component edges, and stopped arrows from starting inside component boxes.
+- Data model: save and load annotations moved into a single legend; arrows now start and end outside the entity boxes; the backup relationship label no longer overlaps the primary file.
+- State machine: `start` label no longer touches the Playing box; `5 s safe`, `any unsafe frame`, `parent leaves` and the terminal-latch note were repositioned; pause and resume arrows stop at the box borders.
+- Eyes-closed mockup rebuilt: contact rings, safe-frame chip, inspection status, remaining time and the audio/haptic/visual cue strip now sit inside the safe-area guide; no copy is clipped.
+- All diagrams now place inline with their section text, removing the half-empty float pages.
+- Spacing after the new tables corrected.
+
+### Added
+
+- Idea-initiation table (problem, users, category, unique selling point, MVP boundary).
+- Positioning assessment table (strengths, weaknesses, opportunities, threats) labelled as a reasoned assessment.
+- Impact/effort scope table and six user stories linked to requirements and acceptance tests.
+- Quality-pillar table (user experience, security and privacy, product goals).
+- Three-layer architecture mapping to presentation, business logic and data.
+- Wireframe/mockup/prototype fidelity table.
+- `CHECKLIST.md` with the remaining submission, evidence, hygiene and presentation work.
+
 ## Version 0.4 — 1 November 2026
 
 Rebuild of the mobile adaptation after the project switched from the platformer concept to the existing *Way Over Bedtime* game. The ranking and backend scope was removed for genre and product reasons.
