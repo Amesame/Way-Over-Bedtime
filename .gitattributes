@@ -169,3 +169,6 @@ Packages/packages-lock.json linguist-generated
 
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
+
+# Banner/logo assets committed before LFS was enabled stay as plain files.
+docs/assignment-1/assets/hcmut-logo.png -filter -diff -merge
