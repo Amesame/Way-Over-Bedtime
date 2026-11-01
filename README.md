@@ -14,7 +14,7 @@ The mobile implementation remains planned; the destination Unity project is stil
 - [Report build instructions and status](docs/assignment-1/README.md)
 - [Implementation plan](docs/implementation-plan.md)
 
-**PDF status:** `docs/assignment-1/report.pdf` still contains the previous platformer report. Rebuild it before viewing or submitting it as the current specification.
+[Compiled Assignment 1 report (PDF)](docs/assignment-1/report.pdf), rebuilt with Tectonic 0.17.0 on 1 November 2026.
 
 ## Build the report
 

@@ -11,7 +11,7 @@ Correct the source health-bar divisor of 50 to 60. Remove or absorb ParentScript
 
 \subsection{State model and principal sequences}
 \input{diagrams/states}
-\input{diagrams/sequence-jump}
-\input{diagrams/sequence-save}
-\input{diagrams/sequence-ranking}
+\input{diagrams/sequence-attack}
+\input{diagrams/sequence-resume}
+\input{diagrams/sequence-inspection}
 The Markdown code is illustrative: it omits region gating, robust cancellation and detailed haptic implementation. Production C1 must track finger IDs, require the touch origin inside the specified region, consume a swipe once, reject canceled touches and discard multi-touch-interrupted candidates. Interpret the right/lower region as the union of the right half and lower half of the display. Treat 80 pixels as an inclusive physical-pixel threshold; diagonal movement exceeding the travel threshold is not a tap. These clarifications are recorded for baseline review.

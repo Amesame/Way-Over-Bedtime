@@ -27,4 +27,4 @@ A4; 12 pt Times-style body type; 1.15 line spacing; 25 mm left / 21 mm right mar
 
 Draft 0.3 (1 November 2026) retains the inherited institutional formatting and replaces gameplay content using the workspace's `mobile_game_spec.md`, its companion `WayOverBedtimeSpec.pdf`, `evaluation_criteria.txt`, and the sibling game's `Assets/Scripts` sources. The report includes eight external diagram files and an inline bedroom mockup, with linked menu/tutorial/settings/result navigation. Source and asset authorship must be completed by the team; no claim of ownership transfer is made.
 
-The previous platformer PDF is not the output of this revision. Run `./build.sh` from this directory (or use Overleaf) to rebuild before submission. The editing environment has cached TeX resources but no compiler executable, and DNS failure prevents downloading one.
+The PDF was rebuilt with Tectonic 0.17.0 on 1 November 2026. Run `./build.sh` from this directory (or use Overleaf) to regenerate it after source changes.

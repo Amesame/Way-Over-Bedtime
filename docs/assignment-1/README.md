@@ -4,4 +4,4 @@ Draft 0.3 adapts the friend's existing Unity game to the supplied `mobile_game_s
 
 Run `./build.sh` from this directory, or build directly with `latexmk -pdf -interaction=nonstopmode -halt-on-error report.tex` or `tectonic report.tex`. For Overleaf upload the entire directory and select `report.tex` with pdfLaTeX. All diagrams and the logo are local.
 
-The checked-in `report.pdf` predates this revision and must be rebuilt before submission. No TeX compiler was available in the editing environment. Tests in the document are planned, not executed. Complete cover placeholders, source/asset attribution, device evidence and instructor review of the offline/API scope before freezing the baseline.
+The checked-in `report.pdf` was rebuilt from this revision with Tectonic 0.17.0 on 1 November 2026. Tests in the document are planned, not executed. Complete cover placeholders, source/asset attribution, device evidence and instructor review of the offline/API scope before freezing the baseline.

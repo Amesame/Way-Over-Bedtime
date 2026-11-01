@@ -1,6 +1,7 @@
 \section{Data model and interfaces}
 \label{sec:data}
 \input{diagrams/data-model}
+\captionof{table}{Session and preference data}\par
 \begin{tabularx}{\textwidth}{L{32mm}Y}
 \toprule Model & Fields and constraints\\\midrule
 Session (memory) & phase enum; pandaHealth integer 0--60; phoneActive boolean; eyesClosed derived from current touches; cooldownRemaining nonnegative; phaseRemaining nonnegative; terminal latch. One active session per game.\\
@@ -11,12 +12,13 @@ Preferences (local) & schemaVersion=1; music/sfx volume in [0,1]; hapticsEnabled
 Preferences are stored in a versioned JSON file under Application.persistentDataPath. Validate fields before applying; write a temporary file then replace the previous file, keeping a last-valid backup. Invalid primary data loads the backup or defaults with a notice. A write failure keeps in-memory values and reports that persistence failed. No mid-night save, account, leaderboard or remote entity is required.
 
 \subsection{Internal API contracts}
+\captionof{table}{Internal command contracts}\par
 \begin{tabularx}{\textwidth}{L{48mm}Y}
 \toprule Command & Contract\\\midrule
 SetPhoneState(bool active) & Idempotent; updates holding, power, animation and music together; ignored when paused or terminal.\\
 SetEyesClosed(bool closed) & Derived each active frame from current contacts; updates eyelids only on a state change.\\
 TryAttack() & Returns Accepted, Cooldown, PhoneHidden or InvalidPhase; Accepted decrements health once and starts cooldown.\\
-BeginInspection()/EndInspection() & Enter/exit the 5-second evaluation window once; no callbacks after terminal exit.\\
+BeginInspection() /\newline EndInspection() & Enter/exit the 5-second evaluation window once; no callbacks after terminal exit.\\
 SavePreferences(record) & Returns Saved, InvalidData or StorageUnavailable; no silent loss of an existing valid file.\\
 \bottomrule
 \end{tabularx}
