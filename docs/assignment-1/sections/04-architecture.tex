@@ -3,10 +3,10 @@
 \subsection{Overall architecture}
 \input{diagrams/architecture}
 
-Offline gameplay depends only on packaged content and local storage. The ranking service is a separately deployable Should feature, with a health check and migration instructions. Disable its entry points if it is deferred through baseline change control; do not leave buttons that appear functional but do nothing.
+Offline gameplay depends only on packaged content and local storage. The online leaderboard and its separately deployed ranking API/database are committed Must scope. Service outages never prevent local play; ranking screens expose network status and preserve opted-in submissions. Deployment includes a health endpoint, database migrations and operating instructions.
 
 \subsection{In-app layers and responsibilities}
-Use a small layered architecture adapted to Unity rather than applying a desktop UI pattern to physics. MonoBehaviours handle engine events and rendering; plain C\# classes contain rules and data. Application services coordinate use cases through interfaces. Infrastructure implements storage and HTTP interfaces. Domain code does not depend on scenes, Unity UI, HTTP, or the database.
+The application uses a small layered architecture adapted to Unity rather than a desktop UI pattern applied to physics. MonoBehaviours handle engine events and rendering; plain C\# classes contain rules and data. Application services coordinate use cases through interfaces. Infrastructure implements storage and HTTP interfaces. Domain code does not depend on scenes, Unity UI, HTTP, or the database.
 \begin{longtable}{L{12mm}L{43mm}L{96mm}}
 \caption{Application component responsibilities}\\
 \toprule ID & Component & Responsibility and dependency boundary\\\midrule\endfirsthead
@@ -16,13 +16,13 @@ C2 & PlayerMotor + JumpModel & Apply grounded/charging/airborne state transition
 C3 & RunController + RunStats & Own run state, active-time clock, jump/fall counts, summit transition, pause and replacement. Prevent duplicate completion events.\\
 C4 & CourseController + CameraRig & Load versioned course data, spawn/collision bounds and summit trigger; follow player within viewport limits.\\
 C5 & ScreenRouter + Presenters & Render S1--S9, charge feedback, notices and button states. Observe application events; do not own persistent state.\\
-C6 & SaveService + JsonSaveRepository & Capture immutable DTOs on the main thread; validate, serialize, write and recover primary/backup saves through ISaveRepository. Serialize writes in one queue.\\
+C6 & SaveService + JsonSaveRepository & Capture immutable DTOs at simulation boundaries; validate, serialize and durably commit through ISaveRepository. One writer orders periodic and lifecycle transactions; recovery inspects primary, backup and temporary candidates.\\
 C7 & SettingsService + Feedback & Apply/persist audio, scale and reduced motion; optional mirrored controls/haptics.\\
 C8 & TutorialController & Use an isolated practice context; advance prompts; write tutorial flag only.\\
-C9 & LeaderboardService + HttpClient & Should: consent, anonymous credentials, outbox, bounded retries, cache and result mapping through ILeaderboardClient.\\
-C10 & Ranking API + database & Should: validate/authenticate requests, upsert best results, deterministic ordering, rate limits, expiry and deletion.\\\bottomrule
+C9 & LeaderboardService + HttpClient & Consent, sealed identity-bound outbox, serialized refresh/deletion, foreground-only bounded attempts, cache and result mapping through ILeaderboardClient.\\
+C10 & Ranking API + database & Authenticate every protected request; retain immutable accepted runs, query one best per profile, deterministic ordering, rate limits, expiry and transactional deletion.\\\bottomrule
 \end{longtable}
-Suggested folders: \texttt{Assets/Game/Domain}, \texttt{Application}, \texttt{Infrastructure}, \texttt{Presentation}, \texttt{Scenes}, \texttt{Prefabs}, \texttt{Data}, and \texttt{Tests}. Use assembly definitions to enforce dependency direction. Keep vendor packages outside these folders.
+The source layout separates \texttt{Assets/Game/Domain}, \texttt{Application}, \texttt{Infrastructure}, \texttt{Presentation}, \texttt{Scenes}, \texttt{Prefabs}, \texttt{Data}, and \texttt{Tests}. Assembly definitions enforce dependency direction; vendor packages remain outside these folders.
 
 \subsection{Technology choices and alternatives}
 \par\noindent
@@ -34,7 +34,7 @@ Unity 6, C\#, URP 2D & Matches the initialized repository and provides a unified
 Input System + uGUI & Map multi-touch and editor keyboard through one command boundary; use anchored canvases for HUD/menu. A native Android UI toolkit would require a separate game/UI bridge.\\
 Rigidbody2D + fixed-step motor & Provides collision handling without writing an entire physics engine. Fixed-step inputs are repeatable within tolerances; do not promise cross-device deterministic replays.\\
 JSON local files & Small readable schema, simple migration and backup. A local SQL database is unnecessary for one active run and a bounded result history.\\
-Node.js/Express + PostgreSQL (Should) & Small REST service with relational uniqueness and transactions; extra hosting/maintenance cost is isolated from core play. Pin exact supported versions when the service starts.\\
+Node.js/Express + PostgreSQL & Required ranking service with relational uniqueness and transactions; hosting and maintenance remain isolated from offline play. The deployment manifest pins supported runtime and database versions.\\
 PrimeTween (optional) & Existing package can animate menu transitions; reduced motion bypasses decoration. It must not determine physics or gameplay timing.\\\bottomrule
 \end{tabularx}\par
 
@@ -43,6 +43,10 @@ PrimeTween (optional) & Existing package can animate menu transitions; reduced m
 \input{diagrams/states}
 
 Inside Playing, the player transitions Grounded $\rightarrow$ Charging $\rightarrow$ Airborne $\rightarrow$ Grounded. Walking off an edge transitions directly to Airborne. Release while Charging sets velocity once. Pause during Charging cancels charge; pause during Airborne retains the physical snapshot. UI animation uses unscaled time while physics and the active-run timer are suspended. Resume consumes no gameplay command from the tap that closed the overlay.
+
+Warm foreground return preserves the frozen in-memory run and opens Paused; it must not reload an older file. Cold launch validates persistence first: an active snapshot opens Paused, a committed current-result pointer opens Completed/S6, and an empty profile opens Menu. Resume is always explicit. Tutorial completion updates its flag without replacing another run; Skip leaves the flag unchanged. New Game commits its replacement snapshot before entering Playing.
+
+Summit contact enters a frozen completion-pending phase, not immediately S6. C6 atomically writes the immutable result, bounded history, course/physics personal best and current-result pointer while clearing the active run. Only successful durable commit publishes Completed. Save failure or a missed commit budget opens a paused save-failure path; Retry commits the retained frozen state before the player can continue. A failed new-run replacement leaves the old committed run intact. S9 is the separate cold-load corruption/incompatibility path; no recovery branch silently resets data.
 
 \clearpage
 \subsection{Sequence: charged jump}
@@ -54,10 +58,10 @@ Input events are timestamped and consumed once in the simulation queue. A charge
 \subsection{Sequence: background, save and continue}
 \input{diagrams/sequence-save}
 
-On relaunch, validate the stored snapshot before showing the overlay. If the process dies before the background write completes, use the last committed periodic save. File-system replacement behavior must be verified on Android; the backup provides recovery if replacement is interrupted.
+Capture at least every four active gameplay seconds and complete the validated durable commit within one second of capture under healthy supported storage, including queue time. The resulting process-kill recovery bound is five active seconds; pause/background time is excluded. A failed or late commit pauses play and exposes the unsaved state instead of continuing to promise that bound. Focus loss requests a best-effort flush, never a guaranteed OS callback. Cold recovery inspects all candidates using Section~\ref{sec:data}'s ordering and future-schema preservation rule; corruption recovery from an older backup is explicitly outside the healthy-storage loss bound. The platform adapter must establish Android flush/replacement durability before the bound can be accepted.
 
 \clearpage
-\subsection{Sequence: opt-in result submission (Should)}
+\subsection{Sequence: consented result submission}
 \input{diagrams/sequence-ranking}
 
-A lost acknowledgement leaves the outbox item pending. Retrying the same run ID returns the same stored result instead of inserting another row. If the original score differs, the API returns a conflict.
+A durable outbox item binds one committed result to one remote identity before transmission. A lost acknowledgement or local acknowledgement-save failure leaves that exact item recoverable; retrying the same owner/runId/payload returns the original acceptance, not a new best-result row. A different payload or owner conflicts. Cancellation cannot retract an already accepted request. Deletion gates pending and in-flight work and serializes against submissions on the server. Refresh replay, deletion acknowledgement recovery and the three-attempt foreground-only budget are defined in Section~\ref{sec:data}.

@@ -1,15 +1,18 @@
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\seqhead{0}{Player}\seqhead{3.1}{Results UI}\seqhead{6.2}{Ranking client}\seqhead{9.3}{Ranking API}\seqhead{12.4}{Database}
-\seqmsg{0}{3.1}{-1.7}{Consent and submit}
-\seqmsg{3.1}{6.2}{-3.2}{Queue result\\in local outbox}
-\seqmsg{6.2}{9.3}{-4.7}{PUT run ID\\and access token}
-\seqmsg{9.3}{12.4}{-6.2}{Validate; insert\\in transaction}
-\seqreturn{12.4}{9.3}{-7.7}{Existing / inserted}
-\seqreturn{9.3}{6.2}{-9.2}{Acknowledgement}
-\seqmsg{6.2}{3.1}{-10.7}{Clear outbox item;\\show status}
+\seqhead{0}{Player / UI}\seqhead{3.1}{Ranking client}\seqhead{6.2}{Sealed storage}\seqhead{9.3}{Ranking API}\seqhead{12.4}{Database}
+\foreach \x in {0,3.1,6.2,9.3,12.4} {\draw[dashed,muted] (\x,-11.4)--(\x,-13.5);}
+\seqmsg{0}{3.1}{-1.6}{Consent; choose\\committed result}
+\seqmsg{3.1}{6.2}{-3.0}{Persist identity +\\bound outbox item}
+\seqreturn{6.2}{3.1}{-4.4}{Durable enqueue;\\failure: no send}
+\seqmsg{3.1}{9.3}{-5.8}{Persist inFlight;\\PUT same run ID}
+\seqmsg{9.3}{12.4}{-7.2}{Authenticate;\\immutable insert}
+\seqreturn{12.4}{9.3}{-8.6}{Inserted / identical;\\conflict rejects}
+\seqreturn{9.3}{3.1}{-10.0}{Ack; if lost,\\item stays pending}
+\seqmsg{3.1}{6.2}{-11.4}{Durably remove\\acknowledged item}
+\seqmsg{3.1}{0}{-12.8}{Success / pending;\\no silent loss}
 \end{tikzpicture}
-\caption{Opt-in ranking submission. Retrying an acknowledged or interrupted request uses the same run ID.}
+\caption{Identity-bound durable submission. Failed enqueue sends nothing; a lost reply or failed local removal replays the same owner/runId/payload. Interrupted in-flight items recover as pending. Cancellation stops retries but cannot retract an accepted PUT. Deletion gates all sends and serializes against the server transaction; refresh and deletion replies have explicit recovery contracts in Section~\ref{sec:data}.}
 \label{fig:sequence-ranking}
 \end{figure}

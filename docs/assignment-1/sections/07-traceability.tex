@@ -5,16 +5,16 @@
 \caption{Functional requirement traceability}\\
 \toprule FR ID & Origin / need & Use case & Screens & Components & Tests\\\midrule\endfirsthead
 \toprule FR ID & Origin / need & Use case & Screens & Components & Tests\\\midrule\endhead
-FR-01 & P1; quick session & UC-01 & S1,S3,S8 & C3,C5,C6 & AT-01\\
+FR-01 & P1; quick session & UC-01 & S1,S2,S3,S6,S8 & C3,C5,C6 & AT-01\\
 FR-02 & Desk research; P2 & UC-02 & S2,S7 & C1,C2,C5 & AT-02\\
 FR-03 & Fairness; P2 & UC-02 & S2 & C2,C3,C4 & AT-03\\
 FR-04 & Course goal; P2 & UC-02,04 & S2,S6 & C4,C3 & AT-04\\
 FR-05 & Interruptions; P1 & UC-03 & S2,S3,S4 & C1,C3,C5,C6 & AT-05\\
-FR-06 & Progress; P1 & UC-01,03,08 & S1,S3,S9 & C3,C6 & AT-06\\
-FR-07 & Mastery; P2 & UC-04 & S2,S6 & C3,C5,C6 & AT-07\\
+FR-06 & Progress; P1 & UC-01,03,08 & S1,S3,S8,S9 & C3,C6 & AT-06\\
+FR-07 & Mastery; P2 & UC-04 & S2,S6,S9 & C3,C5,C6 & AT-07\\
 FR-08 & Comfort; P3 & UC-05 & S4 & C5,C6,C7 & AT-08\\
 FR-09 & Learnability; P1 & UC-06 & S7 & C1,C2,C8 & AT-09\\
-FR-10 & Optional comparison & UC-07 & S4,S5,S6 & C5,C9,C10 & AT-10\\
+FR-10 & Online comparison & UC-05,07 & S4,S5,S6,S8 & C5,C9,C10 & AT-10\\
 FR-11 & Comfort; P3 & UC-05 & S2,S4 & C1,C5,C7 & AT-11\\\bottomrule
 \end{longtable}
 \par\noindent
@@ -30,20 +30,22 @@ NFR-10 & C9,C10 & AT-10 failure injection and staging load report.\\
 NFR-11 & All components & AT-15 clean-checkout build and completed traceability review.\\\bottomrule
 \end{tabularx}\par
 
-\subsection{Consistency rules and baseline change procedure}
-Preserve FR/UC/AT identifiers when wording changes. Each A02 design change must record the affected requirement, old/new behavior, reason, implications for tests/screens/data and team reviewer. Baseline 1.0 is frozen only after requirements, priorities and hardware targets are accepted. Deleting a Must feature after implementation begins requires explicit instructor/team agreement rather than silently relabelling it Should.
+\subsection{Versioning and consistency}
+Version 0.3 (1 November 2026) defines the A02 acceptance scope, including the required leaderboard. Stable FR/UC/S/C/AT identifiers connect requirements, screens, components and evidence; lettered AT subcases provide clause-level coverage. A design revision records changed behavior, rationale and affected data/UI/test contracts so implementation and acceptance remain synchronized.
 
 \par\noindent
 \Needspace{5\baselineskip}
-\captionof{table}{Proposed baseline changes}
+\captionof{table}{Recorded design decisions}
 \begin{tabularx}{\textwidth}{L{18mm}L{24mm}Y}
 \toprule Entry & Status & Description\\\midrule
-CH-001 & Proposed & Adopt one original course, offline core and optional ranking; approve scope before baseline 1.0.\\
-CH-002 & Proposed & Raise Android floor from repository API 25 to planned API 26; confirm device availability and compatibility.\\
-CH-003 & Proposed & Pin moving package dependencies and choose a stable Android identifier before first shared APK.\\
-Future & Template & Date; requester/reviewer; FR/NFR IDs; old/new text; rationale; architecture/API/UI/test impacts; approval; implementation commit.\\\bottomrule
+CH-001 & Defined & One original course, offline-capable gameplay and required anonymous ranking; no multiplayer or cloud saves.\\
+CH-002 & Defined & Product support starts at API 26; A02 updates the repository's API 25 configuration and measures compatibility.\\
+CH-003 & Defined & Reproducible builds use pinned dependencies and a stable unique Android application identifier.\\
+CH-004 & Defined & Capture at most every 4 active seconds; healthy-storage durable commit within 1 second; explicit warning on a missed budget.\\
+CH-005 & Defined & Performance reference is a Xiaomi 14T Pro (Dimensity 9300+, 12 GB physical RAM, 512 GB, Android 16/API 36); the 3 GB API 26 floor is measured separately for compatibility.\\
+CH-006 & Defined & The required ranking service runs on an Oracle Cloud Infrastructure Always Free VM with 24 GB RAM; exact deployment configuration is recorded with the load evidence.\\\bottomrule
 \end{tabularx}\par
-These are proposed design decisions, not claims that the Unity project has already been changed. Keep an A02 change log alongside the source and link entries to commits or pull requests.
+These decisions specify the product; they do not claim that the Unity project or backend has already been implemented. The A02 change record links implementation revisions and test evidence to these contracts.
 
 \subsection{Rubric coverage and remaining evidence}
 \par\noindent
@@ -51,12 +53,12 @@ These are proposed design decisions, not claims that the Unity project has alrea
 \captionof{table}{Assignment 1 rubric coverage}
 \begin{tabularx}{\textwidth}{L{16mm}L{37mm}Y}
 \toprule Criterion & Location & Evidence / outstanding work\\\midrule
-1.1 (15) & Section 1 & Problem, stakeholders, provisional personas, cited competitor analysis; interviews and user validation pending.\\
+1.1 (15) & Section 1 & Completed competitor/platform desk analysis, explicit hypotheses and a specification-driven validation strategy; no participant results asserted.\\
 1.2 (20) & Section 2 & MoSCoW priorities, use case diagram/specs, measurable acceptance clauses.\\
-1.3 (10) & Section 3 & Mobile/quality targets with measurement methods; real device selection pending.\\
+1.3 (10) & Section 3 & Selected reference device, mobile/quality targets and reproducible measurement methods.\\
 1.4 (20) & Section 4 & Overall/in-app architecture, state and sequence diagrams, justified choices.\\
-1.5 (10) & Section 5 & Entity relationships, validation, persistence/recovery and optional REST contracts.\\
-1.6 (15) & Section 6 & Flows, styled screen mockups, PDF navigation prototype and secondary states; final art and usability evidence pending.\\
-1.7 (10) & Section 7 & Traceability, versioning, sources and change control; team review pending.\\\bottomrule
+1.5 (10) & Section 5 & Entity relationships, validation, persistence/recovery and required REST service contracts.\\
+1.6 (15) & Section 6 & Flows, styled mockups, navigable PDF states and limitations; static review is not evidence of implemented interaction.\\
+1.7 (10) & Section 7 & Stable traceability, versioned decisions, sources and evidence boundaries.\\\bottomrule
 \end{tabularx}\par
-Completeness of a draft is not evidence of a particular grade. The team must replace placeholders, check every acceptance clause, validate the scope with the instructor, and add actual elicitation/prototype findings before submission.
+The mapping identifies design coverage, not a promised grade or a completed A02 product. A01 supplies the report, cited analysis and navigable static prototype. A02 supplies the implemented game and service, executed acceptance evidence and reported measurement results. Device measurements, staging load results and acceptance-test passes remain future evidence; no such results are asserted here.

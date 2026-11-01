@@ -4,20 +4,22 @@
 \node[dbox] (local) at (0,0) {LocalProfile\\profileId};
 \node[dbox] (settings) at (7,0) {Settings\\profileId (unique)};
 \node[dbox] (snapshot) at (0,-3.2) {RunSnapshot\\runId};
-\node[dbox] (result) at (7,-3.2) {CompletedRun\\runId};
-\node[dbox,text width=44mm] (course) at (3.5,-6.5) {CourseDefinition\\courseId + physicsVersion};
-\node[dbox] (remote) at (0,-10) {RemoteProfile\\remoteProfileId};
+\node[dbox] (result) at (7,-3.2) {CompletedRun history\\runId};
+\node[dbox,text width=40mm] (course) at (0,-6.5) {CourseDefinition\\courseId + physicsVersion};
+\node[dbox,text width=40mm] (best) at (7,-6.5) {PersonalBest value\\courseId + physicsVersion\\Full CompletedRun copy};
+\node[dbox] (remote) at (0,-10) {RemoteProfile\\profileId};
 \node[dbox] (submission) at (7,-10) {SubmittedRun\\runId};
 \draw[dline] (local)--node[dlabel,above]{1 : 1}(settings);
 \draw[dline] (local)--node[dlabel,left]{1 : 0..1}(snapshot);
 \draw[dline] (local.south east)--++(0,-.7)-|node[dlabel,pos=.35,above]{1 : 0..50}(result.north);
-\draw[dline] (snapshot.south)--++(0,-1.2)-|node[dlabel,pos=.3,above]{many : 1}([xshift=-10mm]course.north);
-\draw[dline] (result.south)--++(0,-1.2)-|node[dlabel,pos=.3,above]{many : 1}([xshift=10mm]course.north);
-\draw[dline] (remote)--node[dlabel,above]{1 : many}(submission);
-\draw[dline,dashed] (result.east)--(10,-3.2)--node[dlabel,right]{optional\\upload}(10,-10)--(submission.east);
-\draw[muted,dashed] (-2,-8.2)--(9,-8.2);
-\node[dlabel] at (3.5,-8.2) {Local data above / remote data below (Should)};
+\draw[dline] (snapshot)--node[dlabel,left]{many : 1}(course);
+\draw[dline] (result)--node[dlabel,right]{retain best copy\\per version pair}(best);
+\draw[dline] (best)--node[dlabel,above]{many profiles : 1 pair}(course);
+\draw[dline] (remote)--node[dlabel,above]{1 : 0..*}(submission);
+\draw[dline,dashed] (result.east)--(10,-3.2)--node[dlabel,right]{consented\\upload}(10,-10)--(submission.east);
+\draw[muted,dashed] (-2.3,-8.3)--(9,-8.3);
+\node[dlabel] at (3.5,-8.3) {Local data above / remote data below};
 \end{tikzpicture}
-\caption{Logical data relationships. Counts refer to local retained history; the personal best may be retained separately. Dashed upload indicates a transfer, not a foreign key.}
+\caption{Canonical relationships. Each local profile owns zero or more personal-best values, unique by course/physics pair, independent of its 50-entry history. Its nullable current-result pointer references retained history. Every snapshot and result identifies one course/physics pair. Remote profiles own zero or more immutable submitted runs; upload is a transfer, not a foreign key.}
 \label{fig:data-model}
 \end{figure}

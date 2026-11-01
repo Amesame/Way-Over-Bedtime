@@ -1,25 +1,35 @@
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[dbox] (tutorial) at (-4.8,0) {S7 Tutorial};
 \node[dbox] (menu) at (0,0) {S1 Main menu};
-\node[dbox] (confirm) at (0,-2.7) {S8 Confirm\\replacement};
-\node[dbox] (game) at (0,-5.4) {S2 Gameplay};
-\node[dbox] (result) at (0,-8.1) {S6 Results};
-\node[dbox] (rank) at (0,-10.8) {S5 Leaderboard};
-\node[dbox] (tut) at (-6,0) {S7 Tutorial};
-\node[dbox] (save) at (6,0) {S9 Save recovery};
-\node[dbox] (pause) at (6,-5.4) {S3 Pause};
-\node[dbox] (settings) at (6,-8.1) {S4 Settings};
-\draw[dline,{Latex}-{Latex}] (tut)--(menu);
-\draw[dline,{Latex}-{Latex}] (menu)--(save);
-\draw[dline] (menu)--node[dlabel,left]{New Game}(confirm);
-\draw[dline] (confirm)--node[dlabel,left]{Confirm}(game);
-\draw[dline] (game)--node[dlabel,left]{Summit}(result);
-\draw[dline] (result)--node[dlabel,left]{Opt in}(rank);
-\draw[dline,{Latex}-{Latex}] (game)--node[dlabel,text width=16mm,above=2pt]{Pause /\\Resume}(pause);
-\draw[dline,{Latex}-{Latex}] (pause)--(settings);
-\draw[dline] (save.south)--(6,-2.7)--node[dlabel,above]{Reset}(confirm.east);
+\node[dbox] (settings) at (4.8,0) {S4 Settings\\origin retained};
+\node[dbox] (confirm) at (-4.8,-3.6) {S8 Confirmation\\action + origin};
+\node[dbox] (game) at (0,-3.6) {S2 Gameplay};
+\node[dbox] (pause) at (4.8,-3.6) {S3 Pause};
+\node[dbox] (ranking) at (-4.8,-7.2) {S5 Leaderboard\\loading / error / list};
+\node[dbox] (results) at (0,-7.2) {S6 Results\\durable completion};
+\node[dbox] (recovery) at (4.8,-7.2) {S9 Save recovery\\preserve / retry};
+\draw[dline,{Latex}-{Latex}] (menu)--node[dlabel,above]{Play / exit}(tutorial);
+\draw[dline,{Latex}-{Latex}] (menu)--node[dlabel,above]{Open / Back}(settings);
+\draw[dline] (menu.south west)--node[dlabel,sloped,above]{Replace run}(confirm.north east);
+\draw[dline] (confirm)--node[dlabel,above,text width=13mm]{New run\\committed}(game);
+\draw[dline] (menu)--node[dlabel,left,text width=19mm]{Fresh run\\no overwrite}(game);
+\draw[dline,{Latex}-{Latex}] (game)--node[dlabel,above,text width=14mm]{Pause /\\Resume}(pause);
+\draw[dline,{Latex}-{Latex}] (pause)--node[dlabel,right,text width=20mm]{Open / Back\\stay paused}(settings);
+\draw[dline] (game)--node[dlabel,right,text width=24mm]{Summit + durable\\completion commit}(results);
+\draw[dline] (results)--node[dlabel,above,text width=14mm]{View\\rankings}(ranking);
+\draw[dline,{Latex}-{Latex}] (pause)--node[dlabel,right,text width=19mm]{Write failure /\\recovery}(recovery);
 \end{tikzpicture}
-\caption{Main screen transitions. Bidirectional arrows indicate a return route; contextual menu shortcuts are described in the screen inventory.}
+\caption{Screen families and main production routes. The route table specifies shortcuts, pending states and all confirmation return contexts without crossing diagram edges.}
 \label{fig:navigation}
 \end{figure}
+\begin{tabularx}{\textwidth}{L{31mm}Y}
+\toprule Route / context & Destination and preservation rule\\\midrule
+Menu shortcuts & Continue $\rightarrow$ validate $\rightarrow$ S3; completed current run $\rightarrow$ S6; Ranking $\rightarrow$ S5; invalid/incompatible save $\rightarrow$ S9. S1 also provides an explicitly review-only S9 link in the PDF.\\
+Pause / interruption & S2 focus loss or Android Back $\rightarrow$ S3; foreground stays paused. S3 Menu saves first; failure $\rightarrow$ S9. S4 Back returns to its S1/S3 origin, never directly to gameplay.\\
+New run / tutorial & S1 or S6 $\rightarrow$ S8 replacement $\rightarrow$ commit $\rightarrow$ S2; Cancel returns to the same origin. S7 Skip/Finish $\rightarrow$ S1 with the active run untouched.\\
+Results / rankings & S6 Menu $\rightarrow$ S1; consent $\rightarrow$ pending S6 until acknowledgement; retry keeps the run ID. S5 loading, empty, offline and error variants retain Menu and appropriate retry paths.\\
+Recovery / reset & S9 recovered backup $\rightarrow$ S3; unreadable/incompatible $\rightarrow$ S8 reset or S1 preserving files. S8 reset Cancel returns to the precise S9 variant. Confirmed reset enables a fresh run.\\
+Deletion / unsaved exit & S4 $\rightarrow$ S8 profile deletion; Cancel returns to the same S4 instance. Remote success requires acknowledgement. Write failure $\rightarrow$ S8 Leave Without Saving; Cancel returns to the failure context. Failed completion remains paused, not durable S6.\\\bottomrule
+\end{tabularx}

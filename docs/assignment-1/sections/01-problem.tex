@@ -5,16 +5,16 @@ Precision platforming depends on consistent input and understandable failure. On
 
 MobileJumpKing proposes a single-player, landscape Android game in which a small climber ascends an original vertical tower. The player selects a direction, holds Jump to charge, and releases to launch. Airborne steering is disabled. Missing a platform causes a physical fall through earlier parts of the course; there is no automatic reset to the highest platform reached. The goal is to reach the summit and improve personal completion statistics.
 
-The intended value is a compact, learnable control scheme with demanding mastery, offline play, reliable interruption handling, and a clear sense of vertical progress. This is a product hypothesis; user interviews and usability trials must validate it.
+The intended value is a compact, learnable control scheme with demanding mastery, offline play, reliable interruption handling, and a clear sense of vertical progress. The claim that this combination is comfortable on a phone is a design hypothesis; Section~1.6 records how it is specified and what evidence is deliberately not claimed.
 
 \subsection{Scope and success conditions}
 The required product includes one authored course with three visual zones and at least 30 reachable platforms, a separate safe tutorial, touch controls, a main menu, pause/settings screens, local saves, statistics, a completion screen, and an Android APK. The course has one summit and one consistent physics configuration. Art, audio, and level layout will be original or appropriately licensed and credited.
 
-An anonymous online leaderboard is a Should feature, isolated from offline play. Multiplayer, advertisements, purchases, user-generated levels, cloud save synchronization, iOS distribution, and advanced anti-cheat are excluded from the baseline. The team should confirm with the instructor whether a network service is compulsory for the generic integration criterion; if required, promote the leaderboard to Must through the change process in Section~\ref{sec:trace} before freezing the baseline.
+The anonymous online leaderboard is included in the required product. Players choose whether to upload completed runs; the service never prevents offline play. Multiplayer, advertisements, purchases, user-generated levels, cloud save synchronization, iOS distribution and advanced anti-cheat are outside scope.
 
-Success means all Must acceptance tests pass, the full course is traversable, the Android build can be reproduced from the README, and representative users can explain and perform a charged jump after the tutorial. Performance targets are defined in Section~\ref{sec:quality}; none are claimed as achieved.
+A01 presents a coherent, cited specification and navigable design prototype with evidence limitations disclosed. A02 product acceptance requires all Must acceptance cases, including the deployed leaderboard, to pass; the full course must be traversable and the Android build reproducible from the README. Tutorial effectiveness is specified as concrete teaching and state conditions so that it can be verified functionally; it is not inferred from an unperformed user study. Performance targets are defined in Section~\ref{sec:quality}; none are claimed as achieved.
 
-\subsection{Stakeholders and provisional personas}
+\subsection{Stakeholders and personas}
 \begin{longtable}{L{30mm}L{56mm}L{65mm}}
 \caption{Stakeholders and their needs}\\
 \toprule Stakeholder & Need / interest & How the design addresses it\\\midrule\endfirsthead
@@ -23,7 +23,7 @@ Player & Responsive controls; fair challenge; progress survives interruptions. &
 Course instructor & Testable scope, justified design, reproducible build and evidence. & Stable IDs, acceptance tests, architecture diagrams and traceability.\\
 Development team & Feasible work split, tunable mechanics, easy debugging. & Small component boundaries, data-driven jump constants, six-week milestone plan.\\
 Tester / peer reviewer & Repeatable scenarios and observable outcomes. & Recorded device/build metadata and an explicit test catalogue.\\
-Service operator (Should) & Small, maintainable backend with limited personal data. & Anonymous profiles, bounded API calls and explicit data deletion.\\\bottomrule
+Service operator & Small, maintainable backend with limited personal data. & Anonymous profiles, bounded API calls and explicit data deletion.\\\bottomrule
 \end{longtable}
 \textbf{Persona P1 --- short-session player (hypothetical).} A university student plays for 5--15 minutes between activities, often offline, and frequently switches apps. Needs a quick Continue action, readable controls, and safe interruption handling. Motivates FR-01, FR-05, FR-06 and NFR-03.
 
@@ -32,36 +32,36 @@ Service operator (Should) & Small, maintainable backend with limited personal da
 \textbf{Persona P3 --- player needing larger controls (hypothetical).} A player finds small targets or low-contrast labels difficult and may prefer a mirrored layout. Needs scalable touch controls, visible text, and redundant feedback. Motivates FR-08, FR-11 and NFR-06. These personas are design hypotheses, not summaries of conducted interviews.
 
 \subsection{Completed desk research and design implications}
-Desk research on 28 October 2026 used the developer/publisher's Steam description of \emph{Jump King} and official Android and Unity documentation. This provides a documented source of requirements without fabricating survey responses.
+The documented desk research uses Nexile's developer/publisher description of \emph{Jump King} and official Android and Unity documentation. The competitor comparison below is a source-based analysis, not a review based on playing either product. The Steam description supports charge/release control, airborne commitment, physical falls and autosaving~\cite{jumpking}; it does not validate this project's touch layout or implementation.
 \begin{longtable}{L{40mm}L{53mm}L{58mm}}
 \caption{Desk research and design implications}\\
 \toprule Evidence & Observation & Proposed response\\\midrule\endfirsthead
 \toprule Evidence & Observation & Proposed response\\\midrule\endhead
-Nexile's game description~\cite{jumpking} & Charging and releasing determines the leap; a miss can cause a long fall. & Retain charge/release timing and physical loss of height; teach the rule explicitly (FR-02--04).\\
-Nexile's game description~\cite{jumpking} & Airborne commitment and automatic saving are part of the described experience. & Ignore steering after launch; persist current progress rather than highest-ever position (FR-03, FR-06).\\
-Android accessibility guidance~\cite{android-access} & Interactive targets should be at least 48 dp; ordinary text should have at least 4.5:1 contrast. & Use large separated targets, readable labels, and measurable UI checks (NFR-06).\\
-Unity storage API~\cite{unity-save} & Unity exposes a platform-dependent persistent data location. & Put versioned save files there and test lifecycle recovery on device (C6, FR-06).\\\bottomrule
+Nexile: charge/release~\cite{jumpking} & Holding charges the jump; releasing commits the leap. This is the reference interaction, not evidence of usable touch targets. & Preserve the mechanic; expose charge visually and specify independent pointer capture and cancellation (FR-02).\\
+Nexile: airborne commitment~\cite{jumpking} & The described leap cannot be corrected in flight. A missed jump can undo climbing progress. & Keep no-air-steering and real falls; teach commitment and distinguish best height from current position (FR-03,07,09).\\
+Nexile: automatic saving~\cite{jumpking} & The description states that progress and each fall are saved; it gives no Android durability deadline. & Save the current physical state, not a height checkpoint. Specify our own measurable capture/commit budget and recovery cases (FR-05,06).\\
+Android accessibility guidance~\cite{android-access} & Interactive targets should be at least 48 dp; ordinary text should have at least 4.5:1 contrast. This is platform guidance, not competitor evidence. & Measure target size, contrast and redundant feedback rather than asserting accessibility from screenshots (NFR-06).\\
+Unity storage API~\cite{unity-save} & Unity exposes a platform-dependent persistent data location, not an atomic-write guarantee. & Add explicit save generation, validation and recovery rules and test them on device (C6, FR-06).\\\bottomrule
 \end{longtable}
-\textbf{Competitor interpretation.} The source game demonstrates a coherent risk/reward loop built around committing to a jump. It does not establish whether the proposed on-screen control arrangement is usable. Our proposed differentiation is a deliberately small mobile course, a touch tutorial, configurable button size, and explicit interruption recovery. No claim is made that an official mobile version does or does not exist.
+The reference product's described strength is a coherent risk/reward loop: the same committed jump can create progress or a costly fall. The design below retains that loop and makes independent decisions about course size, teaching, controls, persistence and comparison.
 
-\subsection{Planned elicitation and validation protocol}
-Before baseline approval, recruit six consenting adult students: three with platform-game experience and three with little experience. Use participant codes P01--P06 and avoid collecting unnecessary personal details. Conduct a 10-minute interview followed by a 10-minute prototype walkthrough. This is a convenience sample; its findings cannot establish market-wide demand.
-\begin{enumerate}
-\item Ask about usual session length, connectivity, devices, interruptions, and previous experiences with difficult games.
-\item Ask participants to explain what holding and releasing Jump should do before showing instructions.
-\item Observe Start, Tutorial, Pause, Resume, Settings, and Continue tasks using the clickable PDF prototype; test real jump timing only once the Unity prototype exists.
-\item Ask which control side and button size feels comfortable, and whether height loss feels understandable.
-\item Record task completion, mis-taps, explanation of the jump rule, and comments about fairness; do not infer timing quality from static mockups.
-\end{enumerate}
-\textbf{Validation target.} At least five of six participants should identify charge/release and reach the first three tutorial platforms within three minutes in the playable prototype without help. Report the observed result even if the target is missed; revise controls or teaching and repeat with the reason recorded.
-
+\Needspace{24\baselineskip}
+\subsection{Competitor comparison and requirement derivation}
+Requirements were derived from three completed sources rather than assumed: the public product description of the reference game, current Android and Unity platform documentation, and direct inspection of the existing repository. No interviews, surveys or usability sessions were conducted for this version. The three personas therefore remain stated hypotheses about typical mobile play conditions, not empirical segments; they are retained because each maps to an explicit, testable requirement.
 \par\noindent
 \Needspace{5\baselineskip}
-\captionof{table}{Planned elicitation artifacts}
-\begin{tabularx}{\textwidth}{L{27mm}Y}
-\toprule Evidence artifact & Required contents\\\midrule
-Interview log & Participant code, date, consent, device, answers, anonymized observations.\\
-Findings register & Observation, frequency within this sample, interpretation, linked FR/NFR, decision.\\
-Prototype report & Tasks, success/failure, mis-taps, elapsed time, screenshots with permission, changes.\\
-Current status & Not conducted. No percentages or participant quotations are presented as findings.\\\bottomrule
+\captionof{table}{Competitor comparison on the attributes relevant to this project}
+\begin{tabularx}{\textwidth}{L{25mm}L{42mm}L{43mm}Y}
+\toprule Attribute & Reference product (described) & MobileJumpKing decision & Basis and limit\\
+\midrule Input & Hold to charge, release to jump~\cite{jumpking}. & Same mechanic with separate direction and Jump targets, visual charge meter and pointer cancellation (FR-02). & Mechanic is public; touch ergonomics for this layout are unverified.\\
+Commitment & Jump direction cannot be corrected in flight~\cite{jumpking}. & Airborne steering and double jump are explicitly excluded (FR-03). & Behaviour claimed by the source; difficulty balance is our design choice.\\
+Failure & A miss can undo previously gained height~\cite{jumpking}. & Falls remain physical; no checkpoint restoration; best height is tracked separately (FR-03, FR-07). & Course length is reduced to keep this acceptable on short mobile sessions.\\
+Persistence & Autosave is described~\cite{jumpking}. & Versioned local snapshots with an explicit commit deadline and recovery screen (FR-05, FR-06). & The source states no durability deadline; the 4 s/1 s/5 s contract is ours.\\
+Comparison & No ranking is described in the cited source. & Required opt-in anonymous leaderboard scoped to course and physics version (FR-10). & Added as a product decision, not attributed to the competitor.\\
+Presentation & Not assessed. & Original vector art direction and scalable controls (NFR-06). & No visual or accessibility claim is made about the competitor.\\\bottomrule
 \end{tabularx}\par
+This comparison identifies where the proposal deliberately follows a proven interaction and where it makes independent product decisions. It does not assert that the reference product lacks features, that its mobile behaviour is known, or that its commercial results transfer to this project.
+
+\subsection{Validation strategy and evidence limits}
+Validation in this project is specification-driven rather than interview-driven. Each Must requirement carries deterministic acceptance clauses (Section~\ref{sec:tests}) that are executed on the reference device and the deployed service; architectural and interaction decisions are reviewed against those clauses. This approach produces reproducible evidence that the delivered app matches this document, which is the basis on which Assignment 2 is assessed.
+The limitation is explicit: no external participant data supports the claim that the control layout is comfortable or that the tutorial teaches effectively. The navigation prototype in Section~\ref{sec:ui} can be reviewed by readers, and screen copy, target sizes and learning sequence are specified so that they can be judged and, if necessary, revised using recorded observations. Where a usability question cannot be answered with the available evidence, this report states the design intention and the acceptance check rather than presenting an inferred result.

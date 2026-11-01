@@ -1,20 +1,29 @@
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}
+\begin{tikzpicture}[dbox/.append style={text width=27mm}]
 \node[dbox] (menu) at (0,0) {Menu};
-\node[dbox] (load) at (7,0) {Loading / validation};
-\node[dbox] (run) at (7,-4) {Playing};
-\node[dbox] (pause) at (0,-4) {Paused};
-\node[dbox] (done) at (7,-8) {Completed};
+\node[dbox] (load) at (5,0) {Load / validate\\Durable transaction};
+\node[dbox] (recovery) at (10,0) {S9 recovery\\Preserve files};
+\node[dbox] (pause) at (0,-4) {Paused\\Frozen RAM};
+\node[dbox] (run) at (5,-4) {Playing};
+\node[dbox] (failure) at (10,-4) {Save failure\\Frozen pending state};
+\node[dbox] (done) at (0,-8) {Completed / S6};
+\node[dbox] (pending) at (5,-8) {Completion pending\\Frozen at summit};
 \draw[dline] (menu)--node[dlabel,above]{New / Continue}(load);
-\draw[dline] (load)--node[dlabel,right]{new run}(run);
-\draw[dline] (load.south west)--++(0,-1.1)-|node[dlabel,pos=.4,above]{saved run} (pause.north);
+\draw[dline] (load)--node[dlabel,above]{unusable / future}(recovery);
+\draw[dline] (load)--node[dlabel,right]{new commit OK}(run);
+\draw[dline] (load.south west)--++(-.5,-.8)-|node[dlabel,pos=.4,above]{active save}(pause.north);
 \draw[dline] ([yshift=3mm]run.west)--node[dlabel,above=2pt]{Pause / focus loss}([yshift=3mm]pause.east);
-\draw[dline] ([yshift=-3mm]pause.east)--node[dlabel,below=2pt]{Resume}([yshift=-3mm]run.west);
-\draw[dline] (pause.west)--(-3,-4)--node[dlabel,left]{save and exit}(-3,0)--(menu.west);
-\draw[dline] (run)--node[dlabel,right]{summit reached}(done);
-\draw[dline] (done.east)--(10,-8)--(10,1.8)--node[dlabel,above]{return to menu}(0,1.8)--(menu.north);
+\draw[dline] ([yshift=-3mm]pause.east)--node[dlabel,below=2pt]{explicit Resume}([yshift=-3mm]run.west);
+\draw[dline] (pause.west)--(-2.2,-4)--node[dlabel,left]{exit after\\commit}(-2.2,0)--(menu.west);
+\draw[dline] (run)--node[dlabel,right]{summit}(pending);
+\draw[dline] (pending)--node[dlabel,above]{atomic commit OK}(done);
+\draw[dline] (run)--node[dlabel,above]{save fails / late}(failure);
+\draw[dline] (pending.east)--(10,-8)--node[dlabel,right]{commit fails}(failure.south);
+\draw[dline] (failure.north)--(10,-2)--node[dlabel,above]{Retry retained transaction}(7,-2)--(load.south east);
+\node[dlabel,text width=45mm] at (10,-10) {Retry success: Paused for an active run; S6 for completion. Retry failure stays frozen.};
+\draw[dline] (done.west)--(-2.2,-8)--(-2.2,-5.6)--node[dlabel,above]{Menu}(-3.1,-5.6)--(-3.1,0)--(menu.west);
 \end{tikzpicture}
-\caption{Run lifecycle. Each return transition has its own path; no transition passes through another state.}
+\caption{Run lifecycle and failure paths. Cold completed-state recovery opens S6 using the current-result pointer; warm return retains Paused RAM. A failed new-run commit keeps the previous run and offers Retry or return. S9 reset requires confirmation; incompatible files are preserved. Retry resumes the failed transaction, not gameplay.}
 \label{fig:states}
 \end{figure}

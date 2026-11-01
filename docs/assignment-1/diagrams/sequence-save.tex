@@ -1,15 +1,18 @@
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\seqhead{0}{Android OS}\seqhead{3.1}{RunController}\seqhead{6.2}{SaveService}\seqhead{9.3}{Storage}\seqhead{12.4}{UI}
-\seqmsg{0}{3.1}{-1.7}{Focus lost}
-\node[dbox,fill=white,text width=27mm] at (3.1,-3.0) {Freeze simulation;\\clear held input};
-\seqmsg{3.1}{6.2}{-4.5}{Capture snapshot}
-\seqmsg{6.2}{9.3}{-6.0}{Write temp file;\\validate / rotate}
-\seqreturn{9.3}{6.2}{-7.5}{Success / failure}
-\seqmsg{0}{3.1}{-9.0}{Foreground /\\relaunch}
-\draw[dline] (3.1,-10.6)--node[dlabel,above=2pt]{Show paused overlay and any save notice}(12.4,-10.6);
+\seqhead{0}{Clock / OS}\seqhead{3.1}{RunController}\seqhead{6.2}{SaveService}\seqhead{9.3}{Storage}\seqhead{12.4}{UI}
+\foreach \x in {0,3.1,6.2,9.3,12.4} {\draw[dashed,muted] (\x,-11.4)--(\x,-13.5);}
+\seqmsg{0}{3.1}{-1.6}{Periodic /\\focus loss}
+\seqmsg{3.1}{6.2}{-3.0}{Capture at\\simulation boundary}
+\seqmsg{6.2}{9.3}{-4.4}{Temp; flush;\\validate; replace}
+\seqreturn{9.3}{6.2}{-5.8}{Durable success /\\failure or late}
+\seqmsg{6.2}{12.4}{-7.2}{Failure: freeze;\\show Retry}
+\seqmsg{12.4}{6.2}{-8.6}{Retry frozen\\transaction}
+\seqmsg{0}{3.1}{-10.0}{Warm return:\\retain frozen RAM}
+\seqmsg{0}{6.2}{-11.4}{Cold: validate\\all candidates}
+\seqmsg{6.2}{12.4}{-12.8}{Paused / S6\\or S9}
 \end{tikzpicture}
-\caption{Mobile interruption and safe resumption. A terminated process recovers from the latest committed snapshot.}
+\caption{Alternative save/resume paths, not a mandatory linear script. Periodic capture is at most four active seconds apart; healthy commits finish within one second. Focus loss freezes simulation and clears held input; its flush is best effort. Warm return shows the paused overlay without loading disk. Cold restart validates candidates before display. Failure pauses play until Retry succeeds; future-schema data is preserved, not downgraded.}
 \label{fig:sequence-save}
 \end{figure}

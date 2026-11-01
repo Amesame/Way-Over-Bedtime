@@ -60,20 +60,27 @@ The course project grade is split equally between Assignment 1 (specification) a
 \par\noindent
 \begin{tabularx}{\textwidth}{L{28mm}Y}
 \toprule Item & Status / interpretation\\\midrule
-Baseline & Draft 0.2 (format and diagram revision, 30 October 2026). Team review and instructor feedback are still required before freezing version 1.0.\\
+Specification & Version 0.3, 1 November 2026. Defines the Android game and its online leaderboard as the acceptance scope for Assignment 2.\\
 Evidence & Workspace inspection and cited desk research are completed. Interviews, usability sessions, device measurements, and implementation tests are planned.\\
 Language & English. Course, instructor and student details remain explicit placeholders; the faculty designation is provisional.\\
-Current code & Unity 6000.3.8f1, 2D URP scaffold, input asset, vendor packages, and a camera/light sample scene. No authored gameplay was found during this review.\\
-Version history & Git commits \texttt{ed726ae} and \texttt{07bf54d} record initial setup. This report is a proposed design, not a record of completed gameplay.\\
+Implementation status & The project README identifies the Unity project as an initial scaffold. This document specifies the intended application; it does not certify completed gameplay or device acceptance.\\
+Revision record & Version 0.3 closes specification ambiguities and extends the navigation prototype. The accompanying \texttt{CHANGELOG.md} records additions, changes, removals and unresolved external inputs.\\
 \bottomrule
 \end{tabularx}\par
-\textbf{Format revision.} Version 0.2 adopts HCMUT course-report presentation using an institutional cover, university logo, academic headers and numbered figures/tables~\cite{hcmut-template,hcmut-brand}. Layout references and logo provenance are documented in \texttt{SOURCES.md}. The referenced report templates are community templates rather than a course-issued mandatory format. The provisional faculty is Computer Science and Engineering.
+\textbf{Presentation standard.} The report uses an institutional cover, academic headers, numbered figures and tables, and linked navigation mockups. Layout references and logo provenance are documented in \texttt{SOURCES.md}. The reference templates are community templates, not a course-issued mandatory format~\cite{hcmut-template,hcmut-brand}.
 
 This is an independent educational game specification, not an official port of Nexile's game. Features, user studies and performance results remain proposed or pending as labelled.
 
 \textbf{Reading convention.} FR identifies a functional requirement, NFR a measurable quality requirement, UC a use case, S a screen, C an architecture component, and AT an acceptance test. ``Must'' defines the required baseline; ``Should'' defines planned lower-priority work; ``Could'' is optional; ``Won't'' is outside this submission. Numeric gameplay values are proposed design constants, not observations about the original game.
 
-\textbf{AI assistance declaration (draft).} An AI assistant helped structure this specification, propose requirements and diagrams, and prepare the LaTeX source. The team must review the design, verify references, revise it to reflect actual decisions, declare the assistance in the final submission, and be able to explain the work. Add the course-required tool/version details and each member's actual contribution before submission.
+\textbf{AI assistance declaration.} An OpenAI coding assistant was used to structure and revise the specification, review consistency against the rubric, develop LaTeX diagrams and navigation mockups, and assist with document compilation. These activities do not constitute participant research, gameplay implementation, or empirical performance evidence. The team remains responsible for reviewing the proposed decisions, checking sources, declaring assistance under the course policy, and explaining the submitted work. Individual contributions and any additional course-required tool details must be supplied by the team.
+ 
+\subsection*{Executive summary}
+MobileJumpKing addresses the mobile-specific problems of touch precision, obscured play space and interrupted sessions through an offline-first Android precision platformer. Its core loop is to choose a direction, charge a jump, commit to the trajectory, and learn from physical falls while ascending an original tower. The required scope is one three-zone course, a separate tutorial, touch controls, pause/settings, local recovery, personal statistics, an online leaderboard and an installable Android build. Multiplayer, monetization and cloud save synchronization are excluded.
+
+The principal engineering decisions are a fixed-step simulation, separation of domain rules from Unity presentation and storage, explicit interruption recovery, and versioned local data. The online leaderboard uses a dedicated HTTPS service and database to publish player-approved completion results. Online ranking is a required product capability; participation is voluntary, and network failure never prevents local play or saving. Rankings are intended for classroom comparison, not tamper-proof competitive certification.
+
+The evidence available for this submission is cited desk research and the documented design. Participant findings and measured device results are not claimed. Sections 1--7 present the requirements, architecture, data contracts, visual prototype and traceability; the appendices define how the implementation will subsequently be accepted.
 \clearpage
 \begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
 \clearpage
