@@ -23,4 +23,8 @@ The logo is included unchanged, preserving its proportions and colors, on a whit
 
 A4; 12 pt Times-style body type; 1.15 line spacing; 25 mm left / 21 mm right margins; 30 mm top / 25 mm bottom margins; university/faculty header and page-count footer. These are explicit layout choices inspired by course-report examples, not an assertion that these exact measurements are an official requirement.
 
-Nine separately captioned architecture/use-case/data/navigation diagrams replace the eight crowded originals (the use-case graph is split into two views). Sequence diagrams use dedicated pages and uniformly spaced message rows. Ten linked screen mockups remain in the report. Figures and tables have numbered captions and generated lists.
+## Mobile adaptation revision
+
+Draft 0.3 (1 November 2026) retains the inherited institutional formatting and replaces gameplay content using the workspace's `mobile_game_spec.md`, its companion `WayOverBedtimeSpec.pdf`, `evaluation_criteria.txt`, and the sibling game's `Assets/Scripts` sources. The report includes eight external diagram files and an inline bedroom mockup, with linked menu/tutorial/settings/result navigation. Source and asset authorship must be completed by the team; no claim of ownership transfer is made.
+
+The previous platformer PDF is not the output of this revision. Run `./build.sh` from this directory (or use Overleaf) to rebuild before submission. The editing environment has cached TeX resources but no compiler executable, and DNS failure prevents downloading one.
