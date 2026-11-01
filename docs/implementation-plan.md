@@ -1,24 +1,29 @@
 # Plan
 
-Build an original Android precision platformer inspired by Jump King's charge-and-release mechanic. Use the Assignment 1 report as the proposed acceptance baseline, implement and validate the offline game first, then add the optional leaderboard if the required features are stable. The six-week schedule below is relative to kickoff; it is not a course deadline.
+Adapt the friend-authored Unity game *Way Over Bedtime* into a phone-in-hand horror-stealth microgame for Android and iOS, and use the Assignment 1 report as the acceptance baseline. The six-week schedule is relative to the start of Assignment 2; it is not a course deadline.
 
 ## Scope
-- In: Unity 6000.3.8f1; landscape Android; multi-touch charged jumping; one vertical course with three zones and at least 30 platforms; tutorial; menus/settings; pause and interruption handling; robust local saves; personal statistics; installable APK and acceptance evidence. Online ranking and mirrored controls/haptics are Should features.
-- Out: multiplayer, purchases/ads, cloud saves, level editor, iOS distribution, advanced anti-cheat, and copied commercial game assets.
+- **In:** Unity/URP 2D reuse of bedroom, Rabbit/Panda presentation, parent animation and audio; swipe/tap/two-finger gesture layer; 60-health Panda battle with 1.0 s cooldown; 10–15 s parent cycle with 4 s warning and 5 s inspection; tutorial; menu, pause, settings; haptics and redundant visual cues; lifecycle pause/resume; versioned preference storage; Android APK and iOS configuration.
+- **Out:** accounts, cloud saves, advertisements, purchases, multiplayer, leaderboards, mid-night persistence and any network service. The genre and product rationale for omitting ranking is recorded in the report (Section 1.6) and in the change log.
+
+## Measured targets
+- Reference phone: Xiaomi 14T Pro — Dimensity 9300+, 12 GB physical RAM (+6 GB virtual), 512 GB, Android 16/API 36, build BP2A.250605.031.A3.
+- Android API 26 floor / API 34 target, IL2CPP, ARM64; iOS 13.0 floor. Landscape only, 1920×1080 reference canvas.
+- ≥95% of frames ≤16.7 ms over a ten-minute scripted encounter; touch-to-response p95 ≤100 ms; cold launch ≤5 s; peak memory ≤400 MB.
+- iOS installation evidence is blocked without macOS/Xcode and a device; that coverage gap is reported, not inferred.
 
 ## Action items
-- [ ] **Week 1 — Freeze the specification:** review `assignment-1/report.tex`, complete team details, gather participant evidence, confirm backend grading expectations, select real test hardware, and approve FR/NFR/UC/AT IDs.
-- [ ] **Week 1 — Establish the build:** pin dependencies, choose the Android application identifier, confirm API 26+/ARM64 support, create the layered `Assets/Game` folders, and install a first APK with reproducible instructions.
-- [ ] **Week 2 — Implement and validate the jump mechanic:** add InputRouter, JumpModel and PlayerMotor; check charge clamping, direction choice, grounded checks, multi-touch cancellation, wall/ceiling collisions, and 30/60 fps consistency (AT-02/03).
-- [ ] **Week 3 — Complete the playable course:** build tutorial and three-zone route, vertical camera, bottom floor, summit, timer and statistics; record a complete traversal and prepare the mid-term APK (AT-04/07/09).
-- [ ] **Week 4 — Add reliable saves:** implement versioned snapshots, periodic/landing/pause saves, serialized writes, backup recovery, schema checks and storage-failure messages; exercise interruption and process-kill cases (AT-05/06).
-- [ ] **Week 4 — Complete the UI:** implement screens S1–S9, pause/settings, confirmation and recovery variants; verify safe areas, scaled controls, mute/reduced-motion behavior and real-device usability (AT-01/08/13).
-- [ ] **Week 5 — Add accepted Should features:** implement the documented ranking API, secure anonymous credentials, outbox/cache, idempotent uploads, deletion and failure states; then mirrored controls/haptics. Defer them through documented scope control if Must features remain incomplete (AT-10/11/14).
-- [ ] **Week 6 — Validate and deliver:** execute every Must acceptance case, measure performance and compatibility, resolve defects, build/install from a clean checkout, and deliver APK, README, change log, test evidence, actual contributions and demo script (AT-12/15).
+- [ ] **Week 1 — Establish the build:** copy the reused project into `MobileJumpKing`, inventory assets and licences, pin Unity and packages, set identifier/API floor/orientation, install an empty APK. Record provenance.
+- [ ] **Week 2 — Gesture layer:** implement C1 classification (region, 80 px threshold, cancellation, one command per gesture) and C2 authoritative phone state; unit-test boundaries at 79/80/81 px and multi-touch interruption.
+- [ ] **Week 3 — Gameplay integration:** connect bedroom, Panda battle, parent cycle, audio and visuals; apply the health divisor, parent-delay removal and terminal latch corrections; verify AT-04 and AT-05.
+- [ ] **Week 4 — UX and platform:** tutorial, menus, settings persistence with backup, haptics adapter, safe areas, lifecycle pause with three-second preparation; verify AT-07, AT-08 and layout cases.
+- [ ] **Week 5 — Polish and measure:** comfort options, art/copy revision, reference-device frame, latency, memory, rotation and contrast measurements; fix defects.
+- [ ] **Week 6 — Accept and deliver:** full acceptance run, clean-checkout build, contribution and change records, demo rehearsal, evidence pack.
 
-## Open questions
-- Who are the team members, which responsibilities will each own, and what are the actual submission dates?
-- Which Android phones are available for reference performance and minimum compatibility checks?
-- Does the instructor require a live backend for this game, making FR-10 Must rather than Should?
+## Open items
+- Cover fields (instructor, class, team, student names/IDs) and the actual submission date.
+- Asset authorship and licence confirmation for every reused item.
+- iOS hardware availability.
+- Whether the team records optional participant feedback; no study is currently conducted and none is claimed.
 
-The report contains the detailed architecture, data/API contract, mockups, traceability matrix and test catalogue. Every item above is planned; none claims completed gameplay implementation.
+The report contains the detailed requirements, architecture, data contracts, mockups, traceability and acceptance catalogue. Nothing above claims an implemented or tested mobile build.

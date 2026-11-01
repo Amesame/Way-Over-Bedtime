@@ -1,13 +1,51 @@
-\begin{figure}[H]
+% Use-case diagram: two actors, system boundary, UC-01..UC-05, one extend.
+\begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[node distance=7mm]
-\node[dbox,text width=110mm] (n0) {Player};
-\node[dbox,text width=110mm,below=of n0] (n1) {UC-01 Start/tutorial; UC-05 Preferences};
-\draw[dline] (n0) -- (n1);
-\node[dbox,text width=110mm,below=of n1] (n2) {UC-02 Attack Panda; UC-03 Hide from parent};
-\draw[dline] (n1) -- (n2);
-\node[dbox,text width=110mm,below=of n2] (n3) {UC-04 Interrupt/resume};
-\draw[dline] (n2) -- (n3);
+\begin{tikzpicture}[x=1cm,y=1cm]
+\newcommand{\stick}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+  \draw[ink,line width=.7pt] (0,.50) circle (.15);
+  \draw[ink,line width=.7pt] (0,.35)--(0,.05);
+  \draw[ink,line width=.7pt] (-.27,.25)--(.27,.25);
+  \draw[ink,line width=.7pt] (0,.05)--(-.21,-.30);
+  \draw[ink,line width=.7pt] (0,.05)--(.21,-.30);
+  \node[font=\fontsize{9}{11}\selectfont,align=center,text width=2.1cm] at (0,-.55) {#3};
+  \end{scope}}
+% ------------------------------------------------------------- system boundary
+\draw[draw=ink,line width=.7pt,rounded corners=3pt] (3.7,-0.3) rectangle (10.3,-9.45);
+\node[anchor=north west,font=\fontsize{8.5}{10}\selectfont\bfseries,text=muted]
+  at (3.82,-.4) {Way Over Bedtime (offline app)};
+
+% ------------------------------------------------------------- use cases
+\node[dcase,text width=36mm,font=\fontsize{9}{11}\selectfont] (uc1) at (7.0,-1.50)
+  {UC-01\\Begin a night};
+\node[dcase,text width=36mm,font=\fontsize{9}{11}\selectfont] (uc2) at (7.0,-3.30)
+  {UC-02\\Attack Panda};
+\node[dcase,text width=36mm,font=\fontsize{9}{11}\selectfont] (uc3) at (7.0,-5.10)
+  {UC-03\\Survive inspection};
+\node[dcase,text width=36mm,font=\fontsize{9}{11}\selectfont] (uc4) at (7.0,-6.80)
+  {UC-04\\Interrupt and resume};
+\node[dcase,text width=36mm,font=\fontsize{9}{11}\selectfont] (uc5) at (7.0,-8.60)
+  {UC-05\\Change preferences};
+
+% ------------------------------------------------------------- actors
+\stick{1.6}{-3.6}{Player}
+\stick{12.2}{-6.8}{OS / Platform}
+
+% ------------------------------------------------------------- associations
+\foreach \y in {-1.50,-3.30,-5.10,-6.80,-8.60}{
+  \draw[muted,line width=.6pt] (1.78,-3.5) -- (5.2,\y);
+}
+\draw[muted,line width=.6pt] (12.0,-6.8) -- (8.8,-6.8);
+\node[dlabel,font=\fontsize{8}{9.5}\selectfont,align=center] at (10.75,-7.10)
+  {lifecycle events};
+
+% ------------------------------------------------------------- extend (right margin)
+\draw[dline,dashed] (8.8,-6.65) -- (9.95,-6.65) -- (9.95,-1.50) -- (8.8,-1.50);
+\node[dlabel,font=\fontsize{8}{9.5}\selectfont,rotate=90] at (9.95,-4.05) {extend};
 \end{tikzpicture}
-\caption{Player use cases (all actions belong to the player).}
+\caption{Use-case diagram for the offline application. The Player is the primary actor for
+UC-01 to UC-05; the OS/Platform actor only drives lifecycle events. UC-04 extends an active
+night (UC-01) when the app is backgrounded or resumed.}
+\label{fig:use-cases}
 \end{figure}

@@ -1,0 +1,35 @@
+% Sequence: focus loss, pause and the guarded resume preparation.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  seqtext/.style={dlabel,text width=30mm,font=\fontsize{8.5}{10}\selectfont}]
+\seqhead{2.0}{OS / Platform}
+\seqhead{5.8}{\textbf{C5}\\Menus, lifecycle}
+\seqhead{9.6}{\textbf{C3}\\GameManager}
+\seqhead{13.8}{\textbf{C1}\\Gesture input}
+
+\seqmsg{2.0}{5.8}{-1.6}{1 \; focus lost (pause event)}
+\seqmsg{5.8}{9.6}{-2.75}{2 \; PauseSession():\\freeze timers}
+\seqmsg{9.6}{13.8}{-3.9}{3 \; ClearTouches();\\suspend haptics}
+\seqreturn{13.8}{9.6}{-5.05}{4 \; contacts cleared,\\no stale gesture}
+
+% self-message on the C5 lifeline: pause overlay
+\draw[dline] (5.85,-5.50) .. controls +(0.75,0.10) and +(0.75,-0.35) .. (5.85,-6.10);
+\node[dlabel,font=\fontsize{8.5}{10}\selectfont,text width=30mm,anchor=west] at (6.75,-5.80)
+  {5 \; paused overlay};
+
+\draw[draw=ink,dashed,line width=.6pt] (0.8,-6.55) rectangle (15.7,-10.95);
+\node[anchor=north east,fill=white,font=\fontsize{8}{9.5}\selectfont,inner sep=2pt]
+  at (15.7,-6.55) {alt [focus regained]};
+\seqmsg{2.0}{5.8}{-7.20}{6 \; focus regained\\(resume event)}
+\seqmsg{5.8}{9.6}{-8.35}{7 \; 3 s resume prep;\\evaluation frozen}
+\seqreturn{9.6}{5.8}{-9.50}{8 \; state intact,\\timers frozen}
+\draw[dashed,muted,line width=.6pt] (0.9,-9.95) -- (15.6,-9.95);
+\node[align=center,font=\fontsize{8}{9.5}\selectfont,text width=138mm] at (8.2,-10.45)
+  {\textit{else} [process terminated]: no mid-night save, so the next launch starts at S1 Menu};
+\end{tikzpicture}
+\caption{Lifecycle sequence: backgrounding freezes timers and input and shows the paused overlay;
+foregrounding starts a three-second preparation with inspection evaluation frozen so fingers can
+be replaced. Process termination discards the night because no mid-night save exists.}
+\label{fig:sequence-lifecycle}
+\end{figure}

@@ -1,13 +1,65 @@
-\begin{figure}[H]
+% Data model: read-only config, in-memory session, preference record and files.
+\begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[node distance=7mm]
-\node[dbox,text width=110mm] (n0) {GameConfig (one read-only asset) configures Session};
-\node[dbox,text width=110mm,below=of n0] (n1) {Session (one per night, memory only): health, phone, phase and timers};
-\draw[dline] (n0) -- (n1);
-\node[dbox,text width=110mm,below=of n1] (n2) {Preferences (one per installation) configures UI/audio/haptics};
-\draw[dline] (n1) -- (n2);
-\node[dbox,text width=110mm,below=of n2] (n3) {Preferences JSON: validated primary plus backup; no Session persistence};
-\draw[dline] (n2) -- (n3);
+\begin{tikzpicture}[x=1cm,y=1cm,
+  ent/.style={dbox,font=\fontsize{8.5}{10.5}\selectfont,text width=56mm,minimum height=13mm},
+  rel/.style={dlabel,font=\fontsize{7.5}{9}\selectfont,align=center},
+  card/.style={font=\fontsize{8}{9}\selectfont,fill=white,inner sep=1pt,text=muted}]
+
+% ---------------------------------------------------------------- runtime memory
+\draw[draw=ink,line width=.7pt,rounded corners=3pt] (0.2,-0.3) rectangle (16.0,-6.0);
+\node[anchor=north west,font=\fontsize{8.5}{10}\selectfont\bfseries,text=muted]
+  at (.32,-.4) {In-memory runtime (Unity process, discarded on exit)};
+
+\node[ent] (config) at (4.0,-1.9)
+  {\textbf{GameConfig} (read-only asset)\\health 60 $\cdot$ cooldown 1 s $\cdot$ warning 4 s\\inspection 5 s $\cdot$ parent 10--15 s $\cdot$ swipe 80 px};
+\node[ent] (session) at (12.6,-1.9)
+  {\textbf{Session} (one per night)\\phase $\cdot$ health 0--60 $\cdot$ phone\\cooldown $\cdot$ terminal latch};
+\node[ent,text width=54mm] (store) at (4.6,-4.7)
+  {\textbf{C6} PreferenceStore\\validates and caches one record};
+\node[ent] (record) at (12.6,-4.7)
+  {\textbf{Preferences record}\\one per installation $\cdot$ volumes,\\haptics, tutorialSeen, flags};
+
+\draw[dline] (7.08,-1.9) -- (9.52,-1.9);
+\node[card] at (7.35,-1.65) {1};
+\node[card] at (9.25,-1.65) {1};
+\node[rel,text width=22mm] at (8.3,-2.35) {configures\\at launch};
+
+\draw[dline,{Latex[length=2.2mm]}-{Latex[length=2.2mm]}] (7.42,-4.7) -- (9.52,-4.7);
+\node[card] at (7.65,-4.45) {1};
+\node[card] at (9.25,-4.45) {1};
+\node[rel,text width=20mm] at (8.5,-5.15) {caches /\\validates};
+
+% ---------------------------------------------------------------- persistent files
+\draw[draw=ink,line width=.7pt,rounded corners=3pt] (0.2,-6.5) rectangle (16.0,-10.0);
+\node[anchor=south west,font=\fontsize{8.5}{10}\selectfont\bfseries,text=muted]
+  at (.32,-9.9) {Persistent storage --- \texttt{Application.persistentDataPath}};
+\node[ent,text width=56mm] (primary) at (4.6,-8.25)
+  {\textbf{prefs.json} (primary)\\schemaVersion 1 $\cdot$ validated fields};
+\node[ent,text width=56mm] (backup) at (12.6,-8.25)
+  {\textbf{prefs.json.bak} (backup)\\last valid copy retained};
+
+\draw[dline] (4.20,-5.35) -- (4.20,-7.52);
+\node[card] at (4.02,-5.62) {1};
+\node[card] at (4.02,-7.25) {1};
+\node[rel,text width=31mm,anchor=east] at (3.95,-6.05)
+  {save: temp file,\\then replace};
+\draw[dline,dashed] (5.00,-7.52) -- (5.00,-5.35);
+\node[rel,text width=31mm,anchor=west] at (5.25,-6.05)
+  {load: validate, else\\backup, else defaults};
+
+\draw[dline,dashed] (7.42,-8.25) -- (9.52,-8.25);
+\node[card] at (7.55,-8.02) {1};
+\node[card] at (9.20,-8.02) {0..1};
+\node[rel,text width=20mm] at (8.45,-8.55) {previous\\valid copy};
+
+\node[draw=sage,fill=sage!25,rounded corners=2pt,align=center,text width=146mm,
+      inner sep=4pt,font=\fontsize{9}{11}\selectfont] at (8.1,-10.75)
+  {\textbf{No mid-night save.} Session exists only in memory, so process termination discards
+   the night and returns to S1; only the preference record survives between launches.};
 \end{tikzpicture}
-\caption{Data ownership and persistence relationships.}
+\caption{Data model: one read-only GameConfig configures the single in-memory Session; one
+Preferences record per installation is cached by C6 and persisted as a validated primary file
+with a last-valid backup. Session state is deliberately never saved mid-night.}
+\label{fig:data-model}
 \end{figure}

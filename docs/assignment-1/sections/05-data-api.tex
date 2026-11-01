@@ -1,23 +1,60 @@
 \section{Data model and interfaces}
 \label{sec:data}
+\subsection{Data ownership}
+The product has three data holders: a read-only configuration asset, an in-memory night session, and a local preference record. There is no account, remote entity, leaderboard or mid-night save. That boundary is a product decision: the encounter is short, a night is restarted from the menu, and the absence of a network service removes a complete class of failure and privacy requirements.
 \input{diagrams/data-model}
-\begin{tabularx}{\textwidth}{L{32mm}Y}
-\toprule Model & Fields and constraints\\\midrule
-Session (memory) & phase enum; pandaHealth integer 0--60; phoneActive boolean; eyesClosed derived from current touches; cooldownRemaining nonnegative; phaseRemaining nonnegative; terminal latch. One active session per game.\\
-GameConfig (asset) & health=60; cooldown=1; parent interval=10--15; warning=4; inspection=5; defeat delay=2; swipe threshold=80. Read-only during a night.\\
-Preferences (local) & schemaVersion=1; music/sfx volume in [0,1]; hapticsEnabled; tutorialSeen; optional reducedFlash/reducedVibration. One preference record per installation.\\
-\bottomrule
-\end{tabularx}
-Preferences are stored in a versioned JSON file under Application.persistentDataPath. Validate fields before applying; write a temporary file then replace the previous file, keeping a last-valid backup. Invalid primary data loads the backup or defaults with a notice. A write failure keeps in-memory values and reports that persistence failed. No mid-night save, account, leaderboard or remote entity is required.
+\begin{longtable}{L{30mm}L{120mm}}
+\caption{Data entities and constraints}\\
+\toprule Entity & Fields and invariants\\\midrule\endfirsthead
+\toprule Entity & Fields and invariants\\\endhead
+GameConfig & Read-only asset: \texttt{maxHealth}=60; \texttt{attackCooldown}=1.0; \texttt{parentIntervalMin}=10; \texttt{parentIntervalMax}=15; \texttt{warningSeconds}=4; \texttt{inspectionSeconds}=5; \texttt{defeatDelaySeconds}=2; \texttt{swipeThresholdPixels}=80; \texttt{resumePreparationSeconds}=3. Validated at load; no runtime mutation.\\
+Session & Memory only, one per night: \texttt{phase} enum; \texttt{health} integer 0--60; \texttt{phoneActive}; \texttt{contactCount} $\ge 0$; \texttt{cooldownRemaining} and \texttt{phaseRemaining} $\ge 0$; \texttt{scheduledInterval}; \texttt{terminal} latch. Invariants: health never increases during a night; an accepted attack decrements exactly once; \texttt{terminal} set implies no further command is accepted.\\
+Preferences & Persistent JSON, one record per installation: \texttt{schemaVersion}=1; \texttt{musicVolume} and \texttt{sfxVolume} in [0,1]; \texttt{hapticsEnabled}; \texttt{reducedFlash}; \texttt{reducedVibration}; \texttt{tutorialSeen}. Unknown fields are preserved or ignored; out-of-range values are corrected with a notice.\\
+Preference files & \texttt{preferences.json} plus \texttt{preferences.bak}. A new value set is written to \texttt{preferences.tmp}, flushed, parsed and validated, then replaces the primary while the previous valid primary becomes the backup.\\\bottomrule
+\end{longtable}
 
-\subsection{Internal API contracts}
-\begin{tabularx}{\textwidth}{L{48mm}Y}
-\toprule Command & Contract\\\midrule
-SetPhoneState(bool active) & Idempotent; updates holding, power, animation and music together; ignored when paused or terminal.\\
-SetEyesClosed(bool closed) & Derived each active frame from current contacts; updates eyelids only on a state change.\\
-TryAttack() & Returns Accepted, Cooldown, PhoneHidden or InvalidPhase; Accepted decrements health once and starts cooldown.\\
-BeginInspection()/EndInspection() & Enter/exit the 5-second evaluation window once; no callbacks after terminal exit.\\
-SavePreferences(record) & Returns Saved, InvalidData or StorageUnavailable; no silent loss of an existing valid file.\\
+\subsection{Preference file format}
+\begin{lstlisting}
+{
+  "schemaVersion": 1,
+  "savedAtUtc": "2026-11-01T12:00:00Z",
+  "audio": { "musicVolume": 0.7, "sfxVolume": 0.8 },
+  "feedback": { "hapticsEnabled": true,
+                "reducedFlash": false,
+                "reducedVibration": false },
+  "tutorialSeen": true
+}
+\end{lstlisting}
+The example illustrates structure only. Values are clamped to their ranges on load. A structurally valid file that declares a newer \texttt{schemaVersion} is preserved and reported as unsupported rather than overwritten; the game then starts from defaults for that session so the player is never blocked.
+
+\subsection{Internal interface contracts}
+\begin{longtable}{L{52mm}L{98mm}}
+\caption{Component interface contracts}\\
+\toprule Interface & Contract and rejection reasons\\\midrule\endfirsthead
+\toprule Interface & Contract and rejection reasons\\\endhead
+\texttt{GestureCommand NextCommand()} & Returns \texttt{Retrieve}, \texttt{Stash}, \texttt{Attack} or \texttt{None}; each gesture yields at most one command. Cancelled or multi-touch-interrupted gestures yield \texttt{None}.\\
+\texttt{ApplyPhoneState(bool active)} & Idempotent; updates phone animation, power and music together. Ignored while paused or terminal.\\
+\texttt{AttackResult TryAttack(GestureKind kind)} & \texttt{Accepted}, \texttt{Cooldown}, \texttt{PhoneHidden}, \texttt{InvalidPhase}, \texttt{Terminal} or \texttt{NotATap}. Only \texttt{Accepted} changes health and starts the cooldown.\\
+\texttt{InspectionResult Evaluate(int contacts, bool phoneActive)} & \texttt{Safe} only when \texttt{phoneActive} is false and \texttt{contacts} $\ge 2$; otherwise \texttt{Unsafe}, evaluated once per frame during inspection.\\
+\texttt{StateChange Pause(Reason reason)} / \texttt{Resume()} & Pause freezes timers, audio and haptics and clears contacts. Resume enters the preparation window before simulation continues.\\
+\texttt{PreferenceLoad LoadPreferences()} & Returns the record plus its source (\texttt{Primary}, \texttt{Backup} or \texttt{Defaults}) and an optional notice for corruption, unsupported schema or corrected values.\\
+\texttt{SaveResult SavePreferences(record)} & \texttt{Saved}, \texttt{InvalidData} or \texttt{StorageUnavailable}. A failed save leaves the previous valid file and the in-memory values intact.\\
 \bottomrule
-\end{tabularx}
-External HTTP endpoints, request/response bodies and network error codes are not applicable to this offline baseline. This is an explicit scope decision, with the rubric integration issue recorded in Section~\ref{sec:problem}.
+\end{longtable}
+
+\subsection{Failure handling}
+\begin{longtable}{L{44mm}L{58mm}L{48mm}}
+\caption{Data and platform failure behaviour}\\
+\toprule Condition & Visible behaviour & Recovery\\\midrule\endfirsthead
+\toprule Condition & Visible behaviour & Recovery\\\endhead
+Preference write fails & ``Settings apply now but could not be saved.'' & Retry, or continue with session-only values.\\
+Primary file corrupt & Previous backup loaded with ``Some settings were restored.'' & Continue; corrupt file retained for diagnosis until the next successful save.\\
+Both files unreadable & Defaults applied with an explicit notice. & Continue; defaults are written only on the next deliberate change.\\
+Future schema version & ``This settings file is from a newer version.'' & Preserve the file; run this session on defaults.\\
+Required scene or asset missing & Loading screen states the failure with Retry and Menu. & Retry reloads; Menu returns without a partial night.\\
+Vibration unavailable & Haptic events silently skipped after one capability check. & Gameplay and all other cues unaffected.\\
+Audio focus lost & Audio paused, session paused, overlay shown. & Explicit resume with preparation period.\\
+Storage full & Write reported as unavailable; no partial file promoted. & Player frees space and retries; previous settings remain valid.\\
+\bottomrule
+\end{longtable}
+Preference writes are rare, small and user initiated, so a synchronous validated write is acceptable; no save occurs during gameplay frames. This removes the interruption and durability problem that a mid-night save would create while keeping settings durable, and it keeps the failure surface small enough to test exhaustively.

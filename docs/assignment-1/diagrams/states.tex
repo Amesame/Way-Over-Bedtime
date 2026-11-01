@@ -1,15 +1,63 @@
-\begin{figure}[H]
+% State machine: night phases, pause preparation, safe return, terminal latches.
+\begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[node distance=7mm]
-\node[dbox,text width=110mm] (n0) {Playing: phone stowed or active; Panda health 60 to 0};
-\node[dbox,text width=110mm,below=of n0] (n1) {After 10--15 s: Warning (4 s)};
-\draw[dline] (n0) -- (n1);
-\node[dbox,text width=110mm,below=of n1] (n2) {Inspection (5 s): continuously require stowed phone AND two fingers};
-\draw[dline] (n1) -- (n2);
-\node[dbox,text width=110mm,below=of n2] (n3) {Safe: return to Playing; unsafe: Jumpscare (2 s) then DeathScene};
-\draw[dline] (n2) -- (n3);
-\node[dbox,text width=110mm,below=of n3] (n4) {Health zero during valid play: WinScene; terminal states reject further input};
-\draw[dline] (n3) -- (n4);
+\begin{tikzpicture}[x=1cm,y=1cm,
+  st/.style={dbox,text width=26mm,minimum height=12mm,font=\fontsize{8.5}{10.5}\selectfont},
+  el/.style={dlabel,font=\fontsize{7.5}{9}\selectfont,align=center}]
+
+\node[st] (menu)    at (2.0,-1.6)  {\textbf{Menu} (S1)};
+\node[st] (playing) at (6.2,-1.6)  {\textbf{Playing}\\phone stowed/active\\health 60};
+\node[st] (warning) at (10.4,-1.6) {\textbf{Warning} (4 s)\\footsteps, shadow};
+\node[st] (inspect) at (14.4,-1.6) {\textbf{Inspection} (5 s)\\per-frame check};
+
+\node[st] (victory) at (2.0,-4.9)  {\textbf{Victory} (S5)\\health 0, latched};
+\node[st] (paused)  at (6.2,-4.9)  {\textbf{Paused}\\resume prep (3 s)};
+\node[st] (safe)    at (10.4,-4.9) {\textbf{Safe return}\\parent leaves};
+\node[st] (jump)    at (14.4,-4.9) {\textbf{Jumpscare}\\2 s, scream};
+\node[st] (defeat)  at (14.4,-7.8) {\textbf{Defeat} (S6)\\latched};
+
+% ---------------------------------------------------------------- transitions
+\fill[ink] (0.15,-1.6) circle (2.2pt);
+\draw[dline] (0.15,-1.6) -- (0.52,-1.6);
+
+\draw[dline] (3.48,-1.6) -- (4.72,-1.6);
+\node[el,text width=12mm] at (4.10,-1.22) {start\\night};
+\draw[dline] (7.68,-1.6) -- (8.92,-1.6);
+\node[el,text width=14mm] at (8.30,-1.22) {10--15 s};
+\draw[dline] (11.88,-1.6) -- (12.92,-1.6);
+\node[el,text width=8mm] at (12.40,-1.25) {4 s};
+
+% health-zero latch
+\draw[dline] (4.80,-2.10) -- (2.55,-4.15);
+\node[el,text width=15mm] at (3.55,-2.55) {health 0};
+
+% pause and resume (two parallel verticals)
+\draw[dline] (6.55,-2.35) -- (6.55,-4.15);
+\node[el,anchor=west,text width=16mm] at (6.70,-3.05) {focus\\loss};
+\draw[dline] (5.90,-4.15) -- (5.90,-2.35);
+\node[el,anchor=east,text width=17mm] at (5.75,-3.05) {resume\\3 s prep};
+
+% inspection outcomes
+\draw[dline] (13.85,-2.35) -- (11.50,-4.15);
+\node[el,text width=15mm] at (12.35,-3.55) {5 s safe};
+\draw[dline] (14.40,-2.35) -- (14.40,-4.15);
+\node[el,anchor=east,text width=22mm] at (14.25,-2.95) {any unsafe\\frame};
+
+% safe return
+\draw[dline] (9.90,-4.15) -- (7.65,-2.35);
+\node[el,text width=20mm] at (9.05,-3.72) {parent leaves};
+
+% jumpscare then defeat
+\draw[dline] (14.40,-5.65) -- (14.40,-7.05);
+\node[el,anchor=west,text width=10mm] at (14.55,-6.40) {2 s};
+
+\node[draw=sage,fill=sage!25,rounded corners=2pt,align=center,text width=138mm,
+      inner sep=4pt,font=\fontsize{8.5}{10.5}\selectfont] at (7.9,-8.75)
+  {\textbf{Terminal latch.} Victory and Defeat accept no gameplay input: Retry starts a fresh
+   session and Menu returns to S1. Jumpscare precedes Defeat and cannot be re-entered.};
 \end{tikzpicture}
-\caption{Night phases and guarded outcomes; pause freezes the current phase.}
+\caption{State machine for one night: Playing advances through Warning and Inspection; a safe
+inspection returns to Playing, any unsafe frame goes to Jumpscare and then Defeat, and health
+zero latches Victory. Paused freezes all timers and resumes only after a three-second preparation.}
+\label{fig:states}
 \end{figure}

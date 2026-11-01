@@ -1,15 +1,56 @@
-\begin{figure}[H]
+% Navigation graph for S1--S6 with labelled edges and return routes.
+\begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[node distance=7mm]
-\node[dbox,text width=110mm] (n0) {S1 Menu: Start / Tutorial / Settings};
-\node[dbox,text width=110mm,below=of n0] (n1) {S2 Tutorial to S3 Bedroom; S4 Settings returns to caller};
-\draw[dline] (n0) -- (n1);
-\node[dbox,text width=110mm,below=of n1] (n2) {S3 Bedroom to S4 Pause on interruption; Resume returns to S3};
-\draw[dline] (n1) -- (n2);
-\node[dbox,text width=110mm,below=of n2] (n3) {S3 to S5 Victory or jumpscare then S6 Defeat};
-\draw[dline] (n2) -- (n3);
-\node[dbox,text width=110mm,below=of n3] (n4) {S5/S6: Retry to S3 or Menu to S1};
-\draw[dline] (n3) -- (n4);
+\begin{tikzpicture}[x=1cm,y=1cm,
+  scr/.style={dbox,text width=24mm,minimum height=12mm,font=\fontsize{8.5}{10.5}\selectfont},
+  el/.style={dlabel,font=\fontsize{7.5}{9}\selectfont,align=center}]
+
+\node[scr] (s1) at (2.2,-1.5)  {\textbf{S1} Menu};
+\node[scr] (s2) at (6.6,-1.5)  {\textbf{S2} Tutorial};
+\node[scr] (s3) at (11.0,-1.5) {\textbf{S3} Bedroom\\landscape play};
+\node[scr] (s4) at (14.8,-1.5) {\textbf{S4} Pause /\\Settings};
+\node[scr] (s6) at (4.2,-5.2)  {\textbf{S6} Defeat\\caught awake};
+\node[scr] (s5) at (9.2,-5.2)  {\textbf{S5} Victory\\Panda defeated};
+
+% ---------------------------------------------------------------- forward edges
+\draw[dline] (3.58,-1.5) -- (5.22,-1.5);
+\node[el,text width=15mm] at (4.40,-1.15) {Tutorial};
+\draw[dline] (7.98,-1.5) -- (9.62,-1.5);
+\node[el,text width=14mm] at (8.80,-1.15) {Try night};
+\draw[dline] (2.20,-0.85) to[bend left=24] (11.0,-0.85);
+\node[el,text width=24mm] at (6.40,-0.45) {Start night};
+\draw[dline,{Latex[length=2.2mm]}-{Latex[length=2.2mm]}] (12.38,-1.5) -- (13.42,-1.5);
+\node[el,text width=10mm] at (12.90,-1.15) {pause};
+\node[el,text width=13mm] at (12.90,-1.85) {resume};
+\node[el,text width=18mm] at (12.9,-0.55) {(3 s prep)};
+
+\draw[dline] (11.40,-2.30) -- (10.20,-4.40);
+\node[el,anchor=west,text width=13mm] at (11.12,-3.30) {health 0};
+\draw[dline] (10.00,-4.40) -- (11.00,-2.30);
+\node[el,anchor=east,text width=10mm] at (9.55,-3.60) {Retry};
+\draw[dline] (10.00,-2.30) -- (5.00,-4.40);
+\node[el,text width=16mm] at (8.85,-2.60) {jumpscare};
+\draw[dline] (4.20,-4.40) -- (9.40,-2.30);
+\node[el,anchor=west,text width=10mm] at (4.90,-3.70) {Retry};
+
+% ---------------------------------------------------------------- return routes
+\draw[dline] (3.40,-4.62) -- (2.70,-2.25);
+\node[el,anchor=east,text width=10mm] at (2.60,-3.45) {Menu};
+\draw[dline] (9.20,-5.95) -- (9.20,-6.70) -- (0.35,-6.70) -- (0.35,-1.50) -- (0.82,-1.50);
+\node[el,text width=10mm] at (6.0,-6.45) {Menu};
+
+% S1 <-> S4 settings route below the graph
+\draw[dline,{Latex[length=2.2mm]}-{Latex[length=2.2mm]}]
+  (1.40,-2.25) -- (1.40,-7.40) -- (14.80,-7.40) -- (14.80,-2.25);
+\node[el,text width=34mm] at (8.0,-7.72) {Settings / Back (modal), End night};
+
+\node[draw=sage,fill=sage!25,rounded corners=2pt,align=center,text width=140mm,
+      inner sep=4pt,font=\fontsize{8.5}{10.5}\selectfont] at (8.0,-8.55)
+  {\textbf{Return routes.} S4 returns to its caller; S5/S6 offer Retry (fresh S3) and Menu (S1).
+   The jumpscare is a transient phase before S6, not a screen.};
 \end{tikzpicture}
-\caption{Screen navigation flow.}
+\caption{Navigation graph for screens S1--S6. Solid edges are forward transitions, arrows are
+drawn on every return route (Back, Resume, Retry, Menu), and settings is a modal screen reachable
+from S1 and S4.}
+\label{fig:navigation}
 \end{figure}

@@ -1,0 +1,47 @@
+# Changelog — Way Over Bedtime specification
+
+Entries describe changes to the report and its LaTeX source. The game has not been migrated or measured; no entry claims an executed test or a measured result.
+
+## Version 0.4 — 1 November 2026
+
+Rebuild of the mobile adaptation after the project switched from the platformer concept to the existing *Way Over Bedtime* game. The ranking and backend scope was removed for genre and product reasons.
+
+### Added
+
+- Executive summary, expanded document control and a professional AI-assistance declaration.
+- Evidence section recording what was observed in the supplied specification (`docs/mobile_game_spec.md`, `docs/WayOverBedtimeSpec.pdf`) and the upstream project at `https://github.com/WWWatsun/Way-Over-Bedtime`, separated from design intent. The findings were verified in the source: hard-coded `/50` health normalisation against a maximum of 60, the 1.4 s pre-inspection delay, separate holding and power actions, unlatched scene loads, a single `Handheld.Vibrate` call instead of patterns, and the absence of focus or pause handlers.
+- Genre and scope rationale: no accounts, remote data or leaderboards, because ranking rewards exposing the phone during inspection, interrupts suspense and requires personal-data handling the product does not need.
+- Eight authored TikZ figures replacing the stacked text boxes: layered component architecture, use-case diagram with actors and a system boundary, night state machine, data model, navigation graph, and three sequence diagrams (attack, inspection, lifecycle).
+- Fourteen linked vector mockups for S1–S6 and their secondary states (loading failure, warning, unsafe and safe inspection, pause preparation, settings failure, jumpscare, defeat) sharing one bedroom art macro.
+- Architecture: six named components with boundaries, reuse inventory with per-item decisions and a technology tradeoff table.
+- Data section: entity constraints, preference file example, component interface contracts with rejection reasons, and a failure-handling matrix.
+- Acceptance catalogue rewritten with lettered subcases covering boundary values (79/80/81 px), cooldown edges (0.99/1.00 s), per-frame inspection evaluation, terminal-latch checks and lifecycle cases.
+- Roadmap with responsibility areas, exit evidence and a risk table; submission checklist and separate A01/A02 demonstration scripts.
+- Reference device (Xiaomi 14T Pro, Dimensity 9300+, 12 GB + 6 GB virtual RAM, 512 GB, Android 16/API 36) and measurement protocol.
+- Recorded decisions CH-001–CH-008.
+
+### Changed
+
+- Report title, cover, PDF metadata and headings now describe the stealth microgame rather than the platformer.
+- Functional requirements rewritten as FR-01–FR-09 with explicit rejection rules, idempotence, precedence and terminal behaviour.
+- Configuration baseline centralises health, cooldown, parent interval, warning, inspection, defeat delay, swipe threshold and resume preparation.
+- Use cases UC-01–UC-05 rewritten to match the gesture set, safety condition and lifecycle.
+- Quality requirements reworked into measurable targets with verification methods and named coverage gaps (iOS hardware unavailable).
+- Traceability matrix rebuilt: every FR maps to origin, use case, screens, components and test; every NFR maps to components and verification.
+- Roadmap and risk table replace the previous week-by-week task list; early milestones now produce partial evidence only for named subcases.
+- README, `SOURCES.md` and `docs/implementation-plan.md` rewritten for the new product and build state.
+
+### Removed
+
+- Online leaderboard, anonymous profiles, ranking API, PostgreSQL service, outbox, deletion and all related architecture, data, UI and acceptance content.
+- Mid-night save, snapshot generations, backup recovery of a live run, save-recovery screen and its failure states.
+- Course, platform, jump, fall, checkpoint and result-history requirements from the earlier concept.
+- Interview plan and the six-participant usability protocol; no study is conducted or claimed.
+- Draft language that deferred decisions to an unperformed instructor consultation or asked the reader to promote scope.
+
+## Unresolved external inputs
+
+- Cover fields: instructor, class, team, student names and student IDs.
+- Authorship and licence confirmation for each reused asset and script.
+- macOS/Xcode hardware and an iOS device for installation evidence.
+- Device measurements, executed acceptance results and any optional participant feedback.

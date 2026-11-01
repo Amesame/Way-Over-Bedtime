@@ -1,17 +1,71 @@
 \section{System architecture and reuse design}
 \label{sec:architecture}
-Unity C\# with URP 2D preserves the existing scenes, animation and art pipeline. Enhanced Touch in the Unity Input System supplies finger identity and phase information. Small MonoBehaviour adapters connect testable gesture/session logic to existing visual and audio scripts. There is no runtime backend dependency.
+\subsection{Overall structure}
+The application is a single Unity scene group with five runtime layers and no server. The operating system delivers touches and lifecycle events; a gesture layer classifies them; a session layer owns night state and safety evaluation; presentation layers render the bedroom, phone and feedback; a small preference store persists settings. Dependencies point inward: session and gesture logic do not reference scenes, audio components or platform haptics, so they can be tested without a device.
 \input{diagrams/architecture}
-C1 MobileGestureManager owns touch capture, gesture priority and cancellation. C2 PlayerScript owns phone state, 60 health and cooldown. C3 GameManagerScript/ParentScript owns phase timing, safety evaluation and terminal transitions. C4 PlayerVisualScript, ParentVisualScript, CameraManagerScript and AudioManagerScript present state; a new HapticService handles platform patterns. C5 manages menus, tutorial, safe areas and lifecycle. C6 stores validated preferences locally.
+Reuse is deliberate. The existing project already contains the bedroom, Rabbit and Panda presentation, parent animation, audio and the win/death flow, and rewriting them would consume the schedule without improving the mobile product. The Mobile Development work is the boundary around that game: gesture recognition, session rules, lifecycle, haptics, layout, settings and builds.
 
-\subsection{Reuse and required modifications}
-Retain the bedroom assets, animations, scene transitions and audio after checking asset provenance. Replace the source game's ToggleEyes, TogglePhone, TogglePhonePower and Attack runtime bindings with C1. Merge separate holding/power flags into one authoritative phone-active state; power and music follow that state. Existing method names such as ReturnPandaHealth must be adapted consistently rather than assuming Markdown sample methods already exist.
+\subsection{Components and responsibilities}
+\begin{longtable}{L{12mm}L{44mm}L{94mm}}
+\caption{Runtime components}\\
+\toprule ID & Component & Responsibility and boundary\\\midrule\endfirsthead
+\toprule ID & Component & Responsibility and boundary\\\endhead
+C1 & MobileGestureManager & Own contact tracking, origin-region checks, swipe/tap classification, cancellation and multi-touch interruption. Emits at most one command per gesture and never mutates health or scenes.\\
+C2 & PlayerController & Own the authoritative phone-active state, Panda health, attack cooldown and \texttt{TryAttack} validation. Rejects invalid commands with a reason; owns no UI.\\
+C3 & NightController & Own phase schedule, warning and inspection evaluation, safety priority, terminal latch and result transitions. Cancels dependent timers on exit.\\
+C4 & Presentation \& Haptics & Drive door, shadow, vignette, eyelid, strike and jumpscare visuals, audio playback and platform haptic patterns through a thin adapter. No gameplay decisions.\\
+C5 & Screen and Lifecycle & Menu, tutorial, pause, settings, safe-area layout and resume preparation. Translates operating-system focus events into pause and resume commands.\\
+C6 & PreferenceStore & Validate, persist and restore preferences with a primary file, backup and explicit failure result. No night state.\\\bottomrule
+\end{longtable}
+C1 and C2 are the only components that interpret player intent; C3 is the only component that decides an outcome. This keeps the safety rule in one place and makes the terminal latch testable. C4 is intentionally replaceable: haptic patterns are platform calls that must not leak into session logic.
 
-Correct the source health-bar divisor of 50 to 60. Remove or absorb ParentScript's extra 1.4-second pre-check delay so the specified 4-second warning leads directly into the 5-second inspection. Guard jumpscare/win with a terminal-state latch and stop parent/cooldown tasks on exit; the existing per-frame failure path otherwise can start multiple coroutines. Evaluate touch state before stealth each frame; an unsafe inspection takes precedence over a simultaneous attack. Pause all simulation timers together.
+\subsection{Reuse inventory and required corrections}
+\begin{longtable}{L{40mm}L{26mm}L{76mm}}
+\caption{Reuse boundary for the existing project}\\
+\toprule Source element & Decision & Required work\\\midrule\endfirsthead
+\toprule Source element & Decision & Required work\\\endhead
+Bedroom scene, Rabbit/Panda art, animation, audio & Retain & Verify author and licence for each asset; record the inventory and credits. Adjust layout for landscape safe areas.\\
+\texttt{PlayerScript} health, cooldown and hit flow & Retain and adapt & Replace the hard-coded /50 bar divisor with the configured maximum; move the \texttt{Invoke}-based cooldown to a timer owned by the session and expose \texttt{TryAttack} with explicit rejection reasons.\\
+\texttt{PlayerScript} phone/power toggles & Replace & Remove the separate holding and power flags and the matching input actions; drive one authoritative phone-active state from swipes.\\
+\texttt{ToggleEyes} action binding & Replace & Derive eye closure from the current two-finger contact set each frame; remove the discrete action.\\
+\texttt{ParentScript} inspection cycle & Adapt & Remove the inherited 1.4-second pre-check delay so warning and inspection follow the configured 4 s and 5 s phases.\\
+\texttt{GameManagerScript} transitions & Adapt & Replace the per-frame win check and repeatable jumpscare start with one latched transition; cancel parent and cooldown work on exit.\\
+Input System actions and bindings & Replace & Remove keyboard/gamepad gameplay bindings from mobile builds; keep development-only debug bindings out of the release scene.\\
+Haptic feedback & Add & Introduce a platform adapter with pattern support and a documented fallback when vibration is unavailable.\\
+Preferences & Add & Versioned JSON with validation, backup and failure reporting.\\
+\bottomrule
+\end{longtable}
+Every retained item is credited to its original author. The report claims authorship only for the gesture, session, lifecycle, haptics, settings and build work, and Assignment 2 requires a per-contribution statement.
 
-\subsection{State model and principal sequences}
+\subsection{Technology choices}
+\par\noindent
+\Needspace{6\baselineskip}
+\captionof{table}{Technology decisions and tradeoffs}
+\begin{tabularx}{\textwidth}{L{38mm}Y}
+\toprule Choice & Rationale and tradeoff\\\midrule
+Unity with URP 2D & Preserves the existing scenes, animation and art pipeline. A rewrite in a native UI framework would discard authored content and add a game/UI bridge.\\
+Input System Enhanced Touch & Supplies pointer identity and phase, which is required for reliable two-finger detection and cancellation. Legacy \texttt{Input.touches} would lose the action-map boundary used for development input.\\
+Plain C\# gesture and session core & Unit-testable without scenes and independent of frame rate for classification rules. Requires adapters so MonoBehaviours remain thin.\\
+State-machine controller for the night & Makes warning, inspection, jumpscare and result transitions explicit and audit-able. Must guard against duplicate entry, which the source code currently does not.\\
+ScriptableObject configuration & Keeps health, timings and threshold in one read-only asset. A tuning change is a reviewed configuration change, not a code edit.\\
+Versioned JSON preferences & Small, readable and sufficient for four settings. A database would add packaging and migration cost with no benefit.\\
+No runtime backend & The product has no account, ranking or remote data, so a service would add operational and privacy cost without a player-facing feature. Evidence is produced through platform integration and local persistence instead.\\\bottomrule
+\end{tabularx}\par
+
+\subsection{Night state model}
 \input{diagrams/states}
-\input{diagrams/sequence-jump}
-\input{diagrams/sequence-save}
-\input{diagrams/sequence-ranking}
-The Markdown code is illustrative: it omits region gating, robust cancellation and detailed haptic implementation. Production C1 must track finger IDs, require the touch origin inside the specified region, consume a swipe once, reject canceled touches and discard multi-touch-interrupted candidates. Interpret the right/lower region as the union of the right half and lower half of the display. Treat 80 pixels as an inclusive physical-pixel threshold; diagonal movement exceeding the travel threshold is not a tap. These clarifications are recorded for baseline review.
+The controller exposes one current phase: Menu, Playing, Warning, Inspection, Jumpscare or Result. Pause is a suspended flag over the current phase rather than a separate gameplay phase, so resuming restores exactly the frozen timers. Within Playing, the phone is either stowed or active, and the eyes are open or closed according to the contact set; these are derived values, not competing modes.
+
+Transition rules are evaluated in a fixed order each frame: terminal latch, lifecycle pause, inspection safety, then player commands. An unsafe inspection therefore cannot be overridden by an attack released in the same frame, and an accepted attack cannot open the phone during inspection. Victory sets the latch before any result scene loads; defeat sets it before the jumpscare coroutine starts. Late callbacks check the latch and return without action.
+
+\subsection{Attack sequence}
+\input{diagrams/sequence-attack}
+Tap validation requires a single pointer, an origin inside the virtual phone, total travel below the threshold, an active phone and a remaining cooldown. The rejection reasons are distinct so the presentation layer can flash the bar without implying damage, and so tests can assert the exact reason. Damage, bar update and haptic fire in one accepted step, and health zero is converted into a single victory transition by C3 rather than by the tap handler.
+
+\subsection{Parent inspection sequence}
+\input{diagrams/sequence-inspection}
+The warning is a scheduled phase, not an animation trigger, so its duration is testable. During inspection, C1 publishes the current contact count and C2 publishes the phone state; C3 evaluates both on every frame. Safety requires the phone stowed and at least two contacts; the first unsafe frame latches defeat. The next interval is scheduled only after a successful inspection ends, and interval values are seeded in test builds so timing can be asserted.
+
+\subsection{Interruption and resume sequence}
+\input{diagrams/sequence-lifecycle}
+Focus loss pauses timers, audio and haptics and clears contact tracking. Foregrounding shows a resume overlay; the player acknowledges it, and a three-second preparation period lets them place hands while inspection evaluation stays frozen. Simulation restarts with a fresh contact set, so a finger that remained on the glass cannot produce an attack or a swipe. Process death is not recovered: the application returns to the menu because no mid-night state is written.

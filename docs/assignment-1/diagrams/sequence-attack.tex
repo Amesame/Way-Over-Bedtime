@@ -1,0 +1,34 @@
+% Sequence: one accepted attack, including rejection and win latch fragments.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  seqtext/.style={dlabel,text width=30mm,font=\fontsize{8.5}{10}\selectfont}]
+\seqhead{2.0}{Player}
+\seqhead{5.4}{\textbf{C1}\\Gesture input}
+\seqhead{8.9}{\textbf{C2}\\PlayerScript}
+\seqhead{12.2}{\textbf{C4}\\Visuals, haptics}
+\seqhead{15.0}{\textbf{C3}\\GameManager}
+
+\seqmsg{2.0}{5.4}{-1.9}{1 \; tap release: one finger,\\travel $<$ 80 px}
+\seqmsg{5.4}{8.9}{-3.0}{2 \; one attack command}
+\seqmsg{8.9}{12.2}{-4.1}{3 \; strike sprite, health 59/60,\\light tap haptic}
+\seqreturn{12.2}{8.9}{-5.2}{4 \; HUD and frame updated}
+\seqmsg{8.9}{15.0}{-6.3}{5 \; healthChanged(59)}
+\seqreturn{15.0}{8.9}{-7.4}{6 \; accepted, stay in Playing}
+
+\draw[draw=ink,dashed,line width=.6pt] (0.8,-7.8) rectangle (15.7,-9.0);
+\node[anchor=north west,fill=white,font=\fontsize{8}{9.5}\selectfont,inner sep=2pt]
+  at (0.8,-7.8) {alt [phone stowed, paused, cooldown active or multi-touch interrupted]};
+\node[align=center,font=\fontsize{8.5}{10}\selectfont,text width=132mm] at (8.1,-8.45)
+  {attack rejected: no damage, no haptic and no queued hit};
+
+\draw[draw=ink,dashed,line width=.6pt] (0.8,-9.25) rectangle (15.7,-10.55);
+\node[anchor=north west,fill=white,font=\fontsize{8}{9.5}\selectfont,inner sep=2pt]
+  at (0.8,-9.25) {opt [health becomes 0]};
+\seqmsg{15.0}{12.2}{-10.0}{7 \; WinScene once (terminal latch)}
+\end{tikzpicture}
+\caption{Attack sequence: C1 turns a single tap into one attack command, C2 applies damage and
+C4 presents it, while C3 is notified of the health change. Rejected taps produce no damage and
+the win transition fires once because of the terminal latch.}
+\label{fig:sequence-attack}
+\end{figure}

@@ -40,9 +40,6 @@
 \renewcommand{\arraystretch}{1.2}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\newcommand{\must}{\textbf{Must}}
-\newcommand{\should}{\textbf{Should}}
-\newcommand{\pending}{\textit{Pending team validation}}
 \newcommand{\req}[4]{\subsubsection*{#1 --- #2 [#3]}\textbf{Requirement and acceptance criteria.} #4}
 \newcommand{\uc}[6]{\subsubsection*{#1 --- #2}\textbf{Actor and precondition:} #3\par\textbf{Main flow:} #4\par\textbf{Exceptions:} #5\par\textbf{Postcondition:} #6}
 \tikzset{box/.style={draw=ink,rounded corners,fill=mist,align=center,font=\small,minimum height=10mm,text width=33mm},arr/.style={-{Latex},thick,draw=ink},ucase/.style={ellipse,draw=ink,fill=mist,align=center,font=\small,text width=29mm,minimum height=12mm}}
@@ -55,26 +52,32 @@
 \hypersetup{pageanchor=true}
 \section*{Document control and reading guide}
 \addcontentsline{toc}{section}{Document control and reading guide}
-The course project grade is split equally between Assignment 1 (specification) and Assignment 2 (implementation). The seven numbered sections below follow criteria 1.1--1.7 of the supplied grading rubric. Appendices provide the delivery plan, acceptance-test catalogue, and submission checklist.
+The course project grade is split equally between Assignment 1 (specification) and Assignment 2 (implementation). The seven numbered sections below follow criteria 1.1--1.7 of the supplied grading rubric~\cite{rubric}. Appendices provide the implementation roadmap, the acceptance-test catalogue and the submission requirements.
 
 \par\noindent
-\begin{tabularx}{\textwidth}{L{28mm}Y}
+\begin{tabularx}{\textwidth}{L{30mm}Y}
 \toprule Item & Status / interpretation\\\midrule
-Baseline & Draft 0.3 --- mobile adaptation, 1 November 2026. Team validation remains pending.\\
-Evidence & Supplied mobile specification, course rubric and inspection of the existing Unity game; device and user tests have not been run.\\
-Language & English; instructor, course and student fields remain placeholders.\\
-Current code & The sibling Way-Over-Bedtime project contains authored gameplay, parent checks, visuals, audio and scene transitions. BTL-Mobile is the destination scaffold.\\
-Reuse status & This report specifies reuse and mobile adaptation; it does not claim the source game has already been migrated or tested on phones.\\
+Specification & Version 0.4, 1 November 2026. Defines the Way Over Bedtime mobile adaptation as the acceptance baseline for Assignment 2.\\
+Product & One bedroom encounter reused from the existing Unity project, with a new gesture, session, lifecycle, haptics and settings layer. Android is the demonstrated platform; iOS support is configured.\\
+Evidence & Supplied mobile specification, course rubric, direct inspection of the existing Unity project and an authored navigation prototype. Device measurements, executed tests and participant studies are not yet available and are labelled as such.\\
+Source reuse & The friend-authored \texttt{Way-Over-Bedtime} project supplies the bedroom, character presentation, parent animation and audio. Authorship and assets are credited separately; this report claims only the mobile adaptation work.\\
+Scope boundary & No accounts, remote data or leaderboards. The decision and its rationale are recorded in Sections~\ref{sec:problem} and~\ref{sec:trace}.\\
+Revision record & The accompanying \texttt{CHANGELOG.md} lists additions, changes and removals from version 0.3.\\
 \bottomrule
 \end{tabularx}\par
-\textbf{Format revision.} Version 0.2 adopts HCMUT course-report presentation using an institutional cover, university logo, academic headers and numbered figures/tables~\cite{hcmut-template,hcmut-brand}. Layout references and logo provenance are documented in \texttt{SOURCES.md}. The referenced report templates are community templates rather than a course-issued mandatory format. The provisional faculty is Computer Science and Engineering.
 
-The authoritative gameplay baseline is \texttt{mobile\_game\_spec.md}, accompanied by \texttt{WayOverBedtimeSpec.pdf}. Where illustrative snippets differ from prose, the gesture and timing requirements in this report follow the prose. The supplied Mobile Development rubric determines the seven-section structure.
+\subsection*{Executive summary}
+Way Over Bedtime turns the phone itself into the object of a horror-stealth scene. A child uses the phone under the bedcovers to fight a Panda boss while a parent periodically inspects the room. Retrieving the phone, tapping to attack and hiding it are performed with swipes, taps and a two-finger hold, and an inspection requires the phone to be stowed with the eyes closed for five continuous seconds.
+
+The project reuses an existing Unity game and adds the mobile layer: gesture recognition with explicit rejection rules, one authoritative phone and eye state, a single guarded night controller, haptic and audio feedback with visual redundancy, lifecycle pause with a preparation resume, and durable settings. Six components keep player intent, outcome decisions, presentation and persistence separate enough to test on a device and without scenes.
+
+The scope is deliberately offline and single-player. A public leaderboard was rejected because it rewards exposing the phone during an inspection, interrupts the suspense loop and requires account and personal-data handling that the product does not need. Integration evidence therefore targets the platform boundary---touch, lifecycle, audio, haptics and local persistence---and the report states that boundary rather than implying a network service. Every Must requirement carries deterministic acceptance clauses; results remain unexecuted until Assignment 2.
 
 \textbf{Reading convention.} FR denotes a functional requirement, NFR a quality target, UC a use case, S a screen, C a component and AT an acceptance test. Must features define the baseline; Should features are planned improvements; Could features are optional. All measurements and acceptance results remain pending.
 
-\textbf{AI assistance declaration (draft).} An AI assistant helped structure this specification, propose requirements and diagrams, and prepare the LaTeX source. The team must review the design, verify references, revise it to reflect actual decisions, declare the assistance in the final submission, and be able to explain the work. Add the course-required tool/version details and each member's actual contribution before submission.
-\clearpage
+\textbf{AI assistance declaration.} An AI coding assistant was used to structure and revise the specification, review it against the rubric, produce the LaTeX diagrams and navigation mockups, and assist with compilation. It did not produce participant data, device measurements or executed tests, and it is not the author of the reused game. The team is responsible for reviewing every decision, verifying sources, complying with the course declaration policy and explaining the submitted work; individual contributions must be recorded separately.
+
+\bigskip
 \begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
 \clearpage
 \begingroup\small\setlength{\parskip}{0pt}\listoffigures\endgroup
