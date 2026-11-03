@@ -1,89 +1,37 @@
 \section{Problem analysis and requirements elicitation}
 \label{sec:problem}
-\subsection{Problem statement and intended value}
-Mobile horror games usually simulate tension with virtual controls: a thumbstick moves a character and buttons act for the player. Way Over Bedtime inverts that relationship. The player is a child secretly using a phone under the bedcovers while a parent checks the room. The real device is the object of the fiction, so the interaction itself carries the tension: retrieving the phone exposes the player, and hiding it costs the attack opportunity.
+\subsection{Problem, users and unique value}
+Way Over Bedtime is a single-player suspense microgame in which the real handset is the object of the fiction. The player is a child secretly using a phone under the bedcovers while a parent checks the room. Retrieving the phone creates an opportunity to attack the Panda boss but exposes the player; hiding it sacrifices that opportunity. Unlike a virtual thumbstick and action buttons, the interaction expresses the risk directly: swipe up to retrieve, tap the virtual phone to attack, swipe down to stash, and hold two fingers anywhere to pretend to sleep.
 
-The product is a single-player, landscape Android and iOS microgame built in Unity with URP 2D. The player swipes up to retrieve the phone, taps the virtual phone to damage the Panda boss, swipes down to stash it, and holds two fingers anywhere to close their eyes. A parent inspects the room at random intervals; during an inspection the phone must be stowed and the eyes closed, or the night ends in a jumpscare. The intended value is a short, replayable encounter in which the phone the player is holding becomes the risk they must manage.
-
-The design hypothesis is that this gesture vocabulary is readable after a short tutorial and that it produces tension without reflex-heavy platforming. The evidence in this report is the supplied mobile specification and direct inspection of the existing Unity project; no participant study was conducted, and the hypothesis is treated as a design intention rather than a measured result.
+The intended audience is students and young adults seeking short, replayable stealth or horror sessions, including players using muted audio. The design hypothesis is that four gestures can be learned in a short tutorial and create tension without reflex-heavy platforming. The unique selling point is therefore \emph{the phone as prop}, not a larger content catalogue or a competitive ranking.
 
 \subsection{Scope and success conditions}
-The required product is one bedroom encounter: a Panda boss with 60 health, a one-second attack cooldown, a parent cycle with a four-second warning and a five-second inspection, a staged touch tutorial, menu, pause/settings, victory and defeat screens, haptic and audio feedback, interruption handling, and a reproducible Android build. iOS build and installation evidence are produced only if macOS/Xcode hardware is available to the team; the iOS configuration is nevertheless specified.
+The product is a landscape Android and iOS game built in Unity with URP 2D. Its required scope is one bedroom encounter: a 60-health Panda, a one-second attack cooldown, a parent cycle with a four-second warning and five-second inspection, a staged tutorial, menu, pause/settings, victory and defeat screens, audio/haptic feedback, interruption handling and a reproducible Android build. Section~\ref{sec:requirements} fixes the complete interaction contract; Section~\ref{sec:quality} fixes platform and measurement targets.
 
-The team reuses the friend-authored \texttt{Way-Over-Bedtime} Unity project for the bedroom, Rabbit and Panda artwork, parent animation and audio. The Mobile Development contribution is the gesture layer, mobile layout, lifecycle behaviour, haptics, settings, builds and validation. Reuse is bounded by an explicit inventory in Section~\ref{sec:architecture}, and every reused asset must be credited with its author and licence.
+The team reuses the friend-authored \texttt{Way-Over-Bedtime} project for the bedroom, Rabbit/Panda artwork, parent animation and audio. The Mobile Development contribution is the touch layer, mobile layout, lifecycle handling, haptics, preference storage, builds and validation. The reuse inventory in Section~\ref{sec:architecture} separates inherited assets from new work; each reused item requires an author and licence record.
 
-Multiplayer, accounts, cloud saves, advertisements, additional nights and online leaderboards are outside the product. The genre decision is deliberate: a competitive ranking would reward exposing the phone and would interrupt the single-player suspense loop, and the game requires no account or personal data to be complete and playable offline. Section~\ref{sec:quality} records how data handling and platform integration are verified without a network service.
+Accounts, online leaderboards, multiplayer, cloud saves, advertisements, purchases, additional nights and mid-night process persistence are excluded. The scope centres on a self-contained encounter rather than competitive scoring or an online service. A virtual gamepad is excluded because it would replace the phone-as-prop interaction. Two-finger eye closure is retained, with its one-handed and assistive-input limitations stated in help.
 
-Success means every Must acceptance clause passes on the reference device, the encounter can be completed and deliberately failed through the tutorial-taught gestures, the Android APK can be reproduced from the README, and the reused and newly written components are individually attributable.
+Success requires every Must acceptance clause to pass on the reference device, both completion and deliberate failure through the taught gestures, an Android APK reproducible from the README, and attributable reused and newly authored work. iOS configuration is specified, but installation evidence requires macOS/Xcode and an iOS device.
 
-\subsection{Product definition}
-\par\noindent
-\Needspace{8\baselineskip}
-\captionof{table}{Idea initiation: problem, users, category and unique selling point}
-\begin{tabularx}{\textwidth}{L{30mm}Y}
-\toprule Element & Statement\\\midrule
-Problem & Mobile horror games simulate tension with virtual controls. The handset itself, which the player is physically holding in bed, is not part of the fiction.\\
-Target users & Students and young adults playing short sessions, stealth and horror players, and players who keep the device muted or have weak vibration.\\
-Category & Single-player suspense, reflex and stealth microgame; offline; landscape.\\
-Unique selling point & The phone is the prop. Swiping retrieves or hides it, a single tap attacks through the virtual screen, and holding two fingers means pretending to sleep. There is no virtual button or gamepad.\\
-Minimum viable product & One complete night: tutorial, Panda battle, parent cycle, pause/settings, victory and defeat, and a reproducible Android build. Additional nights and cosmetics are post-MVP.\\
-Evidence status & Derived from the supplied mobile specification and source inspection. No interviews or market data support the demand claim; it is a design hypothesis.\\\bottomrule
-\end{tabularx}\par
+\subsection{Stakeholders and design personas}
+Players need readable warnings, fair timing and reliable gestures; testers need deterministic intervals and observable outcomes. The instructor needs testable scope and reproducible evidence, the development team needs a bounded reuse contract, and the original author needs correct attribution. Stable requirement IDs, seeded test intervals, explicit component responsibilities and the provenance inventory address these interests.
 
-\subsection{Stakeholders and personas}
-\begin{longtable}{L{30mm}L{56mm}L{65mm}}
-\caption{Stakeholders and their needs}\\
-\toprule Stakeholder & Need / interest & How the design addresses it\\\midrule\endfirsthead
-\toprule Stakeholder & Need / interest & How the design addresses it\\\midrule\endhead
-Player & Clear warning of an approaching check; gestures that work while lying down or holding the phone awkwardly. & Four-second audio/visual warning, generous swipe distance, full-screen two-finger hold.\\
-Course instructor & Testable scope, justified reuse, reproducible build and evidence. & Stable IDs, acceptance catalogue, reuse inventory, offline data and platform integration evidence.\\
-Development team & Feasible reuse boundary and a testable gesture model. & Six components with explicit responsibilities and a separable gesture/session core.\\
-Tester & Deterministic timing and observable outcomes. & Configuration constants, seeded inspection intervals in test builds, event counts.\\
-Original author & Correct attribution and no misrepresentation of reused work. & Provenance inventory, licence record and contribution statement.\\\bottomrule
-\end{longtable}
-\textbf{P1 --- short-session student (hypothesis).} Plays for a few minutes between classes with notifications and interruptions. Needs fast entry, clear pause/resume and redundant warnings when audio is muted.
+The following personas guide design decisions rather than represent interviewed participants:
+\begin{description}
+\item[P1 --- short-session student.] Plays between classes and is interrupted by notifications. Needs quick entry, a safe pause/resume path and warnings that survive muted audio (FR-01, FR-08).
+\item[P2 --- stealth player.] Expects understandable failure and fair timing. Needs a visible warning, an explicit safety condition and predictable cooldown rejection (FR-04, FR-05).
+\item[P3 --- muted or low-vibration player.] Cannot rely on sound or a strong vibrator. Needs shadows, vignette and text to carry essential cues (FR-06, NFR-06).
+\end{description}
 
-\textbf{P2 --- stealth-genre player (hypothesis).} Expects failure to be understandable and timing to be fair. Needs explicit warning timing, unambiguous safety conditions and no hidden cooldown resets.
+\subsection{Evidence and elicited requirements}
+The baseline derives from the supplied mobile specification and illustrated PDF, the course rubric, and the project's previously recorded source review~\cite{mobile-spec,pdf-spec,source-game,rubric}. The review identified the following implementation gaps:
+\begin{itemize}
+\item \textbf{Damage feedback:} health starts at 60 but the bar uses a divisor of 50. FR-04 requires current/configured maximum and an exact zero boundary.
+\item \textbf{Parent timing:} the inherited check adds a 1.4-second delay after the door opens and before safety evaluation. FR-05 removes that extra interval so the four-second warning leads directly into the specified inspection.
+\item \textbf{Input and state:} separate phone/power actions and a toggled eyelid action do not implement touch. FR-02 and FR-03 introduce gesture commands, one phone-active state and held eye closure.
+\item \textbf{Terminal transitions:} per-frame victory checks and repeatable jumpscare calls can request results more than once. FR-06 requires a terminal latch and cancellation of pending work.
+\item \textbf{Mobile integration:} a single \texttt{Handheld.Vibrate} call, keyboard-bound actions and no focus/pause, safe-area or preference handling leave the mobile layer to be implemented (FR-07, FR-08; NFR-05, NFR-06). Platform targets are project decisions, not existing build evidence.
+\end{itemize}
 
-\textbf{P3 --- muted or low-vibration player (hypothesis).} Plays with sound off or on a device with weak haptics. Needs visual shadows, vignette and text to carry every essential cue.
-
-These personas are design hypotheses used to motivate FR-05, FR-06 and NFR-06. They are not interview summaries.
-
-\subsection{Evidence from the supplied specification and existing project}
-Requirements were derived from three sources: the supplied \texttt{mobile\_game\_spec.md} and its illustrated PDF, the course rubric, and direct inspection of the existing Unity project~\cite{mobile-spec,pdf-spec,source-game,rubric}. The table records only facts that are observable in those sources.
-\begin{longtable}{L{44mm}L{49mm}L{58mm}}
-\caption{Observed state of the reused project and its mobile gap}\\
-\toprule Source observation & Consequence for this project & Requirement response\\\midrule\endfirsthead
-\toprule Source observation & Consequence for this project & Requirement response\\\endhead
-Panda health starts at 60, but the attack normalises the bar with a hard-coded divisor of 50. & The bar reaches its minimum before health reaches zero, so damage feedback is inconsistent. & Divide by the configured maximum and test the zero boundary exactly (FR-04, AT-04).\\
-Attack cooldown and parent checks exist in the source, but the parent check adds an extra 1.4-second delay before its warning. & Warning and inspection would not match the mobile specification's timing. & Remove the extra delay and drive both phases from one schedule (FR-05, AT-05).\\
-Phone holding and phone power are separate input actions, and eyes are toggled by a discrete action. & The mobile interaction cannot be expressed with two-thumb controls. & Replace all four input bindings with gesture recognition and a single phone-active state (FR-02, FR-03).\\
-Victory is evaluated every frame and the jumpscare can be started repeatedly while the inspection state persists. & A result scene can be requested twice, and a second scream or vibration can fire after defeat. & Add a terminal latch and cancel parent and cooldown work on exit (FR-06, AT-06).\\
-Bedroom, Rabbit/Panda art, parent animation and audio are authored and available for reuse. & Assets need provenance checks and a mobile-safe layout rather than redraws. & Record the reuse inventory, then validate layout and contrast on device (Section~\ref{sec:architecture}).\\
-Haptics are issued as a single \texttt{Handheld.Vibrate} call, and no focus or pause handler exists. & The specified rhythmic, pattern-based haptics and the pause/resume behaviour are not implemented. & Add a haptics adapter and a lifecycle layer with preparation resume (FR-08, NFR-06, AT-08).\\
-The supplied specification defines gesture regions, thresholds and timing but no build target. & Platform support and toolchain choices must be stated explicitly. & Fix Android and iOS targets, IL2CPP/ARM64 and API floors (NFR-04).\\\bottomrule
-\end{longtable}
-The source inspection also shows an action-based input layer bound to keyboard actions, with no touch implementation, no safe-area handling, no preference store and no mobile build. Those are the deliverables of Assignment 2, not evidence already obtained.
-
-\subsection{Genre fit and deliberate exclusions}
-A single-player horror encounter and an anonymous online leaderboard pull in opposite directions. The leaderboard would add a reason to expose the phone during an inspection, introduce account and network states into a scene whose tension depends on silence and inactivity, and require personal data handling that the product does not otherwise need. The product therefore omits ranking, accounts and remote storage. This is a product decision recorded in the change log, not an outstanding question.
-
-The same reasoning excludes a virtual gamepad: the design depends on the physical phone being the object under the covers. Two-finger eye closure is also a deliberate constraint. It is generous in area but excludes one-handed and some assistive-input use, and this limitation is stated rather than claimed as accessible.
-
-\subsection{Positioning assessment}
-\par\noindent
-\Needspace{9\baselineskip}
-\captionof{table}{Internal and external assessment of the proposal}
-\begin{tabularx}{\textwidth}{L{37mm}Y}
-\toprule Quadrant & Assessment\\\midrule
-Strengths (internal) & The gesture vocabulary follows the fiction, the scope is one encounter, and the bedroom, character and audio assets already exist.\\
-Weaknesses (internal) & The two-finger hold excludes one-handed and some assistive input; there is no social or ranking loop; haptics depend on hardware.\\
-Opportunities (external) & Short, replayable sessions suit mobile use; silent-mode design reaches players who cannot use audio; the same Unity project supports Android and iOS.\\
-Threats (external) & Jumpscares require age-rating and store-policy care; other short horror titles compete for attention; gesture timing must be learned before the first inspection.\\\bottomrule
-\end{tabularx}\par\medskip
-This is the team's reasoned assessment against the quality pillars in Section~\ref{sec:quality}; it is not a measured SWOT or market study.
-
-\subsection{Validation strategy and evidence limits}
-Validation is specification-driven. Every Must requirement carries deterministic acceptance clauses in Appendix~\ref{sec:tests}, executed on a physical device for multi-touch, lifecycle, audio and haptics, with unit and PlayMode tests for gesture classification, cooldown and phase transitions. Timing assertions allow one rendered-frame tolerance.
-
-Three limits apply. First, no interviews or usability sessions were conducted for this version; the personas and the gesture hypothesis are not validated by participants. Second, the reused project is inspected, not executed on a phone here, so the reported source defects are code findings rather than observed runtime failures. Third, iOS evidence depends on hardware the team may not have; the report specifies the configuration and states the missing coverage instead of implying a successful build. The navigation prototype in Section~\ref{sec:ui} is a static design surface: it shows screens and routes but does not execute gestures, timing or audio.
+\textbf{Evidence boundary.} No participant study or market research was conducted; demand, personas and gesture learnability remain design hypotheses. The recorded source findings are code observations, not phone-executed failures. The PDF prototype is static and no device measurements or executed acceptance results are claimed; iOS coverage is blocked by unavailable hardware. Validation is planned through the unit/PlayMode and physical-device procedures in Sections~\ref{sec:quality} and~\ref{sec:tests}, with one rendered-frame tolerance for gameplay timing assertions.

@@ -1,56 +1,24 @@
-% Navigation graph for S1--S6 with labelled edges and return routes.
+% Navigation graph for S1--S6; screen IDs remain stable across variants.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,
-  scr/.style={dbox,text width=24mm,minimum height=12mm,font=\fontsize{8.5}{10.5}\selectfont},
-  el/.style={dlabel,font=\fontsize{7.5}{9}\selectfont,align=center}]
-
-\node[scr] (s1) at (2.2,-1.5)  {\textbf{S1} Menu};
-\node[scr] (s2) at (6.6,-1.5)  {\textbf{S2} Tutorial};
-\node[scr] (s3) at (11.0,-1.5) {\textbf{S3} Bedroom\\landscape play};
-\node[scr] (s4) at (14.8,-1.5) {\textbf{S4} Pause /\\Settings};
-\node[scr] (s6) at (4.2,-5.2)  {\textbf{S6} Defeat\\caught awake};
-\node[scr] (s5) at (9.2,-5.2)  {\textbf{S5} Victory\\Panda defeated};
-
-% ---------------------------------------------------------------- forward edges
-\draw[dline] (3.58,-1.5) -- (5.22,-1.5);
-\node[el,text width=15mm] at (4.40,-1.15) {Tutorial};
-\draw[dline] (7.98,-1.5) -- (9.62,-1.5);
-\node[el,text width=14mm] at (8.80,-1.15) {Try night};
-\draw[dline] (2.20,-0.85) to[bend left=24] (11.0,-0.85);
-\node[el,text width=24mm] at (6.40,-0.45) {Start night};
-\draw[dline,{Latex[length=2.2mm]}-{Latex[length=2.2mm]}] (12.38,-1.5) -- (13.42,-1.5);
-\node[el,text width=10mm] at (12.90,-1.15) {pause};
-\node[el,text width=13mm] at (12.90,-1.85) {resume};
-\node[el,text width=18mm] at (12.9,-0.55) {(3 s prep)};
-
-\draw[dline] (11.40,-2.30) -- (10.20,-4.40);
-\node[el,anchor=west,text width=13mm] at (11.12,-3.30) {health 0};
-\draw[dline] (10.00,-4.40) -- (11.00,-2.30);
-\node[el,anchor=east,text width=10mm] at (9.55,-3.60) {Retry};
-\draw[dline] (10.00,-2.30) -- (5.00,-4.40);
-\node[el,text width=16mm] at (8.85,-2.60) {jumpscare};
-\draw[dline] (4.20,-4.40) -- (9.40,-2.30);
-\node[el,anchor=west,text width=10mm] at (4.90,-3.70) {Retry};
-
-% ---------------------------------------------------------------- return routes
-\draw[dline] (3.40,-4.62) -- (2.70,-2.25);
-\node[el,anchor=east,text width=10mm] at (2.60,-3.45) {Menu};
-\draw[dline] (9.20,-5.95) -- (9.20,-6.70) -- (0.35,-6.70) -- (0.35,-1.50) -- (0.82,-1.50);
-\node[el,text width=10mm] at (6.0,-6.45) {Menu};
-
-% S1 <-> S4 settings route below the graph
-\draw[dline,{Latex[length=2.2mm]}-{Latex[length=2.2mm]}]
-  (1.40,-2.25) -- (1.40,-7.40) -- (14.80,-7.40) -- (14.80,-2.25);
-\node[el,text width=34mm] at (8.0,-7.72) {Settings / Back (modal), End night};
-
-\node[draw=sage,fill=sage!25,rounded corners=2pt,align=center,text width=140mm,
-      inner sep=4pt,font=\fontsize{8.5}{10.5}\selectfont] at (8.0,-8.55)
-  {\textbf{Return routes.} S4 returns to its caller; S5/S6 offer Retry (fresh S3) and Menu (S1).
-   The jumpscare is a transient phase before S6, not a screen.};
+  scr/.style={dbox,text width=24mm,minimum height=11mm,font=\fontsize{8.5}{10.5}\selectfont},
+  el/.style={dlabel,font=\fontsize{8}{9.5}\selectfont,align=center}]
+\node[scr] (s1) at (1.8,0) {\textbf{S1} Menu};
+\node[scr] (s2) at (1.8,-3.2) {\textbf{S2} Tutorial};
+\node[scr] (s3) at (8.3,0) {\textbf{S3} Bedroom};
+\node[scr] (s4) at (14.8,0) {\textbf{S4} Pause /\\Settings};
+\node[scr] (s5) at (8.3,-3.2) {\textbf{S5} Victory};
+\node[scr] (s6) at (14.8,-3.2) {\textbf{S6} Defeat};
+\draw[dline] (s1.east) -- node[el,above]{Start Night} (s3.west);
+\draw[dline] (s3.east) -- node[el,above]{Pause} (s4.west);
+\draw[dline] (s1.south) -- (s2.north);
+\node[el,anchor=west] at (2.0,-1.6) {Tutorial};
+\draw[dline] (s3.south) -- (s5.north);
+\node[el,anchor=east] at (8.1,-1.6) {health 0};
+\draw[dline] (s3.south east) -- (s6.north west);
+\node[el,text width=28mm] at (12.2,-1.35) {unsafe inspection;\\jumpscare, then defeat};
 \end{tikzpicture}
-\caption{Navigation graph for screens S1--S6. Solid edges are forward transitions, arrows are
-drawn on every return route (Back, Resume, Retry, Menu), and settings is a modal screen reachable
-from S1 and S4.}
+\caption{Primary screen flow. Return routes: Tutorial returns to S1; Play again and Retry start a fresh S3; result Menu buttons and End Night return to S1. S4 Resume restores S3 after 3 s preparation. Settings opens from Menu or Pause and Done returns to that caller.}
 \label{fig:navigation}
 \end{figure}

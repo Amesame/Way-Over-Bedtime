@@ -1,77 +1,54 @@
 \section{Functional requirements}
 \label{sec:requirements}
-\subsection{Priorities and acceptance baseline}
-\par\noindent
-\Needspace{6\baselineskip}
-\captionof{table}{MoSCoW priorities}
-\begin{tabularx}{\textwidth}{L{21mm}Y}
-\toprule Priority & Features\\\midrule
-Must & FR-01 start and navigation; FR-02 retrieve and stash; FR-03 pretend to sleep; FR-04 attack the Panda; FR-05 parent cycle and stealth; FR-06 defeat and feedback; FR-07 tutorial and settings; FR-08 mobile lifecycle.\\
-Should & FR-09 reduced-flash and reduced-vibration comfort options.\\
-Could & Additional nights, alternate bedroom art and cosmetic phone skins after baseline acceptance.\\
-Won't & Accounts, cloud saves, advertisements, purchases, multiplayer, online leaderboards and mid-night process persistence.\\\bottomrule
-\end{tabularx}\par
-Each numbered requirement below is normative. The related acceptance test in Appendix~\ref{sec:tests} must exercise every clause, including rejection and boundary cases. All values are configured once per build and are not tuned during a night.
+\subsection{Priorities and configuration}
+\textbf{MoSCoW.} FR-01--FR-08 are \emph{Must}: navigation, gestures, combat, parent cycle, feedback, tutorial/settings and lifecycle handling. FR-09 comfort options are \emph{Should}. Additional nights, alternate bedroom art and phone skins are \emph{Could}, outside baseline acceptance. Accounts, cloud saves, advertising, purchases, multiplayer, leaderboards and mid-night process persistence are \emph{Won't} for this release.
 
-\subsection{Configuration baseline}
-\par\noindent
-\Needspace{8\baselineskip}
-\captionof{table}{Gameplay constants and gesture rules}
-\begin{tabularx}{\textwidth}{L{48mm}Y}
-\toprule Parameter & Value and rule\\\midrule
-Panda health & 60 points, initialised full for every night and retry.\\
-Attack cooldown & At least 1.0 s between accepted hits. Rejected taps neither deal damage nor consume or reset the cooldown.\\
-Parent cycle & Next check begins 10--15 s after the previous inspection ends, or after night start. Test builds may seed this interval.\\
-Warning and inspection & 4 s warning with footsteps and shadow cue, then 5 s continuous inspection.\\
-Inspection condition & Phone stowed and at least two fingers held on the display at every evaluated frame.\\
-Swipe threshold & Vertical travel of at least 80 physical pixels from the press point.\\
-Generation region & The union of the right half and lower half of the display. Two-finger holds are valid anywhere.\\
-Gesture classes & $|\Delta y|\ge80$ px: swipe up or down. Total travel below 80 px: tap candidate. Any other travel: discarded, never a tap.\\
-Defeat delay & 2 s after the jumpscare begins, then the defeat scene.\\
-Resume preparation & 3 s frozen preparation with hands placed before the simulation continues.\\\bottomrule
-\end{tabularx}\par
+Requirements are normative. Appendix~\ref{sec:tests} supplies the detailed acceptance procedures, including rejection, boundary and fault cases; its lettered subcases are not optional. Constants are configured once per build, never retuned during a night.
 
-\subsection{Prioritisation and scope decisions}
-\par\noindent
-\Needspace{8\baselineskip}
-\captionof{table}{Impact and effort of the candidate work}
-\begin{tabularx}{\textwidth}{L{31mm}Y L{28mm}}
-\toprule Quadrant & Work & Decision\\\midrule
-High impact, low effort & Gesture classification, parent-timing correction, health normalisation, terminal latch & First, Week 2--3\\
-High impact, high effort & Lifecycle pause with preparation resume, haptic patterns, staged tutorial & Planned, Week 4\\
-Low impact, low effort & Comfort options, copy and art polish & If schedule allows, Week 5\\
-Low impact, high effort & Accounts, leaderboards, additional nights, iOS CI automation & Excluded from this release\\\bottomrule
-\end{tabularx}\par
+\begin{table}[htbp]
+\centering
+\caption{Gameplay and input baseline}
+\begin{tabularx}{\textwidth}{L{43mm}Y}
+\toprule Parameter & Contract\\\midrule
+Panda / attack & 60 health; one point per accepted hit; at least 1.0 s between hits.\\
+Parent cycle & Random 10--15 s after night start or the previous inspection ends; seedable in test builds.\\
+Warning / inspection & 4 s with four footsteps, then 5 s continuous safety evaluation.\\
+Safety & Phone stowed and at least two active fingers at every evaluated inspection frame.\\
+Swipe origin & Union of the right half and lower half of the physical display. Two-finger holds work anywhere.\\
+Classification & $|\Delta y|\ge80$ physical pixels: vertical swipe. Total travel below 80 px: tap candidate. All other travel: discard, never tap.\\
+Defeat / resume & Defeat scene 2 s after jumpscare begins; resume preparation freezes simulation for 3 s.\\\bottomrule
+\end{tabularx}
+\end{table}
 
-\subsection{User stories}
-\par\noindent
-\Needspace{10\baselineskip}
-\captionof{table}{User stories and their acceptance links}
-\begin{tabularx}{\textwidth}{L{11mm}Y L{24mm}}
-\toprule ID & Story & Links\\\midrule
-US-01 & As a player in a dark room, I want to hide the phone with one swipe so that I can react to footsteps without looking for a button. & FR-02, FR-05; AT-02, AT-05\\
-US-02 & As a player lying under the covers, I want to close my eyes by holding two fingers anywhere so that I do not have to aim while hiding. & FR-03; AT-03\\
-US-03 & As a player attacking the Panda, I want a rejected tap to be obvious so that I understand the cooldown instead of assuming lost damage. & FR-04; AT-04\\
-US-04 & As a player interrupted by a call, I want a resume countdown so that I can place both fingers before the inspection continues. & FR-08; AT-08\\
-US-05 & As a player with the sound off, I want visual and haptic warnings so that I can survive without audio. & FR-06; NFR-06; AT-06\\
-US-06 & As a returning player, I want my volume and haptic settings remembered so that I do not reconfigure them each night. & FR-07; AT-07\\\bottomrule
-\end{tabularx}\par
+\subsection{Requirements and acceptance contract}
+\req{FR-01}{Start and navigate}{Must}{The menu offers Start Night, Tutorial and Settings. Start and result-screen Retry initialise 60 health, phone stowed/off, eyes open, no cooldown or terminal state, and a fresh parent schedule. Tutorial, settings and results follow the documented routes. Loading does not start gameplay; a scene/asset failure offers Retry and Menu, never indefinite loading. See AT-01.}
 
-\subsection{Requirements and acceptance criteria}
-\req{FR-01}{Start and navigate}{Must}{On launch, the menu offers Start Night, Tutorial and Settings. Start Night initialises Panda health to 60, the phone stowed and powered off, eyes open, no cooldown and no terminal state, then enters the bedroom. Retry from victory or defeat starts an identical fresh night. Tutorial, settings, victory and defeat are reachable from the menu or the relevant result state. A scene or asset that fails to load shows an explicit Retry and Menu choice instead of an indefinite loading state. Loading never implies gameplay has started.}
-\req{FR-02}{Retrieve and stash the phone}{Must}{A single finger whose press begins inside the generation region and whose vertical travel reaches at least 80 physical pixels issues exactly one swipe command: upward retrieves and powers the phone, downward stashes and powers it off. Phone music follows the phone state. A swipe never deals damage, even when it finishes over the phone. Repeating the current state is idempotent and causes no animation restart, audio double-start or cooldown change. A press that exceeds 80 pixels of travel without meeting the vertical rule is discarded rather than treated as a tap. Cancelled touches and touches that became multi-touch issue no command.}
-\req{FR-03}{Pretend to sleep}{Must}{Two or more active fingers anywhere on the display close the eyelids on the next frame and suppress taps and swipes. The closed-eye state blacks out gameplay visuals while audio and haptics continue. Releasing to fewer than two fingers opens the eyes immediately. A gesture that becomes multi-touch is cancelled and cannot complete later; after returning to one finger, a new press is required. Health, cooldown and parent timing continue while the eyes are closed.}
-\req{FR-04}{Attack the Panda}{Must}{A tap is a press and release inside the virtual phone with total travel below 80 pixels, starting outside the eye-closing state, while the phone is active and the night is playing. Each accepted tap removes exactly one health point, plays the strike animation and updates the bar as current out of 60. A second tap within 1.0 s is rejected without damage or queued hit. Health reaching zero enters victory exactly once; no later tap, parent check or animation callback may re-enter a result scene.}
-\req{FR-05}{Parent cycle and stealth}{Must}{After the configured 10--15 s interval, a four-second warning plays four rhythmic footsteps plus a shadow and vignette cue. Inspection then lasts five seconds and evaluates the condition continuously, including its first frame. Exposing the phone at any evaluated frame, or holding fewer than two fingers, causes one jumpscare immediately and ends the night. Dropping below two fingers and returning within the same frame is not a safe pattern: evaluation uses the current touch set, and any unsafe evaluated frame is final. Surviving the full five seconds schedules the next cycle.}
-\req{FR-06}{Defeat, victory and feedback}{Must}{Defeat hides gameplay, plays the scream, requests a 1.5 s heavy vibration and loads the defeat scene after 2 s. Victory stops parent and cooldown activity before showing the result. Warning footsteps produce four pulses; opening the door a medium click and light change; parent breathing a gentle tick with silhouette movement; an accepted attack a light tap; and phone movement a double tap. Unsupported or disabled haptics degrade without error and never block input. Failure and victory are terminal: no duplicate scene load, no further parent cycle and no accepted attack after the latch is set. An unsafe inspection takes precedence over an attack that would otherwise be valid in the same frame.}
-\req{FR-07}{Tutorial and settings}{Must}{The tutorial stages four gestures in order---swipe up, tap, swipe down, then a two-finger hold while a scripted parent leaves---and allows skipping at any step. Completing or skipping the tutorial returns to the menu and does not modify a night in progress. Settings exposes music and effect volume, a haptics toggle and an optional reduced-flash option; each change applies immediately and is written at once, so values persist across launches and are restored on the next start. Muted play keeps every essential warning visible. Invalid or missing stored preferences load defaults with a notice; a failed write reports that settings apply for this session but could not be saved.}
-\req{FR-08}{Mobile lifecycle}{Must}{Focus loss, backgrounding, screen lock and audio-focus loss pause phase timers, cooldown, audio and haptics, and clear all tracked touches. Foregrounding shows a pause overlay that requires an explicit resume. Resume runs a three-second preparation period during which inspection evaluation is frozen, then requires the safety condition to hold from the first evaluated frame. Stale contacts, including fingers that remained on the glass, can never issue an attack or swipe after resume. Process termination discards the unfinished night and returns to the menu; mid-night persistence is not provided. Back during play opens pause; Back elsewhere follows the documented hierarchy and confirms before leaving the menu.}
-\req{FR-09}{Comfort options}{Should}{Reduced flash lowers full-screen jumpscare and strike flashes without removing the event, and reduced vibration suppresses all haptic patterns. Neither option changes warning, inspection or cooldown timing, and the two-finger requirement remains explicit.}
+\req{FR-02}{Retrieve and stash}{Must}{A single-finger press beginning in the swipe region issues exactly one command at the vertical threshold: up retrieves/powers the phone; down stashes/powers it off. Music follows phone state. A swipe never attacks, even when ending over the phone. Repeating the current state is idempotent: no animation/audio restart or cooldown change. Non-vertical travel at or above the threshold is discarded. Cancelled or multi-touch-interrupted contacts issue nothing. See AT-02 for 79/80/81 px and region boundaries.}
+
+\req{FR-03}{Pretend to sleep}{Must}{Two or more active fingers anywhere close the eyelids on the next frame, black out gameplay visuals and suppress taps/swipes; audio, haptics, health, cooldown and parent simulation continue. Dropping below two opens the eyes immediately. A contact that became multi-touch cannot later complete a single-finger command: a new press is required. See AT-03.}
+
+\req{FR-04}{Attack the Panda}{Must}{A tap presses and releases inside the virtual phone, travels below 80 px and starts outside eye closure. It attacks only with the phone active in a playing night. Each accepted hit removes one health, plays the strike and updates current/60. Cooldown rejection neither deals/queues damage nor consumes/resets cooldown. Zero health enters victory once; later input or callbacks cannot re-enter results. AT-04 checks the 0.99/1.00 s boundary, 60 hits and post-terminal input.}
+
+\req{FR-05}{Parent cycle and stealth}{Must}{After the configured interval, four rhythmic footsteps, shadow and vignette warn for 4 s, followed by 5 s inspection. Evaluate safety continuously, including the first frame: an exposed phone or fewer than two fingers causes one immediate jumpscare and ends the night. The current touch set determines safety; any unsafe evaluated frame is final, even if fingers return immediately. Full survival schedules the next interval. See AT-05 for seeded endpoints and first/middle/last-frame failures.}
+
+\req{FR-06}{Results and feedback}{Must}{Defeat hides gameplay, plays one scream and requests 1.5 s heavy vibration, then loads defeat after 2 s. Victory stops parent/cooldown activity before its result. A terminal latch prevents duplicate loads, later attacks and parent callbacks; unsafe inspection takes precedence over an otherwise valid attack in the same frame. Feedback is four warning pulses, a medium door click with light change, gentle breathing ticks with silhouette movement, a light accepted-hit tap and a phone-movement double tap. Unsupported/disabled haptics never block input or raise an error. See AT-06.}
+
+\req{FR-07}{Tutorial and settings}{Must}{The skippable tutorial stages swipe up, tap, swipe down and a two-finger hold while a scripted parent leaves. Completion/skipping returns to menu without altering a night in memory. Music/effect volume and haptics apply immediately and save on every change for the next launch; reduced flash is optional under FR-09. Essential warnings remain visible when muted. Invalid/missing preferences produce defaults with a notice; failed writes report session-only changes. AT-07 and Section~\ref{sec:data} define backup recovery, future-schema preservation and retry behaviour.}
+
+\req{FR-08}{Mobile lifecycle}{Must}{Focus loss, backgrounding, lock or audio-focus loss freeze phase timers, cooldown, audio and haptics and clear contacts. Foreground shows pause; explicit Resume starts 3 s frozen preparation for hand placement. Safety applies from the first resumed evaluation. Stale contacts, including fingers left on the glass, cannot attack/swipe. Process death discards the night and relaunch opens menu. Android Back pauses play, otherwise follows the documented hierarchy and confirms before leaving menu. AT-08 exercises every phase.}
+
+\req{FR-09}{Comfort options}{Should}{Reduced flash lowers jumpscare/strike flashes without removing events; reduced vibration suppresses all haptic patterns. Neither changes parent, warning, inspection or cooldown timing. The two-finger requirement remains enforced and stated. See AT-09.}
 
 \subsection{Use cases}
 \input{diagrams/use-cases}
-\uc{UC-01}{Begin a night}{Player at the menu.}{Choose Start Night; the session initialises health, phone state, eyes, cooldown and parent schedule; the bedroom loads.}{Load failure offers Retry or Menu; a night already in memory is replaced only after explicit confirmation.}{An active night with 60 health, phone stowed and no terminal state.}
-\uc{UC-02}{Damage the Panda}{Player in the bedroom with the phone active.}{Tap the phone; the gesture layer classifies a tap; the player state validates phase, phone state and cooldown; damage, strike animation, bar and haptic feedback follow.}{Swipe, multi-touch, stashed phone, inspection with the phone exposed, terminal state or cooldown rejects the attack.}{Exactly one health point is lost, or none with an observable rejection; zero enters victory once.}
-\uc{UC-03}{Survive an inspection}{Player in the bedroom during warning or inspection.}{Hear and see the warning; stash the phone; hold two fingers for the full inspection; release after the parent leaves.}{Any evaluated unsafe frame starts the jumpscare, then defeat after two seconds.}{The night continues and the next interval is scheduled, or the night ends in defeat exactly once.}
-\uc{UC-04}{Interrupt and resume}{A night is in progress.}{Background, lock or lose audio focus; return; acknowledge the pause overlay; place hands during preparation; resume.}{Process death discards the night.}{The same in-memory phase continues with no elapsed time and no stale input.}
-\uc{UC-05}{Adjust preferences}{Player at the menu or paused.}{Open settings, change volume, haptics or comfort options, return to the origin screen.}{Invalid stored data loads defaults with a notice; a failed write reports the session-only state.}{Values apply immediately and persist for the next launch when the write succeeds.}
+The player initiates gameplay; OS interruption initiates UC-04. The use cases below define the resulting flows and alternatives.
+
+\uc{UC-01}{Begin a night}{Player at menu.}{Start Night loads the bedroom with FR-01 defaults.}{Load failure offers Retry/Menu; replacing an existing night requires confirmation.}{Fresh night: 60 health, phone stowed/off, no terminal state.}
+
+\uc{UC-02}{Damage the Panda}{Bedroom; phone active.}{Validate a phone tap against FR-04, then apply damage and feedback.}{Invalid gestures, state or cooldown reject the hit; unsafe inspection takes precedence.}{Exactly one health lost or none; zero enters victory once.}
+
+\uc{UC-03}{Survive an inspection}{Warning/inspection.}{Stash the phone and hold two fingers throughout inspection.}{Any unsafe frame triggers jumpscare, then defeat after 2 s.}{Next interval scheduled, or defeat latched once.}
+
+\uc{UC-04}{Interrupt and resume}{Night in progress.}{Background, lock or lose audio focus; return, explicitly resume and place hands during preparation.}{Process death discards the night.}{Same in-memory phase and values; no elapsed simulation time or stale command.}
+
+\uc{UC-05}{Adjust preferences}{Menu or pause.}{Open settings, change preferences, return to origin.}{Invalid data follows recovery/default rules; write failure reports session-only values and permits retry.}{Immediate changes, durable across launches if saved.}

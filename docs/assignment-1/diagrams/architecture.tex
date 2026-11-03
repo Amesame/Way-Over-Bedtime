@@ -1,87 +1,42 @@
-% Layered component diagram: device boundary, Unity application, local storage.
+% Fixed physical type sizes; labels occupy open lanes, not box borders.
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[x=1cm,y=1cm]
-% ---------------------------------------------------------------- boundaries
-\draw[draw=ink,line width=.7pt,rounded corners=3pt] (0,0) rectangle (16.2,-2.4);
-\node[anchor=north west,font=\fontsize{8.5}{10}\selectfont\bfseries,text=muted]
-  at (.12,-.1) {OS / device boundary (Android, iOS)};
-\draw[draw=ink,line width=.7pt,rounded corners=3pt] (0,-3.0) rectangle (16.2,-11.9);
-\node[anchor=south west,font=\fontsize{8.5}{10}\selectfont\bfseries,text=muted]
-  at (.12,-11.82) {Unity application (one process, fully offline)};
-\draw[draw=ink,line width=.7pt,rounded corners=3pt] (0,-12.3) rectangle (16.2,-15.2);
-\node[anchor=south west,font=\fontsize{8.5}{10}\selectfont\bfseries,text=muted]
-  at (.12,-15.12) {Local storage --- \texttt{Application.persistentDataPath}};
-
-% ---------------------------------------------------------------- device layer
-\node[dbox,text width=42mm,font=\fontsize{9}{11}\selectfont] (touch) at (3.0,-1.4)
-  {Touch input\\Enhanced Touch finger stream};
-\node[dbox,text width=42mm,font=\fontsize{9}{11}\selectfont] (os) at (9.0,-1.4)
-  {Lifecycle and safe area\\focus loss, pause, notch insets};
-
-% ---------------------------------------------------------------- adapters
-\node[dbox,text width=48mm,minimum height=14mm,font=\fontsize{9}{11}\selectfont] (c1) at (3.0,-4.6)
-  {\textbf{C1} MobileGestureManager\\capture, priority, cancellation};
-\node[dbox,text width=48mm,minimum height=14mm,font=\fontsize{9}{11}\selectfont] (c5) at (9.0,-4.6)
-  {\textbf{C5} Menus, tutorial, settings\\S1--S6, safe area, lifecycle};
-
-% ---------------------------------------------------------------- domain
-\node[dbox,text width=56mm,minimum height=14mm,font=\fontsize{9}{11}\selectfont] (c2) at (3.2,-7.4)
-  {\textbf{C2} PlayerScript\\phone state, 60 health, cooldown,\\TryAttack()};
-\node[dbox,text width=56mm,minimum height=14mm,font=\fontsize{9}{11}\selectfont] (c3) at (11.0,-7.4)
-  {\textbf{C3} GameManagerScript / ParentScript\\phase timing, safety evaluation,\\terminal latch};
-
-% ---------------------------------------------------------------- presentation
-\node[dbox,text width=134mm,minimum height=11mm,font=\fontsize{9}{11}\selectfont] (c4) at (8.1,-10.2)
-  {\textbf{C4} PlayerVisual, ParentVisual, CameraManager, AudioManager, HapticService};
-
-% ---------------------------------------------------------------- persistence
-\node[dbox,text width=54mm,minimum height=12mm,font=\fontsize{9}{11}\selectfont] (c6) at (12.4,-13.5)
-  {\textbf{C6} PreferenceStore\\validate, atomic write, backup};
-\node[dbox,text width=46mm,minimum height=12mm,font=\fontsize{9}{11}\selectfont] (json) at (4.4,-13.5)
-  {\textbf{Preferences JSON}\\primary + last-valid backup};
-
-% ---------------------------------------------------------------- interfaces
-\draw[dline] (3.0,-2.40) -- (3.0,-3.65);
-\draw[dline] (9.0,-2.40) -- (9.0,-3.65);
-
-\draw[dline] (3.0,-5.55) -- (3.2,-6.45);
-\node[dlabel,anchor=west,text width=33mm,align=left,font=\fontsize{8}{9.5}\selectfont]
-  at (3.38,-6.02) {gesture commands:\\retrieve, stash, tap, eyes};
-\draw[dline] (6.25,-7.40) -- (7.95,-7.40);
-\node[dlabel,text width=17mm,align=center,font=\fontsize{7}{8.5}\selectfont] at (7.10,-7.76)
-  {TryAttack()\\healthChanged()};
-\draw[dline] (9.40,-5.55) -- (10.80,-6.45);
-\node[dlabel,anchor=west,text width=34mm,align=left,font=\fontsize{8}{9.5}\selectfont]
-  at (11.00,-6.05) {screen flow, pause,\\terminal latch to S5/S6};
-
-\draw[dline] (3.20,-8.35) -- (4.30,-9.40);
-\node[dlabel,text width=30mm,align=right,anchor=east,font=\fontsize{8}{9.5}\selectfont]
-  at (3.35,-8.85) {state, health, strike};
-\draw[dline] (11.00,-8.35) -- (11.60,-9.40);
-\node[dlabel,anchor=west,text width=32mm,font=\fontsize{8}{9.5}\selectfont]
-  at (11.78,-8.85) {warning, inspection,\\jumpscare and win cues};
-
-\draw[dline] (11.65,-4.60) -- (15.55,-4.60) -- (15.55,-13.50) -- (15.36,-13.50);
-\node[dlabel,align=center,text width=40mm,font=\fontsize{8}{9.5}\selectfont]
-  at (13.60,-4.28) {SavePreferences() / Load()};
-
-\draw[dline] (9.48,-13.25) -- (6.94,-13.25);
-\node[font=\fontsize{8}{9}\selectfont,text=muted] at (9.30,-13.02) {1};
-\node[font=\fontsize{8}{9}\selectfont,text=muted] at (7.10,-13.02) {1};
-\node[dlabel,font=\fontsize{8}{9.5}\selectfont] at (8.20,-13.02) {save};
-\draw[dline,dashed] (6.94,-13.75) -- (9.48,-13.75);
-\node[dlabel,font=\fontsize{8}{9.5}\selectfont] at (8.20,-14.02) {load};
-\node[font=\fontsize{8}{9}\selectfont,text=muted] at (7.10,-13.98) {1};
-\node[font=\fontsize{8}{9}\selectfont,text=muted] at (9.30,-13.98) {1};
-
-\node[draw=sage,fill=sage!25,rounded corners=2pt,align=center,text width=150mm,
-      inner sep=4pt,font=\fontsize{9}{11}\selectfont] at (8.1,-15.85)
-  {\textbf{No runtime backend.} There is no HTTP API, account, leaderboard or remote save;
-   the only durable state is the validation-guarded preferences file on the device.};
+\begin{tikzpicture}[x=1cm,y=1cm,
+  comp/.style={dbox,text width=48mm,font=\fontsize{9}{11}\selectfont,minimum height=12mm},
+  lab/.style={dlabel,font=\fontsize{8}{9.5}\selectfont}]
+\draw[ink,rounded corners=3pt] (0,.2) rectangle (16.2,-1.4);
+\node[anchor=south west,font=\fontsize{8.5}{10}\selectfont\bfseries,text=muted] at (0,.25) {OS / device};
+\node[comp] (touch) at (3.2,-.6) {Enhanced Touch\\finger identities and phases};
+\node[comp] (os) at (11.5,-.6) {Lifecycle / safe area\\focus events, notch insets};
+\draw[ink,rounded corners=3pt] (0,-1.8) rectangle (16.2,-8.0);
+\node[comp] (c1) at (3.2,-2.7) {\textbf{C1} MobileGestureManager\\classification, cancellation};
+\node[comp] (c5) at (11.5,-2.7) {\textbf{C5} Screen \& Lifecycle\\S1--S6, settings, resume};
+\node[comp] (c2) at (3.2,-5.0) {\textbf{C2} PlayerController\\phone, health, cooldown, TryAttack};
+\node[comp] (c3) at (11.5,-5.0) {\textbf{C3} NightController\\phases, safety, terminal latch};
+\node[comp,text width=134mm,minimum height=10mm] (c4) at (8.1,-7.0)
+  {\textbf{C4} Presentation \& Haptics: bedroom, phone, eyelids, cues, audio, vibration};
+\node[anchor=south west,font=\fontsize{8.5}{10}\selectfont\bfseries,text=muted] at (.12,-7.92) {Unity application / one offline process};
+\draw[ink,rounded corners=3pt] (0,-8.4) rectangle (16.2,-10.4);
+\node[comp] (json) at (3.2,-9.25) {Preferences JSON\\primary + last-valid backup};
+\node[comp] (c6) at (11.5,-9.25) {\textbf{C6} PreferenceStore\\validate, write, restore};
+\node[anchor=south west,font=\fontsize{9}{10.5}\selectfont\bfseries,text=muted] at (.12,-10.32) {Local storage / preferences only};
+\draw[dline] (touch.south) -- (c1.north);
+\draw[dline] (os.south) -- (c5.north);
+\draw[dline] (c1.south) -- (c2.north);
+\node[lab,anchor=west,text width=36mm,align=left] at (3.45,-3.85) {retrieve, stash, attack;\\current contact count to C3};
+\draw[dline] (c2.east) -- (c3.west);
+\node[lab,text width=24mm] at (7.35,-4.65) {healthChanged};
+\draw[dline] (c5.south) -- (c3.north);
+\node[lab,anchor=west,text width=30mm,align=left] at (11.75,-3.85) {pause / resume,\\screen transitions};
+\draw[dline] (c2.south) -- (c2.south |- c4.north);
+\draw[dline] (c3.south) -- (c3.south |- c4.north);
+\draw[dline] (c5.east) -- (15.8,-2.7) -- (15.8,-9.25) -- (c6.east);
+\node[lab,rotate=90,text width=32mm] at (15.8,-5.1) {load / save settings};
+\draw[dline] (c6.west) -- (json.east);
+\node[lab] at (7.35,-8.87) {save};
+\draw[dline,dashed] (5.85,-9.55) -- (8.85,-9.55);
+\node[lab] at (7.35,-9.85) {load};
 \end{tikzpicture}
-\caption{Layered component diagram: device input and lifecycle enter the Unity application
-through C1 and C5; C2 and C3 own gameplay logic; C4 renders state; only C6 touches persistent
-storage. No runtime backend is present.}
+\caption{Component boundaries: C1/C5 adapt device events, C2/C3 own rules, C4 presents state and C6 alone persists preferences.}
 \label{fig:architecture}
 \end{figure}

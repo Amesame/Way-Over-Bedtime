@@ -1,7 +1,7 @@
 % Use-case diagram: two actors, system boundary, UC-01..UC-05, one extend.
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{tikzpicture}[x=1cm,y=.8cm]
 \newcommand{\stick}[3]{%
   \begin{scope}[shift={(#1,#2)}]
   \draw[ink,line width=.7pt] (0,.50) circle (.15);
@@ -13,8 +13,8 @@
   \end{scope}}
 % ------------------------------------------------------------- system boundary
 \draw[draw=ink,line width=.7pt,rounded corners=3pt] (3.7,-0.3) rectangle (10.3,-9.45);
-\node[anchor=north west,font=\fontsize{8.5}{10}\selectfont\bfseries,text=muted]
-  at (3.82,-.4) {Way Over Bedtime (offline app)};
+\node[anchor=south west,font=\fontsize{8.5}{10}\selectfont\bfseries,text=muted]
+  at (3.7,-.1) {Way Over Bedtime (offline app)};
 
 % ------------------------------------------------------------- use cases
 \node[dcase,text width=36mm,font=\fontsize{9}{11}\selectfont] (uc1) at (7.0,-1.50)
@@ -33,19 +33,17 @@
 \stick{12.2}{-6.8}{OS / Platform}
 
 % ------------------------------------------------------------- associations
-\foreach \y in {-1.50,-3.30,-5.10,-6.80,-8.60}{
-  \draw[muted,line width=.6pt] (1.78,-3.5) -- (5.2,\y);
+\foreach \id in {uc1,uc2,uc3,uc4,uc5}{
+  \draw[muted,line width=.6pt] (1.78,-3.5) -- (\id.west);
 }
-\draw[muted,line width=.6pt] (12.0,-6.8) -- (8.8,-6.8);
-\node[dlabel,font=\fontsize{8}{9.5}\selectfont,align=center] at (10.75,-7.10)
+\draw[muted,line width=.6pt] (12.0,-6.8) -- (uc4.east);
+\node[dlabel,font=\fontsize{8}{9.5}\selectfont,align=center,text width=22mm] at (11.7,-8.1)
   {lifecycle events};
 
 % ------------------------------------------------------------- extend (right margin)
-\draw[dline,dashed] (8.8,-6.65) -- (9.95,-6.65) -- (9.95,-1.50) -- (8.8,-1.50);
-\node[dlabel,font=\fontsize{8}{9.5}\selectfont,rotate=90] at (9.95,-4.05) {extend};
+\draw[dline,dashed] (uc4.north east) -- (10.0,-6.2) -- (10.0,-1.50) -- (uc1.east);
+\node[dlabel,font=\fontsize{8}{9.5}\selectfont,rotate=90] at (10.0,-4.05) {extend};
 \end{tikzpicture}
-\caption{Use-case diagram for the offline application. The Player is the primary actor for
-UC-01 to UC-05; the OS/Platform actor only drives lifecycle events. UC-04 extends an active
-night (UC-01) when the app is backgrounded or resumed.}
+\caption{Player goals UC-01--UC-05 within the app boundary. OS lifecycle events drive UC-04, which extends an active night (UC-01).}
 \label{fig:use-cases}
 \end{figure}

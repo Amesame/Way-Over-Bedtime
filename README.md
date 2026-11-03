@@ -15,7 +15,7 @@ This repository holds the course documentation and the acceptance baseline. The 
 - [Report change log](docs/assignment-1/CHANGELOG.md)
 - [Implementation plan](docs/implementation-plan.md)
 
-[Compiled Assignment 1 report (PDF)](docs/assignment-1/report.pdf), version 0.4, built from this source on 1 November 2026. The submission source is also packaged as `docs/assignment-1-source.zip`.
+[Compiled Assignment 1 report (PDF)](docs/assignment-1/report.pdf), version 0.5. The submission source is packaged as `docs/assignment-1-source.zip`; remaining submission inputs are listed in [CHECKLIST.md](docs/assignment-1/CHECKLIST.md).
 
 ## Build the report
 

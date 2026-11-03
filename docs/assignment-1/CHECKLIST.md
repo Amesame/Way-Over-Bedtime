@@ -1,43 +1,30 @@
-# Submission checklist — Assignment 1
+# Submission checklist — version 0.5
 
-Status of version 0.4. Items are ordered by blocking risk. Nothing below is marked complete unless it exists in the repository.
+## Before the A01 presentation/submission
 
-## A. Blocking before submitting
+- [ ] Complete instructor, class, team, names and student IDs on `cover.tex` and PDF author metadata.
+- [ ] Confirm authorship and licence of reused code, sprites, animation and audio; fill the actual credits. Refer to the reuse inventory, not a claim of original authorship.
+- [ ] Check the AI declaration against the course's required format and record actual member contributions.
+- [ ] Confirm platform commitments: Android is the primary target; iOS support is specified but unverified. Do not describe a target as an executed build.
+- [ ] Discuss the offline product's grading exposure: rubric 2.4 explicitly mentions real backend/API integration. Local persistence and platform adapters do not establish equivalent grading credit.
+- [ ] Rehearse the linked PDF journey: menu → tutorial → playing → warning/hiding → pause → settings → results. These are static designs, not a playable demo.
+- [ ] Review the final PDF on the presentation computer and check internal links in its viewer.
+- [ ] Supply genuine additional elicitation evidence only if available. No interviews or participant results are claimed in this version.
 
-- [ ] Fill the cover in `cover.tex`: instructor, course/class, team, student names and IDs. The PDF metadata author also says "details pending".
-- [ ] Record authorship and licence for every reused asset and script in the Section 4.3 inventory; the source project names a friend as author and the team must not claim that work.
-- [ ] Confirm the course's AI-declaration format and align the report declaration with it.
-- [ ] Decide and record the iOS position: configuration is specified, but no macOS/Xcode or device is available, so no build or installation evidence exists.
-- [ ] Build once from a clean checkout using `./docs/assignment-1/build.sh` and keep the resulting `report.pdf`.
-- [ ] Verify that page count, table of contents, list of figures and list of tables match the final PDF after any text edit.
+## A02 work, not fabricated A01 results
 
-## B. Evidence that cannot be written in advance
+- [ ] Import/adapt the existing game on an implementation branch, preserving author/asset credits.
+- [ ] Implement the Must requirements and run every AT-01–AT-10 subcase; record Pass/Fail/Blocked, device, build and evidence.
+- [ ] Measure frame timing, latency, startup, memory, layout and accessibility on the Xiaomi 14T Pro; test minimum-platform coverage separately.
+- [ ] Record the actual iOS build/install status when hardware is available.
+- [ ] Keep implementation changes, defect evidence and each member's contribution history.
 
-- [ ] Measure the reference device (Xiaomi 14T Pro): frame timing, gesture latency, cold start, memory, battery, rotation and safe areas — AT-10.
-- [ ] Execute AT-01 to AT-09 on a physical phone and record pass, fail or blocked per subcase with build and device.
-- [ ] Capture screenshots or recordings for each executed test; store them with the evidence sheet.
-- [ ] Optional: observe two or three classmates using the tutorial and record only genuine observations. The report currently claims no participant study; if one is run, add it and revise that statement.
-- [ ] Record the Assignment 2 contribution of each member and keep the change log per iteration.
+## Packaging after any document edit
 
-## C. Report polish
+- [ ] Run `./build.sh`; resolve errors, undefined references and visible layout collisions.
+- [ ] Review updated diagram pages and paired mockup pages at readable zoom.
+- [ ] Regenerate `../assignment-1-source.zip` without auxiliary build files.
+- [ ] Extract the archive to an empty directory and build it independently.
+- [ ] Keep the retired scaffold on its archive branch; do not merge it into `main`.
 
-- [x] Figures: labels no longer sit on frame lines (architecture, state machine, data model).
-- [x] Mockups: eyes-closed state redesigned; all copy sits inside the canvas and safe-area guide.
-- [x] Lecture alignment: three-layer architecture mapping, quality pillars, impact/effort table, user stories, fidelity table.
-- [ ] Proofread for leftover terminology from the earlier concept: search for "leaderboard", "platformer", "course", "jump".
-- [ ] Check every figure and table is referenced in the text before it appears.
-- [ ] Review the four "blocked" statements (iOS, measurements, user study, attribution) — each must stay true at submission time.
-- [ ] If gameplay screenshots become available, add one to Section 6 and caption it as the built game, not as the layout mockup.
-
-## D. Repository hygiene
-
-- [ ] Do not commit `docs/slide/` (lecture PDFs and a 96 MB archive); it is ignored.
-- [ ] The Jump King scaffold and its editor settings live only on `archive/jumpking-v0.3`; `main` contains documentation and must stay free of that code.
-- [ ] After changing any `.tex`, regenerate `docs/assignment-1-source.zip` and rebuild `report.pdf`.
-- [ ] Confirm `git lfs` is installed for anyone cloning, because the PDF and source archive are LFS objects.
-
-## E. Presentation (6–8 minutes)
-
-- [ ] Rehearse the A01 walkthrough: problem and genre decision, required scope and reuse boundary, one requirement traced end to end, static screens, roadmap and open evidence.
-- [ ] Prepare answers for: why no leaderboard, why two-finger eye closure, what happens when the app is backgrounded during inspection, what is reused versus newly written.
-- [ ] Keep the A02 demo separate; do not present mockups as executed gameplay.
+Detailed procedures belong in the report appendices; this checklist tracks missing inputs and delivery work rather than duplicating every test.

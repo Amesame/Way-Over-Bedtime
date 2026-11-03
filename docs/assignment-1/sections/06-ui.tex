@@ -1,28 +1,24 @@
-\section{UI/UX and interactive report mockups}
+\section{UI/UX and linked mockups}
 \label{sec:ui}
-This section specifies the presentation layer and provides a vector review prototype of every baseline screen. Each mockup is drawn on a fixed 16:9 canvas of 16 by 9 units and uses the report palette: \textbf{ink navy} \texttt{\#17263D} for the night ground and panels, \textbf{accent gold} \texttt{\#E9B85B} for primary actions and warnings, \textbf{mist} \texttt{\#EEF3F8} for body text and light surfaces, \textbf{slate} \texttt{\#53647B} for secondary structure, and \textbf{sage green} \texttt{\#A9D3BF} for safe or held states.
+The six primary screens share a moonlit bedroom, a landscape 16:9 layout and consistent controls. Gold identifies primary actions and warnings; mist carries essential text on navy; sage supports held-state feedback. Labels and shapes accompany colour.
 
-\par\noindent{\scriptsize
-\colorbox{ink}{\textcolor{mist}{\,Ink \texttt{\#17263D}\,}}\hfill
-\colorbox{accent}{\textcolor{ink}{\,Accent \texttt{\#E9B85B}\,}}\hfill
-\colorbox{mist}{\textcolor{ink}{\,Mist \texttt{\#EEF3F8}\,}}\hfill
-\colorbox{muted}{\textcolor{mist}{\,Slate \texttt{\#53647B}\,}}\hfill
-\colorbox{sage}{\textcolor{ink}{\,Sage \texttt{\#A9D3BF}\,}}\par}
+\subsection{Screen inventory and navigation}
+\begin{table}[H]
+\caption{Primary screens and their responsibilities}
+\label{tab:ui-primary}
+\begin{tabularx}{\textwidth}{L{12mm}L{32mm}Y}
+\toprule ID & Screen & Content and exits\\\midrule
+S1 & Menu & Start a fresh night, open Tutorial or Settings; recover from local loading failure.\\
+S2 & Tutorial & Introduce the four gestures; Finish, Skip and Back return to S1 without changing a night.\\
+S3 & Bedroom & Stowed, active, warning and inspection states; Pause opens S4; outcomes lead to S5 or S6.\\
+S4 & Pause / Settings & Freeze the current night, resume with preparation, change preferences or End Night; settings returns to its caller.\\
+S5 & Victory & Panda health is zero; Play again starts a fresh night, Menu returns to S1.\\
+S6 & Defeat & Follows the jumpscare; Retry starts a fresh night, Menu returns to S1.\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-\smallskip
-\noindent{\footnotesize Ink is the night ground; gold marks the primary action or the current warning; mist carries readable copy; slate separates secondary structure; sage marks a safe or correctly held state. Colour is never the only carrier of meaning.\par}
-
-\par\noindent
-\Needspace{7\baselineskip}
-\captionof{table}{Design fidelity of the artefacts in this section}
-\begin{tabularx}{\textwidth}{L{26mm}L{58mm}Y}
-\toprule Artefact & What it fixes & What it deliberately does not show\\\midrule
-Wireframe & Structure and content hierarchy only. & Not produced separately; the mockups below carry the structure.\\
-Mockup & Colour, typography, spacing, states and copy at exact layout. & Interaction, timing, audio and persistence.\\
-Prototype & The clickable route between prepared pages in this PDF. & Gestures, physics, network or data changes; every link is a review aid.\\\bottomrule
-\end{tabularx}\par\medskip
-
-One reusable art macro, \texttt{\textbackslash bedroomart}, draws the shared moonlit bedroom used by every screen: the window and moon, the open doorway with the parent silhouette, the bed and covers, and the phone screen showing the Rabbit--Panda duel with a full 60-point Panda bar. Mockups vary only the phone state (active, stowed or absent), the parent state (doorway, warning or inspection) and the interface overlays, so state differences remain comparable. The art is a layout specification, not a claim of finished sprite, animation or audio production.
+\input{diagrams/navigation}
 
 % ---------------------------------------------------------------------------
 % Shared 16:9 mockup vocabulary
@@ -179,10 +175,10 @@ One reusable art macro, \texttt{\textbackslash bedroomart}, draws the shared moo
   \ifstrequal{#1}{stowed}{\uiphonestowed}{}%
 }
 
-\subsection{Prepared pages and review navigation}
-This section is a review prototype, not a playable build. The slate underlined entries below and the labelled buttons drawn inside the mockups are real internal hyperlinks to other prepared pages in this section. They are review-only: selecting one moves the PDF to another mockup and does not perform a gesture, start a night, run a timer, play audio or change game state. Gold filled buttons mark primary actions and outlined buttons mark secondary actions. The bedroom art---the phone screen, finger marks, arrows, doorway and parent---and the settings sliders and toggles are deliberately not clickable, so no drawing implies a live control. The jumpscare frame accepts no input; its caption carries a review-only link to the defeat mockup. Use the PDF viewer's back command to return, or choose a Menu or Back link where the mockup provides one. The review route is S1 to S2, S3 or S4; S3 to S4 and back; S4 to S1 or a resumed S3; and S5 or S6 to S1 or a fresh S3. Every destination named here exists in this section; no placeholder anchors are used.
+\subsection{Using the PDF prototype}
+The underlined index and labelled mockup buttons link to fourteen prepared views. These static drawings do not execute gestures, timers, audio or persistence; scenery, contact rings and settings sliders are not controls. The eyes-closed contact card, safe-state chip and countdown are review annotations, not confirmed in-game feedback or evidence of inspection survival. Settings returns to Menu when opened there and to Pause when opened during a night. The shared PDF view illustrates the pause route through Done; use viewer Back for the menu route. Resume links to a representative stowed view, whereas gameplay restores the frozen state.
 
-\par\noindent\raggedright\textbf{Prepared mockup pages (review links).}
+\begingroup\raggedright\textbf{Prepared mockup views (review links).}\par
 \hyperlink{ui-s1-menu}{\textcolor{muted}{\underline{S1 menu}}}\quad
 \hyperlink{ui-s1-loading}{\textcolor{muted}{\underline{S1 loading failure}}}\quad
 \hyperlink{ui-s2-tutorial}{\textcolor{muted}{\underline{S2 tutorial}}}\quad
@@ -197,11 +193,10 @@ This section is a review prototype, not a playable build. The slate underlined e
 \hyperlink{ui-s5-victory}{\textcolor{muted}{\underline{S5 victory}}}\quad
 \hyperlink{ui-s6-jumpscare}{\textcolor{muted}{\underline{S6 jumpscare}}}\quad
 \hyperlink{ui-s6-defeat}{\textcolor{muted}{\underline{S6 defeat}}}.
+\par\endgroup
 
-\subsection{S1 menu and loading failure}
-The menu opens on the night bedroom, dimmed so the panel remains readable. Start Night begins a fresh 60-health night, Tutorial opens S2 and Settings opens S4. The loading-failure variant replaces the menu with an explicit diagnosis and two recovery actions; because the game has no network dependency, retry means re-reading local scene data, not reconnecting.
-
-\Needspace{26\baselineskip}
+\clearpage
+\begin{minipage}{\linewidth}
 \hypertarget{ui-s1-menu}{}%
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
@@ -215,16 +210,17 @@ The menu opens on the night bedroom, dimmed so the panel remains readable. Start
   \fill[ink!82!black,opacity=.94,rounded corners=4pt] (4.9,1.5) rectangle (11.1,6.85);
   \draw[mist!35,line width=.5pt,rounded corners=4pt] (4.9,1.5) rectangle (11.1,6.85);
   \node[font=\fontsize{5.8}{6.8}\selectfont,text=mist!75] at (8,6.5) {Choose how to begin.};
-  \node[uibtn,minimum width=4.4cm,minimum height=1.0cm] at (8,5.55) {\uilinkink{ui-s3-active}{Start Night}};
+  \node[uibtn,minimum width=4.4cm,minimum height=1.0cm] at (8,5.55) {\uilinkink{ui-s3-stowed}{Start Night}};
   \node[uibtnghost,minimum width=4.4cm,minimum height=1.0cm] at (8,4.15) {\uilink{ui-s2-tutorial}{Tutorial}};
   \node[uibtnghost,minimum width=4.4cm,minimum height=1.0cm] at (8,2.75) {\uilink{ui-s4-settings}{Settings}};
-  \node[font=\fontsize{5.4}{6.4}\selectfont,text=mist!70] at (8,1.88) {Offline \textbullet\ No account \textbullet\ No leaderboard};
+  \node[font=\fontsize{5.4}{6.4}\selectfont,text=mist!70] at (8,1.88) {A quiet room. A risky night.};
 \end{tikzpicture}
 \end{center}
-\captionof{figure}[S1 menu]{S1 menu. Start Night begins a fresh 60-health night in S3, Tutorial opens S2 and Settings opens S4. The same bedroom art is dimmed behind the panel, and the dashed inset is the safe-area guide, not a gesture boundary. \hyperlink{ui-s1-loading}{\textcolor{muted}{\underline{Review-only link: S1 loading-failure variant}}.}}
+\captionof{figure}[S1 menu]{S1 menu: Start Night opens a fresh 60-health night with the phone stowed; Tutorial and Settings open S2 and S4. \hyperlink{ui-s1-loading}{\textcolor{muted}{\underline{Loading failure}}}.}
 \label{fig:ui-s1-menu}
+\end{minipage}\par\medskip
 
-\Needspace{26\baselineskip}
+\begin{minipage}{\linewidth}
 \hypertarget{ui-s1-loading}{}%
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
@@ -239,18 +235,17 @@ The menu opens on the night bedroom, dimmed so the panel remains readable. Start
   \node[font=\fontsize{11}{11}\selectfont\bfseries,text=ink] at (8,6.05) {!};
   \node[font=\fontsize{10.5}{12}\selectfont\bfseries,text=mist,align=center,text width=5.5cm] at (8,5.35) {Could not load the bedroom};
   \node[font=\fontsize{6.5}{7.8}\selectfont,text=mist!85,align=center,text width=5.4cm] at (8,4.55) {Required scene data is missing or unreadable. Nothing was changed.};
-  \node[uibtn,minimum width=2.5cm,minimum height=1.0cm] at (6.2,3.15) {\uilinkink{ui-s3-active}{Retry}};
+  \node[uibtn,minimum width=2.5cm,minimum height=1.0cm] at (6.2,3.15) {\uilinkink{ui-s3-stowed}{Retry}};
   \node[uibtnghost,minimum width=2.1cm,minimum height=1.0cm] at (9.8,3.15) {\uilink{ui-s1-menu}{Menu}};
   \node[font=\fontsize{5.4}{6.4}\selectfont,text=mist!65] at (8,2.3) {No network connection is required.};
 \end{tikzpicture}
 \end{center}
-\captionof{figure}{S1 loading-failure variant. A missing or unreadable scene asset replaces the menu with a local diagnosis, Retry and Menu. The copy does not suggest a network retry because no network is used.}
+\captionof{figure}{S1 loading failure: missing or unreadable local scene data offers Retry or Menu; no network connection is required.}
 \label{fig:ui-s1-loading}
+\end{minipage}
 
-\subsection{S2 tutorial}
-The tutorial is a staged practice overlay on the same bedroom. All four gestures are visible at once so the player can compare them, while the practice encounter introduces them in order. Skip and Practise both enter S3; Back returns to S1. Timing copy matches FR-05: a four-second warning precedes a five-second inspection.
-
-\Needspace{26\baselineskip}
+\clearpage
+\begin{minipage}{\linewidth}
 \hypertarget{ui-s2-tutorial}{}%
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
@@ -260,7 +255,7 @@ The tutorial is a staged practice overlay on the same bedroom. All four gestures
   \uisafearea
   \node[font=\fontsize{6.4}{7.4}\selectfont,text=accent] at (8,8.2) {TUTORIAL};
   \node[font=\fontsize{15}{17}\selectfont\bfseries,text=mist] at (8,7.52) {Learn the four gestures};
-  \node[font=\fontsize{6.2}{7.2}\selectfont,text=mist!78] at (8,6.98) {A staged practice encounter, then the real one.};
+  \node[font=\fontsize{6.2}{7.2}\selectfont,text=mist!78] at (8,6.98) {A staged practice encounter; return to Menu when finished.};
   % Tile 1
   \fill[ink!80!black,opacity=.93,rounded corners=3pt] (1.5,3.2) rectangle (4.5,6.6);
   \draw[mist!28,line width=.45pt,rounded corners=3pt] (1.5,3.2) rectangle (4.5,6.6);
@@ -295,13 +290,14 @@ The tutorial is a staged practice overlay on the same bedroom. All four gestures
   \draw[mist!70,line width=.6pt] (12.82,4.7)--(13.28,4.92);
   \node[font=\fontsize{5.6}{6.6}\selectfont,text=mist,align=center,text width=2.2cm] at (13.05,3.7) {Keep both fingers down until the parent leaves.};
   \node[font=\fontsize{6.0}{7.0}\selectfont,text=mist!82,align=center] at (8,2.6) {Warning 4 s, inspection 5 s \textemdash\ hold two fingers throughout.};
-  \node[uibtn,minimum width=2.7cm,minimum height=1.0cm] at (6.3,1.55) {\uilinkink{ui-s3-active}{Practise}};
-  \node[uibtnghost,minimum width=2.0cm,minimum height=1.0cm] at (9.5,1.55) {\uilink{ui-s3-active}{Skip}};
+  \node[uibtn,minimum width=2.7cm,minimum height=1.0cm] at (6.3,1.55) {\uilinkink{ui-s1-menu}{Finish}};
+  \node[uibtnghost,minimum width=2.0cm,minimum height=1.0cm] at (9.5,1.55) {\uilink{ui-s1-menu}{Skip}};
   \node[uibtnghost,minimum width=1.7cm,minimum height=1.0cm] at (12.3,1.55) {\uilink{ui-s1-menu}{Back}};
 \end{tikzpicture}
 \end{center}
-\captionof{figure}{S2 tutorial. Four gesture steps are shown together: swipe up to retrieve, tap once to attack, swipe down to stash, and hold two fingers until the parent leaves. Practise and Skip enter S3; Back returns to S1. The arrows and finger marks illustrate gestures and are not controls.}
+\captionof{figure}{S2 tutorial: retrieve, tap, stash, then hold at least two fingers throughout inspection. Finish, Skip and Back return to S1 without changing a night.}
 \label{fig:ui-s2-tutorial}
+\end{minipage}\par\medskip
 
 % Shared in-game HUD for S3. Pause and help are review links; the health bar is display only.
 \newcommand{\uihud}{%
@@ -314,10 +310,7 @@ The tutorial is a staged practice overlay on the same bedroom. All four gestures
   \fill[accent,rounded corners=1pt] (11.1,7.72) rectangle (15.15,7.92);%
 }
 
-\subsection{S3 bedroom play states}
-The bedroom is the only gameplay screen. The phone is the attack surface; there is no separate attack button. Swipes begin in the right or lower display region, two-finger holds work anywhere, and the HUD stays inside the safe-area guide. The next parent check is scheduled 10--15 seconds after the previous inspection ends, or after night start. The five states below use the same room and the same HUD vocabulary so that only the phone, parent and warning layer change.
-
-\Needspace{26\baselineskip}
+\begin{minipage}{\linewidth}
 \hypertarget{ui-s3-stowed}{}%
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
@@ -328,10 +321,12 @@ The bedroom is the only gameplay screen. The phone is the attack surface; there 
   \node[uihint] at (8,1.02) {Swipe up to retrieve the phone};
 \end{tikzpicture}
 \end{center}
-\captionof{figure}{S3, phone stowed. The phone lies face down on the bed, emits no light and shows no screen. The Panda bar remains 60/60 and the parent waits in the doorway. The bottom hint is a reminder drawn on the HUD, not a clickable control.}
+\captionof{figure}{S3 stowed: the phone is dark and face down. Swipe up from the right or lower display region to retrieve it; two-finger holds work anywhere.}
 \label{fig:ui-s3-stowed}
+\end{minipage}
 
-\Needspace{26\baselineskip}
+\clearpage
+\begin{minipage}{\linewidth}
 \hypertarget{ui-s3-active}{}%
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
@@ -341,10 +336,11 @@ The bedroom is the only gameplay screen. The phone is the attack surface; there 
   \uihud
 \end{tikzpicture}
 \end{center}
-\captionof{figure}{S3, phone active. A single tap inside the phone attacks the Panda; the concentric gold rings mark the tap feedback and the screen shows the Rabbit--Panda duel with the full 60/60 bar. Attacks are accepted no faster than once per second, and a rejected tap produces no queued damage.}
+\captionof{figure}{S3 active: tap inside the phone to attack. The 1-second cooldown rejects early taps without queuing damage; the rings illustrate tap feedback.}
 \label{fig:ui-s3-active}
+\end{minipage}\par\medskip
 
-\Needspace{26\baselineskip}
+\begin{minipage}{\linewidth}
 \hypertarget{ui-s3-warning}{}%
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
@@ -357,10 +353,12 @@ The bedroom is the only gameplay screen. The phone is the attack surface; there 
   \node[uihint] at (8,1.02) {Swipe down, then hold two fingers};
 \end{tikzpicture}
 \end{center}
-\captionof{figure}{S3, four-second warning. The gold banner, doorway light strip, four footstep marks and accent vignette repeat the audio warning visually. The phone is still active and must be stowed before the five-second inspection begins. The banner is not a button.}
+\captionof{figure}{S3 warning: four seconds of footsteps, banner and light cues precede the five-second inspection. Stow the phone and hold at least two fingers.}
 \label{fig:ui-s3-warning}
+\end{minipage}
 
-\Needspace{26\baselineskip}
+\clearpage
+\begin{minipage}{\linewidth}
 \hypertarget{ui-s3-unsafe}{}%
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
@@ -372,10 +370,11 @@ The bedroom is the only gameplay screen. The phone is the attack surface; there 
   \node[uibanner] at (8,8.05) {INSPECTION};
 \end{tikzpicture}
 \end{center}
-\captionof{figure}{S3, inspection with eyes open: unsafe. The parent is at the threshold and the lit phone is still in play; either an unstowed phone or fewer than two held fingers fails the evaluated frame immediately. The next state is the jumpscare and S6, not a recoverable play state.}
+\captionof{figure}{S3 unsafe inspection: an unstowed phone or fewer than two contacts fails immediately on the evaluated frame, leading to the jumpscare and S6.}
 \label{fig:ui-s3-unsafe}
+\end{minipage}\par\medskip
 
-\Needspace{26\baselineskip}
+\begin{minipage}{\linewidth}
 \hypertarget{ui-s3-safe}{}%
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
@@ -413,13 +412,12 @@ The bedroom is the only gameplay screen. The phone is the attack surface; there 
     {Keep both fingers held until the door closes and the room is quiet.};
 \end{tikzpicture}
 \end{center}
-\captionof{figure}{S3, inspection with eyes closed: safe. The eyelids black out the room, the two rings show the held contacts and the sage chip confirms the two-finger condition. Audio and supported haptic cues replace vision; the phone is stowed and no scene detail is revealed.}
+\captionof{figure}{S3 safe inspection: the room is blacked out, phone stowed and at least two fingers held. The contact card and timer annotate the state for review.}
 \label{fig:ui-s3-safe}
+\end{minipage}
 
-\subsection{S4 pause and settings}
-Pause and settings are overlays on the frozen night, not separate scenes. The pause panel introduces the resume-preparation countdown: Resume starts a three-second preparation during which simulation timers and inspection evaluation stay frozen so the player can place two fingers. Each settings change applies and is written immediately, so the value survives the next launch when the write succeeds. A failed write is reported as a session-only state, never as a successful save.
-
-\Needspace{26\baselineskip}
+\clearpage
+\begin{minipage}{\linewidth}
 \hypertarget{ui-s4-pause}{}%
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
@@ -437,15 +435,16 @@ Pause and settings are overlays on the frozen night, not separate scenes. The pa
   \node[font=\fontsize{8.5}{10}\selectfont\bfseries,text=mist,align=center,text width=3.5cm] at (9.2,5.45) {Resume starts a 3 s preparation};
   \node[font=\fontsize{6.2}{7.4}\selectfont,text=mist!85,align=center,text width=3.5cm] at (9.2,4.55) {Place two fingers anywhere, then hold.};
   \node[font=\fontsize{5.6}{6.6}\selectfont,text=mist!70] at (8,3.85) {Timers stay frozen during preparation.};
-  \node[uibtn,minimum width=4.4cm,minimum height=1.0cm] at (8,2.95) {\uilinkink{ui-s3-active}{Resume}};
+  \node[uibtn,minimum width=4.4cm,minimum height=1.0cm] at (8,2.95) {\uilinkink{ui-s3-stowed}{Resume}};
   \node[uibtnghost,minimum width=2.2cm,minimum height=1.0cm] at (6.2,1.65) {\uilink{ui-s4-settings}{Settings}};
   \node[uibtnghost,minimum width=2.2cm,minimum height=1.0cm] at (9.8,1.65) {\uilink{ui-s1-menu}{End Night}};
 \end{tikzpicture}
 \end{center}
-\captionof{figure}{S4 pause and resume preparation. Resume starts a three-second preparation; the ring previews that period while timers and inspection evaluation stay frozen. Resume returns to S3, Settings opens the settings panel and End Night discards only the in-memory night.}
+\captionof{figure}{S4 pause: Resume starts three seconds of preparation with timers and inspection evaluation frozen, then restores play. End Night discards the current night.}
 \label{fig:ui-s4-pause}
+\end{minipage}\par\medskip
 
-\Needspace{26\baselineskip}
+\begin{minipage}{\linewidth}
 \hypertarget{ui-s4-settings}{}%
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
@@ -477,10 +476,12 @@ Pause and settings are overlays on the frozen night, not separate scenes. The pa
   \node[uibtn,minimum width=2.6cm,minimum height=1.0cm] at (8,1.2) {\uilinkink{ui-s4-pause}{Done}};
 \end{tikzpicture}
 \end{center}
-\captionof{figure}[S4 settings]{S4 settings. Music and effects sliders, a haptics toggle and an optional reduced-flash toggle. Each change applies immediately and is written; Done returns to the originating screen. In this review set the link targets the pause panel as a prepared destination. Haptic support is optional and degrades without a failure state. \hyperlink{ui-s4-savefail}{\textcolor{muted}{\underline{Review-only link: S4 save-failure variant}}.}}
+\captionof{figure}[S4 settings]{S4 settings: changes apply and are written immediately; Done returns to the caller (Pause illustrated). \hyperlink{ui-s4-savefail}{\textcolor{muted}{\underline{Save failure}}}.}
 \label{fig:ui-s4-settings}
+\end{minipage}
 
-\Needspace{26\baselineskip}
+\clearpage
+\begin{minipage}{\linewidth}
 \hypertarget{ui-s4-savefail}{}%
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
@@ -503,13 +504,11 @@ Pause and settings are overlays on the frozen night, not separate scenes. The pa
   \node[uibtnghost,minimum width=2.5cm,minimum height=1.0cm] at (9.9,3.4) {\uilink{ui-s4-pause}{Continue}};
 \end{tikzpicture}
 \end{center}
-\captionof{figure}{S4 settings save failure. The values apply for the current session but the write failed, so the panel says they reset on the next launch. Retry attempts the write again; Continue keeps the session values and returns to the pause panel.}
+\captionof{figure}{S4 save failure: Retry attempts persistence again; Continue keeps session-only values and returns to the caller (Pause illustrated).}
 \label{fig:ui-s4-savefail}
+\end{minipage}\par\medskip
 
-\subsection{S5 victory and S6 defeat}
-Victory is reached once when Panda health reaches zero. It shows no score, rank or leaderboard because none exists. Defeat is always preceded by the jumpscare frame: the jumpscare is a transient full-screen state that ignores input, not a screen with controls; the defeat panel follows after the two-second delay.
-
-\Needspace{26\baselineskip}
+\begin{minipage}{\linewidth}
 \hypertarget{ui-s5-victory}{}%
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
@@ -526,15 +525,17 @@ Victory is reached once when Panda health reaches zero. It shows no score, rank 
   \node[anchor=west,font=\fontsize{5.4}{6.4}\selectfont,text=mist] at (6.25,4.45) {PANDA};
   \node[anchor=east,font=\fontsize{5.4}{6.4}\selectfont,text=accent] at (9.75,4.45) {0/60};
   \fill[muted!55,rounded corners=1pt] (6.25,4.05) rectangle (9.75,4.2);
-  \node[font=\fontsize{5.2}{6.2}\selectfont,text=mist!65] at (8,3.0) {No score is submitted; the game is offline.};
-  \node[uibtn,minimum width=3.0cm,minimum height=1.0cm] at (6.3,2.0) {\uilinkink{ui-s3-active}{Play again}};
+  \node[font=\fontsize{5.2}{6.2}\selectfont,text=mist!65] at (8,3.0) {The room is quiet again.};
+  \node[uibtn,minimum width=3.0cm,minimum height=1.0cm] at (6.3,2.0) {\uilinkink{ui-s3-stowed}{Play again}};
   \node[uibtnghost,minimum width=2.2cm,minimum height=1.0cm] at (9.7,2.0) {\uilink{ui-s1-menu}{Menu}};
 \end{tikzpicture}
 \end{center}
-\captionof{figure}{S5 victory. Panda health is shown at 0/60, Play again starts a fresh 60-health night and Menu returns to S1. No score, rank or leaderboard is shown because the game is offline and stores no such data.}
+\captionof{figure}{S5 victory: health reaches 0/60 once. Play again starts a fresh 60-health night with the phone stowed; Menu returns to S1.}
 \label{fig:ui-s5-victory}
+\end{minipage}
 
-\Needspace{26\baselineskip}
+\clearpage
+\begin{minipage}{\linewidth}
 \hypertarget{ui-s6-jumpscare}{}%
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
@@ -567,10 +568,11 @@ Victory is reached once when Panda health reaches zero. It shows no score, rank 
   \draw[accent,line width=4pt,opacity=.45] (0.05,0.05) rectangle (15.95,8.95);%
 \end{tikzpicture}
 \end{center}
-\captionof{figure}[S6 jumpscare transition]{S6 jumpscare transition. A transient full-screen frame with no controls: input is ignored, the scream and the 1.5-second heavy vibration play, and DeathScene loads after 2 seconds. It is not a game navigation destination. \hyperlink{ui-s6-defeat}{\textcolor{muted}{\underline{Review-only link: continue to the S6 defeat mockup}}.}}
+\captionof{figure}[S6 jumpscare transition]{S6 jumpscare: input ignored; scream and 1.5 s heavy vibration (if enabled and supported); defeat follows after 2 s. \hyperlink{ui-s6-defeat}{\textcolor{muted}{\underline{Defeat view}}}.}
 \label{fig:ui-s6-jumpscare}
+\end{minipage}\par\medskip
 
-\Needspace{26\baselineskip}
+\begin{minipage}{\linewidth}
 \hypertarget{ui-s6-defeat}{}%
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
@@ -584,19 +586,20 @@ Victory is reached once when Panda health reaches zero. It shows no score, rank 
   \draw[accent,line width=1.2pt] (5.4,5.85)--(10.6,5.85);
   \node[font=\fontsize{8.5}{10}\selectfont,text=mist!88] at (8,5.35) {The parent found you.};
   \node[font=\fontsize{6.0}{7.0}\selectfont,text=mist!65] at (8,4.7) {The night ends here; no progress is kept.};
-  \node[uibtn,minimum width=3.0cm,minimum height=1.0cm] at (6.4,3.2) {\uilinkink{ui-s3-active}{Retry}};
+  \node[uibtn,minimum width=3.0cm,minimum height=1.0cm] at (6.4,3.2) {\uilinkink{ui-s3-stowed}{Retry}};
   \node[uibtnghost,minimum width=2.4cm,minimum height=1.0cm] at (9.9,3.2) {\uilink{ui-s1-menu}{Menu}};
 \end{tikzpicture}
 \end{center}
-\captionof{figure}{S6 defeat. Retry starts a fresh 60-health night in S3 and Menu returns to S1. The unfinished night is not restored, and no mid-night state is promised after process termination.}
+\captionof{figure}{S6 defeat: Retry opens a fresh 60-health night with the phone stowed; Menu returns to S1. The unfinished night is not restored.}
 \label{fig:ui-s6-defeat}
+\end{minipage}
 
+\clearpage
 \subsection{Secondary states and recovery}
-The table below completes the screen set with states that do not need a separate full mockup. The visible copy or behaviour column records what the player sees; the recovery column is the only accepted exit. A state is never reported as saved or resumed when the corresponding data was not persisted.
+Recovery states distinguish local failures, session-only settings and documented platform degradation.
 
-\Needspace{32\baselineskip}
-\par\noindent
-\captionof{table}{Secondary states, visible copy and recovery}
+\begin{table}[H]
+\caption{Secondary states, visible copy and recovery}
 \label{tab:ui-secondary}
 \begin{tabularx}{\textwidth}{L{33mm}YL{42mm}}
 \toprule
@@ -608,20 +611,18 @@ Unsupported haptics: the device or platform reports no vibration support. & ``Ha
 Muted play: music and effects are both set to zero. & ``Sound is off. Watch the doorway and the warning pulse.'' & Raise a slider; visual cues and stealth timing are unchanged.\\
 Process-kill return: the operating system terminates the app mid-night. & No resume card is shown; S1 opens in its default state. & Start Night gives a fresh 60-health night; no mid-night resume.\\
 \bottomrule
-\end{tabularx}\par
-The muted-play notice assumes the app can detect its own zero audio setting; it does not claim to detect every device-level mute. In all six states the player is never trapped: each state has an explicit recovery action or a documented degradation with visual cues intact.
+\end{tabularx}
+\end{table}
+The muted-play notice detects the app's own zero audio settings, not every device-level mute.
 
 \subsection{Visual and interaction specification}
 \begin{itemize}
-\item \textbf{Canvas and scaling.} The reference layout is 1920 by 1080 landscape with Canvas Scaler match 0.5. Mockups are fixed 16:9 so spacing can be compared directly. Check 16:9 and 20:9 in both landscape orientations, with and without a display cutout; HUD and help use \texttt{Screen.safeArea}, while gesture capture uses the full display. Where a dashed inset appears, it is a safe-area guide, not a gesture boundary.
-\item \textbf{Targets.} Interactive bounds are at least 48 dp, the report's 48-logical-pixel target, including Pause, Help, Resume, Retry, Menu, Back, Done and each settings row. The drawings show visual bounds; the final Canvas hit areas must be measured, especially around the notch and rounded corners. There is no virtual attack button: the phone itself is the attack surface, and the right or lower region starts a swipe.
-\item \textbf{Contrast and colour.} Body text targets at least 4.5:1 against its surface. Mist on ink, gold on ink and ink on gold carry the essential copy; slate and sage are supporting structure. Warnings never rely on colour alone: gold is paired with explicit copy, a vignette or light cue, and audio. These are design targets, not a measured contrast pass; final sprites and tints must be checked.
-\item \textbf{Redundant cues.} Approach uses four rhythmic footstep pulses, a gold banner, a doorway light strip and a vignette, plus haptic pulses where supported. Inspection uses the held-finger state, the blackout for closed eyes and audio or haptic cues. Unsupported haptics and muted audio degrade without blocking play; reduced flash dims warning flashes but never changes warning or inspection timing.
-\item \textbf{Two-finger accessibility limit.} Inspection requires at least two simultaneous contacts for the whole five-second evaluation. A player who cannot place or hold two fingers cannot complete a night; this must be stated in the tutorial and in help, not discovered at the first inspection. Reduced-flash and haptics-off options do not remove the requirement. A single-finger alternative is outside the baseline because it would remove the central stealth constraint; if it is ever offered, it needs a separate design and accessibility review.
-\item \textbf{Phone, hand and HUD occlusion.} The phone sits above the covers so its tap area is not hidden by bedding. Health and pause stay in the upper corners, away from the right/lower swipe start region. The closed-eye state deliberately removes scene vision, so essential information must still arrive through audio, haptics and the two-finger chip rather than through a visible timer.
-\item \textbf{Art scope.} The mockups are vector layout specifications. Final Rabbit and Panda sprites, parent animation, lighting, audio and haptics remain to be produced or validated in Unity. Check text size, contrast, notch behaviour and finger occlusion on the reference phone before visual approval.
+\item \textbf{Layout and safe area.} The reference is 1920 by 1080 landscape, Canvas Scaler match 0.5. HUD and help use \texttt{Screen.safeArea}; gestures use the full display. The dashed inset is a layout guide, not a gesture boundary. Acceptance covers 16:9 and 20:9, both landscape orientations and display cutouts.
+\item \textbf{Touch targets.} Controls and settings rows target at least 48 dp (48 logical pixels), including Pause and Help. The phone itself is the attack surface; there is no separate attack button. Health and Pause sit away from the right/lower swipe origin region.
+\item \textbf{Legibility.} Essential text targets 4.5:1 contrast. Warnings combine words, light and audio rather than colour alone. Final text size, contrast, cutout clearance and finger occlusion require device measurement under AT-10.
+\item \textbf{Feedback and comfort.} Approach begins 10--15 seconds after night start or the previous inspection ends. Four footstep pulses pair with a banner, doorway light and vignette, plus supported haptics. Eyes closed removes scene vision; audio and supported haptics carry inspection cues, not the review timer. Haptics can be disabled, and reduced flash dims warning flashes without changing timing.
+\item \textbf{Accessibility boundary.} At least two contacts must be held throughout the five-second inspection; this limitation is explicit in Tutorial and Help. A player unable to maintain two contacts cannot complete the baseline night. Reduced flash and haptics-off do not change that rule; no single-finger alternative is specified.
 \end{itemize}
 
-All links in this section are review-only PDF jumps between the prepared mockups above; they do not start a night, simulate a swipe or prove timing. Gesture priority, multi-touch cancellation, cooldown and inspection survival still require the runnable Unity prototype and the acceptance tests in Appendix~\ref{sec:tests}.
 
 

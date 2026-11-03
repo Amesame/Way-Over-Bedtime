@@ -1,6 +1,6 @@
 # HCMUT formatting and logo sources
 
-Revision: 0.4, 1 November 2026. Formatting references and logo provenance are inherited from version 0.2.
+Revision: 0.5, 3 November 2026. Formatting references and logo provenance are inherited from version 0.2.
 
 ## Presentation references
 
@@ -21,6 +21,6 @@ The logo is included unchanged, preserving its proportions and colors, on a whit
 
 ## Layout choices in this revision
 
-A4; 12 pt Times-style body type; 1.15 line spacing; 25 mm left / 21 mm right margins; 30 mm top / 25 mm bottom margins; university/faculty header and page-count footer. These are explicit layout choices inspired by course-report examples, not an assertion that these exact measurements are an official requirement.
+Version 0.5 uses A4 with 11 pt Times-style body text, 1.08 leading, 24/22 mm side margins and 27/24 mm top/bottom margins. Heading hierarchy, compact table padding and section-level contents support scanning. Original-size mockups are paired where they fit; the document does not compress whole pages into unreadable thumbnails.
 
-Version 0.4 replaces the inherited diagram set with six authored TikZ figures: layered architecture, use cases, night state machine, game data, navigation and three sequences (attack, inspection, lifecycle). Section 6 contains linked vector mockups for S1--S6 with secondary states. All artwork is original vector geometry authored for this report; the bedroom, character and audio assets belong to the reused Unity project and are credited separately.
+Eight TikZ diagrams cover architecture, use cases, state, data, navigation and three sequences. Linked vector mockups show S1–S6 and secondary states; all are authored illustrations, not screenshots of an implemented mobile application. The institutional format is a presentation choice, not a claim of course-mandated typography.

@@ -1,65 +1,29 @@
-% Data model: read-only config, in-memory session, preference record and files.
+% Entity details live in the schema table; this figure shows ownership/lifetime.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,
-  ent/.style={dbox,font=\fontsize{8.5}{10.5}\selectfont,text width=56mm,minimum height=13mm},
-  rel/.style={dlabel,font=\fontsize{7.5}{9}\selectfont,align=center},
-  card/.style={font=\fontsize{8}{9}\selectfont,fill=white,inner sep=1pt,text=muted}]
-
-% ---------------------------------------------------------------- runtime memory
-\draw[draw=ink,line width=.7pt,rounded corners=3pt] (0.2,-0.3) rectangle (16.0,-6.0);
-\node[anchor=north west,font=\fontsize{8.5}{10}\selectfont\bfseries,text=muted]
-  at (.32,-.4) {In-memory runtime (Unity process, discarded on exit)};
-
-\node[ent] (config) at (4.0,-1.9)
-  {\textbf{GameConfig} (read-only asset)\\health 60 $\cdot$ cooldown 1 s $\cdot$ warning 4 s\\inspection 5 s $\cdot$ parent 10--15 s $\cdot$ swipe 80 px};
-\node[ent] (session) at (12.6,-1.9)
-  {\textbf{Session} (one per night)\\phase $\cdot$ health 0--60 $\cdot$ phone\\cooldown $\cdot$ terminal latch};
-\node[ent,text width=54mm] (store) at (4.6,-4.7)
-  {\textbf{C6} PreferenceStore\\validates and caches one record};
-\node[ent] (record) at (12.6,-4.7)
-  {\textbf{Preferences record}\\one per installation $\cdot$ volumes,\\haptics, tutorialSeen, flags};
-
-\draw[dline] (7.05,-1.9) -- (9.55,-1.9);
-\node[card] at (7.35,-1.65) {1};
-\node[card] at (9.25,-1.65) {1};
-\node[rel,text width=22mm] at (8.3,-2.35) {configures\\at launch};
-
-\draw[dline,{Latex[length=2.2mm]}-{Latex[length=2.2mm]}] (7.55,-4.7) -- (9.55,-4.7);
-\node[card] at (7.65,-4.45) {1};
-\node[card] at (9.25,-4.45) {1};
-\node[rel,text width=20mm] at (8.5,-5.15) {caches /\\validates};
-
-% ---------------------------------------------------------------- persistent files
-\draw[draw=ink,line width=.7pt,rounded corners=3pt] (0.2,-6.5) rectangle (16.0,-10.0);
-\node[anchor=south west,font=\fontsize{8.5}{10}\selectfont\bfseries,text=muted]
-  at (.32,-9.9) {Persistent storage --- \texttt{Application.persistentDataPath}};
-\node[ent,text width=56mm] (primary) at (4.6,-8.25)
-  {\textbf{prefs.json} (primary)\\schemaVersion 1 $\cdot$ validated fields};
-\node[ent,text width=56mm] (backup) at (12.6,-8.25)
-  {\textbf{prefs.json.bak} (backup)\\last valid copy retained};
-
-\draw[dline] (4.20,-5.62) -- (4.20,-7.35);
-\draw[dline,dashed] (5.00,-7.35) -- (5.00,-5.62);
-\node[card] at (4.36,-5.95) {1};
-\node[card] at (4.36,-7.02) {1};
-\node[rel,align=left,text width=70mm,anchor=west,font=\fontsize{7.5}{9}\selectfont]
-  at (6.45,-6.98)
-  {\textbf{save:} write \texttt{prefs.tmp}, validate, replace primary\\
-   \textbf{load:} validate primary, else backup, else defaults};
-
-\draw[dline,dashed] (7.65,-8.25) -- (9.55,-8.25);
-\node[card] at (7.78,-8.02) {1};
-\node[card] at (9.32,-8.02) {0..1};
-\node[rel,text width=18mm] at (8.55,-8.78) {previous\\valid copy};
-
-\node[draw=sage,fill=sage!25,rounded corners=2pt,align=center,text width=146mm,
-      inner sep=4pt,font=\fontsize{9}{11}\selectfont] at (8.1,-10.75)
-  {\textbf{No mid-night save.} Session exists only in memory, so process termination discards
-   the night and returns to S1; only the preference record survives between launches.};
+  ent/.style={dbox,font=\fontsize{8.5}{10.5}\selectfont,text width=55mm,minimum height=12mm},
+  rel/.style={dlabel,font=\fontsize{8}{9.5}\selectfont}]
+\draw[ink,rounded corners=3pt] (.2,.2) rectangle (16,-3.9);
+\node[anchor=south west,font=\fontsize{8.5}{10}\selectfont\bfseries,text=muted] at (.2,.25) {Runtime memory / discarded on exit};
+\node[ent] (config) at (3.6,-.7) {\textbf{GameConfig} (read-only)\\one validated configuration asset};
+\node[ent] (session) at (12.4,-.7) {\textbf{Session} (one per night)\\phase, health, phone, timers, latch};
+\node[ent] (store) at (3.6,-2.9) {\textbf{C6} PreferenceStore\\validates and caches one record};
+\node[ent] (record) at (12.4,-2.9) {\textbf{Preferences} (one per install)\\audio, feedback, tutorialSeen};
+\draw[dline] (config.east) -- (session.west);
+\node[rel,text width=23mm] at (8,-1.25) {1 configures 1\\at night start};
+\draw[dline,{Latex[length=2.2mm]}-{Latex[length=2.2mm]}] (store.east) -- (record.west);
+\node[rel,text width=23mm] at (8,-3.4) {1 caches 1};
+\draw[ink,rounded corners=3pt] (.2,-4.3) rectangle (16,-6.7);
+\node[ent] (primary) at (3.6,-5.4) {\textbf{preferences.json}\\one validated primary};
+\node[ent] (backup) at (12.4,-5.4) {\textbf{preferences.bak}\\zero or one last-valid backup};
+\draw[dline] (3.2,-3.65) -- (3.2,-4.65);
+\draw[dline,dashed] (4,-4.65) -- (4,-3.65);
+\draw[dline,dashed] (primary.east) -- (backup.west);
+\node[rel,text width=24mm] at (8,-5.95) {previous valid copy};
+\node[rel,text width=145mm] at (8,-7.2) {save: flush and validate temporary file, then replace;\quad load: primary $\rightarrow$ backup $\rightarrow$ defaults};
+\node[anchor=south west,font=\fontsize{9}{10.5}\selectfont\bfseries,text=muted] at (.32,-6.62) {Persistent storage / \texttt{Application.persistentDataPath}};
 \end{tikzpicture}
-\caption{Data model: one read-only GameConfig configures the single in-memory Session; one
-Preferences record per installation is cached by C6 and persisted as a validated primary file
-with a last-valid backup. Session state is deliberately never saved mid-night.}
+\caption{Data lifetimes and ownership. Only preferences persist; newer unsupported schemas are preserved rather than replaced by defaults.}
 \label{fig:data-model}
 \end{figure}

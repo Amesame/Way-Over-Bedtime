@@ -1,56 +1,36 @@
 \section{Non-functional requirements and mobile constraints}
 \label{sec:quality}
-Every value below is an acceptance target or a measurement method, not an achieved result. Measurements use the release build; editor values are diagnostic only. A measurement that cannot be taken on available hardware is reported as \emph{Blocked} with the missing hardware named, never as a pass.
+\subsection{Measurable acceptance targets}
+The course quality pillars---user experience, security/privacy and product goals---guide these targets~\cite{design-slides}. Measurements use release builds; editor readings are diagnostic. Unavailable hardware or capture capability yields \emph{Blocked}, with the missing prerequisite named, not a pass.
 
-\subsection{Quality pillars}
-\par\noindent
-\Needspace{8\baselineskip}
-\captionof{table}{Course quality pillars and their evidence in this project}
-\begin{tabularx}{\textwidth}{L{36mm}Y L{34mm}}
-\toprule Pillar & How the product addresses it & Verification\\\midrule
-User experience & One gesture per action, four-second warning with redundant cues, explicit pause and preparation resume, no virtual buttons. & FR-01--FR-09; AT-01--AT-09\\
-Security and privacy & Offline by design: no account, no personal data, no network permission; only local preferences are stored. & NFR-07; AT-10\\
-Product goals & One complete encounter with reproducible builds, attributable reuse and measurable acceptance. & Sections~\ref{sec:plan} and~\ref{sec:tests}\\\bottomrule
-\end{tabularx}\par
-
-\begin{longtable}{L{17mm}L{79mm}L{54mm}}
-\caption{Quality requirements and verification methods}\\
-\toprule ID & Requirement & Verification\\\midrule\endfirsthead
-\toprule ID & Requirement & Verification\\\midrule\endhead
-NFR-01 & At least 95\% of frames complete within 16.7 ms during a scripted ten-minute encounter on the reference device, with no frame above 100 ms outside scene transitions. 60 FPS is the rendering target. & Frame-timing capture after warmup; report median, p95, worst frame and thermal state per trial.\\
-NFR-02 & 95th percentile touch-to-visible response at most 100 ms over 30 recorded gestures and 20 attacks; cold launch to an interactive menu at most 5 s in five trials. & High-frame-rate recording of contact and first visible response; force-stop between cold launches.\\
-NFR-03 & Tutorial, full encounter, settings and results work in airplane mode with no account or server; backgrounding for 30 s in any phase leaves timers, cooldown and health unchanged until resume. & Airplane-mode walkthrough; background each phase and compare session values.\\
-NFR-04 & Android: minimum API 26, target API 34 or higher, IL2CPP, ARM64. iOS: minimum 13.0, ARM64. Landscape only. & Build configuration review and installation on available devices; absence of macOS/Xcode is a recorded coverage gap, not a pass.\\
-NFR-05 & Landscape and both orientations; Canvas Scaler reference 1920$\times$1080 with match 0.5; HUD and help respect \texttt{Screen.safeArea}; gestures use the full physical display. 16:9 and 20:9 must not clip UI or move gesture regions. & Screenshot and bound measurement with and without a display cutout; rotation test.\\
-NFR-06 & Every essential warning has audio, visual and, where supported, haptic equivalents. Menu targets at least 48 logical pixels; text contrast at least 4.5:1. The two-finger limitation is stated in help. & Contrast and bound measurement; muted, reduced-vibration and unsupported-haptics runs.\\
-NFR-07 & No account, personal-data collection or camera, microphone, location or contact permission; only vibration capability is used. No secrets or credentials in the build or repository. & Manifest and repository review; installation without optional permission prompts.\\
-NFR-08 & Peak memory target 400 MB during the encounter with ASTC textures and compressed audio; no game timer, audio or haptic runs while backgrounded. & Ten-minute memory trace, package size and background activity check.\\
-\bottomrule
-\end{longtable}
+\begin{description}
+\item[NFR-01 --- frame pacing.] In a scripted ten-minute encounter, at least 95\% of frames finish within 16.7 ms on the reference device; no frame exceeds 100 ms outside scene transitions. The rendering target is 60 FPS. Report median, p95, worst frame and thermal state per trial.
+\item[NFR-02 --- responsiveness.] Touch-to-visible response p95 is at most 100 ms across 30 recorded gestures and 20 attacks. Cold launch reaches an interactive menu within 5 s in each of five force-stopped trials.
+\item[NFR-03 --- offline reliability.] Tutorial, encounter, settings and results work in airplane mode without an account/server. Backgrounding for 30 s in any phase preserves timers, cooldown and health until explicit resume.
+\item[NFR-04 --- platform compatibility.] Android minimum API 26, target API 34 or higher, IL2CPP/ARM64; iOS minimum 13.0, ARM64. Landscape only. Verify player settings, build and installation on available devices.
+\item[NFR-05 --- layout.] Support both landscape orientations and 16:9/20:9 without clipped UI or shifted gesture regions. Canvas Scaler uses 1920$\times$1080, match 0.5. HUD/help respect \texttt{Screen.safeArea}; gestures retain the full physical display.
+\item[NFR-06 --- readable feedback.] Essential warnings have audio, visual and supported haptic equivalents. Menu targets are at least 48 logical pixels; text contrast is at least 4.5:1. Muted play remains possible with visual cues alone. Help states the two-finger limitation.
+\item[NFR-07 --- privacy and permissions.] No account, personal-data collection, network permission, or camera/microphone/location/contact permission. Only vibration capability is used. No secrets or credentials enter the repository or build. Verify manifest, repository and installation without optional permission prompts.
+\item[NFR-08 --- resource use.] Peak encounter memory target is 400 MB with ASTC textures and compressed audio. No game timer, audio or haptic runs while backgrounded. Report peak resident memory and package size separately.
+\end{description}
 
 \subsection{Reference device and measurement protocol}
-The reference phone is a Xiaomi 14T Pro: MediaTek Dimensity 9300+, 12 GB physical RAM plus a 6 GB virtual-memory extension, 512 GB storage, Android 16 (API 36), HyperOS build 3.0.303.0.WNNMIXM.C07, Android build BP2A.250605.031.A3. The virtual-memory extension is disabled for runs so memory figures reflect physical RAM. Display density, free storage, battery health, room temperature and initial thermal state are recorded on the day of testing. No measurement has yet been taken on this device.
+The user-supplied reference configuration is a Xiaomi 14T Pro: Dimensity 9300+, 12 GB physical RAM plus 6 GB virtual-memory extension, 512 GB storage, Android 16/API 36, HyperOS 3.0.303.0.WNNMIXM.C07, Android build BP2A.250605.031.A3. These are recorded hardware details, not measured results. Disable the virtual-memory extension for runs; record density, free storage, battery health, room temperature and initial thermal state on the test date.
 
-The 3 GB API 26 floor and the reference device serve different purposes: the floor establishes compatibility, while NFR-01, NFR-02 and NFR-08 are measured on the reference phone. Emulators cover layout and API-level installation only; timing, haptics and multi-touch require a physical device. No iOS hardware is currently available to the team, so iOS items remain Blocked until a macOS/Xcode environment and device exist.
+The 3 GB/API 26 compatibility floor is distinct from the reference-device performance gates (NFR-01, NFR-02, NFR-08). Emulators cover layout and API-level installation, not timing, haptics or multi-touch. iOS installation requires macOS/Xcode and a device, currently unavailable to the team.
 
-\textbf{Common conditions.} Record APK checksum, commit, Unity and package versions, build configuration and capture tools. Fix brightness at 50\%, disable adaptive brightness and battery saver, close unrelated applications, and start each trial in the same documented thermal band after cooling. Use the nearest-rank p95 and report each trial rather than a pooled average.
+\begin{description}
+\item[Common conditions.] Record APK checksum, commit, Unity/package versions, release configuration and capture tools. Use 50\% brightness, adaptive brightness/battery saver off, unrelated apps closed and the same documented starting thermal band. Cool between trials; use nearest-rank p95 and report trials separately.
+\item[Frames, memory and battery.] After a two-minute warmup, replay the same ten-minute script three times: attacks, two inspections, failure and restart. Capture frame durations with transition intervals marked and resident memory sampled once per second (NFR-01, NFR-08). Record battery percentage-point drain in three 20-minute runs at the same brightness, wireless state and starting charge range; report observations, not an unmeasured battery-life guarantee.
+\item[Latency and launch.] Record contact and first visible response at 240 frames/s for 30 gestures and 20 attacks; state one-frame measurement uncertainty. Log launch and first-interactive-frame timestamps in five cold starts (NFR-02).
+\item[Lifecycle.] Background/lock during playing, warning, inspection, cooldown, jumpscare and results. Compare phase remaining, health, cooldown and scheduled interval before/after; check silence, no vibration/timer activity, explicit preparation and stale-contact rejection (NFR-03; FR-08).
+\item[Layout and feedback.] Capture both landscape orientations, 16:9/20:9 and cutout/non-cutout bounds. Measure target size and contrast; count warning, attack, movement and jumpscare events with audio muted, vibration disabled and unsupported haptics (NFR-05, NFR-06).
+\end{description}
+AT-10 consolidates quality evidence; AT-06 and AT-08 cover feedback and lifecycle behaviour. The evidence boundary is stated in Section~\ref{sec:problem}.
 
-\textbf{Frames and memory (NFR-01, NFR-08).} Replay the same scripted encounter three times after a two-minute warmup, including an attack sequence, two inspections, a failure and a restart. Report frame durations per trial with transition intervals marked, plus resident memory sampled once per second. Package size and peak memory are reported separately from the frame gate.
+\subsection{Platform, storage and privacy boundary}
+Unity URP 2D and the Input System's Enhanced Touch API support the interaction specified in the supplied design~\cite{mobile-spec}; the platform targets above are project decisions. Gesture/session logic and preference validation are plain C\# for scene-independent tests. Shipped configuration comes from Android/iOS player settings, not editor defaults.
 
-\textbf{Gestures and latency (NFR-02).} Record finger contact and the first visible response at 240 frames/s for 30 gestures and 20 attacks, with a stated one-frame measurement uncertainty. Separately log touch timestamps and frame presentation for the five cold launches.
+Android Back pauses play and otherwise follows the menu hierarchy, confirming exit at the menu. Calls, lock, notification shading and audio-focus loss pause the session. Persistence never depends on a quit callback: the OS may kill a background process. Preferences use a small versioned JSON file in the persistent directory, with validation and backup (Section~\ref{sec:data}); clearing data or uninstalling removes preferences and the tutorial flag, as stated in help. An unfinished night is not saved.
 
-\textbf{Lifecycle (NFR-03, FR-08).} Background and lock during playing, warning, inspection, cooldown, the jumpscare and a result screen. Compare phase remaining, health, cooldown and scheduled interval before and after. Verify that no audio, haptic or timer activity occurs while backgrounded and that stale contacts cannot act after resume.
-
-\textbf{Feedback and accessibility (NFR-06).} Count every warning, attack, movement and jumpscare event with audio muted, vibration disabled, and on a device without a vibrator. Measure target bounds and text contrast in both orientations. The muted run must remain playable using visual cues alone.
-
-\subsection{Platform, interruption and storage constraints}
-The project uses Unity with URP 2D and the Input System's Enhanced Touch API, and adopts the platform targets stated in the supplied specification~\cite{mobile-spec}. Gesture recognition, session logic and preference validation are plain C\# so they can be unit-tested without scenes. Unity's Android and iOS player settings, not the editor, determine the shipped configuration.
-
-Android Back opens pause during play and follows the menu hierarchy elsewhere, confirming before leaving the menu. Calls, screen lock, notification shading and audio-focus loss pause the session; the game never relies on a quit callback, because Android may terminate a backgrounded process without one. Uninstalling or clearing application data removes the stored preferences and the tutorial flag, and the help text states this.
-
-Preferences are a small versioned JSON file in the application's persistent directory. There is no mid-night save: a night is short and is restarted from the menu. This removes an entire class of restore and corruption cases from the gameplay path while keeping settings durable.
-
-\subsection{Security, privacy and scope boundary}
-The product collects no personal data, has no account, no advertising identifier and no network service, so there is no remote data to protect, delete or retain. Local preferences contain only volume, haptics, comfort options and the tutorial flag.
-
-Data and integration evidence for Assignment 2 therefore covers the platform boundary rather than an HTTP API: local persistence with validation and backup, lifecycle integration with the operating system, audio and haptic platform adapters, and explicit failure messaging. Appendix~\ref{sec:tests} records the corresponding checks. This is the honest limit of an offline title; the report does not claim a backend that the product does not use.
+Only volumes, haptics, comfort options and the tutorial flag are stored locally. There is no advertising identifier or remote data service. Assignment 2 evidence therefore covers real local persistence, OS lifecycle and audio/haptic adapters, with explicit failure messaging; these platform interfaces are not presented as a remote backend or HTTP API.

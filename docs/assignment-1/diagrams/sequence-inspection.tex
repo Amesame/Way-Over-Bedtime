@@ -1,34 +1,19 @@
-% Sequence: parent warning and inspection, including safe and unsafe outcomes.
-\begin{figure}[H]
+% Compact sequence panel; phone state belongs to C2, contact state to C1.
+\begin{minipage}{\textwidth}
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,
-  seqtext/.style={dlabel,text width=30mm,font=\fontsize{8.5}{10}\selectfont}]
-\seqhead{2.0}{Player}
-\seqhead{5.8}{\textbf{C1}\\Gesture input}
-\seqhead{10.2}{\textbf{C3}\\Parent / session}
-\seqhead{14.4}{\textbf{C4}\\Audio, haptics}
-
-\seqmsg{10.2}{14.4}{-1.7}{1 \; warning start: 4 s,\\four footstep pulses}
-\seqmsg{14.4}{2.0}{-2.95}{2 \; warning cues to player}
-\seqmsg{10.2}{5.8}{-4.2}{3 \; BeginInspection();\\read contacts}
-\seqreturn{5.8}{10.2}{-5.45}{4 \; stowed, 2+ fingers\\on every frame}
-
-\draw[draw=ink,dashed,line width=.6pt] (0.8,-5.95) rectangle (15.7,-7.35);
-\node[anchor=north west,fill=white,font=\fontsize{8}{9.5}\selectfont,inner sep=2pt]
-  at (0.8,-5.95) {alt [safe for all 5 s]};
-\seqmsg{10.2}{14.4}{-6.9}{5 \; parent leaves; next\\check in 10--15 s}
-
-\draw[draw=ink,dashed,line width=.6pt] (0.8,-7.7) rectangle (15.7,-10.45);
-\node[anchor=north west,fill=white,font=\fontsize{8}{9.5}\selectfont,inner sep=2pt]
-  at (0.8,-7.7) {else [any unsafe frame]};
-\seqmsg{10.2}{14.4}{-8.6}{6 \; jumpscare once,\\1.5 s heavy haptic}
-\seqmsg{10.2}{14.4}{-9.9}{7 \; after 2 s: DeathScene (S6),\\terminal latch set}
-
-\node[align=center,font=\fontsize{8}{9.5}\selectfont,text width=132mm] at (7.8,-10.9)
-  {an unsafe frame takes precedence over a simultaneous attack; a safe check returns to Playing};
+  seqtext/.style={dlabel,text width=38mm,font=\fontsize{8.5}{10}\selectfont}]
+\seqhead[-5.35]{2.0}{Player}
+\seqhead[-5.35]{5.8}{\textbf{C1 / C2}\\Input / player}
+\seqhead[-5.35]{10.2}{\textbf{C3}\\Night}
+\seqhead[-5.35]{14.4}{\textbf{C4}\\Feedback}
+\seqmsg{10.2}{14.4}{-1.8}{1 warning: 4 s;\\four footstep pulses}
+\seqmsg{14.4}{2.0}{-2.9}{2 audio, shadow\\and vignette cues}
+\seqreturn{5.8}{10.2}{-4.0}{3 per frame: contacts\\(C1), phone state (C2)}
+\seqmsg{10.2}{14.4}{-5.1}{4 safe for all 5 s:\\next interval 10--15 s}
+\node[font=\fontsize{8.5}{10}\selectfont,align=center,text width=145mm] at (8.1,-5.85)
+  {Any unsafe frame: latch, jumpscare once, 1.5 s heavy vibration; defeat after 2 s. Unsafe beats a simultaneous attack.};
 \end{tikzpicture}
-\caption{Parent inspection sequence: C3 warns for 4 s, then evaluates the stowed phone and the
-two-finger hold on every frame of the 5 s inspection. The safe branch resumes play; any unsafe
-frame triggers one jumpscare and the terminal defeat path.}
+\captionof{figure}{Inspection: safe means phone stowed and at least two contacts on every frame.}
 \label{fig:sequence-inspection}
-\end{figure}
+\end{minipage}\par\smallskip

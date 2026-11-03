@@ -1,63 +1,43 @@
-% State machine: night phases, pause preparation, safe return, terminal latches.
+% Pause is a suspension flag, not an alternate gameplay phase.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,
   st/.style={dbox,text width=26mm,minimum height=12mm,font=\fontsize{8.5}{10.5}\selectfont},
   el/.style={dlabel,font=\fontsize{7.5}{9}\selectfont,align=center}]
-
-\node[st] (menu)    at (2.0,-1.6)  {\textbf{Menu} (S1)};
-\node[st] (playing) at (6.2,-1.6)  {\textbf{Playing}\\phone stowed/active\\health 60};
-\node[st] (warning) at (10.4,-1.6) {\textbf{Warning} (4 s)\\footsteps, shadow};
-\node[st] (inspect) at (14.4,-1.6) {\textbf{Inspection} (5 s)\\per-frame check};
-
-\node[st] (victory) at (2.0,-4.9)  {\textbf{Victory} (S5)\\health 0, latched};
-\node[st] (paused)  at (6.2,-4.9)  {\textbf{Paused}\\resume prep (3 s)};
-\node[st] (safe)    at (10.4,-4.9) {\textbf{Safe return}\\parent leaves};
-\node[st] (jump)    at (14.4,-4.9) {\textbf{Jumpscare}\\2 s, scream};
-\node[st] (defeat)  at (14.4,-7.8) {\textbf{Defeat} (S6)\\latched};
-
-% ---------------------------------------------------------------- transitions
-\fill[ink] (0.15,-1.6) circle (2.2pt);
-\draw[dline] (0.15,-1.6) -- (0.52,-1.6);
-
-\draw[dline] (3.48,-1.6) -- (4.72,-1.6);
-\node[el,text width=10mm] at (4.10,-1.08) {start};
-\draw[dline] (7.68,-1.6) -- (8.92,-1.6);
-\node[el,text width=14mm] at (8.30,-1.22) {10--15 s};
-\draw[dline] (11.88,-1.6) -- (12.92,-1.6);
-\node[el,text width=8mm] at (12.40,-1.25) {4 s};
-
-% health-zero latch
-\draw[dline] (4.80,-2.10) -- (2.55,-4.15);
-\node[el,text width=15mm] at (3.55,-2.55) {health 0};
-
-% pause and resume (two parallel verticals)
-\draw[dline] (6.60,-2.45) -- (6.60,-4.06);
-\node[el,anchor=west,text width=16mm] at (6.76,-3.00) {focus\\loss};
-\draw[dline] (5.80,-4.06) -- (5.80,-2.45);
-\node[el,anchor=east,text width=17mm] at (5.64,-3.00) {resume\\3 s prep};
-
-% inspection outcomes
-\draw[dline] (13.85,-2.35) -- (11.50,-4.15);
-\node[el,text width=11mm,anchor=east] at (12.55,-3.42) {5 s safe};
-\draw[dline] (14.40,-2.35) -- (14.40,-4.15);
-\node[el,anchor=west,text width=15mm] at (14.55,-3.05) {any\\unsafe\\frame};
-
-% safe return
-\draw[dline] (9.90,-4.15) -- (7.65,-2.35);
-\node[el,anchor=west,text width=18mm] at (9.60,-3.92) {parent leaves};
-
-% jumpscare then defeat
-\draw[dline] (14.40,-5.65) -- (14.40,-7.05);
-\node[el,anchor=west,text width=10mm] at (14.55,-6.40) {2 s};
-
-\node[draw=sage,fill=sage!25,rounded corners=2pt,align=center,text width=140mm,
-      inner sep=4pt,font=\fontsize{8.5}{10.5}\selectfont] at (7.9,-9.15)
-  {\textbf{Terminal latch.} Victory and Defeat accept no gameplay input: Retry starts a fresh
-   session and Menu returns to S1. Jumpscare precedes Defeat and cannot be re-entered.};
+\node[st] (menu) at (2,-.8) {\textbf{Menu} (S1)};
+\node[st] (playing) at (6.2,-.8) {\textbf{Playing}\\phone stowed/active};
+\node[st] (warning) at (10.4,-.8) {\textbf{Warning} (4 s)\\footsteps, shadow};
+\node[st] (inspect) at (14.4,-.8) {\textbf{Inspection} (5 s)\\per-frame check};
+\node[st] (victory) at (2,-3.5) {\textbf{Victory} (S5)\\health 0, latched};
+\node[st] (paused) at (6.2,-5.8) {\textbf{Paused}\\3 s resume preparation};
+\node[st] (safe) at (10.4,-3.5) {\textbf{Safe return}\\parent leaves};
+\node[st] (jump) at (14.4,-3.5) {\textbf{Jumpscare}\\scream, latch set};
+\node[st] (defeat) at (14.4,-5.8) {\textbf{Defeat} (S6)\\latched};
+\fill[ink] (.15,-.8) circle (2.2pt);
+\draw[dline] (.15,-.8) -- (menu.west);
+\draw[dline] (menu.east) -- (playing.west);
+\node[el] at (4.1,-.4) {Start};
+\draw[dline] (playing.east) -- (warning.west);
+\node[el,text width=14mm] at (8.3,-.35) {10--15 s};
+\draw[dline] (warning.east) -- (inspect.west);
+\node[el] at (12.4,-.4) {4 s};
+\draw[dline] (playing.south west) -- (victory.north east);
+\node[el,text width=15mm] at (3.55,-1.95) {health 0};
+\draw[dline] (6.6,-1.55) -- (6.6,-5.05);
+\node[el,anchor=west,text width=16mm] at (6.76,-4.15) {focus loss};
+\draw[dline] (5.8,-5.05) -- (5.8,-1.55);
+\node[el,anchor=east,text width=17mm] at (5.64,-4.15) {resume / prep};
+\draw[dline] (inspect.south west) -- (safe.north east);
+\node[el,text width=11mm] at (12.4,-2.15) {5 s safe};
+\draw[dline] (inspect.south) -- (jump.north);
+\node[el,anchor=west,text width=15mm] at (14.55,-2.15) {any unsafe frame};
+\draw[dline] (safe.north west) -- (playing.south east);
+\node[el,text width=12mm] at (8.4,-2.05) {return};
+\draw[dline] (jump.south) -- (defeat.north);
+\node[el,anchor=west] at (14.55,-4.65) {2 s};
+\node[el,text width=145mm,align=left,anchor=west] at (.5,-7.4)
+  {Pause can suspend any phase, including Jumpscare and Result.\\Terminal outcomes accept no gameplay commands; Retry creates a fresh night, Menu returns to S1.};
 \end{tikzpicture}
-\caption{State machine for one night: Playing advances through Warning and Inspection; a safe
-inspection returns to Playing, any unsafe frame goes to Jumpscare and then Defeat, and health
-zero latches Victory. Paused freezes all timers and resumes only after a three-second preparation.}
+\caption{Night transitions. Safe return is a transition, Victory/Defeat are Result outcomes, and the terminal latch prevents repeated entry.}
 \label{fig:states}
 \end{figure}

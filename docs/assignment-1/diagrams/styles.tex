@@ -8,6 +8,6 @@
  seqhead/.style={dbox,text width=23mm,minimum height=12mm},
  seqtext/.style={dlabel,text width=25mm,font=\fontsize{9}{11}\selectfont}
 }
-\newcommand{\seqhead}[2]{\node[seqhead] at (#1,0) {#2};\draw[dashed,muted] (#1,-.65)--(#1,-11.4);}
+\newcommand{\seqhead}[3][-4.65]{\node[seqhead] at (#2,0) {#3};\draw[dashed,muted] (#2,-.65)--(#2,#1);}
 \newcommand{\seqmsg}[4]{\draw[dline] (#1,#3)--node[seqtext,above=2pt]{#4}(#2,#3);}
 \newcommand{\seqreturn}[4]{\draw[dline,dashed] (#1,#3)--node[seqtext,above=2pt]{#4}(#2,#3);}

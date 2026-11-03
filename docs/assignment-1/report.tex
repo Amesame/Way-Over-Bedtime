@@ -1,13 +1,13 @@
-\documentclass[12pt,a4paper]{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{mathptmx}
-\usepackage[left=25mm,right=21mm,top=30mm,bottom=25mm,headheight=30pt,headsep=8mm]{geometry}
+\usepackage[left=24mm,right=22mm,top=27mm,bottom=24mm,headheight=35pt,headsep=7mm]{geometry}
 \usepackage{microtype,graphicx,array,booktabs,longtable,tabularx,enumitem,amsmath}
 \usepackage[dvipsnames,table]{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
-\usepackage{listings,fancyhdr,titlesec,xurl,setspace,lastpage,caption,float,etoolbox,needspace}
+\usepackage{fancyhdr,titlesec,xurl,setspace,lastpage,caption,float,etoolbox,needspace}
 \usepackage[colorlinks=true,linkcolor=black,urlcolor=MidnightBlue,citecolor=black]{hyperref}
 \definecolor{ink}{HTML}{17263D}
 \definecolor{accent}{HTML}{E9B85B}
@@ -26,63 +26,60 @@
 \fancyfoot[R]{\footnotesize Page \thepage\ of \pageref*{LastPage}}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
-\titleformat{\section}{\Large\bfseries}{\thesection}{0.7em}{}
-\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.7em}{}
-\setstretch{1.15}
-\captionsetup{font=small,labelfont=bf,skip=8pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{14pt}{7pt}
+\titlespacing*{\subsection}{0pt}{10pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{4pt}
+\setstretch{1.08}
+\raggedbottom
+\setcounter{tocdepth}{1}
+% Non-floating mockup plates link directly to their captions.
+\captionsetup{font=small,labelfont=bf,skip=5pt,hypcap=false}
 \numberwithin{figure}{section}
 \numberwithin{table}{section}
 \AtBeginEnvironment{longtable}{\small\setstretch{1.05}}
 \AtBeginEnvironment{tabularx}{\small\setstretch{1.05}}
 \setlength{\emergencystretch}{2em}
-\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
-\setlist{nosep,leftmargin=*}
-\renewcommand{\arraystretch}{1.2}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=*,topsep=3pt}
+\setlist[description]{style=unboxed,leftmargin=0pt,labelindent=0pt,itemsep=3pt}
+\renewcommand{\arraystretch}{1.15}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\newcommand{\req}[4]{\subsubsection*{#1 --- #2 [#3]}\textbf{Requirement and acceptance criteria.} #4}
-\newcommand{\uc}[6]{\subsubsection*{#1 --- #2}\textbf{Actor and precondition:} #3\par\textbf{Main flow:} #4\par\textbf{Exceptions:} #5\par\textbf{Postcondition:} #6}
+\newcommand{\req}[4]{\subsubsection*{#1 --- #2 \hfill{\small #3}}#4}
+\newcommand{\uc}[6]{\par\medskip\textbf{#1 --- #2}\par\nopagebreak\textbf{Precondition:} #3 \textbf{Flow:} #4 \textbf{Alternative:} #5 \textbf{Outcome:} #6\par}
 \tikzset{box/.style={draw=ink,rounded corners,fill=mist,align=center,font=\small,minimum height=10mm,text width=33mm},arr/.style={-{Latex},thick,draw=ink},ucase/.style={ellipse,draw=ink,fill=mist,align=center,font=\small,text width=29mm,minimum height=12mm}}
-\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{muted},backgroundcolor=\color{mist},showstringspaces=false}
 \input{diagrams/styles}
 \begin{document}
 \hypersetup{pageanchor=false}
 \input{cover}
 
 \hypersetup{pageanchor=true}
-\section*{Document control and reading guide}
-\addcontentsline{toc}{section}{Document control and reading guide}
-The course project grade is split equally between Assignment 1 (specification) and Assignment 2 (implementation). The seven numbered sections below follow criteria 1.1--1.7 of the supplied grading rubric~\cite{rubric}. Appendices provide the implementation roadmap, the acceptance-test catalogue and the submission requirements.
+\section*{Executive summary}
+\addcontentsline{toc}{section}{Executive summary}
+\textbf{Way Over Bedtime} is an offline, single-player horror--stealth microgame. The player uses a phone under the bedcovers to fight a Panda boss while listening for an approaching parent. Swipe up retrieves the phone, tap attacks, swipe down hides it, and holding two fingers closes the eyes. During each five-second inspection, the phone must remain stowed and both fingers must remain on screen.
 
-\par\noindent
-\begin{tabularx}{\textwidth}{L{30mm}Y}
-\toprule Item & Status / interpretation\\\midrule
-Specification & Version 0.4.1, 1 November 2026. Defines the Way Over Bedtime mobile adaptation as the acceptance baseline for Assignment 2.\\
-Product & One bedroom encounter reused from the existing Unity project, with a new gesture, session, lifecycle, haptics and settings layer. Android is the demonstrated platform; iOS support is configured.\\
-Evidence & Supplied mobile specification, course rubric, direct inspection of the existing Unity project and an authored navigation prototype. Device measurements, executed tests and participant studies are not yet available and are labelled as such.\\
-Source reuse & The friend-authored \texttt{Way-Over-Bedtime} project supplies the bedroom, character presentation, parent animation and audio. Authorship and assets are credited separately; this report claims only the mobile adaptation work.\\
-Scope boundary & No accounts, remote data or leaderboards. The decision and its rationale are recorded in Sections~\ref{sec:problem} and~\ref{sec:trace}.\\
-Revision record & The accompanying \texttt{CHANGELOG.md} lists additions, changes and removals from version 0.3.\\
+The project adapts the existing \texttt{WWWatsun/Way-Over-Bedtime} Unity game rather than creating a new game from scratch. The mobile contribution is reliable gesture recognition, lifecycle handling, sensory feedback, safe-area layout, tutorial and local preferences. One guarded session controller owns timing and outcomes; presentation and storage remain separate.
+
+\begin{tabularx}{\textwidth}{@{}L{29mm}Y@{}}
+\toprule Item & Specification baseline\\\midrule
+Version & 0.5 --- editorial and layout revision, 3 November 2026.\\
+Required scope & One bedroom encounter, Panda battle, parent cycle, tutorial, menus/results, settings, pause/resume and an Android build.\\
+Excluded & Accounts, online rankings, cloud saves, multiplayer, monetization and mid-night persistence.\\
+Platforms & Android is the primary acceptance platform. iOS targets are specified; installation remains unverified without the required hardware.\\
+Evidence & Supplied specification, rubric, upstream source review and static navigation mockups. No participant findings, device measurements or executed acceptance results are claimed.\\
 \bottomrule
-\end{tabularx}\par
+\end{tabularx}
 
-\subsection*{Executive summary}
-Way Over Bedtime turns the phone itself into the object of a horror-stealth scene. A child uses the phone under the bedcovers to fight a Panda boss while a parent periodically inspects the room. Retrieving the phone, tapping to attack and hiding it are performed with swipes, taps and a two-finger hold, and an inspection requires the phone to be stowed with the eyes closed for five continuous seconds.
+\subsection*{How to read this report}
+Sections 1--2 establish the problem and acceptance contract; Sections 3--5 explain quality targets, architecture and data; Section 6 shows the user journey; Section 7 connects each requirement to its design and test. The appendices contain the delivery plan and detailed acceptance checks. This structure follows A01 criteria 1.1--1.7~\cite{rubric}.
 
-The project reuses an existing Unity game and adds the mobile layer: gesture recognition with explicit rejection rules, one authoritative phone and eye state, a single guarded night controller, haptic and audio feedback with visual redundancy, lifecycle pause with a preparation resume, and durable settings. Six components keep player intent, outcome decisions, presentation and persistence separate enough to test on a device and without scenes.
+\textbf{Identifiers:} FR = functional requirement; NFR = quality requirement; UC = use case; S = screen; C = component; AT = acceptance test. Must is required; Should is lower priority; Could is outside the acceptance baseline unless explicitly adopted.
 
-The scope is deliberately offline and single-player. A public leaderboard was rejected because it rewards exposing the phone during an inspection, interrupts the suspense loop and requires account and personal-data handling that the product does not need. Integration evidence therefore targets the platform boundary---touch, lifecycle, audio, haptics and local persistence---and the report states that boundary rather than implying a network service. Every Must requirement carries deterministic acceptance clauses; results remain unexecuted until Assignment 2.
-
-\textbf{Reading convention.} FR denotes a functional requirement, NFR a quality target, UC a use case, S a screen, C a component and AT an acceptance test. Must features define the baseline; Should features are planned improvements; Could features are optional. All measurements and acceptance results remain pending.
-
-\textbf{AI assistance declaration.} An AI coding assistant was used to structure and revise the specification, review it against the rubric, produce the LaTeX diagrams and navigation mockups, and assist with compilation. It did not produce participant data, device measurements or executed tests, and it is not the author of the reused game. The team is responsible for reviewing every decision, verifying sources, complying with the course declaration policy and explaining the submitted work; individual contributions must be recorded separately.
-
-\bigskip
+\textbf{Reuse and AI declaration.} Existing game assets and code remain attributable to their original authors. An AI coding assistant supported specification editing, diagrams, mockups and LaTeX compilation; it did not supply participant data or test results. The team is responsible for the design, source verification and individual contribution record. Detailed document revisions are recorded separately in \texttt{CHANGELOG.md}.
+\clearpage
 \begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
-\clearpage
-\begingroup\small\setlength{\parskip}{0pt}\listoffigures\endgroup
-\clearpage
-\begingroup\small\setlength{\parskip}{0pt}\listoftables\endgroup
 \clearpage
 \input{sections/01-problem}
 \clearpage\input{sections/02-requirements}

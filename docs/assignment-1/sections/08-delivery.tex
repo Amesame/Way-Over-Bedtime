@@ -1,64 +1,103 @@
 \section{Implementation roadmap for Assignment 2}
 \label{sec:plan}
-The six-week schedule is relative to the start of Assignment 2 and is not a stated course deadline. Gameplay, mobile interaction, presentation and quality are responsibility areas rather than claimed individual assignments. Version 0.4 defines the acceptance baseline; Assignment 2 implements it and produces evidence.
-\begin{longtable}{L{13mm}L{53mm}L{57mm}L{24mm}}
-\caption{Six-week implementation roadmap}\\
-\toprule Stage & Work & Exit evidence / dependency & Role\\\midrule\endfirsthead
-\toprule Stage & Work & Exit evidence / dependency & Role\\\endhead
-Week 1 & Import the reused project on an implementation branch of this repository; record asset provenance; pin Unity and package versions; set the Android identifier, API floor and landscape orientation; produce an empty installable build. & Source and licence inventory; reproducible APK install. AT-01 subset only. & Build + content\\
-Week 2 & Implement gesture classification, origin region, threshold and cancellation; expose \texttt{TryAttack} and the authoritative phone state. & AT-02 complete; classification and cancellation cases of AT-03; unit tests for gesture rules. & Interaction\\
-Week 3 & Connect the bedroom, Panda battle, parent cycle, audio and visuals; apply the timing, health and terminal-latch corrections. & AT-04 and AT-05; partial AT-01 navigation and AT-06 feedback. & Gameplay\\
-Week 4 & Add tutorial, menus, settings persistence, haptics adapter, safe-area layout and lifecycle pause/resume. & AT-07, AT-08 and layout cases of AT-10; full AT-01. & UX + platform\\
-Week 5 & Comfort options, art and copy revisions, accessibility measurements and performance tuning on the reference phone. & AT-09 and the frame, latency, memory and rotation measurements of AT-10. & Presentation + quality\\
-Week 6 & Full acceptance run, defect fixes, clean-checkout build, contribution and change records, demonstration rehearsal. & Complete Must suite on the reference device, build instructions and final evidence pack. & All\\\bottomrule
+The six weeks are relative to the start of Assignment 2, not a course deadline. Roles denote responsibility areas, not assigned individuals. Version 0.5 is the acceptance baseline; implementation must produce the evidence below.
+\begin{longtable}{L{13mm}L{69mm}L{49mm}L{16mm}}
+\caption{Six-week roadmap and exit evidence}\\
+\toprule Stage & Work & Exit evidence & Role\\\midrule\endfirsthead
+\toprule Stage & Work & Exit evidence & Role\\\endhead
+Week 1 & Import reused project on an implementation branch; inventory licences; pin Unity/packages; configure Android identifier, API floor and landscape. & Installable APK, reproducible install and provenance inventory; AT-01 launch subset. & Build / content\\
+Week 2 & Gesture origin, threshold, cancellation; \texttt{TryAttack}; authoritative phone state. & AT-02; AT-03 classification/cancellation; gesture unit tests. & Input\\
+Week 3 & Bedroom, Panda, parent, audio/visual integration; health, timing and terminal-latch corrections. & AT-04, AT-05; partial AT-01 navigation and AT-06 feedback. & Game\\
+Week 4 & Tutorial, menus, persistence, haptics, safe areas, pause/resume. & AT-07, AT-08, AT-10 layout; complete AT-01. & UX / platform\\
+Week 5 & Comfort options, art/copy, accessibility and reference-phone performance tuning. & AT-09; AT-10 frame, latency, memory and rotation measurements. & Quality\\
+Week 6 & Full acceptance, fixes, clean-checkout build, contribution/change records and demo rehearsal. & Complete Must suite on reference device, build instructions and evidence pack. & All\\\bottomrule
 \end{longtable}
-Early milestones produce partial evidence for the named subcases only. An acceptance test passes when every applicable subcase passes on the named build and device. A failing or blocked subcase is reported, not reclassified.
+Milestone evidence covers only the named subcases. Passing a test requires every applicable subcase on the recorded build and device; failures and blocked cases remain explicit.
 
-\subsection{Risks and mitigations}
-\par\noindent
-\Needspace{6\baselineskip}
-\captionof{table}{Delivery risks}
-\begin{tabularx}{\textwidth}{L{42mm}Y L{22mm}}
-\toprule Risk & Mitigation / trigger & Owner role\\\midrule
-Two-finger hold is unreliable while lying down & Test on the reference phone in Week 2 with realistic hand placement; enlarge the valid area rather than changing the rule silently. & Interaction\\
-Gesture and attack conflict & Fixed evaluation order, single command per gesture and explicit rejection reasons; assert in PlayMode tests. & Interaction\\
-Reused assets have unclear provenance & Inventory in Week 1 with author and licence; replace any unlicensed item before the mid-term build. & Content\\
-Inherited timing and health defects persist & Correct and test against configured values in Week 3; keep one configuration source. & Gameplay\\
-Lifecycle resume double-actions & Clear contacts on pause; require new presses; exercise every phase in AT-08. & Platform\\
-iOS evidence unavailable & State the gap, keep configuration in the build, and record Android as the demonstrated platform. & Build\\
-Performance misses on the reference device & Profile in Week 2 and Week 5; reduce effects before reducing required gameplay behaviour. & Quality\\
-Late build failure & Install a build in Week 1 and at each milestone; pin packages and record the toolchain. & Build\\\bottomrule
-\end{tabularx}\par
+\subsection{Delivery risks}
+\begin{tabularx}{\textwidth}{L{43mm}Y}
+\toprule Risk / owner & Mitigation and trigger\\\midrule
+Two-finger ergonomics / Input & Week 2 reference-phone trial with realistic hand placement; improve valid area without silently changing the rule.\\
+Gesture/attack conflict / Input & Fixed evaluation order, single command per gesture, explicit rejections and PlayMode assertions.\\
+Unclear asset provenance / Content & Week 1 author/licence inventory; replace unlicensed items before the mid-term build.\\
+Inherited health/timing defects / Game & Week 3 corrections checked against one configuration source.\\
+Resume double-actions / Platform & Clear contacts, require fresh presses and cover every phase in AT-08.\\
+Missing iOS evidence / Build & Retain configuration and report the gap; Android is the demonstration target.\\
+Performance / Quality & Profile in Weeks 2 and 5; reduce effects before required behaviour.\\
+Late build failure / Build & Install at Week 1 and each milestone; pin and record toolchain.\\\bottomrule
+\end{tabularx}
 
 \section{Acceptance-test catalogue}
 \label{sec:tests}
-Every test is currently \textbf{Not run}. Lettered subcases are separate required procedures; a test passes only when all applicable subcases pass on the recorded build and device. Record build, commit, device/OS, tester, date, inputs, expected and actual outcome, evidence path, defect and retest.
+\textbf{Status: Not run for every test and subcase.} Each letter is a required runnable check; execute all applicable letters before assigning an overall Pass. Use the record template below for results, not this planned catalogue.
 \begin{longtable}{L{14mm}L{112mm}L{24mm}}
-\caption{Planned acceptance tests}\\
-\toprule Test & Procedure and expected outcome & Evidence\\\midrule\endfirsthead
-\toprule Test & Procedure and expected outcome & Evidence\\\endhead
-AT-01 & \textbf{a} Launch: menu shows Start, Tutorial and Settings; Start initialises 60 health, phone stowed and powered off, eyes open, no cooldown and no terminal state. \textbf{b} Retry from victory and from defeat produces an identical fresh night. \textbf{c} Settings opened from menu and from pause returns to its origin; tutorial is reachable from the menu. \textbf{d} Simulate a missing scene or asset: loading shows Retry and Menu, never an indefinite spinner. & Navigation recording; state dump.\\
-AT-02 & \textbf{a} Swipe up and down at 79, 80 and 81 px of vertical travel inside the region: 79 px issues no command, 80 and 81 issue exactly one. \textbf{b} Same gestures starting outside the union of the right half and lower half: rejected. \textbf{c} A swipe that ends over the virtual phone deals no damage. & Gesture log with coordinates and accepted command.\\
-AT-02 (cont.) & \textbf{d} Repeating the current state does not restart audio/animation or alter cooldown. \textbf{e} A 100 px diagonal with vertical travel below 80 px is discarded, not treated as a tap. \textbf{f} Cancelled touches and gestures interrupted by a second finger issue nothing. & Gesture log; audio/animation restart count.\\
-AT-03 & \textbf{a} Add second and third fingers anywhere: eyelids close on the next frame and taps/swipes are suppressed. \textbf{b} Release to one finger: eyes open immediately. \textbf{c} A gesture that becomes multi-touch cannot complete after returning to one finger; a fresh press is required. \textbf{d} While eyes are closed, health, cooldown and phase timers continue to elapse. & Frame-captured eyelid state; touch event log.\\
-AT-04 & \textbf{a} Tap inside and outside the phone, with the phone stashed, during warning and during inspection with the phone exposed: only valid play with an active phone is accepted; inspection exposure is handled as defeat. \textbf{b} Taps at 0.99 s and 1.00 s after an accepted hit: the first is rejected, the second accepted. \textbf{c} Rapid tapping never queues damage; each accepted hit decrements exactly one point and the bar shows current/60. \textbf{d} Sixty valid hits enter victory once; a further tap or parent callback after victory changes nothing. \textbf{e} Rapid taps immediately before defeat cannot produce a win after the latch. & Health trace, cooldown timestamps, scene-load count.\\
-AT-05 & \textbf{a} With seeded 10 s and 15 s intervals, verify the four-second warning followed by five-second inspection. \textbf{b} Expose the phone or drop below two fingers at the first, middle and last inspection frame: exactly one jumpscare and defeat. \textbf{c} A one-frame drop below two fingers counts as unsafe. \textbf{d} A continuous safe hold survives and schedules the next interval. \textbf{e} An attack released in the same frame as an unsafe evaluation loses to the inspection rule. & Phase timeline with per-frame evaluation log.\\
-AT-06 & \textbf{a} Count warning footsteps (4 pulses), door click, breathing tick, accepted-attack tap and phone-movement double tap. \textbf{b} Muted play remains playable using shadow, vignette and text cues. \textbf{c} On a device without a vibrator, haptics are skipped without error and gameplay is unchanged. \textbf{d} Defeat plays one scream and the 1.5 s heavy vibration, then loads defeat after 2 s; no parent, cooldown or attack callback follows. \textbf{e} Victory stops parent and cooldown activity before the result appears. & Event log with vibration captures; scene-load count.\\
-AT-07 & \textbf{a} Tutorial presents swipe up, tap, swipe down and two-finger hold in order and permits skipping at each step. \textbf{b} Completing or skipping the tutorial does not alter a night in progress. \textbf{c} Settings apply immediately and persist across relaunch. \textbf{d} Corrupt the primary file: the backup loads with a notice. \textbf{e} Corrupt both: defaults load with a notice and no crash. \textbf{f} Simulate a write failure: the message states that settings were not saved and Retry remains available. \textbf{g} A future schema version is preserved and the session uses defaults. & File fixtures; captured messages.\\
-AT-08 & \textbf{a} Background, lock and lose audio focus during playing, warning, inspection, cooldown, jumpscare and a result screen: no timers, audio or haptics advance. \textbf{b} Foreground shows the pause overlay and requires explicit resume followed by the three-second preparation. \textbf{c} During preparation, inspection evaluation is frozen; after it, the safety condition is required from the first frame. \textbf{d} Fingers kept on the glass cannot issue an attack or swipe after resume. \textbf{e} Kill and relaunch returns to the menu; no partial night appears. \textbf{f} Android Back opens pause in play and follows the menu hierarchy elsewhere. & Lifecycle matrix; session value comparison.\\
-AT-09 & \textbf{a} Enable reduced flash: jumpscare and strike flashes are reduced or removed while the events still occur. \textbf{b} Enable reduced vibration: no haptic pattern is emitted. \textbf{c} Parent interval, warning, inspection and cooldown timings are unchanged by both options. \textbf{d} The two-finger requirement remains enforced and stated in help. & Settings capture; timing comparison.\\
-AT-10 & Execute the NFR protocols: frame timing and memory (NFR-01, NFR-08), gesture latency and cold launch (NFR-02), airplane-mode and background behaviour (NFR-03), build configuration and installation (NFR-04), rotation and safe areas (NFR-05), contrast, target bounds and muted play (NFR-06), manifest and repository review (NFR-07). Report unavailable device coverage, including iOS, explicitly. & Measurement sheet and raw captures.\\
-\bottomrule
+\caption{Acceptance subcase checklist (all Not run)}\\
+\toprule Test & Action $\rightarrow$ expected outcome & Evidence\\\midrule\endfirsthead
+\toprule Test & Action $\rightarrow$ expected outcome & Evidence\\\endhead
+AT-01 & \textbf{a} Launch $\rightarrow$ menu has Start, Tutorial, Settings; Start gives health 60, phone stowed/off, eyes open, zero cooldown, no latch.\newline
+\textbf{b} Retry after each outcome $\rightarrow$ identical fresh night.\newline
+\textbf{c} Open settings from menu/pause $\rightarrow$ return to origin; open tutorial from menu.\newline
+\textbf{d} Missing scene/asset $\rightarrow$ Retry and Menu, no endless spinner. & Navigation capture; state dump.\\
+AT-02 & \textbf{a} Swipe both directions at 79/80/81 vertical px inside generation region $\rightarrow$ zero/one/one command.\newline
+\textbf{b} Start outside the union of right and lower halves $\rightarrow$ reject.\newline
+\textbf{c} End swipe over phone $\rightarrow$ no damage.\newline
+\textbf{d} Repeat current phone state $\rightarrow$ no animation/audio restart or cooldown change.\newline
+\textbf{e} Travel 100 px diagonally but vertically $<80$ px $\rightarrow$ discard, not tap.\newline
+\textbf{f} Cancel touch or interrupt with second finger $\rightarrow$ no command. & Coordinates, command log; restart counts.\\
+AT-03 & \textbf{a} Add second/third finger anywhere $\rightarrow$ eyelids close next frame; suppress taps/swipes.\newline
+\textbf{b} Release to one finger $\rightarrow$ eyes open immediately.\newline
+\textbf{c} Return interrupted gesture to one finger $\rightarrow$ cannot complete; require fresh press.\newline
+\textbf{d} Hold eyes closed $\rightarrow$ health logic, cooldown and phase timers continue. & Frame capture; touch/state log.\\
+AT-04 & \textbf{a} Tap inside/outside phone, stashed, during warning, and exposed during inspection $\rightarrow$ accept only eligible play with active phone; inspection exposure defeats.\newline
+\textbf{b} Tap 0.99/1.00 s after a hit $\rightarrow$ reject/accept.\newline
+\textbf{c} Rapid taps $\rightarrow$ no queue; each accepted hit removes one; bar is current/60.\newline
+\textbf{d} Make 60 valid hits, then tap/deliver parent callback $\rightarrow$ one victory; no subsequent change.\newline
+\textbf{e} Rapid taps before defeat $\rightarrow$ cannot win after latch. & Health/cooldown trace; scene-load count.\\
+AT-05 & \textbf{a} Seed 10 s and 15 s intervals $\rightarrow$ 4 s warning, then 5 s inspection.\newline
+\textbf{b} Expose phone or drop below two contacts at first/middle/last inspection frame $\rightarrow$ one jumpscare and defeat.\newline
+\textbf{c} Drop below two for one frame $\rightarrow$ unsafe.\newline
+\textbf{d} Hold safely throughout $\rightarrow$ survive; schedule next interval.\newline
+\textbf{e} Release attack on unsafe evaluation frame $\rightarrow$ inspection takes priority. & Phase timeline; per-frame log.\\
+AT-06 & \textbf{a} Trigger warning/door/breathing/hit/phone movement $\rightarrow$ four footstep pulses, click, tick, light tap, double tap respectively.\newline
+\textbf{b} Mute audio $\rightarrow$ shadow, vignette and text keep play possible.\newline
+\textbf{c} No vibrator $\rightarrow$ skip haptics without error or gameplay change.\newline
+\textbf{d} Lose $\rightarrow$ one scream, 1.5 s heavy vibration, defeat after 2 s; no later parent/cooldown/attack callback.\newline
+\textbf{e} Win $\rightarrow$ parent/cooldown stop before result. & Event/vibration capture; scene-load count.\\
+AT-07 & \textbf{a} Follow tutorial $\rightarrow$ swipe up, tap, swipe down, two-finger hold; skip works at each step.\newline
+\textbf{b} Complete/skip $\rightarrow$ no change to a night in progress.\newline
+\textbf{c} Change settings and relaunch $\rightarrow$ immediate application and persistence.\newline
+\textbf{d} Corrupt primary $\rightarrow$ backup plus notice.\newline
+\textbf{e} Corrupt both $\rightarrow$ defaults plus notice, no crash.\newline
+\textbf{f} Fail write $\rightarrow$ unsaved-settings message and Retry.\newline
+\textbf{g} Load future schema $\rightarrow$ preserve file, session uses defaults. & File fixtures; message captures.\\
+AT-08 & \textbf{a} Background, lock and lose audio focus in Playing, Warning, Inspection, cooldown, Jumpscare and Result $\rightarrow$ freeze timers/audio/haptics.\newline
+\textbf{b} Foreground $\rightarrow$ overlay, explicit resume, 3 s preparation.\newline
+\textbf{c} During preparation $\rightarrow$ inspection frozen; require safety on first resumed frame.\newline
+\textbf{d} Keep fingers on glass $\rightarrow$ no stale swipe/attack.\newline
+\textbf{e} Kill/relaunch $\rightarrow$ menu, no partial night.\newline
+\textbf{f} Android Back $\rightarrow$ pause in play; menu hierarchy elsewhere. & Lifecycle matrix; before/after session values.\\
+AT-09 & \textbf{a} Reduced flash $\rightarrow$ reduce/remove strike and jumpscare flashes, retain events.\newline
+\textbf{b} Reduced vibration $\rightarrow$ emit no haptics.\newline
+\textbf{c} Enable both $\rightarrow$ unchanged parent interval, warning, inspection and cooldown.\newline
+\textbf{d} Check help/play $\rightarrow$ explicit and enforced two-finger rule. & Settings capture; timing comparison.\\
+AT-10 & Execute each NFR protocol:\newline
+\textbf{a} Frame timing/memory (NFR-01, NFR-08).\newline
+\textbf{b} Gesture latency/cold launch (NFR-02).\newline
+\textbf{c} Airplane mode/background (NFR-03).\newline
+\textbf{d} Build configuration/install (NFR-04).\newline
+\textbf{e} Rotation/safe areas (NFR-05).\newline
+\textbf{f} Contrast/targets/muted play (NFR-06).\newline
+\textbf{g} Manifest/repository review (NFR-07).\newline
+Report unavailable coverage, including iOS. & Measurement sheet; raw captures.\\\bottomrule
 \end{longtable}
-
-\textbf{Test record template.} Test and subcase; requirement ID; commit and build; tester; date; device and OS; preconditions; inputs; expected outcome; actual outcome; Pass, Fail or Blocked; evidence path; defect; retest result.
+\textbf{Record template:} test/subcase; requirement; commit/build; tester/date; device/OS; preconditions; inputs; expected/actual outcome; Pass/Fail/Blocked; evidence path; defect; retest. Until executed, status remains Not run.
 
 \section{Submission, presentation and demonstration}
 \label{sec:submission}
-Assignment 1 delivers this specification, the reuse inventory, the architecture and data contracts, the screen flows and clickable PDF mockups, the traceability matrix and the Assignment 2 plan. The mockups are static: they do not execute gestures, timing, audio or persistence, and no measurement or participant result is claimed.
+Assignment 1 supplies the specification, reuse inventory, architecture/data contracts, static clickable screen mockups, traceability and implementation plan.
 
-\textbf{Presentation walkthrough (6--8 minutes).} The talk opens with the phone-in-hand problem and the genre decision (one minute), then states the required scope and reuse boundary (one minute). It traces one requirement end to end---FR-05 through UC-03, C1--C3, the inspection sequence and AT-05 (two minutes)---then navigates the static screens: menu, tutorial, bedroom with warning and closed-eye states, pause/resume and results (two minutes). It closes with the roadmap, the reference device and the named evidence gaps (one to two minutes). This is a design review, distinct from the later playable demonstration.
+\textbf{Design presentation (6--8 min):} problem and genre (1 min); scope and reuse (1 min); trace FR-05 $\rightarrow$ UC-03 $\rightarrow$ C1--C3 $\rightarrow$ inspection sequence $\rightarrow$ AT-05 (2 min); navigate menu, tutorial, bedroom warning/closed eyes, pause/resume and results (2 min); roadmap, reference device and evidence gaps (1--2 min).
 
-\textbf{Assignment 2 demonstration (6--8 minutes).} The demo shows the tutorial gestures, an accepted attack and a rejected cooldown, a warning followed by a survived inspection, a deliberate failure with jumpscare and defeat, a legitimate victory, muted play with visual cues, and background/resume with the preparation period. Settings persistence is shown across a relaunch. Each member explains the components they authored or changed; reused work is attributed to its original author. A debug shortcut is not evidence of normal-course behaviour.
+\textbf{Assignment 2 demonstration (6--8 min):} tutorial gestures; accepted attack and cooldown rejection; survived inspection; deliberate failure and defeat; legitimate victory; muted visual cues; background/resume preparation; settings persistence after relaunch. Members explain their changes and credit reused work. Debug shortcuts do not demonstrate normal-course behaviour.
 
-\textbf{Submission checklist.} Installable Android APK built from the repository instructions; iOS build status and the reason for any missing evidence; exact Unity and package versions; asset and code provenance with licences; executed acceptance results for every subcase; change log against version 0.4; individual contribution statement; known limitations. The course rules cap the implementation grade at 40/100 if the application cannot be built and run from the repository using its README.
+\textbf{Submission checklist:} reproducible Android APK and repository build instructions; iOS status/gaps; exact Unity/package versions; code/asset provenance and licences; results for every acceptance subcase; external change log against version 0.5; individual contributions; limitations. The course caps implementation at 40/100 if the repository README cannot be used to build and run the app.

@@ -2,6 +2,21 @@
 
 Entries describe changes to the report and its LaTeX source. The game has not been migrated or measured; no entry claims an executed test or a measured result.
 
+## Version 0.5 — 3 November 2026
+
+Editorial consolidation; gameplay scope and acceptance identifiers retained.
+
+- Replaced multi-page document-control prose with a concise executive summary and reading guide.
+- Removed separate figure/table lists and restricted contents to major sections.
+- Consolidated repeated scope, lecture terminology, disclaimer and revision-history material.
+- Separated normative requirements from detailed acceptance procedures.
+- Grouped related mockups and shortened their captions without reducing the original drawing scale.
+- Retuned body typography, heading spacing, table padding and page breaks for readable A4 output.
+- Updated the submission checklist to distinguish A01 inputs from A02 implementation evidence.
+- Removed duplicated SWOT/impact–effort summaries, separate user-story prose, the repeated rubric-location table and the redundant JSON example; retained the requirement IDs, data schema and acceptance boundaries.
+- Redrew sequence message lanes, separated state-transition labels and simplified navigation to primary routes with explicit return rules in the caption.
+- Verified the compiled PDF at 30 physical pages (previously 57), with 79 valid links and no overfull/underfull layout warnings. The installed TeX distribution still reports a package/kernel release-date warning; compilation succeeds.
+
 ## Version 0.4.1 — 1 November 2026
 
 Layout and guidance pass after review of the rendered PDF and the course slides.

@@ -1,60 +1,43 @@
 \section{Data model and interfaces}
 \label{sec:data}
-\subsection{Data ownership}
-The product has three data holders: a read-only configuration asset, an in-memory night session, and a local preference record. There is no account, remote entity, leaderboard or mid-night save. That boundary is a product decision: the encounter is short, a night is restarted from the menu, and the absence of a network service removes a complete class of failure and privacy requirements.
+\subsection{Data ownership and schema}
+Configuration is read-only, night state is memory-only and preferences are the sole durable record. Process death discards the night and the next launch opens the menu.
 \input{diagrams/data-model}
-\begin{longtable}{L{30mm}L{120mm}}
-\caption{Data entities and constraints}\\
-\toprule Entity & Fields and invariants\\\midrule\endfirsthead
-\toprule Entity & Fields and invariants\\\endhead
-GameConfig & Read-only asset: \texttt{maxHealth}=60; \texttt{attackCooldown}=1.0; \texttt{parentIntervalMin}=10; \texttt{parentIntervalMax}=15; \texttt{warningSeconds}=4; \texttt{inspectionSeconds}=5; \texttt{defeatDelaySeconds}=2; \texttt{swipeThresholdPixels}=80; \texttt{resumePreparationSeconds}=3. Validated at load; no runtime mutation.\\
-Session & Memory only, one per night: \texttt{phase} enum; \texttt{health} integer 0--60; \texttt{phoneActive}; \texttt{contactCount} $\ge 0$; \texttt{cooldownRemaining} and \texttt{phaseRemaining} $\ge 0$; \texttt{scheduledInterval}; \texttt{terminal} latch. Invariants: health never increases during a night; an accepted attack decrements exactly once; \texttt{terminal} set implies no further command is accepted.\\
-Preferences & Persistent JSON, one record per installation: \texttt{schemaVersion}=1; \texttt{musicVolume} and \texttt{sfxVolume} in [0,1]; \texttt{hapticsEnabled}; \texttt{reducedFlash}; \texttt{reducedVibration}; \texttt{tutorialSeen}. Unknown fields are preserved or ignored; out-of-range values are corrected with a notice.\\
-Preference files & \texttt{preferences.json} plus \texttt{preferences.bak}. A new value set is written to \texttt{preferences.tmp}, flushed, parsed and validated, then replaces the primary while the previous valid primary becomes the backup.\\\bottomrule
+\begin{longtable}{L{29mm}L{121mm}}
+\caption{Complete data schema and invariants}\\
+\toprule Entity & Fields and constraints\\\midrule\endfirsthead
+\toprule Entity & Fields and constraints\\\endhead
+GameConfig & \texttt{maxHealth}=60; \texttt{attackCooldown}=1.0; \texttt{parentIntervalMin}=10; \texttt{parentIntervalMax}=15; \texttt{warningSeconds}=4; \texttt{inspectionSeconds}=5; \texttt{defeatDelaySeconds}=2; \texttt{swipeThresholdPixels}=80; \texttt{resumePreparationSeconds}=3. Validate at load; no runtime mutation.\\
+Session & One per night: \texttt{phase} enum, integer \texttt{health} 0--60, \texttt{phoneActive}, \texttt{contactCount} $\ge0$, \texttt{cooldownRemaining} and \texttt{phaseRemaining} $\ge0$, \texttt{scheduledInterval}, \texttt{terminal}. Health never increases; each accepted hit decrements once; terminal sessions accept no further command.\\
+Preferences & One record per installation: \texttt{schemaVersion}=1, \texttt{savedAtUtc} timestamp, \texttt{audio.musicVolume} and \texttt{audio.sfxVolume} in [0,1], \texttt{feedback.hapticsEnabled}, \texttt{feedback.reducedFlash}, \texttt{feedback.reducedVibration}, \texttt{tutorialSeen}. Unknown fields may be preserved or ignored; clamp out-of-range values with a notice.\\
+Files & \texttt{preferences.json}, \texttt{preferences.bak}, temporary \texttt{preferences.tmp}; stored under \texttt{Application.persistentDataPath}.\\\bottomrule
+\end{longtable}
+Deliberate settings changes write the temporary file, flush, parse and validate it, then replace the primary while retaining the previous valid primary as backup. Writes are small and synchronous outside gameplay frames. Failed saves retain the previous valid file and current in-memory values.
+
+\subsection{Internal API}
+\begin{longtable}{L{53mm}L{97mm}}
+\caption{Complete component interface contracts}\\
+\toprule Interface & Result and boundary\\\midrule\endfirsthead
+\toprule Interface & Result and boundary\\\endhead
+\texttt{GestureCommand NextCommand()} & \texttt{Retrieve}, \texttt{Stash}, \texttt{Attack} or \texttt{None}; at most one command per gesture. Cancellation or multi-touch interruption yields \texttt{None}.\\
+\texttt{ApplyPhoneState(bool active)} & Idempotently updates animation, power and music together; ignored while paused or terminal.\\
+\texttt{AttackResult TryAttack(GestureKind kind)} & \texttt{Accepted}, \texttt{Cooldown}, \texttt{PhoneHidden}, \texttt{InvalidPhase}, \texttt{Terminal} or \texttt{NotATap}. Only \texttt{Accepted} changes health and starts cooldown.\\
+\texttt{InspectionResult Evaluate(int contacts, bool phoneActive)} & Per inspection frame: \texttt{Safe} iff phone is stowed and contacts $\ge2$; otherwise \texttt{Unsafe}.\\
+\texttt{StateChange Pause(Reason reason)} / \texttt{Resume()} & Pause freezes timers, audio and haptics and clears contacts. Explicit resume starts the preparation window before simulation continues.\\
+\texttt{PreferenceLoad LoadPreferences()} & Record, source (\texttt{Primary}, \texttt{Backup}, \texttt{Defaults}) and optional corruption, unsupported-schema or correction notice.\\
+\texttt{SaveResult SavePreferences(record)} & \texttt{Saved}, \texttt{InvalidData} or \texttt{StorageUnavailable}; failed writes do not replace valid data.\\\bottomrule
 \end{longtable}
 
-\subsection{Preference file format}
-\begin{lstlisting}
-{
-  "schemaVersion": 1,
-  "savedAtUtc": "2026-11-01T12:00:00Z",
-  "audio": { "musicVolume": 0.7, "sfxVolume": 0.8 },
-  "feedback": { "hapticsEnabled": true,
-                "reducedFlash": false,
-                "reducedVibration": false },
-  "tutorialSeen": true
-}
-\end{lstlisting}
-The example illustrates structure only. Values are clamped to their ranges on load. A structurally valid file that declares a newer \texttt{schemaVersion} is preserved and reported as unsupported rather than overwritten; the game then starts from defaults for that session so the player is never blocked.
-
-\subsection{Internal interface contracts}
-\begin{longtable}{L{52mm}L{98mm}}
-\caption{Component interface contracts}\\
-\toprule Interface & Contract and rejection reasons\\\midrule\endfirsthead
-\toprule Interface & Contract and rejection reasons\\\endhead
-\texttt{GestureCommand NextCommand()} & Returns \texttt{Retrieve}, \texttt{Stash}, \texttt{Attack} or \texttt{None}; each gesture yields at most one command. Cancelled or multi-touch-interrupted gestures yield \texttt{None}.\\
-\texttt{ApplyPhoneState(bool active)} & Idempotent; updates phone animation, power and music together. Ignored while paused or terminal.\\
-\texttt{AttackResult TryAttack(GestureKind kind)} & \texttt{Accepted}, \texttt{Cooldown}, \texttt{PhoneHidden}, \texttt{InvalidPhase}, \texttt{Terminal} or \texttt{NotATap}. Only \texttt{Accepted} changes health and starts the cooldown.\\
-\texttt{InspectionResult Evaluate(int contacts, bool phoneActive)} & \texttt{Safe} only when \texttt{phoneActive} is false and \texttt{contacts} $\ge 2$; otherwise \texttt{Unsafe}, evaluated once per frame during inspection.\\
-\texttt{StateChange Pause(Reason reason)} / \texttt{Resume()} & Pause freezes timers, audio and haptics and clears contacts. Resume enters the preparation window before simulation continues.\\
-\texttt{PreferenceLoad LoadPreferences()} & Returns the record plus its source (\texttt{Primary}, \texttt{Backup} or \texttt{Defaults}) and an optional notice for corruption, unsupported schema or corrected values.\\
-\texttt{SaveResult SavePreferences(record)} & \texttt{Saved}, \texttt{InvalidData} or \texttt{StorageUnavailable}. A failed save leaves the previous valid file and the in-memory values intact.\\
-\bottomrule
+\subsection{Recovery and platform failures}
+\begin{longtable}{L{35mm}L{115mm}}
+\caption{Failure handling and visible recovery}\\
+\toprule Condition & Behaviour and recovery\\\midrule\endfirsthead
+\toprule Condition & Behaviour and recovery\\\endhead
+Primary corrupt & Validate and load backup: ``Some settings were restored.'' Retain corrupt file for diagnosis until the next successful save.\\
+Both files unreadable & Defaults with notice; write them only on the next deliberate settings change.\\
+Future schema & Preserve a structurally valid newer-version file; show ``This settings file is from a newer version.'' Use defaults for this session without overwriting it.\\
+Write failure / full storage & ``Settings apply now but could not be saved.'' Retry or continue session-only; no partial file is promoted. Free space and retry if full.\\
+Missing scene / asset & Loading failure offers Retry and Menu; reload or return without a partial night.\\
+Vibration unavailable & After one capability check, silently skip haptics; gameplay and other cues remain unchanged.\\
+Audio focus lost & Pause audio and session; show overlay and require explicit resume plus preparation.\\\bottomrule
 \end{longtable}
-
-\subsection{Failure handling}
-\begin{longtable}{L{44mm}L{58mm}L{48mm}}
-\caption{Data and platform failure behaviour}\\
-\toprule Condition & Visible behaviour & Recovery\\\midrule\endfirsthead
-\toprule Condition & Visible behaviour & Recovery\\\endhead
-Preference write fails & ``Settings apply now but could not be saved.'' & Retry, or continue with session-only values.\\
-Primary file corrupt & Previous backup loaded with ``Some settings were restored.'' & Continue; corrupt file retained for diagnosis until the next successful save.\\
-Both files unreadable & Defaults applied with an explicit notice. & Continue; defaults are written only on the next deliberate change.\\
-Future schema version & ``This settings file is from a newer version.'' & Preserve the file; run this session on defaults.\\
-Required scene or asset missing & Loading screen states the failure with Retry and Menu. & Retry reloads; Menu returns without a partial night.\\
-Vibration unavailable & Haptic events silently skipped after one capability check. & Gameplay and all other cues unaffected.\\
-Audio focus lost & Audio paused, session paused, overlay shown. & Explicit resume with preparation period.\\
-Storage full & Write reported as unavailable; no partial file promoted. & Player frees space and retries; previous settings remain valid.\\
-\bottomrule
-\end{longtable}
-Preference writes are rare, small and user initiated, so a synchronous validated write is acceptable; no save occurs during gameplay frames. This removes the interruption and durability problem that a mid-night save would create while keeping settings durable, and it keeps the failure surface small enough to test exhaustively.
