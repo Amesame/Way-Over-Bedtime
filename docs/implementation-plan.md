@@ -13,7 +13,7 @@ Adapt the friend-authored Unity game *Way Over Bedtime* into a phone-in-hand hor
 - iOS installation evidence is blocked without macOS/Xcode and a device; that coverage gap is reported, not inferred.
 
 ## Action items
-- [ ] **Week 1 — Establish the build:** copy the reused project into `MobileJumpKing`, inventory assets and licences, pin Unity and packages, set identifier/API floor/orientation, install an empty APK. Record provenance.
+- [ ] **Week 1 — Establish the build:** import the reused Unity project into the working repository (or a dedicated branch), inventory assets and licences, pin Unity and packages, set identifier/API floor/orientation, install an empty APK. Record provenance.
 - [ ] **Week 2 — Gesture layer:** implement C1 classification (region, 80 px threshold, cancellation, one command per gesture) and C2 authoritative phone state; unit-test boundaries at 79/80/81 px and multi-touch interruption.
 - [ ] **Week 3 — Gameplay integration:** connect bedroom, Panda battle, parent cycle, audio and visuals; apply the health divisor, parent-delay removal and terminal latch corrections; verify AT-04 and AT-05.
 - [ ] **Week 4 — UX and platform:** tutorial, menus, settings persistence with backup, haptics adapter, safe areas, lifecycle pause with three-second preparation; verify AT-07, AT-08 and layout cases.

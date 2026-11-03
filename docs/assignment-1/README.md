@@ -22,6 +22,8 @@ Open `report.pdf` in a viewer that supports internal links. Section 6 is a stati
 - `assets/hcmut-logo.png` — institutional logo, provenance in `SOURCES.md`.
 - `CHECKLIST.md` — outstanding submission, evidence and presentation work.
 
+The repository's `main` branch contains documentation only. The reused game lives in `WWWatsun/Way-Over-Bedtime`; the retired Jump King scaffold is preserved on `archive/jumpking-v0.3`.
+
 Lecture terminology from the course slides is reflected in the report: the three-layer mapping (Section 4.1), the quality pillars (Section 3.1), impact/effort scope decisions and user stories (Sections 2.3–2.4), and the wireframe/mockup/prototype distinction (Section 6).
 
 ## Before submission

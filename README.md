@@ -6,7 +6,7 @@ A Unity mobile adaptation of the existing game in `WWWatsun/Way-Over-Bedtime`. I
 - Hold two fingers anywhere to close eyes; maintain this while the parent inspects.
 - Tap the active virtual phone to attack, with a one-second cooldown.
 
-The mobile implementation remains planned; the destination Unity project is still a scaffold. The report distinguishes existing source gameplay from the mobile work to be implemented.
+This repository holds the course documentation and the acceptance baseline. The playable Unity project stays in the reused repository; no game code is duplicated here. The earlier Jump King scaffold is archived on the `archive/jumpking-v0.3` branch and is not part of `main`.
 
 ## Documents
 

@@ -31,9 +31,8 @@ Status of version 0.4. Items are ordered by blocking risk. Nothing below is mark
 
 ## D. Repository hygiene
 
-- [ ] Commit the pending `MobileJumpKing/` Unity-settings changes separately, or revert them if unintended.
 - [ ] Do not commit `docs/slide/` (lecture PDFs and a 96 MB archive); it is ignored.
-- [ ] Keep the old concept on `archive/jumpking-v0.3`; do not merge it into `main`.
+- [ ] The Jump King scaffold and its editor settings live only on `archive/jumpking-v0.3`; `main` contains documentation and must stay free of that code.
 - [ ] After changing any `.tex`, regenerate `docs/assignment-1-source.zip` and rebuild `report.pdf`.
 - [ ] Confirm `git lfs` is installed for anyone cloning, because the PDF and source archive are LFS objects.
 

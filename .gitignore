@@ -1,3 +1,14 @@
 
 # Lecture material is supplied course content; keep it out of the repo.
 docs/slide/
+
+# Unity-generated folders, ignored if a Unity project is imported again.
+**/[Ll]ibrary/
+**/[Tt]emp/
+**/[Oo]bj/
+**/[Ll]ogs/
+**/[Uu]ser[Ss]ettings/
+**/.utmp/
+**/.vs/
+**/*.csproj
+**/*.slnx
