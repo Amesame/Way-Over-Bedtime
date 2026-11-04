@@ -2,6 +2,26 @@
 
 Entries describe changes to the report and its LaTeX source. The game has not been migrated or measured; no entry claims an executed test or a measured result.
 
+## Version 0.7 — 4 November 2026
+
+- Rewrote the executive summary around the team's mobile game design and A01 deliverables.
+- Moved the existing-game source disclosure, code-review notes, asset inventory and AI declaration to a dedicated credits appendix; retained original-source attribution rather than claiming reference code/art as newly authored.
+- Replaced source-correction discussion in the player-needs section with a player need → design decision table.
+- Rewrote functional requirements in simpler English and shorter paragraphs, preserving health, timing, gesture and safety rules.
+- Simplified architecture explanations, section titles and recurring technical wording. No new user-study or device results are claimed.
+
+## Version 0.6 — 4 November 2026
+
+Design-stage alignment with the supplied Chapter 1/2 and full lecture decks. This revision does not require or claim an implemented game or executed user/device tests.
+
+- Distinguished A01 design-review deliverables from A02 APK, measurements and executed acceptance evidence.
+- Added product goals G1–G3 and proposed formative thresholds, three quality pillars, research questions, interaction alternatives and a hypothesis-based SWOT; no competitor or participant findings are fabricated.
+- Added impact–effort reasoning and five user stories linked to existing requirements/use cases.
+- Added an authored low-fidelity bedroom wireframe, fidelity boundaries, information hierarchy, UI tokens, component states and an implementation handoff.
+- Added a five-person formative evaluation plan, tasks D1–D5, a heuristic-review checklist and a design-revision record. Touch tasks remain pending a suitable prototype.
+- Clarified the muted/haptics-off inspection design: retain a minimal checking/safe-completion text overlay while room/phone visuals remain blacked out. Removed debug contact/timer annotations from the safe-eye mockup; aligned FR-03/06/07, NFR-06 and AT-06b. Encounter timings, health and gesture rules are unchanged.
+- Added local lecture references, design traceability and an A01 document-review checklist. No claim is made that an offline internal API satisfies remote-backend grading criteria.
+
 ## Version 0.5 — 3 November 2026
 
 Editorial consolidation; gameplay scope and acceptance identifiers retained.

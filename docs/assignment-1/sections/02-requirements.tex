@@ -1,9 +1,9 @@
 \section{Functional requirements}
 \label{sec:requirements}
-\subsection{Priorities and configuration}
+\subsection{Required and optional features}
 \textbf{MoSCoW.} FR-01--FR-08 are \emph{Must}: navigation, gestures, combat, parent cycle, feedback, tutorial/settings and lifecycle handling. FR-09 comfort options are \emph{Should}. Additional nights, alternate bedroom art and phone skins are \emph{Could}, outside baseline acceptance. Accounts, cloud saves, advertising, purchases, multiplayer, leaderboards and mid-night process persistence are \emph{Won't} for this release.
 
-Requirements are normative. Appendix~\ref{sec:tests} supplies the detailed acceptance procedures, including rejection, boundary and fault cases; its lettered subcases are not optional. Constants are configured once per build, never retuned during a night.
+The rules below define how the game should behave. Appendix~\ref{sec:tests} describes how to check them later, including invalid actions and error cases. Health, timing and gesture values are fixed before a night starts.
 
 \begin{table}[htbp]
 \centering
@@ -11,35 +11,80 @@ Requirements are normative. Appendix~\ref{sec:tests} supplies the detailed accep
 \begin{tabularx}{\textwidth}{L{43mm}Y}
 \toprule Parameter & Contract\\\midrule
 Panda / attack & 60 health; one point per accepted hit; at least 1.0 s between hits.\\
-Parent cycle & Random 10--15 s after night start or the previous inspection ends; seedable in test builds.\\
+Parent cycle & Random 10--15 s after night start or the previous inspection ends; repeatable with a fixed random seed in tests.\\
 Warning / inspection & 4 s with four footsteps, then 5 s continuous safety evaluation.\\
 Safety & Phone stowed and at least two active fingers at every evaluated inspection frame.\\
-Swipe origin & Union of the right half and lower half of the physical display. Two-finger holds work anywhere.\\
+Swipe origin & Start in the right half or lower half of the display. Two-finger holds work anywhere.\\
 Classification & $|\Delta y|\ge80$ physical pixels: vertical swipe. Total travel below 80 px: tap candidate. All other travel: discard, never tap.\\
 Defeat / resume & Defeat scene 2 s after jumpscare begins; resume preparation freezes simulation for 3 s.\\\bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Requirements and acceptance contract}
-\req{FR-01}{Start and navigate}{Must}{The menu offers Start Night, Tutorial and Settings. Start and result-screen Retry initialise 60 health, phone stowed/off, eyes open, no cooldown or terminal state, and a fresh parent schedule. Tutorial, settings and results follow the documented routes. Loading does not start gameplay; a scene/asset failure offers Retry and Menu, never indefinite loading. See AT-01.}
+\subsection{Why these features come first}
+MoSCoW defines the acceptance commitment; the impact--effort assessment explains design and delivery order~\cite{design-slides}. Impact means supporting G1--G3 and the core fight/hide loop; effort is a relative team estimate, not measured person-days. High-effort Must work remains in scope.
 
-\req{FR-02}{Retrieve and stash}{Must}{A single-finger press beginning in the swipe region issues exactly one command at the vertical threshold: up retrieves/powers the phone; down stashes/powers it off. Music follows phone state. A swipe never attacks, even when ending over the phone. Repeating the current state is idempotent: no animation/audio restart or cooldown change. Non-vertical travel at or above the threshold is discarded. Cancelled or multi-touch-interrupted contacts issue nothing. See AT-02 for 79/80/81 px and region boundaries.}
+\begin{table}[H]
+\caption{Impact--effort assessment for the MVP}
+\begin{tabularx}{\textwidth}{L{30mm}L{55mm}Y}
+\toprule Quadrant & Features & Decision and reason\\\midrule
+High impact, lower effort & Warning/status copy, Retry/Menu routes, fixed health and timing configuration. & Quick wins: make the rules and recovery clear before visual polish.\\
+High impact, higher effort & Gesture cancellation, inspection state, pause/resume, tutorial integration. & Essential projects: implement in small slices; validate input and timing early.\\
+Lower impact, lower effort & Reduced-flash/vibration switches and minor presentation polish. & Comfort switches remain Should; schedule after Must behavior.\\
+Lower impact, higher effort & Extra nights, skins, online rankings and cloud persistence. & Exclude from MVP; content and infrastructure do not resolve the main interaction risks.\\\bottomrule
+\end{tabularx}
+\end{table}
+The selected MVP is a complete start--learn--play--result journey, not only a combat scene. This assessment explains the roadmap; it does not override Must priority or add future features to acceptance.
 
-\req{FR-03}{Pretend to sleep}{Must}{Two or more active fingers anywhere close the eyelids on the next frame, black out gameplay visuals and suppress taps/swipes; audio, haptics, health, cooldown and parent simulation continue. Dropping below two opens the eyes immediately. A contact that became multi-touch cannot later complete a single-finger command: a new press is required. See AT-03.}
+\subsection{User stories linked to the design}
+Stories state player value; the functional requirements below specify exact behavior. The use cases retain preconditions, alternative paths and outcomes.
+\begin{table}[H]
+\caption{Player stories and requirement links}
+\begin{tabularx}{\textwidth}{L{12mm}YL{28mm}}
+\toprule Story & As a player, I want\ldots\ so that\ldots & Links\\\midrule
+US-01 & to learn one action at a time, so that I can enter the encounter knowing how to hide. & FR-07; UC-01\\
+US-02 & to reveal the phone and attack with distinct gestures, so that hiding never causes an accidental hit. & FR-02--04; UC-02\\
+US-03 & to recognise a warning and know when a check ends, so that survival depends on an understandable rule even with sound off. & FR-05--06; UC-03\\
+US-04 & to pause and prepare before returning, so that an interruption does not cause an unavoidable loss. & FR-08; UC-04\\
+US-05 & to keep audio/feedback settings between launches, so that I do not repeat setup every session. & FR-07,09; UC-05\\\bottomrule
+\end{tabularx}
+\end{table}
 
-\req{FR-04}{Attack the Panda}{Must}{A tap presses and releases inside the virtual phone, travels below 80 px and starts outside eye closure. It attacks only with the phone active in a playing night. Each accepted hit removes one health, plays the strike and updates current/60. Cooldown rejection neither deals/queues damage nor consumes/resets cooldown. Zero health enters victory once; later input or callbacks cannot re-enter results. AT-04 checks the 0.99/1.00 s boundary, 60 hits and post-terminal input.}
+\subsection{Game behavior}
+\req{FR-01}{Start and navigate}{Must}{The menu has Start Night, Tutorial and Settings. Start Night and Retry begin a fresh night: Panda health 60, phone hidden/off, eyes open, no attack waiting time and no previous result. The parent timer starts fresh. Gameplay starts only after loading finishes. If a scene or asset cannot load, show Retry and Menu. See AT-01.}
 
-\req{FR-05}{Parent cycle and stealth}{Must}{After the configured interval, four rhythmic footsteps, shadow and vignette warn for 4 s, followed by 5 s inspection. Evaluate safety continuously, including the first frame: an exposed phone or fewer than two fingers causes one immediate jumpscare and ends the night. The current touch set determines safety; any unsafe evaluated frame is final, even if fingers return immediately. Full survival schedules the next interval. See AT-05 for seeded endpoints and first/middle/last-frame failures.}
+\req{FR-02}{Take out and hide the phone}{Must}{A one-finger swipe must begin in the right half or lower half of the display. Moving up at least 80 physical pixels takes out and turns on the phone; moving down at least 80 pixels hides and turns it off. Music follows the phone state.
 
-\req{FR-06}{Results and feedback}{Must}{Defeat hides gameplay, plays one scream and requests 1.5 s heavy vibration, then loads defeat after 2 s. Victory stops parent/cooldown activity before its result. A terminal latch prevents duplicate loads, later attacks and parent callbacks; unsafe inspection takes precedence over an otherwise valid attack in the same frame. Feedback is four warning pulses, a medium door click with light change, gentle breathing ticks with silhouette movement, a light accepted-hit tap and a phone-movement double tap. Unsupported/disabled haptics never block input or raise an error. See AT-06.}
+Each swipe gives at most one action and never attacks. Asking for the current phone state again changes nothing: it does not restart sound/animation or affect the attack timer. A cancelled touch or one interrupted by a second finger gives no action. A large movement that does not reach the vertical threshold is ignored. See AT-02.}
 
-\req{FR-07}{Tutorial and settings}{Must}{The skippable tutorial stages swipe up, tap, swipe down and a two-finger hold while a scripted parent leaves. Completion/skipping returns to menu without altering a night in memory. Music/effect volume and haptics apply immediately and save on every change for the next launch; reduced flash is optional under FR-09. Essential warnings remain visible when muted. Invalid/missing preferences produce defaults with a notice; failed writes report session-only changes. AT-07 and Section~\ref{sec:data} define backup recovery, future-schema preservation and retry behaviour.}
+\req{FR-03}{Pretend to sleep}{Must}{Holding at least two fingers anywhere closes the eyes on the next frame. The room and phone are hidden, but a small inspection-status message stays visible. Taps and swipes are blocked while the eyes are closed; game timers, sound and vibration continue.
 
-\req{FR-08}{Mobile lifecycle}{Must}{Focus loss, backgrounding, lock or audio-focus loss freeze phase timers, cooldown, audio and haptics and clear contacts. Foreground shows pause; explicit Resume starts 3 s frozen preparation for hand placement. Safety applies from the first resumed evaluation. Stale contacts, including fingers left on the glass, cannot attack/swipe. Process death discards the night and relaunch opens menu. Android Back pauses play, otherwise follows the documented hierarchy and confirms before leaving menu. AT-08 exercises every phase.}
+Lifting fingers until fewer than two remain opens the eyes immediately. A touch interrupted by a second finger cannot later become a tap or swipe; start a new touch instead. See AT-03.}
 
-\req{FR-09}{Comfort options}{Should}{Reduced flash lowers jumpscare/strike flashes without removing events; reduced vibration suppresses all haptic patterns. Neither changes parent, warning, inspection or cooldown timing. The two-finger requirement remains enforced and stated. See AT-09.}
+\req{FR-04}{Attack the Panda}{Must}{To attack, press and release inside the virtual phone with total movement below 80 pixels. The phone must be out, the eyes open, play running and at least 1.0 second must have passed since the last accepted hit.
 
-\subsection{Use cases}
+Each accepted hit removes 1 HP, plays hit feedback and updates the health bar as current health out of 60. Early or invalid taps do no damage, do not wait in a queue and do not restart the one-second timer. At zero HP, enter victory once and reject later gameplay actions. See AT-04.}
+
+\req{FR-05}{Survive the parent check}{Must}{The parent approaches 10--15 seconds after a night starts or the previous check ends. Four footsteps, a shadow and a darkened screen edge warn the player for 4 seconds. A 5-second inspection begins immediately after the warning.
+
+Throughout inspection, the phone must be hidden and at least two fingers must stay on screen. Check both conditions every frame, including the first. Any unsafe frame triggers one immediate jumpscare, even if the player corrects the input straight afterwards. Surviving the full check starts the next interval. See AT-05.}
+
+\req{FR-06}{Show results and feedback}{Must}{On defeat, hide gameplay, play one scream and request 1.5 seconds of strong vibration. Show the defeat screen 2 seconds after the jumpscare starts. On victory, stop the parent and attack timers before showing the result. A result can be set only once. If an unsafe inspection and an attack happen in the same frame, the unsafe check takes priority.
+
+Feedback includes four warning pulses, a door click/light change, breathing ticks, a light tap for an accepted hit and a double tap when moving the phone. If vibration is off or unsupported, skip it without affecting play.
+
+With eyes closed, show ``Parent checking---keep holding'' during inspection and ``Safe to open your eyes'' only after safe completion. Clear or replace the message on pause, preparation, a new phase or a result so that old safe text never misleads the player. The message does not reveal the room or change the safety rule. See AT-06.}
+
+\req{FR-07}{Learn the controls and change settings}{Must}{The tutorial teaches taking out the phone, tapping, hiding it and holding two fingers through a scripted check. The player can skip it. Finish and Skip return to Menu without changing an existing night.
+
+Music volume, effect volume and vibration settings apply immediately and save after each change. Warnings and inspection status remain readable with sound and vibration off. Missing or invalid settings use the recovery rules in Section~\ref{sec:data}. If saving fails, tell the player the values apply only for this session and offer Retry. See AT-07.}
+
+\req{FR-08}{Pause and return safely}{Must}{Switching apps, locking the screen or losing audio focus pauses phase timers, the attack timer, sound and vibration. Clear the old touches. Returning shows Pause; the player must choose Resume. Then give 3 seconds to place fingers while the game remains frozen. Safety checking starts on the first frame after preparation.
+
+Old touches, including fingers left on the glass, cannot become attacks or swipes. If the operating system closes the app, discard the night and reopen at Menu. Android Back pauses gameplay; elsewhere it follows the screen hierarchy and asks before exiting Menu. See AT-08.}
+
+\req{FR-09}{Reduce intense effects}{Should}{Reduced flash lowers attack/jumpscare flashes without removing the events. Reduced vibration turns off all vibration patterns. These options do not change any game timer or the two-finger safety rule. Explain that rule in Tutorial and Help. See AT-09.}
+
+\subsection{Main player tasks (use cases)}
 \input{diagrams/use-cases}
 The player initiates gameplay; OS interruption initiates UC-04. The use cases below define the resulting flows and alternatives.
 

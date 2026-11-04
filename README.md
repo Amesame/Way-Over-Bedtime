@@ -1,21 +1,21 @@
 # Way Over Bedtime — Mobile Development
 
-A Unity mobile adaptation of the existing game in `WWWatsun/Way-Over-Bedtime`. It reuses the bedroom, Panda battle, parent checks, visuals and audio, and adds the controls specified in `docs/mobile_game_spec.md`:
+A mobile horror–stealth game design for the course Assignment 1. The player secretly uses a phone after bedtime, fights a Panda boss and hides from a parent checking the bedroom.
 
-- Swipe up/down to retrieve/stash the phone; phone power follows its position.
-- Hold two fingers anywhere to close eyes; maintain this while the parent inspects.
-- Tap the active virtual phone to attack, with a one-second cooldown.
+The design uses four actions: swipe up to take out the phone, tap to attack, swipe down to hide it, and hold two fingers to pretend to sleep. Assignment 1 covers game rules, player needs, UI, app structure and planned evaluation. Building and testing the game belong to Assignment 2.
 
-This repository holds the course documentation and the acceptance baseline. The playable Unity project stays in the reused repository; no game code is duplicated here. The earlier Jump King scaffold is archived on the `archive/jumpking-v0.3` branch and is not part of `main`.
+Reference-code and asset acknowledgements are collected in the report's source-credits appendix. The repository currently holds documentation; the earlier Jump King scaffold remains archived on `archive/jumpking-v0.3`.
 
 ## Documents
 
 - [Assignment 1 LaTeX report](docs/assignment-1/report.tex)
 - [Report build instructions and status](docs/assignment-1/README.md)
+- [Presentation (PowerPoint)](present/Assignment1_Way_Over_Bedtime.pptx)
+- [Presentation (PDF)](present/Assignment1_Way_Over_Bedtime.pdf)
 - [Report change log](docs/assignment-1/CHANGELOG.md)
 - [Implementation plan](docs/implementation-plan.md)
 
-[Compiled Assignment 1 report (PDF)](docs/assignment-1/report.pdf), version 0.5. The submission source is packaged as `docs/assignment-1-source.zip`; remaining submission inputs are listed in [CHECKLIST.md](docs/assignment-1/CHECKLIST.md).
+[Compiled Assignment 1 report (PDF)](docs/assignment-1/report.pdf), version 0.7. The submission source is packaged as `docs/assignment-1-source.zip`; remaining submission inputs are listed in [CHECKLIST.md](docs/assignment-1/CHECKLIST.md).
 
 ## Build the report
 

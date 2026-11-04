@@ -19,6 +19,7 @@ S6 & Defeat & Follows the jumpscare; Retry starts a fresh night, Menu returns to
 \end{table}
 
 \input{diagrams/navigation}
+\input{sections/06-design-method}
 
 % ---------------------------------------------------------------------------
 % Shared 16:9 mockup vocabulary
@@ -176,7 +177,7 @@ S6 & Defeat & Follows the jumpscare; Retry starts a fresh night, Menu returns to
 }
 
 \subsection{Using the PDF prototype}
-The underlined index and labelled mockup buttons link to fourteen prepared views. These static drawings do not execute gestures, timers, audio or persistence; scenery, contact rings and settings sliders are not controls. The eyes-closed contact card, safe-state chip and countdown are review annotations, not confirmed in-game feedback or evidence of inspection survival. Settings returns to Menu when opened there and to Pause when opened during a night. The shared PDF view illustrates the pause route through Done; use viewer Back for the menu route. Resume links to a representative stowed view, whereas gameplay restores the frozen state.
+The underlined index and labelled mockup buttons link to fourteen prepared views. These static drawings do not execute gestures, timers, audio or persistence; scenery, contact rings and settings sliders are not controls. The closed-eye status is a proposed player-facing overlay, not a debug contact count or a timer. Its checking and safe-completion wording specifies the intended muted-play feedback; this PDF does not execute the transition. Settings returns to Menu when opened there and to Pause when opened during a night. The shared PDF view illustrates the pause route through Done; use viewer Back for the menu route. Resume links to a representative stowed view, whereas gameplay restores the frozen state.
 
 \begingroup\raggedright\textbf{Prepared mockup views (review links).}\par
 \hyperlink{ui-s1-menu}{\textcolor{muted}{\underline{S1 menu}}}\quad
@@ -386,33 +387,15 @@ The underlined index and labelled mockup buttons link to fourteen prepared views
   \draw[muted!60,line width=1pt] (0,7.85) .. controls (4,7.5) and (12,7.5) .. (16,7.85);
   \draw[muted!60,line width=1pt] (0,1.35) .. controls (4,1.7) and (12,1.7) .. (16,1.35);
   \uisafearea
-  % Top status row, inside the safe area.
+  % Minimal player-facing overlay; scene and phone remain hidden.
   \node[uibtnghost,minimum width=1.05cm,minimum height=1.05cm,inner sep=0pt] at (1.15,8.05)
     {\uilink{ui-s4-pause}{\fontsize{7}{7}\selectfont\textbf{II}}};
-  \node[uibanner] at (7.0,8.05) {INSPECTION \textbullet{} EYES CLOSED};
-  \node[draw=accent,line width=.6pt,rounded corners=2pt,text=accent,
-        font=\fontsize{6.4}{7.4}\selectfont\bfseries,inner sep=3pt] at (13.5,8.05) {3.2 s LEFT};
-  % Central contact card.
-  \fill[ink!86!black,rounded corners=4pt] (3.05,3.15) rectangle (12.95,6.55);
-  \draw[muted!45,line width=.5pt,rounded corners=4pt] (3.05,3.15) rectangle (12.95,6.55);
-  \node[font=\fontsize{8}{9.5}\selectfont\bfseries,text=mist] at (8,6.15) {Two fingers held};
-  \node[font=\fontsize{5.4}{6.4}\selectfont,text=sage] at (8,5.72) {phone stowed \textbullet{} eyes shut};
-  \foreach \x/\l in {6.15/left,9.85/right}{%
-    \draw[mist,opacity=.9,line width=.9pt] (\x,4.85) circle (.42);
-    \fill[mist,opacity=.12] (\x,4.85) circle (.42);
-    \node[font=\fontsize{4.8}{5.6}\selectfont,text=mist!70] at (\x,4.18) {\l\ finger};}
-  \node[fill=sage,text=ink,rounded corners=2pt,font=\fontsize{5.6}{6.6}\selectfont\bfseries,inner sep=3pt]
-    at (8,3.62) {SAFE FRAME};
-  % Bottom cue strip: what replaces vision while the eyes are closed.
-  \foreach \x/\a/\b in {3.4/Audio/breathing tick,8.05/Haptic/low tick,12.7/Visual/none}{%
-    \draw[muted!55,line width=.5pt,rounded corners=2.5pt] (\x-1.85,2.12) rectangle (\x+1.85,3.0);
-    \node[font=\fontsize{5.4}{6.4}\selectfont\bfseries,text=accent] at (\x,2.74) {\a};
-    \node[font=\fontsize{5}{6}\selectfont,text=mist!80] at (\x,2.38) {\b};}
-  \node[font=\fontsize{5.4}{6.4}\selectfont,text=mist!80] at (8,1.02)
-    {Keep both fingers held until the door closes and the room is quiet.};
+  \node[font=\fontsize{12}{14}\selectfont\bfseries,text=mist] at (8,5.2) {Parent checking---keep holding};
+  \node[font=\fontsize{8}{10}\selectfont,text=mist!85] at (8,4.35) {Keep at least two fingers on the screen.};
+  \node[font=\fontsize{7}{9}\selectfont,text=mist!80] at (8,1.05) {Wait for ``Safe to open your eyes''.};
 \end{tikzpicture}
 \end{center}
-\captionof{figure}{S3 safe inspection: the room is blacked out, phone stowed and at least two fingers held. The contact card and timer annotate the state for review.}
+\captionof{figure}{S3 safe inspection: the room is blacked out, phone stowed and at least two fingers held. The small status overlay remains visible with audio and vibration off; it changes to ``Safe to open your eyes'' only after inspection ends safely. No room view, debug contact card or countdown is shown.}
 \label{fig:ui-s3-safe}
 \end{minipage}
 
@@ -620,9 +603,11 @@ The muted-play notice detects the app's own zero audio settings, not every devic
 \item \textbf{Layout and safe area.} The reference is 1920 by 1080 landscape, Canvas Scaler match 0.5. HUD and help use \texttt{Screen.safeArea}; gestures use the full display. The dashed inset is a layout guide, not a gesture boundary. Acceptance covers 16:9 and 20:9, both landscape orientations and display cutouts.
 \item \textbf{Touch targets.} Controls and settings rows target at least 48 dp (48 logical pixels), including Pause and Help. The phone itself is the attack surface; there is no separate attack button. Health and Pause sit away from the right/lower swipe origin region.
 \item \textbf{Legibility.} Essential text targets 4.5:1 contrast. Warnings combine words, light and audio rather than colour alone. Final text size, contrast, cutout clearance and finger occlusion require device measurement under AT-10.
-\item \textbf{Feedback and comfort.} Approach begins 10--15 seconds after night start or the previous inspection ends. Four footstep pulses pair with a banner, doorway light and vignette, plus supported haptics. Eyes closed removes scene vision; audio and supported haptics carry inspection cues, not the review timer. Haptics can be disabled, and reduced flash dims warning flashes without changing timing.
+\item \textbf{Feedback and comfort.} Approach begins 10--15 seconds after night start or the previous inspection ends. Four footstep pulses pair with a banner, doorway light and vignette, plus supported haptics. Eyes closed removes room and phone vision; a small text overlay carries current checking/safe-completion status, alongside optional audio and haptics. It remains visible when both are disabled and reveals no future parent schedule. Haptics can be disabled, and reduced flash dims warning flashes without changing timing.
 \item \textbf{Accessibility boundary.} At least two contacts must be held throughout the five-second inspection; this limitation is explicit in Tutorial and Help. A player unable to maintain two contacts cannot complete the baseline night. Reduced flash and haptics-off do not change that rule; no single-finger alternative is specified.
 \end{itemize}
 
 
 
+
+\input{sections/06-design-evaluation}

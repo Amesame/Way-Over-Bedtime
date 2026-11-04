@@ -1,6 +1,6 @@
 # Assignment 1 — Way Over Bedtime (Mobile Development)
 
-Version 0.5 is a concise specification of the mobile adaptation of `WWWatsun/Way-Over-Bedtime`, based on `docs/mobile_game_spec.md`, `docs/WayOverBedtimeSpec.pdf` and the course rubric. It preserves the gameplay contract while removing repeated explanations and separating design decisions from detailed acceptance checks.
+Version 0.7 presents the team's mobile game design in plain English, based on the supplied specification, course slides and rubric. Source-code and asset credits are collected in a separate appendix. Assignment 1 covers design; implementation and device checks belong to Assignment 2.
 
 ## Build
 
@@ -29,11 +29,21 @@ The seven numbered sections follow the rubric directly. Read Sections 1–2 for 
 ## Before submission
 
 - Complete the cover fields: instructor, course/class, team, student names and IDs.
-- Confirm every reused asset and script has an author and licence entry; the reuse inventory is in Section 4.2.
+- Confirm every reused asset and script has an author and licence entry; the source-credit inventory is in the credits appendix.
 - Add only genuine evidence. Device measurements, executed acceptance results and participant studies are currently unperformed and must not be presented otherwise.
 - Record individual contributions and keep the AI declaration consistent with the course policy.
 - Freeze the agreed baseline and maintain `CHANGELOG.md`; every later design change belongs in the Assignment 2 change log.
 
 ## Document state
 
-Version 0.5, 3 November 2026. Android is the primary target, not a verified build. iOS targets remain specified with no installation evidence. All application acceptance tests remain Not run. See [CHANGELOG.md](CHANGELOG.md) for revisions and [CHECKLIST.md](CHECKLIST.md) for unresolved submission inputs.
+Version 0.7, 4 November 2026. Android is the primary target, not a verified build. iOS targets remain specified with no installation evidence. All application acceptance tests remain Not run. See [CHANGELOG.md](CHANGELOG.md) for revisions and [CHECKLIST.md](CHECKLIST.md) for unresolved submission inputs.
+
+## Design revision 0.6
+
+The report now connects the course design process to product goals, research questions, an interaction-alternative assessment and hypothesis-based SWOT, impact–effort prioritisation, user stories, a low-fidelity wireframe, UI tokens/component states, and a planned formative/heuristic review. No interviews, usability findings or implementation results are claimed.
+
+`sections/06-design-method.tex` and `sections/06-design-evaluation.tex` are included by the UI section. The eye-closure mockup now specifies a minimal checking/safe-completion status for muted play with haptics off; FR-03/06/07, NFR-06 and AT-06b follow that clarification.
+
+## Readability revision 0.7
+
+The summary, player needs, game behavior and architecture now use shorter explanations. Source acknowledgements and supporting code notes are in `sections/09-credits.tex`. The core game rules are unchanged.

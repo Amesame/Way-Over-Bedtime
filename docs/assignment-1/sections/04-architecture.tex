@@ -1,7 +1,7 @@
-\section{System architecture and reuse design}
+\section{App structure and technology}
 \label{sec:architecture}
-\subsection{Structure and ownership}
-One offline Unity application separates business logic (C1--C3), presentation (C4--C5) and data (C6). Gesture and session rules are plain C\#; scene, audio and platform adapters depend on that core, not the reverse.
+\subsection{How the app is divided}
+The app has three parts: game rules, screens/feedback and saved settings. Each part has a clear job, following the course guidance on separating responsibilities~\cite{architecture-slides}. For example, a touch is read by the input component, checked by the game rules, then shown as an action on screen. The screen does not decide whether the player wins or loses.
 \input{diagrams/architecture}
 \begin{longtable}{L{10mm}L{43mm}L{97mm}}
 \caption{Component ownership and three-layer mapping}\\
@@ -15,41 +15,24 @@ C5 & Screen \& Lifecycle / UI & Owns menus, tutorial, settings, safe areas and p
 C6 & PreferenceStore / Data & Validates and stores preferences with backup and error results. Read-only \texttt{GameConfig} supplies constants; no night state is persisted.\\\bottomrule
 \end{longtable}
 
-\subsection{Reuse and source corrections}
-The existing bedroom, Rabbit/Panda presentation, parent animation, audio and result flow are retained. Mobile interaction, session corrections, lifecycle, haptics, layout, settings and builds are the new work.
-\begin{longtable}{L{40mm}L{110mm}}
-\caption{Reuse inventory and required corrections}\\
-\toprule Source / decision & Required change\\\midrule\endfirsthead
-\toprule Source / decision & Required change\\\endhead
-Scenes, art, animation, audio / Retain & Record author and licence for every asset; credit retained work and adapt landscape safe areas.\\
-\texttt{PlayerScript} health/hits / Adapt & Replace the /50 health-bar divisor with configured maximum 60. Replace \texttt{Invoke}-based cooldown with a session-owned timer; expose \texttt{TryAttack} and rejection reasons through C2.\\
-Phone/power toggles / Replace & Remove separate holding/power flags and matching actions; swipes set one authoritative phone-active state.\\
-\texttt{ToggleEyes} binding / Replace & Remove the discrete action; derive eye closure each frame from the current two-finger contact set.\\
-\texttt{ParentScript} cycle / Adapt & Remove the inherited 1.4 s delay after door opening/\texttt{parentCheckClip} and before \texttt{GameManager.Check()}; use the configured 4 s warning and evaluate safety from the first frame of the 5 s inspection.\\
-\texttt{GameManagerScript} / Adapt & Replace per-frame victory checks and repeatable jumpscare entry with one latched terminal transition; cancel parent and cooldown work on exit.\\
-Input bindings / Replace & Remove keyboard/gamepad gameplay bindings from mobile release scenes; keep debug bindings development-only.\\
-Haptics and preferences / Add & C4 capability-aware pattern adapter; C6 versioned JSON with validation, backup and failure reporting.\\\bottomrule
-\end{longtable}
-C2/C3 replace the responsibilities of the existing player, parent and game-manager scripts. Assignment 2 records individual contributions separately from reused work.
-
 \subsection{Technology decisions}
 \begin{tabularx}{\textwidth}{L{40mm}Y}
 \toprule Choice & Rationale / tradeoff\\\midrule
-Unity, URP 2D & Retains authored scenes and the animation/art pipeline; avoids a native-UI rewrite and game bridge.\\
-Enhanced Touch & Pointer identity and phases support two-finger detection and cancellation within the Input System boundary.\\
-Plain C\# core and state machine & Scene-independent gesture/session tests; explicit phases and guarded entry require thin MonoBehaviour adapters.\\
-\texttt{ScriptableObject} configuration & One read-only source for health, timing and threshold; tuning is a reviewed asset change.\\
-Versioned JSON & Small local settings record with explicit recovery; no database or runtime backend is required by the product scope. Offline integration is not a claim of equivalence to the rubric's real backend/API requirement.\\\bottomrule
+Unity, URP 2D & Supports 2D scenes, animation, sound and builds for Android/iOS in one project.\\
+Enhanced Touch & Tracks each finger separately, including when it touches, moves or leaves the screen.\\
+Plain C\# core and state machine & Keeps the game rules separate from scene objects so they can be tested on their own.\\
+\texttt{ScriptableObject} configuration & Stores health, timing and gesture values in one place. These values stay fixed during a night.\\
+Versioned JSON & Stores the few settings this offline game needs. A backup protects the last valid file. There is no remote server.\\\bottomrule
 \end{tabularx}
 
 \subsection{Night state model}
 \input{diagrams/states}
-The public phase is Menu, Playing, Warning, Inspection, Jumpscare or Result; Victory and Defeat are result outcomes. Safe return is an Inspection-to-Playing transition, not an extra phase. Pause suspends the current phase and timers. Phone state and contact-derived eye closure are independent values, not competing modes.
+A night moves through Playing, Warning and Inspection. An unsafe check leads to Jumpscare and then the defeat screen. Reaching zero Panda health leads to victory. Surviving a check returns to Playing. Pause holds the current phase and its timers. The app tracks the phone and eyes separately: hiding the phone does not automatically close the eyes.
 
-Each frame evaluates the terminal latch, lifecycle pause, inspection safety, then player commands. The latch blocks gameplay, not lifecycle suspension. Unsafe inspection wins over a simultaneous attack; an attack cannot expose the phone during inspection. Victory latches before scene loading; defeat latches before jumpscare entry. Late gameplay callbacks return without action.
+Each frame is processed in this order: check whether the night has ended, check whether it is paused, evaluate inspection safety, then handle player actions. If the player is unsafe and attacks in the same frame, the unsafe check takes priority. Once a result is set, later actions cannot change it or open another result screen. The app can still pause after the result is set.
 
 \subsection{Interaction sequences}
-Attack requires one pointer, press and release inside the virtual phone, travel below 80 px, an active phone, an eligible phase and an expired cooldown. Inspection reads C1 contacts and C2 phone state every frame. Resume requires acknowledgement and fresh contacts; fingers retained on the glass cannot become a swipe or attack.
+The diagrams below show three tasks. For an attack, the app checks the touch, phone state and one-second wait between hits. For a parent check, it reads the current fingers and phone state every frame. For Resume, it waits for the player to confirm, gives three seconds to prepare and rejects old touches as new actions.
 \par\medskip\noindent\begin{minipage}{\textwidth}
 \input{diagrams/sequence-attack}
 \input{diagrams/sequence-inspection}

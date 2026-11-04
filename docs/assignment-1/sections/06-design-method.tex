@@ -1,0 +1,50 @@
+\subsection{From structure to visual design}
+The course distinguishes wireframes (structure), mockups (appearance) and prototypes (flow)~\cite{design-slides,ui-slides}. The wireframe below records the selected layout. It is an additional design artefact, not a claim that several alternatives were user-tested before the existing mockups were drawn.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.75cm,y=.75cm]
+\draw[thick] (0,0) rectangle (16,6.5);
+\draw (0.5,5.25) rectangle (3.2,6);\node at (1.85,5.62) {Pause / Help};
+\draw (11,5.25) rectangle (15.5,6);\node at (13.25,5.62) {Panda health};
+\draw (5.2,5.25) rectangle (10.3,6);\node at (7.75,5.62) {Warning / status};
+\draw (6,1.1) rectangle (10,4.75);\node[align=center] at (8,3) {Virtual phone\\tap to attack};
+\draw (12,.9) rectangle (15.1,4.5);\node[align=center] at (13.55,2.7) {Doorway\\threat cue};
+\node[align=center] at (2.8,2.8) {Bedroom scenery\\no extra action buttons};
+\node at (8,.45) {Short contextual instruction};
+\end{tikzpicture}
+\caption{Low-fidelity bedroom wireframe: status above, interaction in the centre, threat on the right. Gesture regions use physical display coordinates, not the drawn boxes.}
+\end{figure}
+
+\textbf{Information hierarchy and navigation.} Start Night is the primary menu action; Tutorial and Settings are secondary. Health, warnings and Pause are persistent gameplay information; settings remain in a separate panel. Because this is one encounter, no bottom navigation, search or account area is needed. The tutorial breaks the task into retrieve, attack, stash and hold; it is skippable. Results explain the outcome before offering a new night or Menu. Labels use player language rather than component names or debug states.
+
+\textbf{Fidelity and review boundary.} The coloured S1--S6 drawings specify the intended look. Linked buttons in this PDF form a navigation prototype: a reviewer can follow routes and recovery screens, but gestures, animations, timers, vibration and persistence are not executable. A later touch-capable prototype is needed to evaluate those interactions. No Figma file, runnable game or completed usability study is implied by the word prototype.
+
+\subsection{Shared visual rules and component states}
+The following proposed tokens make the mockups implementable rather than treating the PDF drawing scale as a physical size. Use logical UI units with density-aware scaling; check actual targets on the device. The 80-physical-pixel gesture threshold remains a separate input rule and needs density/comfort review before later tuning.
+\begin{table}[H]
+\caption{Design tokens for implementation handoff}
+\begin{tabularx}{\textwidth}{L{35mm}Y}
+\toprule Token & Intended specification\\\midrule
+Colour roles & Navy \texttt{\#17263D} background; mist \texttt{\#EEF3F8} text; gold \texttt{\#E9B85B} primary action/warning; sage \texttt{\#A9D3BF} safe-completion feedback. Pair colour with words/icons.\\
+Type & Proposed logical sizes: heading 28, action 20, body 18, helper 16; one sans-serif family. Mockup labels are scaled document illustrations, not final device font measurements.\\
+Spacing & Base unit 8; panel padding 24; related-control gap 16; minimum safe-inset margin 16 beyond OS cutouts. Expand for text rather than truncate essential instructions.\\
+Controls & Minimum hit area 48 by 48 logical units; primary buttons at least 56 high with 24 horizontal padding. Settings rows at least 56 high; visible slider values and labels.\\
+Readability & Text contrast at least 4.5:1; verify each essential foreground/background pair. Avoid information conveyed only by sound, vibration, colour or an animated flash.\\
+Asset handoff & Retain source art and author/licence records; use scalable icons where possible and resolution-appropriate game sprites. Keep HUD, scenery and text separate for safe-area scaling.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Shared control states and feedback}
+\begin{tabularx}{\textwidth}{L{28mm}YY}
+\toprule State & Appearance and copy & Behavior\\\midrule
+Default & Gold primary action; outlined secondary action. & Explicit verb: Start Night, Resume, Retry or Menu.\\
+Pressed & Darker fill/outline and immediate small visual change. & One activation on valid release; vibration is optional reinforcement.\\
+Disabled & Muted fill, readable label and reason where relevant. & Unsupported haptics cannot be switched on; no action is emitted.\\
+Loading & Short ``Loading bedroom\ldots'' status. & Block repeat Start; local failure replaces it with Retry/Menu.\\
+Error & Plain-language cause and next action, not a raw exception. & Retry failed loading/saving; retain valid preferences.\\
+No saved data & Default settings; a new night begins normally. & No empty leaderboard/history screen is invented for excluded features.\\\bottomrule
+\end{tabularx}
+\end{table}
+Animations support actions rather than delay the rules. Phone movement, hit response and warning cues follow the same state events as gameplay. Reduced flash lowers visual intensity without changing timing. Final sprite/font exports and engine animation clips belong to implementation, while these state and layout rules are the design handoff.

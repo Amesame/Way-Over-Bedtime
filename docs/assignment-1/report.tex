@@ -58,26 +58,27 @@
 \hypersetup{pageanchor=true}
 \section*{Executive summary}
 \addcontentsline{toc}{section}{Executive summary}
-\textbf{Way Over Bedtime} is an offline, single-player horror--stealth microgame. The player uses a phone under the bedcovers to fight a Panda boss while listening for an approaching parent. Swipe up retrieves the phone, tap attacks, swipe down hides it, and holding two fingers closes the eyes. During each five-second inspection, the phone must remain stowed and both fingers must remain on screen.
+\textbf{Way Over Bedtime} is a mobile horror--stealth game designed by the team. The player is a child secretly playing on a phone after bedtime. They must defeat a Panda boss while avoiding a parent who checks the bedroom.
 
-The project adapts the existing \texttt{WWWatsun/Way-Over-Bedtime} Unity game rather than creating a new game from scratch. The mobile contribution is reliable gesture recognition, lifecycle handling, sensory feedback, safe-area layout, tutorial and local preferences. One guarded session controller owns timing and outcomes; presentation and storage remain separate.
+The game uses four touch actions: swipe up to take out the phone, tap to attack, swipe down to put it away, and hold two fingers to pretend to sleep. During a five-second check, the phone must stay hidden and at least two fingers must remain on the screen.
+
+Assignment 1 explains the game idea, player needs, rules, screen designs and app structure. It also describes how the design will be reviewed. Building the game and running device tests belong to Assignment 2.
 
 \begin{tabularx}{\textwidth}{@{}L{29mm}Y@{}}
-\toprule Item & Specification baseline\\\midrule
-Version & 0.5 --- editorial and layout revision, 3 November 2026.\\
-Required scope & One bedroom encounter, Panda battle, parent cycle, tutorial, menus/results, settings, pause/resume and an Android build.\\
-Excluded & Accounts, online rankings, cloud saves, multiplayer, monetization and mid-night persistence.\\
-Platforms & Android is the primary acceptance platform. iOS targets are specified; installation remains unverified without the required hardware.\\
-Evidence & Supplied specification, rubric, upstream source review and static navigation mockups. No participant findings, device measurements or executed acceptance results are claimed.\\
+\toprule Item & Design overview\\\midrule
+Version & 0.7 --- clearer game-design presentation, 4 November 2026.\\
+Required scope & One bedroom, a Panda fight, parent checks, tutorial, menus, settings and pause/resume. The Android build is planned for Assignment 2.\\
+Excluded & Accounts, online rankings, cloud saves, multiplayer, paid features and saving an unfinished night.\\
+Platforms & Android is the main target. iOS is included in the design, but has not been tested on a device.\\
+Current work & Written game design, diagrams, screen mockups and a linked PDF for reviewing navigation. User studies and device tests have not been carried out.\\
 \bottomrule
 \end{tabularx}
 
 \subsection*{How to read this report}
-Sections 1--2 establish the problem and acceptance contract; Sections 3--5 explain quality targets, architecture and data; Section 6 shows the user journey; Section 7 connects each requirement to its design and test. The appendices contain the delivery plan and detailed acceptance checks. This structure follows A01 criteria 1.1--1.7~\cite{rubric}.
+Sections 1--2 explain who the game is for and how it works. Sections 3--5 describe quality goals, app structure and saved data. Section 6 shows the screens and review plan. Section 7 links the requirements to the design and planned tests. The appendices provide the development plan, detailed test cases and source credits. The seven main sections follow the Assignment 1 rubric~\cite{rubric}.
 
-\textbf{Identifiers:} FR = functional requirement; NFR = quality requirement; UC = use case; S = screen; C = component; AT = acceptance test. Must is required; Should is lower priority; Could is outside the acceptance baseline unless explicitly adopted.
+\textbf{Labels used in tables:} FR = game feature; NFR = quality goal; UC = player task; S = screen; C = app component; AT = planned acceptance test. Must means required; Should means desirable; Could means a possible later addition.
 
-\textbf{Reuse and AI declaration.} Existing game assets and code remain attributable to their original authors. An AI coding assistant supported specification editing, diagrams, mockups and LaTeX compilation; it did not supply participant data or test results. The team is responsible for the design, source verification and individual contribution record. Detailed document revisions are recorded separately in \texttt{CHANGELOG.md}.
 \clearpage
 \begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
 \clearpage
@@ -90,5 +91,6 @@ Sections 1--2 establish the problem and acceptance contract; Sections 3--5 expla
 \clearpage\input{sections/07-traceability}
 \clearpage\appendix
 \input{sections/08-delivery}
+\clearpage\input{sections/09-credits}
 \clearpage\input{references}
 \end{document}

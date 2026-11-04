@@ -1,11 +1,11 @@
-\section{Implementation roadmap for Assignment 2}
+\section{Development plan for Assignment 2}
 \label{sec:plan}
-The six weeks are relative to the start of Assignment 2, not a course deadline. Roles denote responsibility areas, not assigned individuals. Version 0.5 is the acceptance baseline; implementation must produce the evidence below.
+The six weeks are relative to the start of Assignment 2, not a course deadline. Roles denote responsibility areas, not assigned individuals. Version 0.7 is the acceptance baseline; implementation must produce the evidence below.
 \begin{longtable}{L{13mm}L{69mm}L{49mm}L{16mm}}
 \caption{Six-week roadmap and exit evidence}\\
 \toprule Stage & Work & Exit evidence & Role\\\midrule\endfirsthead
 \toprule Stage & Work & Exit evidence & Role\\\endhead
-Week 1 & Import reused project on an implementation branch; inventory licences; pin Unity/packages; configure Android identifier, API floor and landscape. & Installable APK, reproducible install and provenance inventory; AT-01 launch subset. & Build / content\\
+Week 1 & Set up the implementation branch; verify source credits; pin Unity/packages; configure Android identifier, API floor and landscape. & Installable APK, reproducible install and source-credit list; AT-01 launch subset. & Build / content\\
 Week 2 & Gesture origin, threshold, cancellation; \texttt{TryAttack}; authoritative phone state. & AT-02; AT-03 classification/cancellation; gesture unit tests. & Input\\
 Week 3 & Bedroom, Panda, parent, audio/visual integration; health, timing and terminal-latch corrections. & AT-04, AT-05; partial AT-01 navigation and AT-06 feedback. & Game\\
 Week 4 & Tutorial, menus, persistence, haptics, safe areas, pause/resume. & AT-07, AT-08, AT-10 layout; complete AT-01. & UX / platform\\
@@ -27,7 +27,7 @@ Performance / Quality & Profile in Weeks 2 and 5; reduce effects before required
 Late build failure / Build & Install at Week 1 and each milestone; pin and record toolchain.\\\bottomrule
 \end{tabularx}
 
-\section{Acceptance-test catalogue}
+\section{Planned checks for Assignment 2}
 \label{sec:tests}
 \textbf{Status: Not run for every test and subcase.} Each letter is a required runnable check; execute all applicable letters before assigning an overall Pass. Use the record template below for results, not this planned catalogue.
 \begin{longtable}{L{14mm}L{112mm}L{24mm}}
@@ -59,7 +59,7 @@ AT-05 & \textbf{a} Seed 10 s and 15 s intervals $\rightarrow$ 4 s warning, then 
 \textbf{d} Hold safely throughout $\rightarrow$ survive; schedule next interval.\newline
 \textbf{e} Release attack on unsafe evaluation frame $\rightarrow$ inspection takes priority. & Phase timeline; per-frame log.\\
 AT-06 & \textbf{a} Trigger warning/door/breathing/hit/phone movement $\rightarrow$ four footstep pulses, click, tick, light tap, double tap respectively.\newline
-\textbf{b} Mute audio $\rightarrow$ shadow, vignette and text keep play possible.\newline
+\textbf{b} Mute audio and disable vibration $\rightarrow$ warning text is visible; closed-eye overlay says ``Parent checking---keep holding'' throughout inspection, then ``Safe to open your eyes'' only after safe completion. Verify pause/preparation, defeat and new phases do not leave stale safe-completion copy.\newline
 \textbf{c} No vibrator $\rightarrow$ skip haptics without error or gameplay change.\newline
 \textbf{d} Lose $\rightarrow$ one scream, 1.5 s heavy vibration, defeat after 2 s; no later parent/cooldown/attack callback.\newline
 \textbf{e} Win $\rightarrow$ parent/cooldown stop before result. & Event/vibration capture; scene-load count.\\
@@ -94,10 +94,12 @@ Report unavailable coverage, including iOS. & Measurement sheet; raw captures.\\
 
 \section{Submission, presentation and demonstration}
 \label{sec:submission}
-Assignment 1 supplies the specification, reuse inventory, architecture/data contracts, static clickable screen mockups, traceability and implementation plan.
+Assignment 1 supplies the specification, source credits, architecture/data contracts, wireframe, linked screen mockups, traceability, design-evaluation plan and implementation plan. It does not claim a playable build, participant findings or executed acceptance results.
 
-\textbf{Design presentation (6--8 min):} problem and genre (1 min); scope and reuse (1 min); trace FR-05 $\rightarrow$ UC-03 $\rightarrow$ C1--C3 $\rightarrow$ inspection sequence $\rightarrow$ AT-05 (2 min); navigate menu, tutorial, bedroom warning/closed eyes, pause/resume and results (2 min); roadmap, reference device and evidence gaps (1--2 min).
+\textbf{Assignment 1 design-review checklist.} Confirm that (1) the problem, target users, assumptions and proposed research are explicit; (2) impact--effort decisions and user stories lead to the selected MVP; (3) each Must requirement has a use case, screen/component owner and future acceptance check; (4) the wireframe, visual tokens and mockups agree on controls, layout and secondary states; (5) the linked PDF routes can be followed without interpreting them as executable gameplay; and (6) the usability protocol and open evidence gaps are identified. These are document-review criteria. The APK, measurement and test-result items below belong to Assignment 2.
+
+\textbf{Design presentation (6--8 min):} problem and genre (1 min); scope and main design choices (1 min); trace FR-05 $\rightarrow$ UC-03 $\rightarrow$ C1--C3 $\rightarrow$ inspection sequence $\rightarrow$ AT-05 (2 min); navigate menu, tutorial, bedroom warning/closed eyes, pause/resume and results (2 min); roadmap, reference device and evidence gaps (1--2 min).
 
 \textbf{Assignment 2 demonstration (6--8 min):} tutorial gestures; accepted attack and cooldown rejection; survived inspection; deliberate failure and defeat; legitimate victory; muted visual cues; background/resume preparation; settings persistence after relaunch. Members explain their changes and credit reused work. Debug shortcuts do not demonstrate normal-course behaviour.
 
-\textbf{Submission checklist:} reproducible Android APK and repository build instructions; iOS status/gaps; exact Unity/package versions; code/asset provenance and licences; results for every acceptance subcase; external change log against version 0.5; individual contributions; limitations. The course caps implementation at 40/100 if the repository README cannot be used to build and run the app.
+\textbf{Submission checklist:} reproducible Android APK and repository build instructions; iOS status/gaps; exact Unity/package versions; code/asset provenance and licences; results for every acceptance subcase; external change log against version 0.7; individual contributions; limitations. The course caps implementation at 40/100 if the repository README cannot be used to build and run the app.

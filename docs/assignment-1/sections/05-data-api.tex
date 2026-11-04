@@ -1,7 +1,7 @@
-\section{Data model and interfaces}
+\section{Game data and component interfaces}
 \label{sec:data}
 \subsection{Data ownership and schema}
-Configuration is read-only, night state is memory-only and preferences are the sole durable record. Process death discards the night and the next launch opens the menu.
+The game uses three kinds of data. GameConfig stores fixed rules such as health and timing. Session stores the current night in memory. Preferences stores settings on the phone. Only preferences survive after the app closes; an unfinished night is discarded.
 \input{diagrams/data-model}
 \begin{longtable}{L{29mm}L{121mm}}
 \caption{Complete data schema and invariants}\\
@@ -14,7 +14,7 @@ Files & \texttt{preferences.json}, \texttt{preferences.bak}, temporary \texttt{p
 \end{longtable}
 Deliberate settings changes write the temporary file, flush, parse and validate it, then replace the primary while retaining the previous valid primary as backup. Writes are small and synchronous outside gameplay frames. Failed saves retain the previous valid file and current in-memory values.
 
-\subsection{Internal API}
+\subsection{How components communicate (internal API)}
 \begin{longtable}{L{53mm}L{97mm}}
 \caption{Complete component interface contracts}\\
 \toprule Interface & Result and boundary\\\midrule\endfirsthead
