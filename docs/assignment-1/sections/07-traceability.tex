@@ -37,7 +37,7 @@ NFR-08 & C4, build & AT-10 memory, package and background activity.\\\bottomrule
 G1-G3 in Section~\ref{sec:problem} connect intended player value to review tasks D1-D6 in Section~\ref{sec:design-evaluation}. US-01 maps to tutorial screens S1/S2 and FR-07; US-02 to S3 and FR-02-04; US-03 to S3 and FR-05-06; US-04 to S4 and FR-08; US-05 to S4 and FR-07/09. The impact-effort assessment explains ordering rather than creating another set of requirements. Formative tasks review comprehension and usability; AT-01-AT-16 later verify the implemented contract. Neither set has executed results in this submission.
 
 \subsection{Baseline and change control}
-Version 1.0 replaces all-night Panda combat with Fight Panda, Jumping Panda and Bomb Flags; Father adds a continuous fake-departure/recheck, and Shadow moves to Night 3 only. \texttt{standard-v3} fixes night mapping, courses/board and three threat clocks. \texttt{CHANGELOG.md} records revisions. Further changes record requirement IDs, old/new rules, rationale, reviewer, tests and implementation commit; never drop a Must clause to hide a failed test.
+Version 1.1 uses Fight Panda, Jumping Panda and simple Panda Lane Runner; Father retains continuous fake-departure/recheck, and Shadow remains Night 3 only. \texttt{standard-v4} fixes night mapping, courses and three threat clocks. \texttt{CHANGELOG.md} records revisions. Further changes record requirement IDs, old/new rules, rationale, reviewer, tests and implementation commit; never drop a Must clause to hide a failed test.
 
 The matrices record design coverage, not executed test results. Section~\ref{sec:problem} states the evidence limits; Section~\ref{sec:tests} records planned acceptance work and Section~\ref{sec:submission} lists the submission evidence. Local platform interfaces do not imply a backend/API implementation.
 
@@ -52,4 +52,4 @@ FR-14 online & UC-08 & S5,S9 & C5,C6,C8,backend & AT-15; NFR-09\\
 FR-15 Practice & UC-07 & S2,S3 & C3,C5,C7 & AT-16 (Should)\\\bottomrule
 \end{tabularx}\caption{Campaign/online design coverage. All checks remain Not run.}
 \end{table}
-These are design commitments, not implemented features. Core play remains offline; leaderboard delivery is Must but player use is optional. Practice remains Should. Boards and bests separate night/version; old v2 results cannot enter v3.
+These are design commitments, not implemented features. Core play remains offline; leaderboard delivery is Must but player use is optional. Practice remains Should. Boards and bests separate night/version; old previous results cannot enter v4.

@@ -1,12 +1,12 @@
 \subsection{A prototype that can be followed from start to finish}
-Open \texttt{prototype/index.html}; no server is needed. Choose Night maps to Fight Panda, Jumping Panda or Bomb Flags. The phone shows health, passed obstacles or Open/Flag. Authored WebAudio motifs distinguish enemies without gameplay threat text. Father's motif continues through his fake departure and immediate recheck. Shadow is Night 3 only (or labelled practice).
+Open \texttt{prototype/index.html}; no server is needed. Choose Night maps to Fight Panda, Jumping Panda or Panda Lane Runner. The phone shows health, passed obstacles or safe rows. Authored WebAudio motifs distinguish enemies without threat text; Father's continues through fake departure and recheck. Shadow is Night 3 only (or labelled practice).
 
 Player controls are inside the device; reviewer controls below simulate gestures, elapsed minigame time and encounter transitions. After interaction, music plays independently of phone/eye state; pause and preparation suspend its saved position. This is not a real-time scheduler, Unity gameplay, measured performance, personal-data storage or a live API.
 
-\textbf{Walkthrough routes.} Fight: reveal, hit and advance the cooldown; win to unlock Jump. Jump: tap grounded, advance simulated time and pass obstacles; a hitbox collision loses. Bomb: choose Open/Flag, reveal safe clues, remove wrong flags and flag all six mines. The reviewer can set one-action-from-win states without bypassing final game actions. Review Father's full return sequence before releasing. Retain offline submission, save retry, token-loss and lost deletion-response routes; pause/prepare preserves earned Shadow beam progress.
+\textbf{Walkthrough routes.} Fight: retrieve, hit and advance cooldown. Jump: tap grounded and pass obstacles. Runner: tap left/right, pass 50 fixed 3 s rows; one blocked lane cycles Left/Centre/Right. Same-lane hitbox overlap loses. State freezes during hiding, eye closure, encounters and pause/preparation. Balance is proposed, not proved easy. Reviewer near-win states still require the final action. Keep Father's full return, offline submission, save retry, token loss and deletion-response retry; preserve earned Shadow beam.
 
 \subsection{What we checked in this revision}
-This is a design revision, not a participant study or device acceptance result. The table records issues found in the design. Optional browser screen-model checks are provided for integration review, but were not run in this revision. No Unity, service or database results are claimed.
+This is a design revision, not a participant study or device acceptance result. The table records design issues; browser checks cover the screen model, not Unity, services or databases.
 \begin{table}[H]\caption{Problems found and design changes}
 \begin{tabularx}{\textwidth}{L{14mm}YL{59mm}}
 \toprule ID & Problem in the previous design & Change made\\\midrule

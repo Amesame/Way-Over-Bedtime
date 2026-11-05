@@ -7,14 +7,14 @@ The course distinguishes wireframes (structure), mockups (appearance) and protot
 \draw[thick] (0,0) rectangle (16,6.5);
 \draw (0.5,5.25) rectangle (3.2,6);\node at (1.85,5.62) {Pause / Help};
 \draw (11,5.25) rectangle (15.5,6);\node at (13.25,5.62) {Night objective};
-\draw (6,1.1) rectangle (10,4.75);\node[align=center] at (8,3) {Virtual phone\\Fight / Jump / Bomb};
+\draw (6,1.1) rectangle (10,4.75);\node[align=center] at (8,3) {Virtual phone\\Fight / Jump / Runner};
 \draw (12,.9) rectangle (15.1,4.5);\node[align=center] at (13.55,2.7) {Doorway\\scenery};
 \node[align=center] at (2.8,2.8) {Bedroom scenery\\wardrobe + Flashlight};
 \end{tikzpicture}
 \caption{Low-fidelity bedroom wireframe: Pause and objective above, interaction in the centre. Music alone conveys approaching threats; no warning/status region is reserved. Gestures use full-display coordinates and dp.}
 \end{figure}
 
-\textbf{Information hierarchy and navigation.} Choose Night is primary; Tutorial and Settings are secondary. The phone shows health, passed-obstacle score or flags. Pause stays separate from minigame actions. Records and Leaderboard are optional; guest setup appears only for submission. Tutorial explains required sound, gestures, objectives and enemy responses. Results explain the cause before Replay or Menu.
+\textbf{Information hierarchy and navigation.} Choose Night is primary; Tutorial and Settings are secondary. The phone shows health, passed obstacles or safe rows. Pause stays separate from minigame actions. Records and Leaderboard are optional; guest setup appears only for submission. Tutorial explains required sound, gestures, objectives and enemy responses. Results explain the cause before Replay or Menu.
 
 \textbf{Fidelity and review boundary.} Vector plates show appearance; PDF links show routes. The browser adds authored WebAudio motifs and reviewer-driven states, not a threat scheduler, Unity gameplay, physical gestures, persistence or a usability study. Timing and grip comfort need a touch-capable implementation.
 
@@ -45,4 +45,4 @@ Error & Plain-language cause and next action, not a raw exception. & Retry faile
 No saved data & Default settings; a new night begins normally. & Records shows ``No completed nights yet''; Leaderboard offers Play or Retry when empty/offline.\\\bottomrule
 \end{tabularx}
 \end{table}
-Animations follow state without delaying rules. Fight hit, Jump crossing and Bomb reveal/flag share the same layout. Music alone signals threats, including behind closed eyes or a hidden phone. Reduced flash affects non-threat effects only. Sprite/font exports and engine clips remain implementation work.
+Animations follow state without delaying rules. Fight hits, Jump crossings and Runner lane shifts share the same layout. Music alone signals threats, including behind closed eyes or a hidden phone. Reduced flash affects non-threat effects only. Sprite/font exports and engine clips remain implementation work.

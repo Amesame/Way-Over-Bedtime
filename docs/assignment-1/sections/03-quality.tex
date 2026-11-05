@@ -5,7 +5,7 @@ These are Assignment 2 targets, not measured results, and follow the course focu
 
 \begin{description}
 \item[NFR-01 - frame pacing.] In a scripted ten-minute encounter, at least 95\% of frames finish within 16.7 ms on the reference device; no frame exceeds 100 ms outside scene transitions. The rendering target is 60 FPS. Report median, p95, worst frame and thermal state per trial.
-\item[NFR-02 - responsiveness.] Touch-to-visible response p95 is at most 100 ms across 30 gestures and 20 game actions spanning Fight, Jump and Bomb. Cold launch reaches interactive Menu within 5 s in five force-stopped trials.
+\item[NFR-02 - responsiveness.] Touch-to-visible response p95 is at most 100 ms across 30 gestures and 20 game actions spanning Fight, Jump and Lane Runner. Cold launch reaches interactive Menu within 5 s in five force-stopped trials.
 \item[NFR-03 - offline reliability.] All three minigames, tutorial, settings and local results work in airplane mode without registration; only leaderboards require internet. After 30 s backgrounded, game state, threat clocks and elapsed time stay unchanged until explicit resume and preparation.
 \item[NFR-04 - platform compatibility.] Android minimum API 26, target API 34 or higher, IL2CPP/ARM64; iOS minimum 13.0, ARM64. Landscape only. Verify player settings, build and installation on available devices.
 \item[NFR-05 - layout.] Support both landscape orientations and 16:9/20:9 without clipped UI or shifted gesture regions. Use Canvas Scaler at 1920$\times$1080, match 0.5. HUD/help respect \texttt{Screen.safeArea}; gestures use the full physical display.

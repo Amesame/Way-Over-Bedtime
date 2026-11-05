@@ -8,7 +8,7 @@ The app separates game rules, screens/feedback and local/remote data, following 
 \toprule ID & Component / course layer & Exclusive responsibility\\\midrule\endfirsthead
 \toprule ID & Component / course layer & Exclusive responsibility\\\endhead
 C1 & MobileGestureManager / Logic & Tracks contacts; validates origin, gestures and cancellation. Emits one command; never changes health or scenes.\\
-C2 & PlayerController / Logic & Owns phone, selected Fight/Jump/Bomb state and minigame audio only; validates taps and updates its objective. No UI ownership.\\
+C2 & PlayerController / Logic & Owns phone, selected Fight/Jump/Lane Runner state and minigame audio only; validates taps and updates its objective. No UI ownership.\\
 C3 & NightController / Logic & Owns run phase, elapsed time and one final result; commits the outcome once. C7 reports threat failures.\\
 C4 & Presentation \& Audio / UI & Renders scenes and beam feedback; owns enemy soundtrack independently of phone/game audio. Optional action haptics, never threat signals.\\
 C5 & Screen \& Lifecycle / UI & Owns S1-S9, tutorial, guest screens, safe areas and pause/preparation; forwards OS events.\\
@@ -32,7 +32,7 @@ Versioned JSON & Stores the few settings needed offline; a backup protects the l
 Each night selects one minigame. C7 owns all enemy encounters; C3 owns one result. Playing and the four-second MusicLeadIn permit C2 input when phone is out and eyes open. Hidden phone, closed eyes, inspection/fake leave/recheck or Shadow defence freezes C2, not enemy music. Active elapsed includes these phases, but not loading, pause or three-second resume preparation. Approach clocks advance only in Playing with no active threat, even while hidden or eyes closed.
 Mother uses a low repeated motif; Father an unresolved lower motif through first inspection, fake leave and recheck; Shadow a rising dissonant motif. No threat captions, visual cues or haptics substitute for sound. Normal music returns only after the whole encounter succeeds, never at Father's fake leave. C3's final outcome stops the cue once.
 
-Frame order is terminal/pause guard, enemy safety/deadline, minigame collision or mine loss, then objective win. Thus an unsafe player cannot win with a final hit, 100th point or final flag. C3 alone latches the result; C7 reports threat outcomes and C2 reports objective events.
+Frame order is terminal/pause guard, enemy safety/deadline, minigame collision, then objective win. Thus an unsafe player cannot win with a final hit, 100th or 50th point. C3 alone latches the result; C7 reports threat outcomes and C2 reports objective events.
 
 \subsection{Interaction sequences}
 The sequences cover selected-game taps, continuous parent safety, lifecycle recovery and Night 3 Shadow defence. Mode and flashlight contacts cannot also become gameplay or swipe commands. Pause or audio-focus loss freezes cue position and game phase together; both remain frozen through three-second preparation, then resume from the saved position without replay, skip or advance. Old contacts clear; beam needs a fresh press.

@@ -1,10 +1,10 @@
-# Ghi chú thuyết trình - thiết kế 1.0
+# Ghi chú thuyết trình - thiết kế 1.1
 
-25 slide chính và 1 phụ lục. Khớp deck standard-v3; thiết kế, không phải gameplay hoặc backend đã triển khai.
+25 slide chính và 1 phụ lục. Khớp deck standard-v4; thiết kế, không phải gameplay hoặc backend đã triển khai.
 
 ## Slide 01
 
-25 giây. Way Over Bedtime là thiết kế game mobile ba đêm trong một phòng. Mỗi đêm có một minigame riêng: Fight Panda, Jumping Panda và Bomb Flags. Mẹ có từ đêm 1, bố có từ đêm 2 và Shadow chỉ có ở đêm 3. Đây là tài liệu thiết kế Assignment 1, không phải tuyên bố gameplay hay backend đã chạy. Các hình trong slide là vector tự tạo, có thể chỉnh sửa.
+25 giây. Way Over Bedtime là thiết kế game mobile ba đêm trong một phòng. Mỗi đêm có một minigame riêng: Fight Panda, Jumping Panda và Panda Lane Runner. Mẹ có từ đêm 1, bố có từ đêm 2 và Shadow chỉ có ở đêm 3. Đây là thiết kế Assignment 1 phiên bản 1.1, không phải gameplay hay backend đã chạy. Hình trong slide là vector tự tạo, chỉnh sửa được.
 
 ## Slide 02
 
@@ -20,7 +20,7 @@
 
 ## Slide 05
 
-30 giây. Vuốt lên hoặc xuống đạt 48 dp để lấy hoặc giấu điện thoại. Chạm đúng vùng minigame để đánh, nhảy hoặc thao tác ô. Giữ ít nhất hai ngón để nhắm mắt và hủy thao tác một ngón đang chờ. Nút Open / Flag và Flashlight chiếm contact riêng, không phát thêm swipe hay hành động game. Không cần nhấn giữ để cắm cờ. Chỉ nhận input khi điện thoại mở, mắt mở, không pause và đang Playing hoặc MusicLeadIn.
+30 giây. Vuốt lên hoặc xuống đạt 48 dp để lấy hoặc giấu điện thoại. Chạm đúng vùng để đánh, nhảy hoặc đổi làn. Giữ ít nhất hai ngón để nhắm mắt và hủy thao tác một ngón. Nút Left / Right và Flashlight chiếm contact riêng, không phát thêm swipe, đánh, nhảy hay đèn. Runner nhận press/release dưới 48 dp, mỗi chạm đổi một làn liền kề; chạm ra ngoài ở biên bị bỏ qua. Input chỉ khi phone mở, mắt mở và Playing hoặc MusicLeadIn.
 
 ## Slide 06
 
@@ -32,7 +32,7 @@
 
 ## Slide 08
 
-35 giây. Đêm 3 là Bomb Flags với bàn 6 x 6, sáu mìn và boardId cố định bomb-v1. Bàn giải được bằng suy luận, bắt đầu từ ô an toàn. Clue đếm tám ô xung quanh; ô 0 mở lan ô an toàn. Chọn Open hoặc Flag rồi chạm ô chưa mở; cờ gỡ được, ô có cờ không thể mở. Thắng khi cả sáu mìn có cờ và không có cờ sai; không cần mở hết ô an toàn. Mở mìn thì thua, không có deadline câu đố. Retry dùng cùng bàn. Mìn ở chỉ số 0,1,2,3,4,6. Mở chỉ số 35 làm lộ 29 ô an toàn, gồm hàng 2 cột 2 với clue 4; hàng 1 cột 6 là ô an toàn còn kín. wrongFlags có miền logic 0..30 và phải bằng 0 để thắng.
+35 giây. Đêm 3 là Panda Lane Runner: tự chạy tốc độ cố định, ba làn, bắt đầu giữa. Course lane-v1 có 50 hàng: hàng đầu qua lúc 3 giây mô phỏng, sau đó mỗi 3 giây. Mỗi hàng chặn đúng một làn theo chu kỳ trái, giữa, phải; luôn hai làn trống. Left / Right đổi một làn mỗi chạm, không xếp hàng, nhảy, trượt, powerup hay tăng tốc. Mỗi hàng an toàn cộng 1 đúng một lần; 50 điểm thắng. Hitbox cùng làn chồng nhau thì thua Obstacle; đổi làn xa điểm giao không gây thua. Thua được xét trước điểm cuối. Giấu phone, nhắm mắt, check/fake/recheck, Shadow defence, pause/preparation giữ nguyên làn, hàng, thời gian course và điểm. Retry về giữa, điểm 0, hàng đầu, UUID mới. Cân bằng mới đề xuất, chưa chứng minh dễ.
 
 ## Slide 09
 
@@ -44,7 +44,7 @@
 
 ## Slide 11
 
-30 giây. Ba đêm không còn dùng chung luật đánh Panda. Đêm 1 thắng ở 60 sát thương và chỉ gặp mẹ. Đêm 2 thắng ở 100 chướng ngại vượt an toàn, gặp mẹ và bố. Đêm 3 thắng ở sáu cờ đúng và không cờ sai, gặp cả ba enemy. Thắng mới mở đêm kế tiếp; có thể chơi lại đêm đã mở. Mỗi đêm và rules version có leaderboard riêng; kết quả v2 cũ không đưa lên standard-v3.
+30 giây. Ba đêm có mục tiêu riêng. Đêm 1 thắng ở 60 sát thương và chỉ gặp mẹ. Đêm 2 thắng ở 100 chướng ngại vượt an toàn, gặp mẹ và bố. Đêm 3 thắng ở 50 hàng an toàn, gặp cả ba enemy. Thắng mới mở đêm kế tiếp; có thể chơi lại đêm đã mở. Mỗi đêm và rules version có leaderboard riêng. Bản 1.1 dùng standard-v4; record cũ giữ nhãn, không vào bảng hiện tại.
 
 ## Slide 12
 
@@ -52,7 +52,7 @@
 
 ## Slide 13
 
-30 giây. Ba hình là mockup vector tự tạo, không dùng ảnh hay tài sản từ repository ngoài. Phone là vùng tương tác: Fight có HP, Jump có điểm, Bomb có bộ đếm cờ và Open / Flag rõ ràng. Bàn Bomb khớp bomb-v1, gồm clue 4 ở hàng 2 cột 2. Không thêm lớp cảnh báo, nhãn an toàn, bóng báo trước hoặc countdown trong gameplay. Cửa, tủ và enemy có thể xuất hiện trong encounter thực tế; thanh beam chỉ là tiến trình phòng thủ, không báo enemy đến.
+30 giây. Ba hình là vector tự tạo, không dùng ảnh hoặc tài sản ngoài. Phone là vùng tương tác: Fight có HP, Jump có điểm, Runner có ba làn, chướng ngại, điểm và Left / Right. Chướng ngại Runner là nội dung minigame, không báo nguy phòng ngủ. Không thêm cảnh báo, nhãn an toàn, bóng báo trước hoặc countdown gameplay. Cửa, tủ và enemy có thể hiện trong encounter thực tế; beam chỉ là tiến trình phòng thủ, không báo enemy đến.
 
 ## Slide 14
 
@@ -60,19 +60,19 @@
 
 ## Slide 15
 
-35 giây. Pause hoặc mất audio focus đóng băng cue ở đúng vị trí cùng phase, mọi clock, mô phỏng và beam rồi xóa contact. Ba giây chuẩn bị vẫn giữ cue và phase đóng băng; contact mới không cộng điểm, thời gian hay beam. Resume tiếp tục đúng vị trí cue đã lưu, không phát lại, bỏ qua hoặc chạy trước phase. Beam 1,8 giây cần thêm 0,2 giây sau press mới hợp lệ. Sau preparation, clock chạy dù tay chưa đúng. Active elapsed gồm MusicLeadIn, check, fake, recheck và defence; loại loading, pause và preparation. App bị đóng thì về Menu, lượt chưa xong bắt đầu lại.
+35 giây. Pause hoặc mất audio focus đóng băng cue cùng phase, mọi clock, minigame và beam rồi xóa contact. Runner giữ làn, vị trí hàng, course elapsed và điểm. Ba giây chuẩn bị không cộng điểm, thời gian hay beam. Resume từ đúng cue đã lưu, không phát lại, bỏ qua hoặc chạy trước phase. Beam 1,8 giây cần thêm 0,2 giây sau press mới. Sau preparation, clock chạy dù tay chưa đúng. Active elapsed gồm lead-in, check, fake, recheck và defence; loại loading, pause, preparation. App đóng thì về Menu, lượt chưa xong bắt đầu lại.
 
 ## Slide 16
 
-35 giây. C1 giải mã input; C2 sở hữu phone, ba minigame và chỉ âm thanh minigame. C7 sở hữu enemy phase và lịch; C4 trình bày nhạc enemy theo C7. Giấu phone hoặc nhắm mắt không tắt soundtrack enemy. C3 chốt một final result, C5 gửi lifecycle qua C3. Terminal outcome dừng cue đúng một lần; sau đó C6 lưu, C8 submit nếu được yêu cầu. Thứ tự là terminal guard, an toàn và deadline enemy, thua do va chạm hoặc mìn, rồi mới thắng minigame. Không có hai kết quả trong một frame.
+35 giây. C1 giải mã input; C2 sở hữu phone, ba minigame và chỉ âm thanh minigame. C7 sở hữu enemy phase và lịch; C4 trình bày nhạc enemy theo C7. Giấu phone hoặc nhắm mắt không tắt soundtrack enemy. C3 chốt một final result, C5 gửi lifecycle qua C3. Terminal outcome dừng cue đúng một lần; sau đó C6 lưu, C8 submit nếu được yêu cầu. Thứ tự là terminal guard, an toàn và deadline enemy, thua do va chạm, rồi mới thắng minigame. Không có hai kết quả trong một frame.
 
 ## Slide 17
 
-30 giây. Local JSON và backup giữ settings, đêm đã mở, best, badge và 20 lượt gần nhất. Pending upload được giữ riêng, không mất do giới hạn lịch sử. Session chỉ giữ phone, contact, minigame state, clock và phase; không save giữa lượt. Final result có night, minigameId, objectiveProgress, wrongFlags, boardId và ba bộ đếm motherSurvivals, fatherSurvivals, shadowDefences; enemy không có trong đêm thì bộ đếm bằng 0. Bomb dùng bomb-v1, hai game còn lại boardId null và wrongFlags 0. Cả rulesVersion và profileId đều là standard-v3, version tài liệu là 1.0.
+30 giây. Local JSON và backup giữ settings, đêm đã mở, best, badge và 20 lượt gần nhất. Pending upload giữ riêng. Session giữ phone, contact, trạng thái minigame, clock và phase; không save giữa lượt. Final result dùng night, minigameId, objectiveProgress và motherSurvivals, fatherSurvivals, shadowDefences; enemy vắng mặt có bộ đếm 0. Tiến trình FightPanda 0..60, JumpingPanda 0..100, LaneRunner 0..50. rulesVersion = profileId = standard-v4; tài liệu 1.1. Course lane-v1 nằm trong GameConfig, không thêm trường API.
 
 ## Slide 18
 
-30 giây. Kết quả thắng nói rõ mục tiêu, active elapsed, best và unlock. First Night dành cho thắng đêm 1, Wide Awake cho thắng đêm 3, không thêm speed badge chưa cân bằng. Kết quả thua phải phân biệt Mother, Father, Shadow, Obstacle hoặc Mine. Thua không mở khóa, không gửi public leaderboard. runId tránh cấp thưởng lặp và save lỗi phải hiện Retry. Practice không thay đổi thành tích Standard.
+30 giây. Kết quả thắng nói rõ mục tiêu, active elapsed, best và unlock. First Night dành cho thắng đêm 1, Wide Awake cho thắng đêm 3, không thêm speed badge chưa cân bằng. Thua phân biệt Mother, Father, Shadow hoặc Obstacle; Obstacle dùng ở đêm 2 và 3. Thua không mở khóa hoặc gửi leaderboard. runId tránh thưởng lặp, save lỗi hiện Retry. Practice không mở đêm, đổi thành tích Standard hoặc submit.
 
 ## Slide 19
 
@@ -84,7 +84,7 @@
 
 ## Slide 21
 
-35 giây. C6 lưu kết quả trước rồi C8 gửi HTTPS. Validation đối chiếu đúng night và minigame: FightPanda với objectiveProgress 60, JumpingPanda với 100, BombFlags với 6, wrongFlags 0 và bomb-v1. Không còn điều kiện toàn cục validHits bằng 60; nếu giữ mốc tối thiểu 59 giây thì chỉ cho đêm 1. Server kiểm tra metadata và tính nhất quán nhưng không thể chứng minh client chơi trung thực. Retry cùng runId trả kết quả đã nhận, không chèn trùng. Receipt xóa guest chỉ dùng retry DELETE trong 24 giờ, không thể dùng submit. Đây là contract thiết kế, chưa có server thật.
+35 giây. C6 lưu trước rồi C8 gửi HTTPS. Validation đối chiếu night và minigame: FightPanda với objectiveProgress 60, JumpingPanda với 100, LaneRunner với 50. rulesVersion và profileId đều standard-v4. Mốc tối thiểu 59 giây chỉ cho đêm 1. Server kiểm tra metadata, không chứng minh client trung thực. Retry cùng runId trả kết quả đã nhận, không chèn trùng. Receipt xóa guest chỉ retry DELETE trong 24 giờ, không submit. Đây là contract thiết kế, chưa có server thật.
 
 ## Slide 22
 

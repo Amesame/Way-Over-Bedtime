@@ -13,7 +13,7 @@ S2 & Tutorial & Teach shared gestures, each minigame and separate threat respons
 S3 & Bedroom & Stowed, active, music lead-in and encounter states; Pause opens S4; outcomes lead to S5 or S6.\\
 S4 & Pause / Settings & Freeze the current night, resume with preparation, change preferences or End Night; settings returns to its caller.\\
 S5 & Victory & Night objective complete; Replay resets that minigame, Menu returns to S1.\\
-S6 & Defeat & Names Mother, Father, Shadow, Obstacle or Mine; Retry resets the selected night.\\
+S6 & Defeat & Names Mother, Father, Shadow or Obstacle; Retry resets the selected night.\\
 S7 & Choose Night & Show completed/available/locked nights; start or replay an unlocked night.\\
 S8 & Records & Local bests, badges and recent results.\\
 S9 & Leaderboard & Per-night board, guest setup, submission status and remote deletion.\\
@@ -262,7 +262,7 @@ The index and labelled buttons link to authored vector views, not engine screens
   \draw[accent,line width=.5pt] (6.35,4.9) circle (.17);
   \draw[accent,opacity=.6,line width=.45pt] (6.35,4.9) circle (.29);
   \fill[accent] (6.8,5.08) -- (6.87,5.15) -- (6.94,5.08) -- (6.87,5.01) -- cycle;
-  \node[font=\fontsize{5.6}{6.6}\selectfont,text=mist,align=center,text width=2.2cm] at (6.35,3.7) {Fight: hit. Jump: jump. Bomb: Open or Flag.};
+  \node[font=\fontsize{5.6}{6.6}\selectfont,text=mist,align=center,text width=2.2cm] at (6.35,3.7) {Fight: hit. Jump: jump. Runner: left/right.};
   % Tile 3
   \fill[ink!80!black,opacity=.93,rounded corners=3pt] (8.2,3.2) rectangle (11.2,6.6);
   \draw[mist!28,line width=.45pt,rounded corners=3pt] (8.2,3.2) rectangle (11.2,6.6);
@@ -290,7 +290,7 @@ The index and labelled buttons link to authored vector views, not engine screens
 \label{fig:ui-s2-tutorial}
 \end{minipage}\par\medskip
 
-% Shared Night 1 example HUD; other nights show score or flag count.
+% Shared Night 1 example HUD; other nights show passed-obstacle or row score.
 \newcommand{\uihud}{%
   \node[uibtnghost,minimum width=1.05cm,minimum height=1.05cm,inner sep=0pt] at (1.05,8.0) {\uilink{ui-s4-pause}{\fontsize{7}{7}\selectfont\textbf{II}}};%
   \node[uibtnghost,minimum width=1.9cm,minimum height=1.0cm] at (2.9,8.0) {\uilinkgold{ui-s2-tutorial}{? Gestures}};%
@@ -323,7 +323,7 @@ The index and labelled buttons link to authored vector views, not engine screens
   \uicanvas
   \fill[ink] (0,0) rectangle (16,9);
   \node[text=mist,font=\large\bfseries] at (8,8.2) {ONE PHONE, THREE NIGHT OBJECTIVES};
-  \foreach \x/\title/\goal in {3/FIGHT PANDA/HP 60 to 0,8/JUMPING PANDA/Passed 42 of 100,13/BOMB FLAGS/Flags 2 of 6}{
+  \foreach \x/\title/\goal in {3/FIGHT PANDA/HP 60 to 0,8/JUMPING PANDA/Passed 42 of 100,13/PANDA LANE RUNNER/Passed 24 of 50}{
     \draw[muted,line width=2pt,rounded corners=5pt] (\x-2,1.5) rectangle (\x+2,7.4);
     \node[text=mist,font=\fontsize{8}{9}\selectfont\bfseries] at (\x,6.95) {\title};
     \node[text=accent,font=\fontsize{7}{8}\selectfont] at (\x,6.4) {\goal};
@@ -344,28 +344,24 @@ The index and labelled buttons link to authored vector views, not engine screens
   \foreach \x in {7.6,8}{\fill[muted] (\x,5.5) circle (.1);}
   \fill[accent] (8.9,3.8) rectangle (9.2,4.45);
   \node[text=mist,font=\fontsize{7}{8}\selectfont,align=center] at (8,2.4) {Grounded tap: jump\\0.8 s; obstacle every 2 s};
-  % bomb-v1: mines top row c1-5 + row2 c1. Opening at row6 c6.
-  \foreach \r in {0,...,5}{\foreach \c in {0,...,5}{
-    \fill[muted!50!ink] (11.35+\c*.55,5.85-\r*.55) rectangle +( .49,-.49);
-  }}
-  \node[text=mist,font=\fontsize{7}{8}\selectfont] at (12.145,5.055) {4};
-  \foreach \c/\n in {2/3,3/3,4/2,5/1}{
-    \node[text=mist,font=\fontsize{7}{8}\selectfont] at (11.595+\c*.55,5.055) {\n};
+  % lane-v1: three lanes, one blocked lane per row; original editable vectors.
+  \fill[muted!20!ink] (11.4,2.9) rectangle (14.6,6.05);
+  \foreach \x in {12.47,13.53}{
+    \draw[mist!45,dashed] (\x,2.9)--(\x,6.05);
   }
-  \foreach \r in {2,...,5}{\foreach \c in {0,...,5}{
-    \node[text=mist,font=\fontsize{7}{8}\selectfont] at (11.595+\c*.55,5.605-\r*.55) {$\cdot$};
-  }}
-  \node[text=mist,font=\fontsize{7}{8}\selectfont] at (11.595,4.505) {1};
-  \node[text=mist,font=\fontsize{7}{8}\selectfont] at (12.145,4.505) {1};
-  \foreach \c in {0,1}{
-    \draw[accent,line width=.7pt] (11.48+\c*.55,5.45)--+(0,.3);
-    \fill[accent] (11.48+\c*.55,5.75)--+(.22,-.08)--+(0,-.16)--cycle;
-  }
-  \node[text=accent,font=\fontsize{7}{8}\selectfont] at (13,2.3) {Open \quad [Flag]};
-  \node[text=mist,font=\fontsize{6}{7}\selectfont] at (13,1.8) {6 correct flags, no wrong flags};
+  \fill[accent] (11.65,5.35) rectangle (12.2,5.7);
+  \fill[mist] (13,3.75) ellipse (.22 and .3);
+  \fill[mist] (13,4.12) circle (.24);
+  \foreach \x in {12.82,13.18}{\fill[ink] (\x,4.3) circle (.09);}
+  \foreach \x in {12.91,13.09}{\fill[ink] (\x,4.13) ellipse (.05 and .07);}
+  \draw[accent,rounded corners=2pt] (11.6,2.1) rectangle (12.8,2.7);
+  \draw[accent,rounded corners=2pt] (13.2,2.1) rectangle (14.4,2.7);
+  \node[text=accent,font=\fontsize{7}{8}\selectfont] at (12.2,2.4) {Tap left};
+  \node[text=accent,font=\fontsize{7}{8}\selectfont] at (13.8,2.4) {Tap right};
+  \node[text=mist,font=\fontsize{6}{7}\selectfont] at (13,1.8) {1 blocked lane / 3 s; 50 to win};
 \end{tikzpicture}
 \end{center}
-\captionof{figure}{S3 authored minigames: Night 1 Fight Panda, Night 2 Jumping Panda and Night 3 Bomb Flags. A collision or revealed mine loses. Bomb shows its safe opening and two example flags on fixed board \texttt{bomb-v1}; Open/Flag consumes its own contact.}
+\captionof{figure}{S3 authored minigames: Fight Panda, Jumping Panda and Panda Lane Runner. Runner starts centre; left/right taps move one lane. Fixed \texttt{lane-v1} cycles one blocked lane Left/Centre/Right every 3 s, leaving two open. Same-lane hitbox overlap loses; each safe row scores once. Buttons consume their contacts.}
 \label{fig:ui-s3-active}
 \end{minipage}\par\medskip
 
@@ -533,7 +529,7 @@ The index and labelled buttons link to authored vector views, not engine screens
   \node[uibtnghost,minimum width=2.2cm,minimum height=1.0cm] at (9.7,2.0) {\uilink{ui-s1-menu}{Menu}};
 \end{tikzpicture}
 \end{center}
-\captionof{figure}{S5 victory: example Night 1 HP 0/60; Night 2 instead shows 100 passed obstacles, Night 3 six correct flags and zero wrong flags. Replay resets the selected minigame and board; Menu returns to S1. Enemy safety and loss evaluation precede a simultaneous objective win.}
+\captionof{figure}{S5 victory: example Night 1 HP 0/60; Night 2 instead shows 100 passed obstacles, Night 3 50 safe rows. Replay resets the selected minigame; Menu returns to S1. Enemy safety and loss evaluation precede a simultaneous objective win.}
 \label{fig:ui-s5-victory}
 \end{minipage}
 
@@ -593,7 +589,7 @@ The index and labelled buttons link to authored vector views, not engine screens
   \node[uibtnghost,minimum width=2.4cm,minimum height=1.0cm] at (9.9,3.2) {\uilink{ui-s1-menu}{Menu}};
 \end{tikzpicture}
 \end{center}
-\captionof{figure}{S6 defeat names Mother, Father, Shadow, Obstacle or Mine with a short cause. Retry resets the selected night with phone stowed; Menu returns to S1. The unfinished run is not restored.}
+\captionof{figure}{S6 defeat names Mother, Father, Shadow or Obstacle with a short cause. Retry resets the selected night with phone stowed; Lane Runner returns to centre, score 0 and its first row with a new run ID. Menu returns to S1.}
 \label{fig:ui-s6-defeat}
 \end{minipage}
 
@@ -621,7 +617,7 @@ The app can detect its own zero music setting, not every device-level mute; requ
 \subsection{Visual and interaction specification}
 \begin{itemize}
 \item \textbf{Layout and safe area.} The reference is 1920 by 1080 landscape, with Canvas Scaler match 0.5. HUD and help use \texttt{Screen.safeArea}; gestures use the full display. The dashed inset guides layout, not gestures. Acceptance covers 16:9 and 20:9, both landscape orientations and display cutouts.
-\item \textbf{Touch targets.} Controls target at least 48 dp. Only the phone minigame area accepts hits, grounded jumps or cell actions. Open/Flag and Flashlight capture their own contacts; 2+ fingers cancel the single-contact action. No long press is needed.
+\item \textbf{Touch targets.} Controls target at least 48 dp. Only the phone accepts hits, grounded jumps or lane taps. Left/right and Flashlight capture their contacts; 2+ fingers cancel single-contact actions. Runner taps require press/release under 48 dp movement, move one adjacent lane, ignore outward edge taps and never queue.
 \item \textbf{Legibility.} Essential text targets 4.5:1 contrast. Text size, cutout clearance and finger occlusion need device measurement under AT-10. Gameplay threat cues are music-only; other UI uses words/shapes as well as colour.
 \item \textbf{Feedback and suspension.} C7 schedules Mother all nights, Father nights 2/3 and Shadow night 3. Music lead-in permits play; hidden/closed-eye states freeze minigame simulation, not enemy music or threat clocks. Inspection, fake leave/recheck and defence also freeze the minigame. Pause/audio-focus loss freezes music and game together, including preparation.
 \item \textbf{Accessibility boundary.} Sound and continuous 2+ contact holds are required; Father continues through his return. No safe/checking overlays or equivalent muted-play cues exist. Reduced flash affects non-threat effects only; no single-finger alternative is specified.

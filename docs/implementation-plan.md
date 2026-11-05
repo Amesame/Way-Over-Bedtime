@@ -1,10 +1,10 @@
 # Assignment 2 implementation plan
 
-Use report version 1.0 as the acceptance baseline. The six weeks are relative to Assignment 2, not course deadlines. No implemented or measured result is claimed.
+Use report version 1.1 as the acceptance baseline. The six weeks are relative to Assignment 2, not course deadlines. No implemented or measured result is claimed.
 
 ## Scope
 
-- Three nights: Fight Panda/Mother; Jumping Panda/Mother+Father; Bomb Flags/Mother+Father+Shadow.
+- Three nights: Fight Panda/Mother; Jumping Panda/Mother+Father; Panda Lane Runner/Mother+Father+Shadow.
 - Shared 48-dp swipes, minigame taps, two-finger sleep and flashlight; freeze hidden-phone minigames, preserve state on pause and give 3 s resume preparation.
 - Mother/Father/Shadow use music-only lead-ins, no threat alerts. Sound is required. Father's fake departure/recheck is one unresolved musical encounter; hiding the phone never silences enemy music.
 - Tutorial, menus, records/badges, local progress with backup, guest HTTPS leaderboard, explicit submissions and offline recovery.
@@ -15,7 +15,7 @@ Use report version 1.0 as the acceptance baseline. The six weeks are relative to
 | Week | Work and exit evidence |
 |---|---|
 | 1 | Pin Unity/packages, configure landscape/ARM64/API levels, inventory actual asset rights; install a reproducible Android APK. |
-| 2 | Implement C1 gestures and C2 Fight/Jump/Bomb rules; check cancellation, scoring, wrong flags and hidden-phone freeze. |
+| 2 | Implement C1 gestures and C2 Fight/Jump/Lane rules; check lane edges, collision, scoring and hidden-phone freeze. |
 | 3 | Implement eligible enemies and music motifs; verify fake return, scheduling, cue/phase resume and one result. |
 | 4 | Add tutorial, menus, progress, records, guest API, submissions/cache and lifecycle recovery. |
 | 5 | Exercise network/storage failures, token/deletion security, accessibility and device profiling. |

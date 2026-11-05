@@ -1,6 +1,6 @@
 # Way Over Bedtime - Game Specification
 
-Version 1.0, 5 November 2026. Current design baseline; the report adds UI, architecture, API and acceptance detail. Earlier single-minigame illustrations are superseded. Gameplay, backend and device results are not claimed as implemented.
+Version 1.1, 5 November 2026. Current design baseline; the report adds UI, architecture, API and acceptance detail. Earlier illustrations are superseded. Gameplay, backend and device results are not claimed as implemented.
 
 ## 1. Campaign
 
@@ -10,7 +10,7 @@ A child secretly plays on a phone after bedtime. Complete the minigame while res
 |---|---|---|
 | 1 | Fight Panda: 60 HP, 1 damage per valid tap, at least 1 s between hits; win at 0 HP. | Mother |
 | 2 | Jumping Panda: tap to jump over obstacles; each passed obstacle adds exactly 1 point; win at 100. Collision loses the night. | Mother + Father |
-| 3 | Bomb Flags: open clue cells and flag all 6 mines on a 6x6 board, with no wrong flags. Opening a mine loses the night. | Mother + Father + Shadow |
+| 3 | Panda Lane Runner: tap left/right to change lanes; pass 50 obstacle rows for 50 points. Collision loses the night. | Mother + Father + Shadow |
 
 ## 2. Controls and minigame rules
 
@@ -18,8 +18,8 @@ A child secretly plays on a phone after bedtime. Complete the minigame while res
 - Hold at least two fingers anywhere to close the eyes. The second contact cancels any single-finger action; start a fresh touch afterwards.
 - A released tap with travel below 48 dp acts only inside the selected phone game, while the phone is visible, eyes open and play is running. Other movement is discarded.
 - Jumping Panda auto-runs a fixed course: obstacle crossings every 2 s of minigame time, first at 2 s; a jump lasts 0.8 s. Accept jumps only on the ground; no queued or double jumps. Actual hitboxes determine collision. Each obstacle can score once, after passing safely.
-- Bomb Flags has visible Open/Flag modes. In Open, tap a covered unflagged cell to reveal its 8-neighbour mine count; zero expands neighbouring safe cells. In Flag, tap a covered cell to toggle its flag. Unflag before opening. Flags are removable; six flags alone do not win.
-- Standard board `bomb-v1` is fixed and solvable from clues without guessing. Mines are at row 1 columns 1-5 and row 2 column 1; row 6 column 6 starts open and expands its zero region. The layout is configuration, not a hint shown to the player. Safe cells do not all need to be opened to win.
+- Panda Lane Runner auto-runs in three lanes and starts in the centre. Inside-phone left/right tap targets move one lane; outward taps at an edge do nothing. No queued movement, jumping, sliding, power-ups or speed increase.
+- Fixed course `lane-v1` passes one obstacle row every 3 s of minigame time, first at 3 s. Exactly one lane is blocked, repeating left, centre, right; two lanes stay open. Current-lane hitbox overlap loses; safely passing each row scores 1 once. At 50 points, win. These initial settings need playtesting.
 - UI buttons own their contacts and cannot also create a game tap or swipe. Flashlight uses a separate held contact.
 
 Minigame motion, cooldown and input freeze while the phone is hidden, eyes are closed, during inspections/Father's false departure/Shadow defence, pause or preparation. Restore the same state; hiding cannot pass an obstacle or add points. Visible-phone play remains allowed during the music lead-in. Threat clocks and active elapsed time still advance during hidden-phone Playing.
@@ -40,9 +40,9 @@ Shadow progress begins only in defence, even if the hold starts during the music
 
 ### Scheduling and result order
 
-`standard-v3` uses independent repeating approach lists: Mother 12, 10, 15, 11 s on all nights; Father 20, 24, 18, 22 s on nights 2/3; Shadow 14, 12, 18, 16 s on night 3. Timers count down only during Playing with no active threat. Earliest expiry wins; ties choose Mother, then Father, then Shadow. Freeze the other timers; only the resolved enemy advances its index. A new run resets all indices. No new threat starts for 4 s after a whole encounter ends; Father's fake departure is not an encounter end.
+`standard-v4` uses independent repeating approach lists: Mother 12, 10, 15, 11 s on all nights; Father 20, 24, 18, 22 s on nights 2/3; Shadow 14, 12, 18, 16 s on night 3. Timers count down only during Playing with no active threat. Earliest expiry wins; ties choose Mother, then Father, then Shadow. Freeze the other timers; only the resolved enemy advances its index. A new run resets all indices. No new threat starts for 4 s after a whole encounter ends; Father's fake departure is not an encounter end.
 
-Evaluate pause/ended guards, enemy safety/deadlines, minigame failure, then minigame victory. An unsafe frame cannot be bypassed by the final hit, 100th obstacle or final flag. Commit one final result. A threat defeat produces one jumpscare and a defeat screen after 2 s; name Mother, Father, Shadow, Obstacle or Mine as the cause.
+Evaluate pause/ended guards, enemy safety/deadlines, collision, then minigame victory. An unsafe frame cannot be bypassed by the final hit or obstacle point. Commit one final result. A threat defeat produces one jumpscare and a defeat screen after 2 s; name Mother, Father, Shadow or Obstacle as the cause.
 
 ## 4. Interruptions and progress
 
@@ -50,7 +50,7 @@ Backgrounding, lock or audio-focus loss freezes every simulation timer, cue play
 
 Elapsed time includes music lead-ins, inspections, false departure/recheck and defence; it excludes loading, pause and preparation. Save completed-night unlocks, best times, badges and results locally with validated JSON and a last-valid backup. Keep the latest 20 visible results and selected pending submissions independently. A failed write reports unsaved progress and offers Retry; never claim it is durable.
 
-The campaign works offline. A guest nickname and explicit Submit action can upload a Standard victory. Rank by active elapsed time within one night and rules version; do not mix `standard-v2` results with `standard-v3`. Retry uses the same run ID. Validate the matching minigame and objective, not a global 60-hit rule. Client-reported results are not cheat-proof. Guest deletion affects remote scores, not campaign progress.
+The campaign works offline. A guest nickname and explicit Submit action can upload a Standard victory. Rank active elapsed time within one night and rules version; older results cannot enter `standard-v4` boards. Retry uses the same run ID. Validate the matching minigame and objective, not a global 60-hit rule. Client-reported results are not cheat-proof. Guest deletion affects remote scores, not campaign progress.
 
 ## 5. Scope and delivery
 

@@ -2,6 +2,11 @@
 
 Entries describe changes to the report and its LaTeX source. The game has not been migrated or measured; no entry claims an executed test or a measured result.
 
+## Version 1.1 - simpler Night 3
+
+- Replaced the puzzle with Panda Lane Runner: three lanes, left/right taps, fixed speed and victory after 50 safely passed rows. Night 1/2, enemies and music-only cues are unchanged.
+- Removed puzzle-only state/API fields and moved the current leaderboard profile to `standard-v4`. Replaced existing report/slide content without adding sections or slides.
+
 ## Version 1.0 - three minigames
 
 - Replaced Panda combat on every night: Night 1 Fight Panda/Mother; Night 2 Jumping Panda/Mother+Father, 100 points; Night 3 Bomb Flags/Mother+Father+Shadow.

@@ -1,4 +1,4 @@
-# Assignment 1 - design 1.0
+# Assignment 1 - design 1.1
 
 1. `Way_Over_Bedtime_Assignment1.pptx`: 25 main English slides and one team appendix. Text, phone screens, characters and diagrams are editable native PowerPoint shapes. Vietnamese speaker notes are embedded.
 2. `Way_Over_Bedtime_Assignment1.pdf`: viewing copy exported from the same 26-slide deck.
@@ -7,7 +7,7 @@
 
 ## 1. Design scope
 
-Night 1 is Fight Panda with Mother. Night 2 is Jumping Panda with Mother and Father's fake departure/recheck. Night 3 is Bomb Flags with Mother, Father and Shadow. Design 1.0 retains the unshipped `standard-v3` baseline and three different objectives. Bomb Flags uses the shared authored `bomb-v1` board: opening index 35 reveals 29 safe cells, including row 2, column 2 with clue 4.
+Night 1 is Fight Panda with Mother. Night 2 is Jumping Panda with Mother and Father's fake departure/recheck. Night 3 is Panda Lane Runner with all three enemies: three lanes, 50 safe rows, fixed speed and Left / Right taps. Course `lane-v1` blocks Left, Centre, Right cyclically every 3 s; two lanes stay open. Design 1.1 uses `standard-v4`; older records stay labeled outside the current leaderboard.
 
 Music replaces gameplay warning overlays and threat haptics. Each encounter has a 4 s `MusicLeadIn`: Mother's low repeated motif, Father's unresolved lower motif or Shadow's rising dissonance. Father's motif continues through the 5 s first check, 1 s fake departure and immediate 3 s recheck, with no new cue or early all-clear. Normal music resumes only after the whole encounter succeeds. Hiding the phone affects minigame audio, never enemy music. Pause or audio-focus loss freezes cue position and phase together, including the 3 s preparation; resume continues from that position and a final outcome stops the cue once.
 

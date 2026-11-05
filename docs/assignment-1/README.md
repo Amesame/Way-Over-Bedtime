@@ -1,14 +1,14 @@
 # Assignment 1 - Way Over Bedtime
 
-Version 1.0 defines three minigames in one bedroom. This is a design submission, not a verified Unity build or deployed backend.
+Version 1.1 defines three minigames in one bedroom. This is a design submission, not a verified Unity build or deployed backend.
 
 | Night | Minigame | Enemies |
 |---|---|---|
 | 1 | Fight Panda: reduce 60 HP to zero. | Mother |
 | 2 | Jumping Panda: pass 100 obstacles for 100 points. | Mother + Father |
-| 3 | Bomb Flags: correctly flag all 6 mines on a 6x6 board, with no wrong flags. | Mother + Father + Shadow |
+| 3 | Panda Lane Runner: tap left/right, pass 50 obstacle rows at fixed speed. | Mother + Father + Shadow |
 
-Father pretends to leave and immediately rechecks; Shadow appears only on Night 3. Music alone signals danger and whole-encounter completion, without threat banners or countdowns. Sound is required. Hiding freezes the minigame, not the enemy soundtrack. The baseline is `standard-v3`; old records remain separate.
+Father pretends to leave and immediately rechecks; Shadow appears only on Night 3. Music alone signals danger and whole-encounter completion, without threat banners or countdowns. Sound is required. Hiding freezes the minigame, not the enemy soundtrack. The baseline is `standard-v4`; old records remain separate.
 
 ## Build and view
 

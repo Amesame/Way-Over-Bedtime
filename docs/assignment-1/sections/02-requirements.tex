@@ -10,7 +10,7 @@ The rules below define game behavior. Section~\ref{sec:tests} gives later checks
 \caption{Gameplay and input baseline}
 \begin{tabularx}{\textwidth}{L{43mm}Y}
 \toprule Parameter & Contract\\\midrule
-Night objectives & Fight Panda: 60 HP, hit 1 per $\ge1$ s; Jumping Panda: 100 passed obstacles; Bomb Flags: all 6 mines correctly flagged.\\
+Night objectives & Fight Panda: 60 HP, hit 1 per $\ge1$ s; Jumping Panda: 100 passed obstacles; Panda Lane Runner: 50 safe rows.\\
 Threat timing & Mother: 4 s music lead-in + 5 s inspection. Father: 4 s music lead-in + 5 s inspection + 1 s fake departure + immediate 3 s recheck.\\
 Shadow & Night 3 only: 4 s music lead-in, 6 s defence, 2 s continuous valid flashlight hold.\\
 Inspection safety & Phone hidden and at least two fingers every frame, including Father's fake departure and recheck.\\
@@ -50,7 +50,7 @@ US-05 & to keep audio/feedback settings between launches, so that I do not repea
 \end{table}
 
 \subsection{Game behavior}
-\req{FR-01}{Start and navigate}{Must}{The menu has Play (Choose Night), Tutorial, Records, Leaderboard and Settings. An unlocked night or Retry starts its assigned minigame from defaults: 60 HP, runner score 0/grounded, or the initial bomb-v1 board. Phone is hidden/off, eyes open, no hit cooldown, threat clocks/indices fresh and no result. Start only after loading; scene/asset failure offers Retry/Menu. See AT-01.}
+\req{FR-01}{Start and navigate}{Must}{The menu has Play (Choose Night), Tutorial, Records, Leaderboard and Settings. An unlocked night or Retry starts its assigned minigame from defaults: 60 HP, Jump score 0/grounded, or Lane Runner centre lane/score 0/first row. Phone is hidden/off, eyes open, no hit cooldown, threat clocks/indices fresh and no result. Start only after loading; scene/asset failure offers Retry/Menu. See AT-01.}
 
 \req{FR-02}{Take out and hide the phone}{Must}{A one-finger swipe must begin in the right half or lower half of the display. Moving up at least 48 dp takes out and turns on the phone; moving down at least 48 dp hides and turns it off. Only minigame audio follows phone state; enemy music continues.
 
@@ -60,19 +60,19 @@ Each swipe gives at most one action and no minigame action. Repeating the curren
 
 Lifting fingers until fewer than two remain opens the eyes immediately. A touch interrupted by a second finger cannot later become a tap or swipe; start a new touch instead. See AT-03.}
 
-\req{FR-04}{Play the selected minigame}{Must}{Accept a press/release moving less than 48 dp only inside its assigned phone game area, with phone out, eyes open, unpaused and Playing or MusicLeadIn. Reserved mode/flashlight contacts cannot swipe or act in a game. Reject input during inspection, fake departure, recheck or Shadow defence; never queue invalid actions.
+\req{FR-04}{Play the selected minigame}{Must}{Accept a press/release moving less than 48 dp only inside its assigned phone game area, with phone out, eyes open, unpaused and Playing or MusicLeadIn. Lane-button/flashlight contacts cannot also trigger a swipe or another game action. Reject input during inspection, fake departure, recheck or Shadow defence; never queue invalid actions.
 
-Night 1 Fight Panda: each accepted hit removes 1 of 60 HP, with at least 1 s between hits. Early taps do not reset cooldown; HP 0 wins. Night 2 Jumping Panda: auto-run; tap jumps only when grounded, with no queue/double jump. Obstacles cross every 2 s of simulation, first at 2 s; a jump lasts 0.8 s with its safe crossing at 0.4 s. Actual hitbox collision, not merely being airborne, loses; passing each obstacle once without collision scores 1; score 100 wins. Use a fixed course and speed. Night 3 Bomb Flags: a 6 by 6 board has 6 mines, fixed solvable bomb-v1 and a safe revealed opening. Clues count 8-neighbor mines; opening a zero expands adjacent safe cells. Open/Flag toggle selects reveal or removable flag; a flagged cell cannot open until unflagged. Revealing a mine loses. Win only with all 6 mines flagged and zero wrong flags; safe cells need not all open. No guessing or puzzle deadline. Freeze cooldown, runner, jumps and obstacles whenever phone hidden, eyes closed, inspection/fake/recheck/defence, pause or preparation; resume the same state without reset/free score. See AT-04.}
+Night 1 Fight Panda: each accepted hit removes 1 of 60 HP, with at least 1 s between hits. Early taps do not reset cooldown; HP 0 wins. Night 2 Jumping Panda: auto-run; tap jumps only when grounded, with no queue/double jump. Obstacles cross every 2 s of simulation, first at 2 s; a jump lasts 0.8 s with its safe crossing at 0.4 s. Actual hitbox collision, not merely being airborne, loses; passing each obstacle once without collision scores 1; score 100 wins. Use a fixed course and speed. Night 3 Panda Lane Runner: auto-run in three lanes, starting centre. Inside-phone left/right taps move one adjacent lane; outward edge taps do nothing. Consume button contacts; no swipe, attack, jump or beam action, queued taps, jump/slide, powerups or speed increase. Fixed lane-v1 crosses one row every 3 s of simulation, first at 3 s; exactly one blocked lane cycles Left, Centre, Right, leaving two open. At matching hitbox overlap, the current lane decides collision (Obstacle defeat); switching far from crossing is safe. Each safely passed row scores 1 once; 50 wins. Obstacles are game content, not bedroom threat warnings. Freeze cooldown, jumps, row positions, course elapsed, lane and score whenever phone hidden, eyes closed, inspection/fake/recheck/defence, pause or preparation; resume unchanged, without reset/free score. See AT-04.}
 
 \req{FR-05}{Survive Mother and Father}{Must}{Mother appears every night; Father only on Nights 2/3. A 4 s music lead-in precedes 5 s inspection: Mother's low repeated motif or Father's unresolved lower motif. Mother then leaves. Father has a 1 s fake departure and immediate 3 s recheck, with no new lead-in or grace.
 
 Keep phone hidden and at least two fingers throughout inspection and Father's entire fake/recheck. Any unsafe frame, including boundaries, triggers one immediate jumpscare. Father's motif continues through all phases; normal music resumes only after the whole encounter succeeds, never at fake departure. No checking, keep-holding or safe messages. Timings are proposed, not measured balance. See AT-05.}
 
-\req{FR-06}{Show results and feedback}{Must}{Defeat plays one scream, requests 1.5 s strong vibration and shows the defeat screen after 2 s. A terminal result stops all gameplay/threat clocks and is set once. Evaluate terminal guard, enemy safety/deadline (valid Shadow completion at its deadline counts), minigame collision/mine loss, then minigame win. A final hit, 100th point or final flag cannot bypass an unsafe enemy frame.
+\req{FR-06}{Show results and feedback}{Must}{Defeat plays one scream, requests 1.5 s strong vibration and shows the defeat screen after 2 s. A terminal result stops all gameplay/threat clocks and is set once. Evaluate terminal guard, enemy safety/deadline (valid Shadow completion at its deadline counts), minigame collision, then minigame win. A final hit, 100th or 50th point cannot bypass an unsafe enemy frame.
 
 Music alone signals threat arrival and completion: no warning text, visual indicators, haptic pulses or countdowns. Retain encounter scenes and game/beam feedback; optional haptics cover hits, phone movement and defeat only. Skip disabled/unsupported vibration without changing play. Final outcome stops the enemy cue once. See AT-06.}
 
-\req{FR-07}{Learn the controls and change settings}{Must}{The skippable tutorial teaches phone swipes, Fight taps, grounded jumps, Open/Flag mode, Mother's hold, Father's fake departure/recheck and Shadow's flashlight. Finish/Skip returns to Menu without changing an existing night.
+\req{FR-07}{Learn the controls and change settings}{Must}{The skippable tutorial teaches phone swipes, Fight taps, grounded jumps, left/right lane taps, Mother's hold, Father's fake departure/recheck and Shadow's flashlight. Finish/Skip returns to Menu without changing an existing night.
 
 Music/effect volume and vibration settings apply immediately and save after each change. Setup, Tutorial and Settings state ``Sound on - music cues are required''; music volume affects cue audibility, with no muted-play equivalent. Invalid settings follow Section~\ref{sec:data}; save failure reports session-only values and offers Retry. See AT-07.}
 
@@ -88,7 +88,7 @@ The player initiates gameplay; OS interruption initiates UC-04. The use cases be
 
 \uc{UC-01}{Begin a night}{Player at menu.}{Choose unlocked night; load FR-01 defaults.}{Load failure offers Retry/Menu; confirm replacing an active night.}{Fresh assigned minigame, hidden phone, no terminal state.}
 
-\uc{UC-02}{Play the selected minigame}{Phone out; eyes open; eligible phase.}{Validate Fight tap, grounded jump or Open/Flag cell action under FR-04.}{Reject invalid state/contacts; enemy safety and game loss precede win.}{One valid action or none; objective completion enters victory once.}
+\uc{UC-02}{Play the selected minigame}{Phone out; eyes open; eligible phase.}{Validate Fight tap, grounded jump or left/right lane tap under FR-04.}{Reject invalid state/contacts; enemy safety and game loss precede win.}{One valid action or none; objective completion enters victory once.}
 
 \uc{UC-03}{Survive Mother or Father}{Enemy music lead-in/inspection.}{Hide phone and hold two fingers; for Father continue through fake departure and immediate recheck.}{Any unsafe evaluation frame triggers one jumpscare, then defeat after 2 s.}{Next interval/grace only after the full encounter, or one defeat.}
 

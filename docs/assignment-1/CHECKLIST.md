@@ -1,4 +1,4 @@
-# Submission checklist - version 1.0
+# Submission checklist - version 1.1
 
 ## Before the A01 presentation/submission
 
@@ -30,7 +30,7 @@
 
 The report contains detailed acceptance and delivery procedures; this checklist tracks missing evidence.
 
-## Review follow-up (v1.0)
+## Review follow-up (v1.1)
 
 - [ ] Record actual interview date/recruitment if the team can confirm them.
 - [ ] Carry out the planned prototype sessions; store original comments and changes.
