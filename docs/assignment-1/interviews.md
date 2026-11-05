@@ -1,6 +1,6 @@
 # Dữ liệu phỏng vấn người chơi game kinh dị mobile
 
-Nguồn: `Bang_Khao_Sat_Phong_Van_Game_Kinh_Di_Mobile.xlsx`, sheet `Khao_Sat_Game_Kinh_Di`, mục I–II, do nhóm cung cấp. Bảng ghi năm người tham gia (P1–P5) và bảy câu hỏi về game kinh dị di động nói chung. Bản dưới đây diễn đạt lại theo bảng; không phải bản ghi âm hay trích dẫn nguyên văn. Tên không được đưa vào repo. Bảng không ghi ngày, phương thức tuyển chọn, cách phỏng vấn hay việc người tham gia đã xem mockup Way Over Bedtime.
+Nguồn: `Bang_Khao_Sat_Phong_Van_Game_Kinh_Di_Mobile.xlsx`, sheet `Khao_Sat_Game_Kinh_Di`, mục I–II, do nhóm cung cấp. Bảng ghi năm người tham gia (P1–P5) và bảy câu hỏi về game kinh dị di động nói chung. Bản dưới đây diễn đạt lại theo bảng; không phải bản ghi âm hay trích dẫn nguyên văn. Tên không được đưa vào repo. Nhóm xác nhận phỏng vấn trực tiếp, hỏi và trả lời trực tiếp. Ngày phỏng vấn và cách tuyển chọn chưa được ghi nhận; chưa có xác nhận người tham gia đã thử mockup Way Over Bedtime.
 
 ## P1
 

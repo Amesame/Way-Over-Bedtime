@@ -11,11 +11,11 @@ The rules below define how the game should behave. Appendix~\ref{sec:tests} desc
 \begin{tabularx}{\textwidth}{L{43mm}Y}
 \toprule Parameter & Contract\\\midrule
 Panda / attack & 60 health; one point per accepted hit; at least 1.0 s between hits.\\
-Parent cycle & Random 10--15 s after night start or the previous inspection ends; repeatable with a fixed random seed in tests.\\
+Parent cycle & Fixed repeating parent intervals 12, 10, 15, 11 s of safe Playing time; the other threat can suspend the countdown. See the shared scheduling rule.\\
 Warning / inspection & 4 s with four footsteps, then 5 s continuous safety evaluation.\\
 Safety & Phone stowed and at least two active fingers at every evaluated inspection frame.\\
 Swipe origin & Start in the right half or lower half of the display. Two-finger holds work anywhere.\\
-Classification & $|\Delta y|\ge80$ physical pixels: vertical swipe. Total travel below 80 px: tap candidate. All other travel: discard, never tap.\\
+Classification & $|\Delta y|\ge48$ dp: vertical swipe. Total travel below 48 dp: tap candidate. All other travel: discard, never tap.\\
 Defeat / resume & Defeat scene 2 s after jumpscare begins; resume preparation freezes simulation for 3 s.\\\bottomrule
 \end{tabularx}
 \end{table}
@@ -52,19 +52,19 @@ US-05 & to keep audio/feedback settings between launches, so that I do not repea
 \subsection{Game behavior}
 \req{FR-01}{Start and navigate}{Must}{The menu has Play (Choose Night), Tutorial, Records, Leaderboard and Settings. Choosing an unlocked night and Retry begin a fresh night: Panda health 60, phone hidden/off, eyes open, no attack waiting time and no previous result. The parent timer starts fresh. Gameplay starts only after loading finishes. If a scene or asset cannot load, show Retry and Menu. See AT-01.}
 
-\req{FR-02}{Take out and hide the phone}{Must}{A one-finger swipe must begin in the right half or lower half of the display. Moving up at least 80 physical pixels takes out and turns on the phone; moving down at least 80 pixels hides and turns it off. Music follows the phone state.
+\req{FR-02}{Take out and hide the phone}{Must}{A one-finger swipe must begin in the right half or lower half of the display. Moving up at least 48 dp takes out and turns on the phone; moving down at least 48 dp hides and turns it off. Music follows the phone state.
 
-Each swipe gives at most one action and never attacks. Asking for the current phone state again changes nothing: it does not restart sound/animation or affect the attack timer. A cancelled touch or one interrupted by a second finger gives no action. A large movement that does not reach the vertical threshold is ignored. See AT-02.}
+Each swipe gives at most one action and never attacks. Asking for the current phone state again changes nothing: it does not restart sound/animation or affect the attack timer. A cancelled touch or one interrupted by a second finger gives no action. A large movement that does not reach the vertical threshold is ignored. Convert touch coordinates to dp before classification: dp = physical pixels / densityScale. Use Android densityDpi/160; the iOS adapter supplies points-to-pixels scale. If no valid scale is reported, use the 1920 by 1080 Canvas scale and record that fallback in the build notes. See AT-02.}
 
 \req{FR-03}{Pretend to sleep}{Must}{Holding at least two fingers anywhere closes the eyes on the next frame. The room and phone are hidden, but a small inspection-status message stays visible. Taps and swipes are blocked while the eyes are closed; game timers, sound and vibration continue.
 
 Lifting fingers until fewer than two remain opens the eyes immediately. A touch interrupted by a second finger cannot later become a tap or swipe; start a new touch instead. See AT-03.}
 
-\req{FR-04}{Attack the Panda}{Must}{To attack, press and release inside the virtual phone with total movement below 80 pixels. The phone must be out, the eyes open, play running and at least 1.0 second must have passed since the last accepted hit.
+\req{FR-04}{Attack the Panda}{Must}{To attack, press and release inside the virtual phone with total movement below 48 dp. The phone must be out, the eyes open, play running and at least 1.0 second must have passed since the last accepted hit.
 
 Each accepted hit removes 1 HP, plays hit feedback and updates the health bar as current health out of 60. Early or invalid taps do no damage, do not wait in a queue and do not restart the one-second timer. At zero HP, enter victory once and reject later gameplay actions. See AT-04.}
 
-\req{FR-05}{Survive the parent check}{Must}{The parent approaches 10--15 seconds after a night starts or the previous check ends. Four footsteps, a shadow and a darkened screen edge warn the player for 4 seconds. A 5-second inspection begins immediately after the warning.
+\req{FR-05}{Survive the parent check}{Must}{The parent follows its fixed Standard interval list. Its approach clock runs only in Playing with no active threat, so a Shadow encounter can delay the next warning. Four footsteps, a shadow and a darkened screen edge warn the player for 4 seconds. A 5-second inspection begins immediately after the warning.
 
 Throughout inspection, the phone must be hidden and at least two fingers must stay on screen. Check both conditions every frame, including the first. Any unsafe frame triggers one immediate jumpscare, even if the player corrects the input straight afterwards. Surviving the full check starts the next interval. See AT-05.}
 

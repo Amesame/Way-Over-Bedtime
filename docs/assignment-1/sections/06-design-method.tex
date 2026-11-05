@@ -10,10 +10,10 @@ The course distinguishes wireframes (structure), mockups (appearance) and protot
 \draw (5.2,5.25) rectangle (10.3,6);\node at (7.75,5.62) {Warning / status};
 \draw (6,1.1) rectangle (10,4.75);\node[align=center] at (8,3) {Virtual phone\\tap to attack};
 \draw (12,.9) rectangle (15.1,4.5);\node[align=center] at (13.55,2.7) {Doorway\\threat cue};
-\node[align=center] at (2.8,2.8) {Bedroom scenery\\no extra action buttons};
+\node[align=center] at (2.8,2.8) {Bedroom scenery\\wardrobe + Flashlight};
 \node at (8,.45) {Short contextual instruction};
 \end{tikzpicture}
-\caption{Low-fidelity bedroom wireframe: status above, interaction in the centre, threat on the right. Gesture regions use physical display coordinates, not the drawn boxes.}
+\caption{Low-fidelity bedroom wireframe: status above, interaction in the centre, threat on the right. Gesture regions use full-display coordinates; movement distance uses dp, not the drawn boxes.}
 \end{figure}
 
 \textbf{Information hierarchy and navigation.} Start Night is the primary menu action; Tutorial and Settings are secondary. Health, warnings and Pause are persistent gameplay information; settings remain in a separate panel. Campaign selection, Records and Leaderboard are separate screens reached from Menu. No bottom tabs or search are needed; guest setup appears only for online submission. The tutorial breaks the task into retrieve, attack, stash and hold; it is skippable. Results explain the outcome before offering a new night or Menu. Labels use player language rather than component names or debug states.
@@ -21,7 +21,7 @@ The course distinguishes wireframes (structure), mockups (appearance) and protot
 \textbf{Fidelity and review boundary.} The coloured S1--S6 drawings specify the intended look. Linked buttons in this PDF form a navigation prototype: a reviewer can follow routes and recovery screens, but gestures, animations, timers, vibration and persistence are not executable. A later touch-capable prototype is needed to evaluate those interactions. No Figma file, runnable game or completed usability study is implied by the word prototype.
 
 \subsection{Shared visual rules and component states}
-The following proposed tokens make the mockups implementable rather than treating the PDF drawing scale as a physical size. Use logical UI units with density-aware scaling; check actual targets on the device. The 80-physical-pixel gesture threshold remains a separate input rule and needs density/comfort review before later tuning.
+The following proposed tokens make the mockups implementable rather than treating the PDF drawing scale as a physical size. Use logical UI units with density-aware scaling; check actual targets on the device. Swipe and tap distance use 48 logical units (dp), after converting from physical coordinates. The same logical scale is used for controls. Review grip comfort on both display densities and both landscape orientations before changing this value.
 \begin{table}[H]
 \caption{Design tokens for implementation handoff}
 \begin{tabularx}{\textwidth}{L{35mm}Y}

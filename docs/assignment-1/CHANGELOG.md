@@ -16,6 +16,17 @@ Entries describe changes to the report and its LaTeX source. The game has not be
 - Added three traceable public player reviews of another mobile horror game and linked their concerns to existing design decisions and evaluation tasks.
 - The reviews are secondary evidence, not interviews, participant studies or validation of this game's mockups; no game requirements were changed.
 
+## Version 0.9 — 5 November 2026
+
+Design-review fixes; AI/source disclosure left unchanged at the user's request.
+
+- Preserved earned Shadow beam progress and remaining time on pause; added the late-interruption boundary case and fresh arming during preparation.
+- Replaced random Standard approach intervals with published cyclic profiles (`standard-v2`); changed input distance to 48 logical dp with density tests.
+- Aligned C3/C7 ownership, component and sequence diagrams, result save and network ordering.
+- Added guest loss limits, 24-hour deletion retry receipts, JSON examples, database constraints and a concrete service/release plan.
+- Added a browser screen walkthrough, guest/pending/deletion PDF plates, updated Menu links, internal design-review records and accessibility limits. Screen checks are not Unity/device/backend tests or participant findings.
+- Recorded the user's confirmation of face-to-face interviews; dates and recruitment remain unrecorded. Allocated future work evenly to the three named members with cross-review.
+
 ## Version 0.8 — 5 November 2026
 
 Approved design expansion, with no implementation or device-test claims.

@@ -180,7 +180,7 @@ S9 & Leaderboard & Per-night board, guest setup, submission status and remote de
 }
 
 \subsection{Using the PDF prototype}
-The underlined index and labelled mockup buttons link to fourteen prepared views. These static drawings do not execute gestures, timers, audio or persistence; scenery, contact rings and settings sliders are not controls. The closed-eye status is a proposed player-facing overlay, not a debug contact count or a timer. Its checking and safe-completion wording specifies the intended muted-play feedback; this PDF does not execute the transition. Settings returns to Menu when opened there and to Pause when opened during a night. The shared PDF view illustrates the pause route through Done; use viewer Back for the menu route. Resume links to a representative stowed view, whereas gameplay restores the frozen state.
+The underlined index and labelled mockup buttons link to the prepared views. These static drawings do not execute gestures, timers, audio or persistence; scenery, contact rings and settings sliders are not controls. The closed-eye status is a proposed player-facing overlay, not a debug contact count or a timer. Its checking and safe-completion wording specifies the intended muted-play feedback; this PDF does not execute the transition. Settings returns to Menu when opened there and to Pause when opened during a night. The shared PDF view illustrates the pause route through Done; use viewer Back for the menu route. Resume links to a representative stowed view, whereas gameplay restores the frozen state.
 
 \begingroup\raggedright\textbf{Prepared mockup views (review links).}\par
 \hyperlink{ui-s1-menu}{\textcolor{muted}{\underline{S1 menu}}}\quad
@@ -215,12 +215,14 @@ The underlined index and labelled mockup buttons link to fourteen prepared views
   \draw[mist!35,line width=.5pt,rounded corners=4pt] (4.9,1.5) rectangle (11.1,6.85);
   \node[font=\fontsize{5.8}{6.8}\selectfont,text=mist!75] at (8,6.5) {Choose how to begin.};
   \node[uibtn,minimum width=4.4cm,minimum height=1.0cm] at (8,5.55) {\uilinkink{ui-s7-nights}{Choose Night}};
-  \node[uibtnghost,minimum width=4.4cm,minimum height=1.0cm] at (8,4.15) {\uilink{ui-s2-tutorial}{Tutorial}};
-  \node[uibtnghost,minimum width=4.4cm,minimum height=1.0cm] at (8,2.75) {\uilink{ui-s4-settings}{Settings}};
+  \node[uibtnghost,minimum width=2.2cm,minimum height=1cm] at (6.5,4.1) {\uilink{ui-s2-tutorial}{Tutorial}};
+  \node[uibtnghost,minimum width=2.2cm,minimum height=1cm] at (9.5,4.1) {\uilink{ui-s8-records}{Records}};
+  \node[uibtnghost,minimum width=2.2cm,minimum height=1cm] at (6.5,2.7) {\uilink{ui-s9-board}{Leaderboard}};
+  \node[uibtnghost,minimum width=2.2cm,minimum height=1cm] at (9.5,2.7) {\uilink{ui-s4-settings}{Settings}};
   \node[font=\fontsize{5.4}{6.4}\selectfont,text=mist!70] at (8,1.88) {A quiet room. A risky night.};
 \end{tikzpicture}
 \end{center}
-\captionof{figure}[S1 menu]{S1 menu: Choose Night opens S7; starting an unlocked night gives 60 health with the phone stowed; Tutorial and Settings open S2 and S4. \hyperlink{ui-s1-loading}{\textcolor{muted}{\underline{Loading failure}}}.}
+\captionof{figure}[S1 menu]{S1 menu: Choose Night opens S7; starting an unlocked night gives 60 health with the phone stowed; Tutorial, Records, Leaderboard and Settings open S2, S8, S9 and S4. \hyperlink{ui-s1-loading}{\textcolor{muted}{\underline{Loading failure}}}.}
 \label{fig:ui-s1-menu}
 \end{minipage}\par\medskip
 
@@ -616,3 +618,5 @@ The muted-play notice detects the app's own zero audio settings, not every devic
 \input{sections/06-design-evaluation}
 
 \input{sections/06-campaign-ui}
+
+\input{sections/06-review-refinements}

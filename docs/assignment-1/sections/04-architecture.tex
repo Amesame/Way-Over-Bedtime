@@ -31,7 +31,7 @@ Versioned JSON & Stores the few settings this offline game needs. A backup prote
 \input{diagrams/states}
 A night moves through Playing, Parent Warning/Inspection or Shadow Warning/Defence. C7 owns threat timing; C3 owns the final result. An unsafe check leads to Jumpscare and then the defeat screen. Reaching zero Panda health leads to victory. Surviving a check returns to Playing. Pause holds the current phase and its timers. The app tracks the phone and eyes separately: hiding the phone does not automatically close the eyes.
 
-Each frame is processed in this order: check whether the night has ended, check whether it is paused, evaluate inspection safety, then handle player actions. If the player is unsafe and attacks in the same frame, the unsafe check takes priority. Once a result is set, later actions cannot change it or open another result screen. The app can still pause after the result is set.
+C3 first blocks an ended or paused run. C7 then evaluates the current threat: parent safety, or beam completion followed by the Shadow deadline. Only then may C2 process an eligible attack. C7 reports failure/success to C3; it never writes progress. If the player is unsafe and attacks in the same frame, the unsafe check takes priority. Once a result is set, later actions cannot change it or open another result screen. The app can still pause after the result is set.
 
 \subsection{Interaction sequences}
 The diagrams below show three tasks. For an attack, the app checks the touch, phone state and one-second wait between hits. For a parent check, it reads the current fingers and phone state every frame. For Resume, it waits for the player to confirm, gives three seconds to prepare and rejects old touches as new actions.
@@ -40,3 +40,4 @@ The diagrams below show three tasks. For an attack, the app checks the touch, ph
 \input{diagrams/sequence-inspection}
 \input{diagrams/sequence-lifecycle}
 \end{minipage}\par
+\input{diagrams/sequence-shadow-submit}

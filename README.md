@@ -12,10 +12,11 @@ Reference-code and asset acknowledgements are collected in the report's source-c
 - [Report build instructions and status](docs/assignment-1/README.md)
 - [Presentation (PowerPoint)](present/Way_Over_Bedtime_Assignment1.pptx)
 - [Presentation (PDF)](present/Way_Over_Bedtime_Assignment1.pdf)
+- [Clickable design walkthrough](docs/assignment-1/prototype/index.html)
 - [Report change log](docs/assignment-1/CHANGELOG.md)
 - [Implementation plan](docs/implementation-plan.md)
 
-[Compiled Assignment 1 report (PDF)](docs/assignment-1/report.pdf), version 0.8. The submission source is packaged as `docs/assignment-1-source.zip`; remaining submission inputs are listed in [CHECKLIST.md](docs/assignment-1/CHECKLIST.md).
+[Compiled Assignment 1 report (PDF)](docs/assignment-1/report.pdf), version 0.9. The submission source is packaged as `docs/assignment-1-source.zip`; remaining submission inputs are listed in [CHECKLIST.md](docs/assignment-1/CHECKLIST.md).
 
 ## Build the report
 

@@ -1,4 +1,4 @@
-# Submission checklist — version 0.8
+# Submission checklist — version 0.9
 
 ## Before the A01 presentation/submission
 
@@ -29,3 +29,10 @@
 - [ ] Keep the retired scaffold on its archive branch; do not merge it into `main`.
 
 Detailed procedures belong in the report appendices; this checklist tracks missing inputs and delivery work rather than duplicating every test.
+
+## Review follow-up (v0.9)
+
+- [ ] Record actual interview date/recruitment if the team can confirm them.
+- [ ] Carry out the planned prototype sessions; store original comments and changes.
+- [ ] Review the assigned A02 owners weekly and record actual commits separately.
+- [ ] Implement and validate the service and Unity rules; the HTML screen checks do not satisfy game/backend acceptance.

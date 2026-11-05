@@ -1,0 +1,29 @@
+\subsection{A prototype that can be followed from start to finish}
+Open \texttt{prototype/index.html} in a browser. It is bundled with the report source and works without a server. A reviewer can choose a night, inspect parent/Shadow responses, pause and prepare, view a result, enter an invalid/valid nickname, simulate offline submission and retry a lost deletion response. Menu, Records and Leaderboard are reachable without starting a night.
+
+The device-shaped panel is the proposed player UI. The separate reviewer controls below it move the example between scenarios. They are not extra gameplay controls. This is a screen walkthrough: it does not measure real gestures, run a Unity simulation, persist personal data or call an API. Reload clears the demonstration. The PDF plates show the same intended routes; the browser version makes branching and form errors easier to review.
+
+\textbf{Walkthrough routes.} Follow Menu $\rightarrow$ Choose Night $\rightarrow$ Night 1 $\rightarrow$ preview victory $\rightarrow$ Next Night. For online recovery, choose Submit, enter a nickname, switch offline using the reviewer controls, submit to see Pending, reconnect and Retry. For interruption, choose Late Shadow interruption, Resume, press Flashlight during preparation, finish preparation and advance the beam once. For deletion, simulate a lost deletion response and retry; local completion remains.
+
+\subsection{What we checked in this revision}
+This table is a document/screen-model review, not a participant study or a device acceptance result. It records concrete problems found while reviewing the design. The mock walkthrough also passed eight automated screen-state checks in a headless browser; the steps are listed in \texttt{prototype/README.md}. No Unity, service or database tests are reported as passed.
+\begin{table}[H]\caption{Problems found and design changes}
+\begin{tabularx}{\textwidth}{L{14mm}YL{59mm}}
+\toprule ID & Problem in the previous design & Change made\\\midrule
+DR-01 & Late pause erased beam progress and could force a loss. & Freeze earned progress and time; arm with a fresh press during preparation.\\
+DR-02 & Random approach intervals could give unequal timed challenges. & Use the same published cyclic lists per Standard profile.\\
+DR-03 & C3/C7 responsibilities differed between figures. & C7 evaluates threats; C3 alone ends and saves a run.\\
+DR-04 & New online states were mostly prose. & Add the browser walkthrough and linked guest/pending/deletion plates.\\
+DR-05 & 80 physical pixels meant different physical reach across phones. & Use a 48-dp movement threshold and test multiple densities.\\
+DR-06 & Guest recovery/deletion retry was unclear. & Explain no account recovery; use a short-lived deletion receipt for lost responses.\\\bottomrule
+\end{tabularx}\end{table}
+Participant walkthroughs still need to be carried out and recorded. Keep original comments, wrong turns and requests for help; do not turn this internal review into five successful user sessions. Update the design after the actual review.
+
+\subsection{Hand placement, text and access}
+\textbf{Touch reach.} Put Flashlight in the lower-right safe area with a 64-dp hit target and at least 16 dp from other controls. Keep its contact out of the gesture classifier. Pause/Help are at the top-left; essential messages stay above the centre so a thumb does not cover them. Swipes can start in the full-display right or lower half, except a contact already captured by a control. Do not limit two-finger eye closure to the safe area.
+
+\textbf{Sizing.} Use the platform's logical density scale, with the documented Canvas fallback only when no scale is available. Test the same 47/48/49-dp motions at 1x, 2x and 3x pixel densities, 16:9 and 20:9, with left/right grip observations. This checks equivalent distances; it does not prove that 48 dp is the best threshold. A later change needs a new input/profile version.
+
+\textbf{Reading and assistive input.} Menu, settings, guest and record screens must remain usable at 200\% text scaling, using wrapping and scrolling rather than clipping. Label buttons, sliders, nickname errors and submission status for assistive navigation; do not rely on colour or vibration alone. Prototype forms have labels, visible keyboard focus and readable status messages. Native TalkBack/VoiceOver behavior is planned for device validation, not verified by the HTML mock.
+
+\textbf{Known limit.} Standard gameplay still needs a two-finger hold and a separate sustained flashlight action. It is not fully playable through a screen reader or by every one-handed user. State that limit clearly. Do not claim full accessibility; a future alternative-input mode would need its own fairness and playtest decisions.

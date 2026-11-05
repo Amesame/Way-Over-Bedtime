@@ -5,14 +5,14 @@
   seqtext/.style={dlabel,text width=38mm,font=\fontsize{8.5}{10}\selectfont}]
 \seqhead[-5.35]{2.0}{Player}
 \seqhead[-5.35]{5.8}{\textbf{C1 / C2}\\Input / player}
-\seqhead[-5.35]{10.2}{\textbf{C3}\\Night}
+\seqhead[-5.35]{10.2}{\textbf{C7}\\Threats}
 \seqhead[-5.35]{14.4}{\textbf{C4}\\Feedback}
 \seqmsg{10.2}{14.4}{-1.8}{1 warning: 4 s;\\four footstep pulses}
 \seqmsg{14.4}{2.0}{-2.9}{2 audio, shadow\\and vignette cues}
 \seqreturn{5.8}{10.2}{-4.0}{3 per frame: contacts\\(C1), phone state (C2)}
-\seqmsg{10.2}{14.4}{-5.1}{4 safe for all 5 s:\\next interval 10--15 s}
+\seqmsg{10.2}{14.4}{-5.1}{4 safe for all 5 s:\\advance parent list}
 \node[font=\fontsize{8.5}{10}\selectfont,align=center,text width=145mm] at (8.1,-5.85)
-  {Any unsafe frame: latch, jumpscare once, 1.5 s heavy vibration; defeat after 2 s. Unsafe beats a simultaneous attack.};
+  {Unsafe: C7 reports failure to C3; C3 ends the run once, then requests jumpscare and defeat. Unsafe beats a simultaneous attack.};
 \end{tikzpicture}
 \captionof{figure}{Inspection: safe means phone stowed and at least two contacts on every frame.}
 \label{fig:sequence-inspection}

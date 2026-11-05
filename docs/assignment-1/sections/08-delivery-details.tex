@@ -1,0 +1,20 @@
+\subsection{Balanced team allocation}
+The user has authorised an even allocation. The following is planned Assignment 2 ownership, not a record of work already completed. Each member owns one major area, writes its tests and reviews another area. Names and IDs match the cover.
+\begin{table}[H]\caption{Planned owners and review partners}
+\begin{tabularx}{\textwidth}{L{35mm}YL{33mm}}
+\toprule Member & Main work and evidence & Review partner\\\midrule
+\vnames{Nguyễn Duy Khang} (2352475) & Input, combat, C3/C7 scheduling, parent/Shadow resume; AT-02--06 and AT-12; explain core state diagrams. & Reviews backend/result fairness.\\
+\vnames{Nguyễn Thành Đạt} (2352237) & C6/C8, API/database, guest tokens/deletion, cache and queue; AT-13/15; explain offline and retry sequence. & Reviews UI error states.\\
+\vnames{Trương Phước Minh Hoàng} (2352359) & S1--S9, tutorial/Practice, progress presentation, layout and mobile build integration; AT-01/07--11/14/16; prototype review logistics. & Reviews controls and lifecycle.\\\bottomrule
+\end{tabularx}\end{table}
+All three share AT-10 device profiling, final acceptance, bug fixes, build notes and oral rehearsal. Review workload at the end of each week; redistribute if a blocker makes the split uneven. The eventual contribution record must cite actual commits and evidence, not copy this plan as completed work.
+
+\subsection{Build, service and release plan}
+\begin{enumerate}
+\item Week 1: install a minimal Android APK and run a minimal HTTPS service against a development database. Record toolchain versions. This early check prevents a late build/deployment surprise.
+\item Development: Unity project and FastAPI service live in separate folders with example environment files. Keep credentials outside the repo. Run the API and PostgreSQL with Docker Compose locally; use migrations for schema changes.
+\item Staging: deploy one API container behind an HTTPS reverse proxy on a Linux VM supplied by the team/university. Provision the VM and hostname before Week 1 ends; if unavailable, demonstrate through an approved reachable test environment and report the gap. No provider/account is assumed to exist now.
+\item Release candidate: build ARM64 Android, run all Must checks on the reference phone and staging service, verify airplane-mode play, install from a clean checkout, and record APK checksum plus commit. Keep database backups and a tested restore procedure before using non-demo data.
+\item After release: review crash reports without tokens or nicknames in logs; offer a clear in-app feedback contact configured by the team, triage bugs by severity and publish versioned fixes. API health checks and a simple failure log are sufficient for this course scope; no analytics SDK is assumed.
+\end{enumerate}
+For A1, deliver the design, linked prototype and review records. APK installation, deployed service checks, measurements and participant usability findings are future evidence. Sensor input is deliberately omitted because tilting/shaking would add a third control style without solving the core task; this is a reasoned scope choice, not a claim that touch/vibration covers every sensor topic.

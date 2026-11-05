@@ -1,7 +1,8 @@
-# Assignment 1 — campaign design v0.8
+# Assignment 1 — design v0.9
 
-- `Way_Over_Bedtime_Assignment1.pptx`: 24 English slides; logo and page number on every slide.
+- `Way_Over_Bedtime_Assignment1.pptx`: 25 main English slides + one team appendix. Vietnamese notes, HCMUT logo and page numbers included.
 - `Way_Over_Bedtime_Assignment1.pdf`: viewing copy.
-- `Way_Over_Bedtime_Speaker_Notes_VI.md`: Vietnamese speaker notes, also embedded in PPTX.
+- `Way_Over_Bedtime_Speaker_Notes_VI.md`: notes as text.
+- `../docs/assignment-1/prototype/index.html`: local clickable screen walkthrough.
 
-Aligned with report v0.8: three nights, Shadow/flashlight, fair scheduling, local progression/results/badges and an optional-to-use guest leaderboard with offline recovery. Practice is Should. This is design, not an implemented game or deployed backend. Existing five genre interviews are distinguished from the planned usability review.
+The design keeps earned beam progress on pause, uses the same Standard threat profiles, handles guest loss/deletion retries, and separates local victory from online submission. No Unity/backend/device or participant test results are claimed by the screen prototype. Research notes reflect the user's confirmation of face-to-face interviews; dates remain unrecorded.
