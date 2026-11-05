@@ -1,16 +1,16 @@
 \begin{figure}[H]\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
-\node[dbox,text width=48mm] (config) at (3,0) {Read-only GameConfig\\three night profiles};
-\node[dbox,text width=48mm] (session) at (11,0) {Memory-only Session\\one current run};
-\node[dbox,text width=48mm] (progress) at (3,-2.3) {Local Progress\\unlocks, bests, badges, queue};
-\node[dbox,text width=48mm] (result) at (11,-2.3) {RunResult\\one immutable runId};
-\node[dbox,text width=48mm] (guest) at (3,-4.6) {Remote Guest\\id, nickname, tokenHash};
-\node[dbox,text width=48mm] (run) at (11,-4.6) {Remote Run\\runId PK, guestId FK};
+\node[dbox,text width=48mm] (config) at (3,0) {Immutable GameConfig\\standard-v3, night/game\\Bomb boardId=bomb-v1};
+\node[dbox,text width=48mm] (session) at (11,0) {Memory-only Session\\selected minigame state\\three eligible threat clocks};
+\node[dbox,text width=48mm] (progress) at (3,-2.6) {Local Progress\\night/version bests\\unlocks, badges, queue};
+\node[dbox,text width=48mm] (result) at (11,-2.6) {RunResult\\game, objective, wrong flags\\board ID, enemy counters};
+\node[dbox,text width=48mm] (guest) at (3,-5.2) {Remote Guest\\id, nickname, tokenHash};
+\node[dbox,text width=48mm] (run) at (11,-5.2) {Remote Run\\runId PK, guestId FK\\same objective metadata};
 \draw[dline] (config)--node[dlabel,above]{configures}(session);
 \draw[dline] (session)--node[dlabel,right]{ends once}(result);
 \draw[dline] (result)--node[dlabel,above]{atomic save}(progress);
 \draw[dline] (guest)--node[dlabel,above]{1 owns many}(run);
 \draw[dline] (result)--node[dlabel,right]{explicit Submit}(run);
 \end{tikzpicture}
-\caption{Only completed progress persists; unfinished nights do not. Remote records are optional copies of user-selected Standard victories. Guest secrets use secure device storage.}\label{fig:data-model}
+\caption{One immutable runId per result; persist completed progress only. Optional remote copies are selected Standard victories, partitioned by night/version. Old v2 records cannot enter v3 boards. Guest secrets use secure storage.}\label{fig:data-model}
 \end{figure}

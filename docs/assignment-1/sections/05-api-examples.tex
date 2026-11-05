@@ -5,32 +5,34 @@ POST /v1/runs
 Authorization: Bearer <secret kept off logs>
 {
   "runId": "43d87618-b382-4ff9-a897-dde37de1078a",
-  "nightId": 2, "rulesVersion": "standard-v2",
-  "profileId": "standard-v2", "mode": "Standard",
-  "outcome": "Victory", "elapsedMs": 134000,
-  "validHits": 60, "parentSurvivals": 4,
+  "nightId": 3, "rulesVersion": "standard-v3",
+  "profileId": "standard-v3", "mode": "Standard",
+  "outcome": "Victory", "elapsedMs": 234000,
+  "minigameId": "BombFlags", "objectiveProgress": 6,
+  "wrongFlags": 0, "boardId": "bomb-v1",
+  "motherSurvivals": 3, "fatherSurvivals": 2,
   "shadowDefences": 2
 }
 201 {"runId":"43d87618-b382-4ff9-a897-dde37de1078a",
      "status":"accepted"}
-422 {"error":{"code":"INVALID_RUN",
-              "message":"This run cannot be submitted.",
+422 {"error":{"code":"OBJECTIVE_MISMATCH",
+              "message":"Check this night's objective.",
               "retryable":false}}
 
 a leaderboard entry:
-{"rank":1,"nickname":"MoonRabbit","elapsedMs":134000,
+{"rank":1,"nickname":"MoonRabbit","elapsedMs":234000,
  "runId":"43d87618-b382-4ff9-a897-dde37de1078a"}
 
 a retryable error:
 503 {"error":{"code":"SERVICE_UNAVAILABLE",
               "message":"Try again later.","retryable":true}}
 \end{verbatim}
-These examples illustrate the contract; they are not real people, results or evidence of a successful network test. All error responses use the same error object. The client maps codes to readable messages instead of showing database text.
+Illustrative payloads, not real results or network-test evidence. Night 1 instead uses FightPanda/60/null and zero Father/Shadow counters; Night 2 uses JumpingPanda/100/null and zero Shadow counters. Both use wrongFlags=0. The client maps each error code to a readable reason.
 \begin{table}[H]\caption{Database fields that must be enforced}
 \begin{tabularx}{\textwidth}{L{29mm}YL{40mm}}
 \toprule Table & Main fields & Required checks\\\midrule
 Guest & id UUID PK; nickname varchar(16); tokenHash unique; createdAt timestamptz. & Nickname format; hashed random token; no public token/hash.\\
-Run & runId UUID PK; guestId UUID FK; nightId smallint; rulesVersion/profileId text; elapsedMs bigint; validHits integer; defence counters integer; createdAt timestamptz. & Guest exists; night 1-3; known profile; 60 hits; time at least 59000; nonnegative counters.\\
+Run & runId UUID PK; guestId UUID FK; nightId; rulesVersion/profileId; minigameId; integer objectiveProgress, wrongFlags and enemy counters; nullable boardId; elapsedMs bigint; createdAt. & FK exists; Standard victory; exact v3 night/game/objective/board checks from Section~\ref{sec:online-api}; counters nonnegative; 59000 ms minimum only on Night 1.\\
 DeletionReceipt & token hash; deletionId UUID; expiresAt timestamptz. & 24 h expiry; deletion retry only; no nickname/run payload.\\\bottomrule
 \end{tabularx}\end{table}
 Use a transaction to validate and insert, and a unique runId constraint for concurrent retries. Index the board by rulesVersion, nightId and elapsedMs, plus guestId for best-per-guest selection. Delete a guest and its runs in the same transaction. Store the receipt independently so it survives until expiry. Never put raw tokens in receipts, URLs or request logs.

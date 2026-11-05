@@ -1,29 +1,23 @@
-# Way Over Bedtime — Mobile Development
+# Way Over Bedtime - Mobile Development
 
-A mobile horror–stealth game design for the course Assignment 1. The player secretly uses a phone after bedtime, fights a Panda boss and survives a three-night campaign against a parent and a Shadow in the wardrobe.
+A mobile horror-stealth game design for Assignment 1. A child secretly plays a different phone minigame each night while avoiding bedroom threats.
 
-The design uses four actions: swipe up to take out the phone, tap to attack, swipe down to hide it, and hold two fingers to pretend to sleep. Assignment 1 covers game rules, player needs, UI, app structure and planned evaluation. The expanded design adds a flashlight, saved campaign progress, local records/badges and a guest leaderboard with offline recovery. Building and testing the game/backend belong to Assignment 2.
+| Night | Minigame | Enemies |
+|---|---|---|
+| 1 | Fight Panda: 60 HP, 1 damage per hit. | Mother |
+| 2 | Jumping Panda: 100 obstacles, 1 point each, win at 100. | Mother + Father |
+| 3 | Bomb Flags: flag every mine without wrong flags. | Mother + Father + Shadow |
 
-Reference-code and asset acknowledgements are collected in the report's source-credits appendix. The repository currently holds documentation; the earlier Jump King scaffold remains archived on `archive/jumpking-v0.3`.
+Swipe up/down to reveal/hide the phone; hold two fingers to pretend to sleep. Music alone signals danger, without threat banners or countdowns; sound is required. Father pretends to leave and rechecks immediately; Shadow requires open eyes and a held flashlight. The campaign works offline, with optional guest-score submission.
+
+Version 1.0 is design only. Unity gameplay, the backend and device acceptance work belong to Assignment 2. The browser walkthrough simulates screen behaviour, not an implemented mobile build.
 
 ## Documents
 
-- [Assignment 1 LaTeX report](docs/assignment-1/report.tex)
-- [Report build instructions and status](docs/assignment-1/README.md)
-- [Presentation (PowerPoint)](present/Way_Over_Bedtime_Assignment1.pptx)
-- [Presentation (PDF)](present/Way_Over_Bedtime_Assignment1.pdf)
-- [Clickable design walkthrough](docs/assignment-1/prototype/index.html)
-- [Report change log](docs/assignment-1/CHANGELOG.md)
-- [Implementation plan](docs/implementation-plan.md)
+- [Current gameplay specification](docs/mobile_game_spec.md)
+- [Report PDF](docs/assignment-1/report.pdf) and [build instructions](docs/assignment-1/README.md)
+- [Slides](present/Way_Over_Bedtime_Assignment1.pptx), [viewing PDF](present/Way_Over_Bedtime_Assignment1.pdf), [Vietnamese notes](present/Way_Over_Bedtime_Speaker_Notes_VI.md)
+- [Clickable screen walkthrough](docs/assignment-1/prototype/index.html)
+- [Change log](docs/assignment-1/CHANGELOG.md), [submission checklist](docs/assignment-1/CHECKLIST.md), [implementation plan](docs/implementation-plan.md)
 
-[Compiled Assignment 1 report (PDF)](docs/assignment-1/report.pdf), version 0.9. The submission source is packaged as `docs/assignment-1-source.zip`; remaining submission inputs are listed in [CHECKLIST.md](docs/assignment-1/CHECKLIST.md).
-
-## Build the report
-
-Install a TeX distribution with latexmk and XeLaTeX (plus Liberation Serif), then run:
-
-```sh
-./docs/assignment-1/build.sh
-```
-
-Alternatively, upload the entire `docs/assignment-1` directory to Overleaf, select `report.tex`, and compile with XeLaTeX (Liberation Serif). Preserve all included sections, diagrams and assets.
+Build the report with `./docs/assignment-1/build.sh` using XeLaTeX/latexmk or Tectonic and Liberation Serif. The earlier illustrated specification is superseded by the current Markdown and report.

@@ -5,16 +5,16 @@
   seqtext/.style={dlabel,text width=38mm,font=\fontsize{8.5}{10}\selectfont}]
 \seqhead[-5.35]{2.0}{Player}
 \seqhead[-5.35]{5.4}{\textbf{C1}\\Gesture input}
-\seqhead[-5.35]{8.9}{\textbf{C2}\\Player state}
+\seqhead[-5.35]{8.9}{\textbf{C2}\\Phone / game}
 \seqhead[-5.35]{12.2}{\textbf{C4}\\Feedback}
 \seqhead[-5.35]{15.0}{\textbf{C3}\\Night}
-\seqmsg{2.0}{5.4}{-1.8}{1 one-finger tap;\\travel $<48$ dp}
-\seqmsg{5.4}{8.9}{-2.9}{2 TryAttack:\\validate state/cooldown}
-\seqmsg{8.9}{12.2}{-4.0}{3 hit: health $-1$;\\strike, bar, haptic}
-\seqmsg{8.9}{15.0}{-5.1}{4 healthChanged;\\zero: victory once}
+\seqmsg{2.0}{5.4}{-1.8}{1 tap in game area;\\travel $<48$ dp}
+\seqmsg{5.4}{8.9}{-2.9}{2 TryGameTap:\\phone, eyes, phase}
+\seqmsg{8.9}{12.2}{-4.0}{3 hit / grounded jump /\\Open or Flag cell}
+\seqmsg{8.9}{15.0}{-5.1}{4 objective / loss event;\\C3 commits once}
 \node[font=\fontsize{8.5}{10}\selectfont,align=center,text width=145mm] at (8.1,-5.85)
-  {Hidden, paused, cooldown, invalid phase, terminal or interrupted: no damage, haptic or queued hit.};
+  {C3 checks enemy safety first; game loss precedes game win. Two fingers cancel the tap; mode/beam contacts are consumed. No queued action.};
 \end{tikzpicture}
-\captionof{figure}{Attack: C2 validates and applies one hit; C3 alone latches victory.}
+\captionof{figure}{Selected minigame: Fight checks cooldown; Jump checks grounded state; Bomb checks mode and flagged cells. Simulation also emits collision/pass events.}
 \label{fig:sequence-attack}
 \end{minipage}\par\smallskip

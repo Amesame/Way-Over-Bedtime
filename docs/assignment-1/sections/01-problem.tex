@@ -1,16 +1,16 @@
 \section{Game idea and player needs}
 \label{sec:problem}
 \subsection{Game idea and intended players}
-Way Over Bedtime is a single-player game about secretly using a phone after bedtime. The player attacks a Panda boss while avoiding a parent's bedroom checks. Taking out the phone allows attacks but creates risk; putting it away stops attacks and helps the player hide.
+Way Over Bedtime is a single-player game about secretly using a phone after bedtime. Each night pairs a different minigame with more bedroom threats. Taking out the phone allows play but creates risk; hiding it freezes the minigame.
 
 The game targets students and young adults who enjoy short suspense or horror games. Touch actions follow the story: take out the phone, tap to play, put it away and pretend to sleep. The handset acts as a prop instead of using a virtual gamepad.
 
-The design aims to be easy to learn, clear about danger and playable with sound off. Five mobile-horror interviews and public reviews of another game give context for these concerns, but do not validate our goals.
+The design aims for suspense through music rather than on-screen threat alerts. Sound is required: silent play is not equivalent. Five genre interviews and public reviews inform questions, not validation of these choices.
 
 \subsection{Scope and success conditions}
-The product is a landscape Android and iOS game built in Unity with URP 2D. Its required scope is a three-night campaign in one bedroom: a 60-health Panda, a one-second attack cooldown, a parent cycle with a four-second warning and five-second inspection, a staged tutorial, menu, pause/settings, victory and defeat screens, audio/haptic feedback, interruption handling, a Shadow/flashlight encounter, saved campaign progress, result records, an online leaderboard and a reproducible Android build. Section~\ref{sec:requirements} fixes the complete interaction contract; Section~\ref{sec:quality} fixes platform and measurement targets.
+The landscape Unity/URP 2D game has three nights: Fight Panda with Mother; Jumping Panda with Mother and Father; Bomb Flags with both parents and Shadow. Tutorial, menus, feedback, pause/resume, saved progress, records and a guest leaderboard complete the scope. Section~\ref{sec:requirements} defines the rules; Section~\ref{sec:quality} defines platform and measurement targets.
 
-The team designs the controls, rules, tutorial, screens, feedback and pause/resume behavior as one mobile experience. Reference-code and asset credits are in Section~\ref{sec:credits}.
+The team designs the controls, rules, screens and recovery flow as one mobile experience. Document and asset notes are in Section~\ref{sec:credits}.
 
 Email/password accounts, multiplayer, cloud saves, ads, purchases, extra nights and saving an unfinished night are excluded. Practice is optional. A virtual gamepad is excluded because it would replace the phone-as-prop interaction. Help states the one-handed and assistive-input limits of the retained two-finger eye closure.
 
@@ -18,27 +18,27 @@ Email/password accounts, multiplayer, cloud saves, ads, purchases, extra nights 
 \textbf{Later implementation success.} Assignment 2 must demonstrate every Must acceptance clause on the reference device, both completion and deliberate failure through the taught gestures, an Android APK reproducible from the README, and clear records of each member's work and source credits. iOS installation evidence requires macOS/Xcode and an iOS device.
 
 \subsection{People and situations considered in the design}
-Players need clear warnings, fair timing and reliable controls; testers need repeatable checks with visible outcomes. The instructor needs an assessable scope, and the team needs work that is easy to divide and review.
+Players need learnable cues, fair timing and reliable controls; testers need repeatable checks. The instructor needs an assessable scope, and the team needs work that is easy to divide and review.
 
-\textbf{Illustrative persona:} Linh is a student who enjoys short mobile horror games and wants to understand the controls before a tense encounter. Clear tutorials, visible warnings and pause/resume support this goal (FR-07/08). Linh is a design example, not an interview participant; the persona has not been validated.
+\textbf{Illustrative persona:} Linh is a student who enjoys short mobile horror games and wants to learn the controls and music cues before a tense encounter. Tutorial and pause/resume support this goal (FR-07/08). Linh is a design example, not a validated interview persona.
 
 
 \subsection{Design inputs and key decisions}
-The design uses the supplied game specification, course slides and assignment rubric~\cite{mobile-spec,pdf-spec,intro-slides,design-slides,rubric}. The team turns these inputs into the following decisions.
+The design uses the team's current specification, course slides and assignment rubric~\cite{mobile-spec,intro-slides,design-slides,rubric}.
 \begin{table}[H]
 \caption{Player need and chosen design response}
 \begin{tabularx}{\textwidth}{L{47mm}Y}
 \toprule Need & Design response\\\midrule
 Learn the controls quickly & Teach swipe up, tap, swipe down and a two-finger hold in separate tutorial steps.\\
-Understand when danger starts & Give four seconds of footsteps and visible warning before each five-second check.\\
+Recognise danger & Use distinct Mother, Father and Shadow music motifs; normal music returns only after the whole encounter.\\
 Know why a night ends & State the two safety conditions and stop the night as soon as either is broken during inspection.\\
-Avoid accidental actions & Keep swipes separate from attacks; cancel a single-finger action when another finger joins.\\
+Avoid accidental actions & Separate swipes, minigame taps and UI controls; cancel a single-finger action when another finger joins.\\
 Handle interruptions fairly & Freeze play when the app loses focus; require Resume and three seconds of preparation.\\
-Play without sound & Keep warning text and checking/safe-completion status visible even when sound and vibration are off.\\\bottomrule
+Know the audio limit & State in setup/help that music cues are required; no visual or haptic threat substitute is provided.\\\bottomrule
 \end{tabularx}
 \end{table}
 
-\textbf{Work completed at this stage.} This report proposes rules, diagrams and screen designs, and records mobile-horror interviews and a small review of public player feedback. The interview spreadsheet does not document a review of this game's mockups. Usability sessions and device measurements remain outstanding. Source-code notes in Section~\ref{sec:credits} are not device-test results.
+\textbf{Work completed.} This report records rules, diagrams, screen designs and genre research. It does not claim participant review of these mockups, device measurements or implemented gameplay.
 
 \subsection{Design process and product goals}
 The course sequence is idea and audience $\rightarrow$ research questions $\rightarrow$ feature priorities $\rightarrow$ user flows $\rightarrow$ wireframe and mockup $\rightarrow$ prototype review and revision~\cite{intro-slides,design-slides}. This game aims for clear rules and suspense in a short session. The interviews give genre context; the experience still needs a design review.
@@ -48,32 +48,32 @@ The course sequence is idea and audience $\rightarrow$ research questions $\righ
 \begin{tabularx}{\textwidth}{L{25mm}YL{53mm}}
 \toprule Goal & Design response & Proposed evaluation target\\\midrule
 G1: learn the rules & Four staged tutorial actions with immediate feedback. & At least 4 of 5 planned participants explain the two safety conditions without prompting.\\
-G2: understand danger & Four-second warning; explicit hold/release status; clear failure copy. & At least 4 of 5 identify the required response and explain a scripted failure.\\
+G2: understand danger & Four-second music lead-in; unresolved Father motif; clear result cause. & At least 4 of 5 identify the music cue, required response and full encounter end.\\
 G3: return safely & Explicit pause, frozen preparation and clear return routes. & At least 4 of 5 complete a simulated pause/resume and find Retry without help.\\\bottomrule
 \end{tabularx}
 \end{table}
 These are proposed thresholds for a small design review, not population estimates or achieved results. Record timing, completion, assistance and misunderstandings separately; Section~\ref{sec:design-evaluation} defines the protocol. Engineering gates are in Section~\ref{sec:quality}.
 
-\textbf{Three quality pillars.} G1-G3 and legible feedback address user experience. Minimal permissions, local progress and consent-based public leaderboard data address security and privacy. A single room, boss and three-night campaign keep the product goal within course effort. Initial distribution is an Android classroom demonstration; store publishing, acquisition and revenue are outside the MVP, which has no monetisation. Controls, asset rights and Android support still need attention. No budget, market size or commercial viability is asserted.
+\textbf{Three quality pillars.} Clear feedback and recovery support user experience. Minimal permissions, local progress and consent-based leaderboard data support privacy. One room and three small minigames bound course effort. Initial distribution is an Android classroom demonstration, without ads or purchases; device support and asset rights still need checking.
 
 \subsection{Research questions and positioning}
 \textbf{Player interviews.} The team spreadsheet records five mobile horror players' answers to seven questions about mobile play, fear, touch controls, saving, sound, lighting and advertising~\cite{player-interviews}. We call them P1-P5; \texttt{interviews.md} summarises each question anonymously. The spreadsheet does not record the date, recruitment method, consent procedure or a review of our concept or mockups. This small sample is not representative.
 
 \begin{itemize}
-\item \textbf{Fear and feedback.} P1 and P3 dislike cheap or sensational jumpscares; P2 and P4 accept them in moderation, while P5 values pacing. This supports examining the existing warning and defeat sequence (FR-05/06) and reduced effects (FR-09), not assuming that their intensity is suitable.
-\item \textbf{Touch and fairness.} P1 reports slipping when panicked, P4 describes uncontrolled swipes, and P2 dislikes missed taps causing defeat. P3 prefers minimal controls, whereas P5 wants customisable buttons or gyro. The existing tutorial and gesture rules (FR-02/03/07) address clarity, but D5 must test our particular gestures; buttons and gyro remain outside scope.
+\item \textbf{Fear and feedback.} P1/P3 dislike cheap jumpscares; P2/P4 accept some, while P5 values pacing. This motivates reviewing music and defeat timing (FR-05/06) and reduced effects (FR-09), not assuming their intensity is suitable.
+\item \textbf{Touch and fairness.} P1 reports slipping when panicked, P4 uncontrolled swipes, and P2 missed taps. P3 prefers few controls; P5 wants customisation or gyro. These views motivate the tutorial and gesture rules (FR-02/03/07), but D5 must test our actual gestures; gyro remains out of scope.
 \item \textbf{Saving and interruptions.} P1-P4 request different checkpoints or autosaves; P5 prefers manual saving. The revised design saves completion between nights. It still does not save an unfinished night. Evaluate whether these between-night checkpoints are sufficient; they do not meet every requested save style.
-\item \textbf{Audio and advertisements.} Players discuss different audio preferences, and P4 sometimes uses a speaker because headphones are too frightening. All five mention objectionable ad or payment practices, although the details differ. Audio settings and visual feedback (FR-06/07) and the no-ads scope are relevant decisions; the interviews do not establish muted-play habits or actual retention.
+\item \textbf{Audio and advertisements.} P4 sometimes uses a speaker because headphones feel too frightening; other audio preferences vary. These views motivate audio settings, not validation of music-only danger cues. All five object to some ad/payment practices; the game has neither.
 \end{itemize}
 Participants were not asked to use our two-finger hold or explain its release. The planned D1-D5 review remains necessary; we claim no mockup task results, device observations or population-wide conclusions.
 
 \textbf{Secondary player evidence, not interviews.} On 5 November 2026 we reviewed three public Google Play reviews of \emph{The House Horror Game}, another mobile horror game~\cite{house-reviews}. These unsolicited comments concern that game; the reviewers did not see our mockups or answer our questions. Their ages, session habits and fit with our target audience are unknown. This convenience sample is neither representative nor a usability test.
 \begin{itemize}
 \item A review dated 20 August 2025 reports missing sound/graphics settings and uncomfortable, stiff controls. This motivates checking audio settings and touch comfort; FR-07 specifies sound controls, while D5 must still test our gestures.
-\item A review dated 1 January 2025 describes encountering a ghost after 10-15 minutes without a perceived way to run, hide or defend. This motivates testing whether players understand available responses; FR-07 teaches hiding and D2 checks the warning and safety rules. It does not prove our timing is fair.
+\item A review dated 1 January 2025 reports a ghost with no perceived way to run, hide or defend. This motivates teaching responses and checking music-cue recognition in D2; it does not prove our timing is fair.
 \item A review dated 2 March 2026 praises the graphics and story but questions the online requirement and asks for offline play. This motivates retaining the offline scope in Section~\ref{sec:quality}; it does not establish that our implementation works offline.
 \end{itemize}
-These observations inform questions and support existing choices; they do not establish a change or validate a requirement. They cannot tell us whether players understand the hold and release, experience interruptions or play muted. Further interviews and D1-D5 are still needed.
+These comments inform questions, not validated requirements. D1-D5 must still review our controls, music cues and interruption recovery.
 
 \begin{table}[H]
 \caption{Interaction alternatives: design assessment, not competitor findings}
@@ -81,10 +81,10 @@ These observations inform questions and support existing choices; they do not es
 \toprule Alternative & Expected strength & Tradeoff for this project\\\midrule
 Virtual action buttons & Visible actions can be discovered without gesture knowledge. & Additional HUD controls; weaker link between the real phone and the fiction.\\
 Tilt/shake controls & Direct physical input may reinforce tension. & Motion, posture and sensor variability add risk without serving the required loop.\\
-Selected swipe/tap/hold design & Actions express revealing, attacking and hiding the phone. & Hidden gestures need teaching; sustained two-finger input excludes some users.\\\bottomrule
+Selected swipe/tap/hold design & Actions express revealing, playing and hiding the phone. & Hidden gestures need teaching; sustained two-finger input excludes some users.\\\bottomrule
 \end{tabularx}
 \end{table}
-A later competitor review should compare two mobile suspense games and one short-session game on onboarding, input, warning clarity, interruption recovery and offline use, recording title, version and date. Until then, the comparison above is not market research or evidence of superiority.
+A later review should compare two mobile suspense games and one short-session game on onboarding, input, audio cues, recovery and offline use. The table above is not market research or evidence of superiority.
 
 \begin{table}[H]
 \caption{SWOT: reasoned design hypotheses}
@@ -92,7 +92,7 @@ A later competitor review should compare two mobile suspense games and one short
 \toprule Dimension & Assessment and design consequence\\\midrule
 Strength & Phone-as-prop interaction and a bounded encounter give a clear focus; keep the four actions central.\\
 Weakness & Hidden gestures and two-finger holding may confuse or fatigue players; prioritise tutorial and hand-placement review.\\
-Opportunity & Muted and interrupted play are explicit contexts; test visual status and pause recovery with those tasks.\\
+Opportunity & Distinct music motifs can build suspense without HUD alerts; review recognition and interrupted playback.\\
 Threat & OS interruptions, device variation and uncertain asset rights can undermine delivery; specify lifecycle rules, early device checks and provenance review.\\\bottomrule
 \end{tabularx}
 \end{table}
@@ -103,9 +103,9 @@ The team confirms that the five interviews were face to face, using direct quest
 \begin{table}[H]\caption{From feedback to a design choice}
 \begin{tabularx}{\textwidth}{L{37mm}YL{43mm}}
 \toprule Observation & Team decision & Next check\\\midrule
-P1/P2/P4 dislike losing too much progress. & Save completed nights; keep a night short. This does not satisfy every request for mid-run saves. & Ask whether replaying one night is acceptable.\\
-P1/P2/P4 mention missed touches. & Use logical touch sizes and a tutorial; give parent and Shadow different cues. & Observe actual fingers on a phone.\\
-P1/P3 dislike cheap jumpscares. & Show danger before failure; keep reduced effects. & Review whether warnings and failure feel fair.\\
-Players did not request our Shadow or board. & Shadow is a team idea for a second response; the board is a team idea for replay and a focused web service. & Ask whether each adds value before treating it as validated.\\\bottomrule
+P1/P2/P4 dislike losing too much progress. & Save completed nights, not unfinished runs. & Ask whether replaying a whole night is acceptable.\\
+P1/P2/P4 mention missed touches. & Use logical touch sizes, separate game actions and distinct threat cues. & Observe actual fingers on a phone.\\
+P1/P3 dislike cheap jumpscares. & Use a music lead-in and reduced effects, not threat banners. & Review cue recognition and Father's false departure.\\
+Players did not validate these additions. & Three minigames, Father, Shadow and the leaderboard are team design choices. & Review comprehension and replay value.\\\bottomrule
 \end{tabularx}\end{table}
 The five genre interviews and planned five-person prototype review are separate activities. Neither the participant count nor the proposed 4-of-5 target is a result of testing this game.

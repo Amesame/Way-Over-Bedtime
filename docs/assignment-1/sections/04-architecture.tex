@@ -8,12 +8,12 @@ The app separates game rules, screens/feedback and local/remote data, following 
 \toprule ID & Component / course layer & Exclusive responsibility\\\midrule\endfirsthead
 \toprule ID & Component / course layer & Exclusive responsibility\\\endhead
 C1 & MobileGestureManager / Logic & Tracks contacts; validates origin, gestures and cancellation. Emits one command; never changes health or scenes.\\
-C2 & PlayerController / Logic & Owns phone state, health and cooldown; validates \texttt{TryAttack}; owns no UI.\\
+C2 & PlayerController / Logic & Owns phone, selected Fight/Jump/Bomb state and minigame audio only; validates taps and updates its objective. No UI ownership.\\
 C3 & NightController / Logic & Owns run phase, elapsed time and one final result; commits the outcome once. C7 reports threat failures.\\
-C4 & Presentation \& Haptics / UI & Renders bedroom, characters and visual cues; drives audio and capability-aware haptics. No gameplay decisions.\\
+C4 & Presentation \& Audio / UI & Renders scenes and beam feedback; owns enemy soundtrack independently of phone/game audio. Optional action haptics, never threat signals.\\
 C5 & Screen \& Lifecycle / UI & Owns S1-S9, tutorial, guest screens, safe areas and pause/preparation; forwards OS events.\\
 C6 & LocalStore / Data & Saves preferences, completed progress, history and pending runs with backup. No unfinished night is persisted.\\
-C7 & ThreatDirector / Logic & Owns parent/Shadow approach, defence and grace timers; never overlaps threats.\\
+C7 & ThreatDirector / Logic & Owns Mother/Father/Shadow clocks, safety, fake departure, recheck, beam and grace. Never overlaps encounters.\\
 C8 & LeaderboardClient / Data & Owns guest requests, submission status, board cache and remote deletion.\\\bottomrule
 \end{longtable}
 
@@ -23,18 +23,19 @@ C8 & LeaderboardClient / Data & Owns guest requests, submission status, board ca
 Unity, URP 2D & Supports 2D scenes, animation, sound and Android/iOS builds in one project.\\
 Enhanced Touch & Tracks each finger's contact, movement and release separately.\\
 Plain C\# core and state machine & Keeps game rules independent of scene objects for separate testing.\\
-\texttt{ScriptableObject} configuration & Centralizes health, timing and gesture values, which stay fixed during a night.\\
+\texttt{ScriptableObject} configuration & Fixes each night's minigame, objective, board and threat timings for a run.\\
 Versioned JSON & Stores the few settings needed offline; a backup protects the last valid file. A separate HTTPS backend serves the leaderboard; progress stays local.\\\bottomrule
 \end{tabularx}
 
 \subsection{Night state model}
 \input{diagrams/states}
-A night moves through Playing, Parent Warning/Inspection or Shadow Warning/Defence. C7 owns threat timing; C3 owns the final result. An unsafe check leads to Jumpscare, then defeat; zero Panda health leads to victory. A survived check returns to Playing. Pause holds the phase and its timers. Phone and eye states are separate: hiding the phone does not close the eyes.
+Each night selects one minigame. C7 owns all enemy encounters; C3 owns one result. Playing and the four-second MusicLeadIn permit C2 input when phone is out and eyes open. Hidden phone, closed eyes, inspection/fake leave/recheck or Shadow defence freezes C2, not enemy music. Active elapsed includes these phases, but not loading, pause or three-second resume preparation. Approach clocks advance only in Playing with no active threat, even while hidden or eyes closed.
+Mother uses a low repeated motif; Father an unresolved lower motif through first inspection, fake leave and recheck; Shadow a rising dissonant motif. No threat captions, visual cues or haptics substitute for sound. Normal music returns only after the whole encounter succeeds, never at Father's fake leave. C3's final outcome stops the cue once.
 
-C3 first blocks actions in an ended or paused run. C7 then checks the threat: parent safety, or beam completion followed by the Shadow deadline. Only then may C2 process an eligible attack. C7 reports failure/success to C3 but never writes progress. An unsafe check takes priority over an attack in the same frame. Once set, the result cannot change or open another result screen; the app can still pause.
+Frame order is terminal/pause guard, enemy safety/deadline, minigame collision or mine loss, then objective win. Thus an unsafe player cannot win with a final hit, 100th point or final flag. C3 alone latches the result; C7 reports threat outcomes and C2 reports objective events.
 
 \subsection{Interaction sequences}
-The sequences show attacks, parent checks, lifecycle recovery, and Shadow defence and submission. For an attack, the app checks the touch, phone state and one-second wait between hits. During a parent check, it reads fingers and phone state every frame. On Resume, it waits for confirmation, gives three seconds to prepare and rejects old touches as new actions.
+The sequences cover selected-game taps, continuous parent safety, lifecycle recovery and Night 3 Shadow defence. Mode and flashlight contacts cannot also become gameplay or swipe commands. Pause or audio-focus loss freezes cue position and game phase together; both remain frozen through three-second preparation, then resume from the saved position without replay, skip or advance. Old contacts clear; beam needs a fresh press.
 \par\medskip\noindent\begin{minipage}{\textwidth}
 \input{diagrams/sequence-attack}
 \input{diagrams/sequence-inspection}

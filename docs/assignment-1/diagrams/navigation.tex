@@ -2,7 +2,7 @@
 \begin{tikzpicture}[x=1cm,y=1cm]
 \node[dbox] (menu) at (1.8,0) {S1 Menu};
 \node[dbox] (choose) at (7.8,0) {S7 Choose Night};
-\node[dbox] (play) at (13.8,0) {S3 Bedroom};
+\node[dbox] (play) at (13.8,0) {S3 Bedroom\\selected minigame};
 \node[dbox] (tut) at (1.8,-2.3) {S2 Tutorial\\optional Practice};
 \node[dbox] (records) at (7.8,-2.3) {S8 Records};
 \node[dbox] (result) at (13.8,-2.3) {S5 Victory / S6 Defeat};
@@ -12,5 +12,5 @@
 \draw[dline] (play)--(result);\draw[dline] (result)--(board);
 \draw[dline] (records)--(board);
 \end{tikzpicture}
-\caption{S4 Pause/Settings remains reachable from play. Result Retry restarts the selected night; Next Night opens the next unlocked one. Menu reaches Records and Leaderboard directly. Guest setup is required only for submission. Every secondary screen has Back to its caller.}\label{fig:navigation}
+\caption{Choose Night maps 1/2/3 to Fight/Jump/Bomb. S4 Pause remains reachable from play. Retry resets the selected night and board; Next Night opens the next unlocked one. Secondary screens return to their caller. Guest setup is only for submission.}\label{fig:navigation}
 \end{figure}

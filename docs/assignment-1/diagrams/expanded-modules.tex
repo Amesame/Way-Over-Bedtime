@@ -1,35 +1,32 @@
 \subsection{Expanded module flows}
-These diagrams summarise the campaign, Practice and Shadow rules above. Detailed timing, saving and submission rules remain in FR-10-FR-15.
+The campaign selects one minigame and eligible enemies per night. Standard records stay separate from Practice.
 
 \begin{figure}[H]\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
-\node[dbox,text width=32mm] (n1) at (2,0) {Night 1\\Parent};
-\node[dbox,text width=32mm] (n2) at (8,0) {Night 2\\Parent + Shadow};
-\node[dbox,text width=32mm] (n3) at (14,0) {Night 3\\Parent + Shadow};
-\node[dbox,text width=38mm] (save) at (5,-3.3) {Local progress\\results, bests, badges};
-\node[dbox,text width=38mm] (board) at (12,-3.3) {Leaderboard\\explicit submission};
-\node[dbox,text width=38mm] (practice) at (5,-6.3) {Practice drills\\Parent / Shadow};
-\node[dbox,text width=38mm] (none) at (12,-6.3) {No unlock, badge,\\best or submission};
-\draw[dline] (n1)--node[dlabel,above=9mm]{victory unlocks}(n2);
-\draw[dline] (n2)--node[dlabel,above=9mm]{victory unlocks}(n3);
-\draw[dline] (n2)--node[dlabel,left]{result}(save);
-\draw[dline] (save)--node[dlabel,above=9mm]{selected Standard victory}(board);
-\draw[dline] (practice)--(none);
+\node[dbox,text width=39mm] (n1) at (2.5,0) {Night 1\\Fight Panda\\Mother};
+\node[dbox,text width=39mm] (n2) at (8,0) {Night 2\\Jumping Panda\\Mother + Father};
+\node[dbox,text width=39mm] (n3) at (13.5,0) {Night 3\\Bomb Flags\\Mother + Father\\+ Shadow};
+\node[dbox,text width=38mm] (save) at (5,-3.0) {Local progress\\results, bests, badges};
+\node[dbox,text width=38mm] (board) at (12,-3.0) {Leaderboard\\explicit submission};
+\draw[dline] (n1)--(n2);\draw[dline] (n2)--(n3);
+\draw[dline] (n2)--(save);
+\draw[dline] (save)--node[dlabel,above,text width=25mm]{selected\\Standard victory}(board);
 \end{tikzpicture}
-\caption{Campaign, local records, leaderboard and Practice. Any unlocked night can be replayed; a result from any night is saved locally. Practice does not affect Standard progress.}
+\caption{Victory unlocks the next night; unlocked nights can be replayed. Every completed result saves locally. Practice gives no unlock, badge, best or submission.}
 \label{fig:campaign-flow}
 \end{figure}
 
 \begin{figure}[H]\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
-\node[dbox,text width=32mm] (warning) at (2,0) {Shadow warning\\4 s};
-\node[dbox,text width=37mm] (defence) at (8,0) {Defence window\\6 s};
-\node[dbox,text width=33mm] (retreat) at (14,0) {Shadow retreats\\return to Playing};
-\node[dbox,text width=33mm] (defeat) at (8,-2.5) {Jumpscare\\defeat};
-\draw[dline] (warning)--(defence);
-\draw[dline] (defence)--node[dlabel,above=9mm,text width=30mm]{valid 2 s beam}(retreat);
-\draw[dline] (defence)--node[dlabel,right]{deadline missed}(defeat);
+\node[dbox,text width=42mm] (fight) at (2.6,0) {Fight: tap Panda\\60 HP, hit costs 1 HP\\at least 1 s between hits};
+\node[dbox,text width=42mm] (jump) at (8,0) {Jump: auto-run\\tap only when grounded\\jump 0.8 s, midpoint 0.4 s\\passes every 2 s, first t=2 s};
+\node[dbox,text width=42mm] (bomb) at (13.4,0) {Bomb: Open/Flag toggle\\6$\times$6, six mines, bomb-v1\\safe revealed opening\\eight-neighbour clues};
+\node[dbox,text width=42mm] (fw) at (2.6,-3.0) {HP reaches zero\\win};
+\node[dbox,text width=42mm] (jw) at (8,-3.0) {Safe pass: +1 once\\100 points: win\\hitbox collision: lose};
+\node[dbox,text width=42mm] (bw) at (13.4,-3.0) {All six mines flagged\\zero wrong flags: win\\mine revealed: lose};
+\draw[dline] (fight)--(fw);\draw[dline] (jump)--(jw);\draw[dline] (bomb)--(bw);
+\node[dlabel,text width=149mm] at (8,-5.0) {Phone out, eyes open, Playing/MusicLeadIn only; enemy safety is checked first.\\Suspension freezes game state; resume cannot reset obstacles or award points.};
 \end{tikzpicture}
-\caption{Shadow defence. The phone must be hidden and eyes open. Pause freezes the defence window and earned beam progress; a new press is required after resume.}
-\label{fig:shadow-flow}
+\caption{Fixed course, no queued/double jump. Bomb zero reveals expand safe neighbours; flags are removable and block reveal. Safe cells need not all open; no puzzle deadline or guessing. Retry restores the authored board.}
+\label{fig:minigame-flow}
 \end{figure}

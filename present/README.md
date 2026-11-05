@@ -1,8 +1,36 @@
-# Assignment 1 — design v0.9
+# Assignment 1 - design 1.0
 
-- `Way_Over_Bedtime_Assignment1.pptx`: 25 main English slides + one team appendix. Vietnamese notes, HCMUT logo and page numbers included.
-- `Way_Over_Bedtime_Assignment1.pdf`: viewing copy.
-- `Way_Over_Bedtime_Speaker_Notes_VI.md`: notes as text.
-- `../docs/assignment-1/prototype/index.html`: local clickable screen walkthrough.
+1. `Way_Over_Bedtime_Assignment1.pptx`: 25 main English slides and one team appendix. Text, phone screens, characters and diagrams are editable native PowerPoint shapes. Vietnamese speaker notes are embedded.
+2. `Way_Over_Bedtime_Assignment1.pdf`: viewing copy exported from the same 26-slide deck.
+3. `Way_Over_Bedtime_Speaker_Notes_VI.md`: the same Vietnamese notes as text.
+4. `../docs/assignment-1/prototype/index.html`: clickable screen walkthrough, not live gameplay or a backend.
 
-The design keeps earned beam progress on pause, uses the same Standard threat profiles, handles guest loss/deletion retries, and separates local victory from online submission. No Unity/backend/device or participant test results are claimed by the screen prototype. Research notes reflect the user's confirmation of face-to-face interviews; dates remain unrecorded.
+## 1. Design scope
+
+Night 1 is Fight Panda with Mother. Night 2 is Jumping Panda with Mother and Father's fake departure/recheck. Night 3 is Bomb Flags with Mother, Father and Shadow. Design 1.0 retains the unshipped `standard-v3` baseline and three different objectives. Bomb Flags uses the shared authored `bomb-v1` board: opening index 35 reveals 29 safe cells, including row 2, column 2 with clue 4.
+
+Music replaces gameplay warning overlays and threat haptics. Each encounter has a 4 s `MusicLeadIn`: Mother's low repeated motif, Father's unresolved lower motif or Shadow's rising dissonance. Father's motif continues through the 5 s first check, 1 s fake departure and immediate 3 s recheck, with no new cue or early all-clear. Normal music resumes only after the whole encounter succeeds. Hiding the phone affects minigame audio, never enemy music. Pause or audio-focus loss freezes cue position and phase together, including the 3 s preparation; resume continues from that position and a final outcome stops the cue once.
+
+Setup, tutorial and settings state: "Sound on - music cues are required". Music volume controls cue audibility. This is a deliberate hearing-accessibility tradeoff, not equivalent muted-play support; contrast, large controls and layout accessibility remain. Optional hit, phone-move or defeat haptics do not signal threats. Slide 14 teaches motifs instead of showing a gameplay warning; acceptance covers the sound requirement and synchronized cue resume.
+
+This is design documentation. No Unity, server, device-performance or participant-test results are claimed. Five reported face-to-face interviews concerned the genre, not a playtest of this game; dates and recruitment remain unrecorded.
+
+## 2. Reproduce the files
+
+Use Python 3 with `python-pptx` installed:
+
+```sh
+python present/generate_slides.py
+```
+
+This writes the editable PPTX and both forms of Vietnamese notes. To export the same deck to PDF, install LibreOffice or ONLYOFFICE's `x2t` converter and run:
+
+```sh
+python present/generate_slides.py --pdf
+```
+
+The exporter prefers `libreoffice`/`soffice` on PATH, then `/opt/onlyoffice/desktopeditors/converter/x2t`. Rendering requires a working installation, including its fonts. The deck uses Liberation Sans. The PDF is a viewing copy, not the editing source. Count slides using PowerPoint or the PPTX ZIP structure; some text readers omit slides.
+
+## 3. Visual provenance
+
+All deck illustrations are authored vector shapes generated in `generate_slides.py`. No external repository, screenshot, logo or borrowed art is required to generate the presentation. The unused legacy image pointers are removed. Any external assets introduced during implementation still require license review and attribution; they must not be described as team-authored.

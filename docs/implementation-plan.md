@@ -1,29 +1,28 @@
-# Plan
+# Assignment 2 implementation plan
 
-Adapt the friend-authored Unity game *Way Over Bedtime* into a phone-in-hand horror-stealth microgame for Android and iOS, and use the Assignment 1 report as the acceptance baseline. The six-week schedule is relative to the start of Assignment 2; it is not a course deadline.
+Use report version 1.0 as the acceptance baseline. The six weeks are relative to Assignment 2, not course deadlines. No implemented or measured result is claimed.
 
 ## Scope
-- **In:** Unity/URP 2D reuse of bedroom, Rabbit/Panda presentation, parent animation and audio; swipe/tap/two-finger gesture layer; 60-health Panda battle with 1.0 s cooldown; 10–15 s parent cycle with 4 s warning and 5 s inspection; tutorial; menu, pause, settings; haptics and redundant visual cues; lifecycle pause/resume; versioned preference storage; Android APK and iOS configuration.
-- **Out:** accounts, cloud saves, advertisements, purchases, multiplayer, leaderboards, mid-night persistence and any network service. The genre and product rationale for omitting ranking is recorded in the report (Section 1.6) and in the change log.
 
-## Measured targets
-- Reference phone: Xiaomi 14T Pro — Dimensity 9300+, 12 GB physical RAM (+6 GB virtual), 512 GB, Android 16/API 36, build BP2A.250605.031.A3.
-- Android API 26 floor / API 34 target, IL2CPP, ARM64; iOS 13.0 floor. Landscape only, 1920×1080 reference canvas.
-- ≥95% of frames ≤16.7 ms over a ten-minute scripted encounter; touch-to-response p95 ≤100 ms; cold launch ≤5 s; peak memory ≤400 MB.
-- iOS installation evidence is blocked without macOS/Xcode and a device; that coverage gap is reported, not inferred.
+- Three nights: Fight Panda/Mother; Jumping Panda/Mother+Father; Bomb Flags/Mother+Father+Shadow.
+- Shared 48-dp swipes, minigame taps, two-finger sleep and flashlight; freeze hidden-phone minigames, preserve state on pause and give 3 s resume preparation.
+- Mother/Father/Shadow use music-only lead-ins, no threat alerts. Sound is required. Father's fake departure/recheck is one unresolved musical encounter; hiding the phone never silences enemy music.
+- Tutorial, menus, records/badges, local progress with backup, guest HTTPS leaderboard, explicit submissions and offline recovery.
+- No cloud saves, email/password accounts, ads, purchases, multiplayer or unfinished-night persistence.
 
-## Action items
-- [ ] **Week 1 — Establish the build:** import the reused Unity project into the working repository (or a dedicated branch), inventory assets and licences, pin Unity and packages, set identifier/API floor/orientation, install an empty APK. Record provenance.
-- [ ] **Week 2 — Gesture layer:** implement C1 classification (region, 80 px threshold, cancellation, one command per gesture) and C2 authoritative phone state; unit-test boundaries at 79/80/81 px and multi-touch interruption.
-- [ ] **Week 3 — Gameplay integration:** connect bedroom, Panda battle, parent cycle, audio and visuals; apply the health divisor, parent-delay removal and terminal latch corrections; verify AT-04 and AT-05.
-- [ ] **Week 4 — UX and platform:** tutorial, menus, settings persistence with backup, haptics adapter, safe areas, lifecycle pause with three-second preparation; verify AT-07, AT-08 and layout cases.
-- [ ] **Week 5 — Polish and measure:** comfort options, art/copy revision, reference-device frame, latency, memory, rotation and contrast measurements; fix defects.
-- [ ] **Week 6 — Accept and deliver:** full acceptance run, clean-checkout build, contribution and change records, demo rehearsal, evidence pack.
+## Delivery
 
-## Open items
-- Cover fields (instructor, class, team, student names/IDs) and the actual submission date.
-- Asset authorship and licence confirmation for every reused item.
-- iOS hardware availability.
-- Whether the team records optional participant feedback; no study is currently conducted and none is claimed.
+| Week | Work and exit evidence |
+|---|---|
+| 1 | Pin Unity/packages, configure landscape/ARM64/API levels, inventory actual asset rights; install a reproducible Android APK. |
+| 2 | Implement C1 gestures and C2 Fight/Jump/Bomb rules; check cancellation, scoring, wrong flags and hidden-phone freeze. |
+| 3 | Implement eligible enemies and music motifs; verify fake return, scheduling, cue/phase resume and one result. |
+| 4 | Add tutorial, menus, progress, records, guest API, submissions/cache and lifecycle recovery. |
+| 5 | Exercise network/storage failures, token/deletion security, accessibility and device profiling. |
+| 6 | Run all Must acceptance subcases, fix failures, clean-checkout build and rehearse the three-night demo. |
 
-The report contains the detailed requirements, architecture, data contracts, mockups, traceability and acceptance catalogue. Nothing above claims an implemented or tested mobile build.
+## Targets and evidence
+
+Reference device: Xiaomi 14T Pro, Android 16/API 36. Android floor API 26, target API 34+, ARM64; iOS 13+ remains unverified without macOS/Xcode and a device. Report targets: at least 95% of frames within 16.7 ms, touch response p95 at most 100 ms, cold launch at most 5 s, peak encounter memory 400 MB.
+
+Record Pass/Fail/Blocked by build, device and acceptance subcase. Confirm class/team details, interview method/date/consent, asset licences and individual contributions. The report defines full requirements, API contracts, mockups and checks; the browser walkthrough is not gameplay/backend acceptance evidence.

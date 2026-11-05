@@ -6,19 +6,17 @@ The course distinguishes wireframes (structure), mockups (appearance) and protot
 \begin{tikzpicture}[x=.75cm,y=.75cm]
 \draw[thick] (0,0) rectangle (16,6.5);
 \draw (0.5,5.25) rectangle (3.2,6);\node at (1.85,5.62) {Pause / Help};
-\draw (11,5.25) rectangle (15.5,6);\node at (13.25,5.62) {Panda health};
-\draw (5.2,5.25) rectangle (10.3,6);\node at (7.75,5.62) {Warning / status};
-\draw (6,1.1) rectangle (10,4.75);\node[align=center] at (8,3) {Virtual phone\\tap to attack};
-\draw (12,.9) rectangle (15.1,4.5);\node[align=center] at (13.55,2.7) {Doorway\\threat cue};
+\draw (11,5.25) rectangle (15.5,6);\node at (13.25,5.62) {Night objective};
+\draw (6,1.1) rectangle (10,4.75);\node[align=center] at (8,3) {Virtual phone\\Fight / Jump / Bomb};
+\draw (12,.9) rectangle (15.1,4.5);\node[align=center] at (13.55,2.7) {Doorway\\scenery};
 \node[align=center] at (2.8,2.8) {Bedroom scenery\\wardrobe + Flashlight};
-\node at (8,.45) {Short contextual instruction};
 \end{tikzpicture}
-\caption{Low-fidelity bedroom wireframe: status above, interaction in the centre, threat on the right. Gesture regions use full-display coordinates; movement distance uses dp, not the drawn boxes.}
+\caption{Low-fidelity bedroom wireframe: Pause and objective above, interaction in the centre. Music alone conveys approaching threats; no warning/status region is reserved. Gestures use full-display coordinates and dp.}
 \end{figure}
 
-\textbf{Information hierarchy and navigation.} Start Night is the primary menu action; Tutorial and Settings are secondary. Health, warnings and Pause remain visible during play; settings have a separate panel. Menu also opens campaign selection, Records and Leaderboard. No bottom tabs or search are needed; guest setup appears only for online submission. The skippable tutorial teaches retrieve, attack, stash and hold. Results explain the outcome before offering a new night or Menu. Labels use player language, not component names or debug states.
+\textbf{Information hierarchy and navigation.} Choose Night is primary; Tutorial and Settings are secondary. The phone shows health, passed-obstacle score or flags. Pause stays separate from minigame actions. Records and Leaderboard are optional; guest setup appears only for submission. Tutorial explains required sound, gestures, objectives and enemy responses. Results explain the cause before Replay or Menu.
 
-\textbf{Fidelity and review boundary.} The coloured S1-S6 drawings show the intended look. PDF links let reviewers follow routes and recovery screens, but gestures, animations, timers, vibration and persistence do not run. These interactions need a later touch-capable prototype. ``Prototype'' does not imply a Figma file, runnable game or completed usability study.
+\textbf{Fidelity and review boundary.} Vector plates show appearance; PDF links show routes. The browser adds authored WebAudio motifs and reviewer-driven states, not a threat scheduler, Unity gameplay, physical gestures, persistence or a usability study. Timing and grip comfort need a touch-capable implementation.
 
 \subsection{Shared visual rules and component states}
 These proposed tokens guide implementation; the PDF scale is not a physical size. Use density-aware logical UI units and check targets on devices. Swipe and tap distance use 48 logical units (dp), converted from physical coordinates; controls use the same scale. Review grip comfort at both display densities and in both landscape orientations before changing this value.
@@ -26,11 +24,11 @@ These proposed tokens guide implementation; the PDF scale is not a physical size
 \caption{Design tokens for implementation handoff}
 \begin{tabularx}{\textwidth}{L{35mm}Y}
 \toprule Token & Intended specification\\\midrule
-Colour roles & Navy \texttt{\#17263D} background; mist \texttt{\#EEF3F8} text; gold \texttt{\#E9B85B} primary action/warning; sage \texttt{\#A9D3BF} safe-completion feedback. Pair colour with words/icons.\\
+Colour roles & Navy \texttt{\#17263D} background; mist \texttt{\#EEF3F8} text; gold \texttt{\#E9B85B} primary actions; sage \texttt{\#A9D3BF} non-threat control feedback. Pair colour with words/icons.\\
 Type & Proposed logical sizes: heading 28, action 20, body 18, helper 16; one sans-serif family. Mockup labels are scaled document illustrations, not final device font measurements.\\
 Spacing & Base unit 8; panel padding 24; related-control gap 16; minimum safe-inset margin 16 beyond OS cutouts. Expand for text rather than truncate essential instructions.\\
 Controls & Minimum hit area 48 by 48 logical units; primary buttons at least 56 high with 24 horizontal padding. Settings rows at least 56 high; visible slider values and labels.\\
-Readability & Text contrast at least 4.5:1; verify each essential foreground/background pair. Avoid information conveyed only by sound, vibration, colour or an animated flash.\\
+Readability & Text contrast at least 4.5:1; verify essential text pairs. Threat music is deliberately audio-only; sound is required. Other UI must not depend on colour or vibration alone.\\
 Asset handoff & Retain source art and author/licence records; use scalable icons where possible and resolution-appropriate game sprites. Keep HUD, scenery and text separate for safe-area scaling.\\\bottomrule
 \end{tabularx}
 \end{table}
@@ -47,4 +45,4 @@ Error & Plain-language cause and next action, not a raw exception. & Retry faile
 No saved data & Default settings; a new night begins normally. & Records shows ``No completed nights yet''; Leaderboard offers Play or Retry when empty/offline.\\\bottomrule
 \end{tabularx}
 \end{table}
-Animations support actions without delaying rules. Phone movement, hit response and warning cues follow gameplay state events. Reduced flash lowers intensity without changing timing. Final sprite/font exports and engine animation clips belong to implementation; these state and layout rules form the design handoff.
+Animations follow state without delaying rules. Fight hit, Jump crossing and Bomb reveal/flag share the same layout. Music alone signals threats, including behind closed eyes or a hidden phone. Reduced flash affects non-threat effects only. Sprite/font exports and engine clips remain implementation work.

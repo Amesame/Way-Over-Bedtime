@@ -3,7 +3,7 @@ This even allocation is planned Assignment 2 ownership, not a record of complete
 \begin{table}[H]\caption{Planned owners and review partners}
 \begin{tabularx}{\textwidth}{L{35mm}YL{33mm}}
 \toprule Member & Main work and evidence & Review partner\\\midrule
-\vnames{Nguyễn Duy Khang} (2352475) & Input, combat, C3/C7 scheduling, parent/Shadow resume; AT-02-06 and AT-12; explain core state diagrams. & Reviews backend/result fairness.\\
+\vnames{Nguyễn Duy Khang} (2352475) & C1/C2 input and three minigames, C3 results, C7 Mother/Father/Shadow and resume; AT-02-06/12; explain core state diagrams. & Reviews backend/result fairness.\\
 \vnames{Nguyễn Thành Đạt} (2352237) & C6/C8, API/database, guest tokens/deletion, cache and queue; AT-13/15; explain offline and retry sequence. & Reviews UI error states.\\
 \vnames{Trương Phước Minh Hoàng} (2352359) & S1-S9, tutorial/Practice, progress presentation, layout and mobile build integration; AT-01/07-11/14/16; prototype review logistics. & Reviews controls and lifecycle.\\\bottomrule
 \end{tabularx}\end{table}
@@ -14,7 +14,7 @@ All three share AT-10 device profiling, final acceptance, bug fixes, build notes
 \item Week 1: install a minimal Android APK and run a minimal HTTPS service against a development database. Record toolchain versions to catch build or deployment problems early.
 \item Development: keep the Unity project and FastAPI service in separate folders with example environment files. Keep credentials outside the repo. Run the API and PostgreSQL locally with Docker Compose; use migrations for schema changes.
 \item Staging: deploy one API container behind an HTTPS reverse proxy on a Linux VM supplied by the team or university. Provision the VM and hostname before Week 1 ends. If unavailable, demonstrate through an approved reachable test environment and report the gap. No provider or account is assumed to exist now.
-\item Release candidate: build ARM64 Android, run all Must checks on the reference phone and staging service, verify airplane-mode play, install from a clean checkout, and record the APK checksum and commit. Keep database backups and a tested restore procedure before using non-demo data.
+\item Release candidate: build ARM64 Android, run Must checks on reference phone/staging service, verify offline play and required-sound notice, install from clean checkout, record APK checksum/commit. Keep database backups and tested restore before non-demo data.
 \item After release: review crash reports without tokens or nicknames in logs; provide a clear in-app feedback contact configured by the team, triage bugs by severity and publish versioned fixes. API health checks and a simple failure log are sufficient for this course scope; no analytics SDK is assumed.
 \end{enumerate}
-For A1, deliver the design, linked prototype and review records. APK installation, deployed service checks, measurements and participant usability findings are future evidence. Sensor input is omitted because tilting or shaking would add a third control style without solving the core task. This is a scope choice, not a claim that touch and vibration cover every sensor topic.
+For A1, deliver version 1.0 design, linked prototype and review records, not playable game or backend claims. APK/service checks, measurements and participant findings remain future evidence. Sensor input is omitted: tilt/shake adds controls without resolving the task; touch/vibration do not claim coverage of every sensor topic.

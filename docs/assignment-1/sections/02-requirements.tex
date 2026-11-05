@@ -1,7 +1,7 @@
 \section{Functional requirements}
 \label{sec:requirements}
 \subsection{Required and optional features}
-\textbf{MoSCoW.} FR-01-FR-08 and FR-10-FR-14 are \emph{Must}: navigation, gestures, combat, threats, feedback, tutorial/settings and lifecycle handling. FR-09 comfort options and FR-15 Practice are \emph{Should}. Extra nights, alternate bedroom art and phone skins are \emph{Could}, outside baseline acceptance. Email/password accounts, cloud saves, ads, purchases, multiplayer and mid-night process persistence are \emph{Won't} for this release.
+\textbf{MoSCoW.} FR-01-FR-08 and FR-10-FR-14 are \emph{Must}: navigation, gestures, three minigames, enemies, feedback, tutorial/settings and lifecycle handling. FR-09 comfort options and FR-15 Practice are \emph{Should}. Extra nights, bedroom art and phone skins are \emph{Could}. Email/password accounts, cloud saves, ads, purchases, multiplayer and mid-night process persistence are \emph{Won't} for this release.
 
 The rules below define game behavior. Section~\ref{sec:tests} gives later checks, including invalid actions and errors. Health, timing and gesture values are fixed before a night starts.
 
@@ -10,10 +10,10 @@ The rules below define game behavior. Section~\ref{sec:tests} gives later checks
 \caption{Gameplay and input baseline}
 \begin{tabularx}{\textwidth}{L{43mm}Y}
 \toprule Parameter & Contract\\\midrule
-Panda / attack & 60 health; one point per accepted hit; at least 1.0 s between hits.\\
-Parent cycle & Fixed repeating parent intervals 12, 10, 15, 11 s of safe Playing time; the other threat can suspend the countdown. See the shared scheduling rule.\\
-Warning / inspection & 4 s with four footsteps, then 5 s continuous safety evaluation.\\
-Safety & Phone stowed and at least two active fingers at every evaluated inspection frame.\\
+Night objectives & Fight Panda: 60 HP, hit 1 per $\ge1$ s; Jumping Panda: 100 passed obstacles; Bomb Flags: all 6 mines correctly flagged.\\
+Threat timing & Mother: 4 s music lead-in + 5 s inspection. Father: 4 s music lead-in + 5 s inspection + 1 s fake departure + immediate 3 s recheck.\\
+Shadow & Night 3 only: 4 s music lead-in, 6 s defence, 2 s continuous valid flashlight hold.\\
+Inspection safety & Phone hidden and at least two fingers every frame, including Father's fake departure and recheck.\\
 Swipe origin & Start in the right half or lower half of the display. Two-finger holds work anywhere.\\
 Classification & $|\Delta y|\ge48$ dp: vertical swipe. Total travel below 48 dp: tap candidate. All other travel: discard, never tap.\\
 Defeat / resume & Defeat scene 2 s after jumpscare begins; resume preparation freezes simulation for 3 s.\\\bottomrule
@@ -21,14 +21,14 @@ Defeat / resume & Defeat scene 2 s after jumpscare begins; resume preparation fr
 \end{table}
 
 \subsection{Why these features come first}
-MoSCoW sets the acceptance commitment; impact-effort explains delivery order~\cite{design-slides}. Impact means support for G1-G3 and the fight/hide loop. Effort is a relative team estimate, not measured person-days. High-effort Must work remains in scope.
+MoSCoW sets acceptance; impact-effort explains delivery order~\cite{design-slides}. Impact means support for G1-G3 and the play/hide loop. Effort is a team estimate, not measured person-days. High-effort Must work remains in scope.
 
 \begin{table}[H]
 \caption{Impact-effort assessment for the MVP}
 \begin{tabularx}{\textwidth}{L{30mm}L{55mm}Y}
 \toprule Quadrant & Features & Decision and reason\\\midrule
-High impact, lower effort & Warning/status copy, Retry/Menu routes, fixed health and timing configuration. & Quick wins: make the rules and recovery clear before visual polish.\\
-High impact, higher effort & Gesture cancellation, inspection state, pause/resume, tutorial integration. & Essential projects: implement in small slices; validate input and timing early.\\
+High impact, lower effort & Music motifs, Retry/Menu routes, fixed night configuration. & Make threat identity and recovery clear before visual polish.\\
+High impact, higher effort & Three minigames, gesture cancellation, enemy phases and pause/resume. & Implement in small slices; validate boundaries early.\\
 Lower impact, lower effort & Reduced-flash/vibration switches and minor presentation polish. & Comfort switches remain Should; schedule after Must behavior.\\
 Lower impact, higher effort & Nights beyond three, skins, cloud persistence and multiplayer. & Exclude from MVP; content and infrastructure do not resolve the main interaction risks.\\\bottomrule
 \end{tabularx}
@@ -42,45 +42,43 @@ Stories state player value; requirements specify behavior. Use cases give precon
 \begin{tabularx}{\textwidth}{L{12mm}YL{28mm}}
 \toprule Story & As a player, I want\ldots\ so that\ldots & Links\\\midrule
 US-01 & to learn one action at a time, so that I can enter the encounter knowing how to hide. & FR-07; UC-01\\
-US-02 & to reveal the phone and attack with distinct gestures, so that hiding never causes an accidental hit. & FR-02-04; UC-02\\
-US-03 & to recognise a warning and know when a check ends, so that survival depends on an understandable rule even with sound off. & FR-05-06; UC-03\\
+US-02 & to play a different phone game each night with distinct controls, so that hiding never causes an accidental game action. & FR-02-04; UC-02\\
+US-03 & to infer threats and their end from distinct music motifs, so that listening and continuous hiding determine survival. & FR-05-06; UC-03\\
 US-04 & to pause and prepare before returning, so that an interruption does not cause an unavoidable loss. & FR-08; UC-04\\
 US-05 & to keep audio/feedback settings between launches, so that I do not repeat setup every session. & FR-07,09; UC-05\\\bottomrule
 \end{tabularx}
 \end{table}
 
 \subsection{Game behavior}
-\req{FR-01}{Start and navigate}{Must}{The menu has Play (Choose Night), Tutorial, Records, Leaderboard and Settings. Choosing an unlocked night and Retry begin a fresh night: Panda health 60, phone hidden/off, eyes open, no attack waiting time and no previous result. The parent timer starts fresh. Gameplay starts only after loading finishes. If a scene or asset cannot load, show Retry and Menu. See AT-01.}
+\req{FR-01}{Start and navigate}{Must}{The menu has Play (Choose Night), Tutorial, Records, Leaderboard and Settings. An unlocked night or Retry starts its assigned minigame from defaults: 60 HP, runner score 0/grounded, or the initial bomb-v1 board. Phone is hidden/off, eyes open, no hit cooldown, threat clocks/indices fresh and no result. Start only after loading; scene/asset failure offers Retry/Menu. See AT-01.}
 
-\req{FR-02}{Take out and hide the phone}{Must}{A one-finger swipe must begin in the right half or lower half of the display. Moving up at least 48 dp takes out and turns on the phone; moving down at least 48 dp hides and turns it off. Music follows the phone state.
+\req{FR-02}{Take out and hide the phone}{Must}{A one-finger swipe must begin in the right half or lower half of the display. Moving up at least 48 dp takes out and turns on the phone; moving down at least 48 dp hides and turns it off. Only minigame audio follows phone state; enemy music continues.
 
-Each swipe gives at most one action and never attacks. Repeating the current phone state changes nothing: it does not restart sound or animation, or affect the attack timer. A cancelled touch or one interrupted by a second finger gives no action. Ignore large movements that miss the vertical threshold. Before classification, convert coordinates using dp = physical pixels / densityScale. Use Android densityDpi/160; the iOS adapter supplies points-to-pixels scale. If no valid scale is reported, use the 1920 by 1080 Canvas scale and record the fallback in the build notes. See AT-02.}
+Each swipe gives at most one action and no minigame action. Repeating the current state changes nothing, including audio, animation and cooldown. Cancelled touches or contacts interrupted by a second finger give no action. Discard movement missing the vertical threshold. Convert coordinates with dp = pixels / densityScale: Android densityDpi/160; iOS supplies points-to-pixels scale. If unavailable, use the 1920 by 1080 Canvas scale and record the fallback. See AT-02.}
 
-\req{FR-03}{Pretend to sleep}{Must}{Holding at least two fingers anywhere closes the eyes on the next frame. The room and phone are hidden, but a small inspection-status message stays visible. Taps and swipes are blocked while the eyes are closed; game timers, sound and vibration continue.
+\req{FR-03}{Pretend to sleep}{Must}{At least two fingers anywhere close eyes next frame. Hide room/phone; enemy music continues without status overlays. Block taps/swipes and freeze minigame simulation. During Playing, threat clocks and active elapsed time continue while eyes are closed or the phone is hidden.
 
 Lifting fingers until fewer than two remain opens the eyes immediately. A touch interrupted by a second finger cannot later become a tap or swipe; start a new touch instead. See AT-03.}
 
-\req{FR-04}{Attack the Panda}{Must}{To attack, press and release inside the virtual phone with total movement below 48 dp. The phone must be out, the eyes open, play running and at least 1.0 second must have passed since the last accepted hit.
+\req{FR-04}{Play the selected minigame}{Must}{Accept a press/release moving less than 48 dp only inside its assigned phone game area, with phone out, eyes open, unpaused and Playing or MusicLeadIn. Reserved mode/flashlight contacts cannot swipe or act in a game. Reject input during inspection, fake departure, recheck or Shadow defence; never queue invalid actions.
 
-Each accepted hit removes 1 HP, plays hit feedback and updates the health bar as current health out of 60. Early or invalid taps do no damage, do not wait in a queue and do not restart the one-second timer. At zero HP, enter victory once and reject later gameplay actions. See AT-04.}
+Night 1 Fight Panda: each accepted hit removes 1 of 60 HP, with at least 1 s between hits. Early taps do not reset cooldown; HP 0 wins. Night 2 Jumping Panda: auto-run; tap jumps only when grounded, with no queue/double jump. Obstacles cross every 2 s of simulation, first at 2 s; a jump lasts 0.8 s with its safe crossing at 0.4 s. Actual hitbox collision, not merely being airborne, loses; passing each obstacle once without collision scores 1; score 100 wins. Use a fixed course and speed. Night 3 Bomb Flags: a 6 by 6 board has 6 mines, fixed solvable bomb-v1 and a safe revealed opening. Clues count 8-neighbor mines; opening a zero expands adjacent safe cells. Open/Flag toggle selects reveal or removable flag; a flagged cell cannot open until unflagged. Revealing a mine loses. Win only with all 6 mines flagged and zero wrong flags; safe cells need not all open. No guessing or puzzle deadline. Freeze cooldown, runner, jumps and obstacles whenever phone hidden, eyes closed, inspection/fake/recheck/defence, pause or preparation; resume the same state without reset/free score. See AT-04.}
 
-\req{FR-05}{Survive the parent check}{Must}{The parent follows its fixed Standard interval list. Its approach clock runs only in Playing with no active threat, so a Shadow encounter can delay the next warning. Four footsteps, a shadow and a darkened screen edge warn the player for 4 seconds. A 5-second inspection begins immediately after the warning.
+\req{FR-05}{Survive Mother and Father}{Must}{Mother appears every night; Father only on Nights 2/3. A 4 s music lead-in precedes 5 s inspection: Mother's low repeated motif or Father's unresolved lower motif. Mother then leaves. Father has a 1 s fake departure and immediate 3 s recheck, with no new lead-in or grace.
 
-Throughout inspection, the phone must be hidden and at least two fingers must stay on screen. Check both conditions every frame, including the first. Any unsafe frame triggers one immediate jumpscare, even if the player corrects the input straight afterwards. Surviving the full check starts the next interval. See AT-05.}
+Keep phone hidden and at least two fingers throughout inspection and Father's entire fake/recheck. Any unsafe frame, including boundaries, triggers one immediate jumpscare. Father's motif continues through all phases; normal music resumes only after the whole encounter succeeds, never at fake departure. No checking, keep-holding or safe messages. Timings are proposed, not measured balance. See AT-05.}
 
-\req{FR-06}{Show results and feedback}{Must}{On defeat, hide gameplay, play one scream and request 1.5 seconds of strong vibration. Show the defeat screen 2 seconds after the jumpscare starts. On victory, stop the parent and attack timers before showing the result. A result can be set only once. If an unsafe inspection and an attack happen in the same frame, the unsafe check takes priority.
+\req{FR-06}{Show results and feedback}{Must}{Defeat plays one scream, requests 1.5 s strong vibration and shows the defeat screen after 2 s. A terminal result stops all gameplay/threat clocks and is set once. Evaluate terminal guard, enemy safety/deadline (valid Shadow completion at its deadline counts), minigame collision/mine loss, then minigame win. A final hit, 100th point or final flag cannot bypass an unsafe enemy frame.
 
-Feedback includes four warning pulses, a door click/light change, breathing ticks, a light tap for an accepted hit and a double tap when moving the phone. If vibration is off or unsupported, skip it without affecting play.
+Music alone signals threat arrival and completion: no warning text, visual indicators, haptic pulses or countdowns. Retain encounter scenes and game/beam feedback; optional haptics cover hits, phone movement and defeat only. Skip disabled/unsupported vibration without changing play. Final outcome stops the enemy cue once. See AT-06.}
 
-With eyes closed, show ``Parent checking-keep holding'' during inspection and ``Safe to open your eyes'' only after safe completion. Clear or replace the message on pause, preparation, a new phase or a result so that old safe text never misleads the player. The message does not reveal the room or change the safety rule. See AT-06.}
+\req{FR-07}{Learn the controls and change settings}{Must}{The skippable tutorial teaches phone swipes, Fight taps, grounded jumps, Open/Flag mode, Mother's hold, Father's fake departure/recheck and Shadow's flashlight. Finish/Skip returns to Menu without changing an existing night.
 
-\req{FR-07}{Learn the controls and change settings}{Must}{The tutorial teaches taking out the phone, tapping, hiding it and holding two fingers through a scripted check. The player can skip it. Finish and Skip return to Menu without changing an existing night.
+Music/effect volume and vibration settings apply immediately and save after each change. Setup, Tutorial and Settings state ``Sound on - music cues are required''; music volume affects cue audibility, with no muted-play equivalent. Invalid settings follow Section~\ref{sec:data}; save failure reports session-only values and offers Retry. See AT-07.}
 
-Music volume, effect volume and vibration settings apply immediately and save after each change. Warnings and inspection status remain readable with sound and vibration off. Missing or invalid settings use the recovery rules in Section~\ref{sec:data}. If saving fails, tell the player the values apply only for this session and offer Retry. See AT-07.}
+\req{FR-08}{Pause and return safely}{Must}{Backgrounding, lock or audio-focus loss freezes phase/threat clocks, elapsed time, minigame state, cue playback and vibration; clear contacts. Return requires Resume, then 3 s frozen preparation. Resume the saved cue position with its phase, never replay/skip/advance. Safety checks resume on the first frame.
 
-\req{FR-08}{Pause and return safely}{Must}{Switching apps, locking the screen or losing audio focus pauses phase timers, the attack timer, sound and vibration. Clear old touches. On return, show Pause and require Resume. Give 3 seconds to place fingers while the game stays frozen. Safety checking starts on the first frame after preparation.
-
-Old touches, including fingers left on the glass, cannot become attacks or swipes. If the operating system closes the app, discard the night and reopen at Menu. Android Back pauses gameplay; elsewhere it follows the screen hierarchy and asks before exiting Menu. See AT-08.}
+Old contacts cannot become game actions or swipes. Process death discards the night and reopens Menu. Android Back pauses gameplay; elsewhere follow screen hierarchy and confirm exit from Menu. See AT-08.}
 
 \req{FR-09}{Reduce intense effects}{Should}{Reduced flash lowers attack/jumpscare flashes without removing the events. Reduced vibration turns off all vibration patterns. These options do not change any game timer or the two-finger safety rule. Explain that rule in Tutorial and Help. See AT-09.}
 
@@ -88,11 +86,11 @@ Old touches, including fingers left on the glass, cannot become attacks or swipe
 \input{diagrams/use-cases}
 The player initiates gameplay; OS interruption initiates UC-04. The use cases below define the resulting flows and alternatives.
 
-\uc{UC-01}{Begin a night}{Player at menu.}{Start Night loads the bedroom with FR-01 defaults.}{Load failure offers Retry/Menu; replacing an existing night requires confirmation.}{Fresh night: 60 health, phone stowed/off, no terminal state.}
+\uc{UC-01}{Begin a night}{Player at menu.}{Choose unlocked night; load FR-01 defaults.}{Load failure offers Retry/Menu; confirm replacing an active night.}{Fresh assigned minigame, hidden phone, no terminal state.}
 
-\uc{UC-02}{Damage the Panda}{Bedroom; phone active.}{Validate a phone tap against FR-04, then apply damage and feedback.}{Invalid gestures, state or cooldown reject the hit; unsafe inspection takes precedence.}{Exactly one health lost or none; zero enters victory once.}
+\uc{UC-02}{Play the selected minigame}{Phone out; eyes open; eligible phase.}{Validate Fight tap, grounded jump or Open/Flag cell action under FR-04.}{Reject invalid state/contacts; enemy safety and game loss precede win.}{One valid action or none; objective completion enters victory once.}
 
-\uc{UC-03}{Survive an inspection}{Warning/inspection.}{Stash the phone and hold two fingers throughout inspection.}{Any unsafe frame triggers jumpscare, then defeat after 2 s.}{Next interval scheduled, or defeat latched once.}
+\uc{UC-03}{Survive Mother or Father}{Enemy music lead-in/inspection.}{Hide phone and hold two fingers; for Father continue through fake departure and immediate recheck.}{Any unsafe evaluation frame triggers one jumpscare, then defeat after 2 s.}{Next interval/grace only after the full encounter, or one defeat.}
 
 \uc{UC-04}{Interrupt and resume}{Night in progress.}{Background, lock or lose audio focus; return, explicitly resume and place hands during preparation.}{Process death discards the night.}{Same in-memory phase and values; no elapsed simulation time or stale command.}
 

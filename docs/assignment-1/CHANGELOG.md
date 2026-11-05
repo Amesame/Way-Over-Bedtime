@@ -2,6 +2,13 @@
 
 Entries describe changes to the report and its LaTeX source. The game has not been migrated or measured; no entry claims an executed test or a measured result.
 
+## Version 1.0 - three minigames
+
+- Replaced Panda combat on every night: Night 1 Fight Panda/Mother; Night 2 Jumping Panda/Mother+Father, 100 points; Night 3 Bomb Flags/Mother+Father+Shadow.
+- Added Father's fake departure and immediate recheck; defined minigame freeze and per-night result validation under `standard-v3`.
+- Replaced visual/haptic threat alerts with music-only lead-ins and full-encounter resolution; removed muted-play equivalence and made sound required.
+- Replaced existing report/slides content rather than adding chapters or slides. Removed the earlier external-game reference and source-review inventory; actual asset ownership still requires accurate credits.
+
 ## Diagram and numbering fixes
 
 - Separated overlapping diagram labels and sequence messages.
@@ -113,7 +120,7 @@ Rebuild of the mobile adaptation after the project switched from the platformer 
 ### Added
 
 - Executive summary, expanded document control and a professional AI-assistance declaration.
-- Evidence section recording what was observed in the supplied specification (`docs/mobile_game_spec.md`, `docs/WayOverBedtimeSpec.pdf`) and the upstream project at `https://github.com/WWWatsun/Way-Over-Bedtime`, separated from design intent. The findings were verified in the source: hard-coded `/50` health normalisation against a maximum of 60, the 1.4 s pre-inspection delay, separate holding and power actions, unlatched scene loads, a single `Handheld.Vibrate` call instead of patterns, and the absence of focus or pause handlers.
+- Earlier source-review notes were included at this stage; they are removed from the current baseline, which now defines its own three-minigame contract.
 - Genre and scope rationale: no accounts, remote data or leaderboards, because ranking rewards exposing the phone during inspection, interrupts suspense and requires personal-data handling the product does not need.
 - Eight authored TikZ figures replacing the stacked text boxes: layered component architecture, use-case diagram with actors and a system boundary, night state machine, data model, navigation graph, and three sequence diagrams (attack, inspection, lifecycle).
 - Fourteen linked vector mockups for S1–S6 and their secondary states (loading failure, warning, unsafe and safe inspection, pause preparation, settings failure, jumpscare, defeat) sharing one bedroom art macro.

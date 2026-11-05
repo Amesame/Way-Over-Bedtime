@@ -10,8 +10,8 @@ FR/UC identifiers are defined in Section~\ref{sec:requirements}, components C1-C
 FR-01 & Entry & UC-01 & S1,S2,S3,S5,S6 & C3,C5 & AT-01\\
 FR-02 & Phone as prop & UC-01,02,03 & S2,S3 & C1,C2,C4 & AT-02\\
 FR-03 & Stealth hold & UC-03 & S2,S3 & C1,C3,C4 & AT-03\\
-FR-04 & Panda battle & UC-02 & S3,S5 & C1,C2,C3,C4 & AT-04\\
-FR-05 & Fair inspection & UC-03 & S3,S6 & C1-C4,C7 & AT-05\\
+FR-04 & Three minigames & UC-02 & S3,S5,S6 & C1,C2,C3,C4 & AT-04\\
+FR-05 & Mother/Father & UC-03 & S3,S6 & C1,C3,C4,C7 & AT-05\\
 FR-06 & Results & UC-02,03 & S3,S5,S6 & C3,C4 & AT-06\\
 FR-07 & Learning/settings & UC-01,05 & S1,S2,S4 & C5,C6 & AT-07\\
 FR-08 & Interruptions & UC-04 & S3,S4 & C1,C3,C5,C7 & AT-08\\
@@ -26,7 +26,7 @@ FR-09 & Comfort & UC-05 & S4 & C4,C6 & AT-09\\\bottomrule
 NFR-01, NFR-02 & C1-C5 & AT-10 frame timing, latency and cold launch.\\
 NFR-03 & C3,C5 & AT-08 lifecycle; AT-10 airplane mode.\\
 NFR-04, NFR-05 & C4,C5, build & AT-10 build/install, rotation and safe areas.\\
-NFR-06 & C4,C5 & AT-06 feedback; AT-10 contrast, targets, muted play.\\
+NFR-06 & C4,C5 & AT-06 music-only cues; AT-10 contrast, targets, sound limitation.\\
 NFR-07 & C5,C6,C8, backend & AT-10 manifest, permissions and repository review.\\
 NFR-09 & C6,C8, backend & AT-15 online timeout, retry, token and deletion checks.\\
 NFR-08 & C4, build & AT-10 memory, package and background activity.\\\bottomrule
@@ -37,19 +37,19 @@ NFR-08 & C4, build & AT-10 memory, package and background activity.\\\bottomrule
 G1-G3 in Section~\ref{sec:problem} connect intended player value to review tasks D1-D6 in Section~\ref{sec:design-evaluation}. US-01 maps to tutorial screens S1/S2 and FR-07; US-02 to S3 and FR-02-04; US-03 to S3 and FR-05-06; US-04 to S4 and FR-08; US-05 to S4 and FR-07/09. The impact-effort assessment explains ordering rather than creating another set of requirements. Formative tasks review comprehension and usability; AT-01-AT-16 later verify the implemented contract. Neither set has executed results in this submission.
 
 \subsection{Baseline and change control}
-Version 0.9 expands scope as recorded below. The original parent timings, health and four gestures remain; Shadow adds dedicated flashlight input and its own defence phase. The separate \texttt{CHANGELOG.md} records the revision history; the final decisions appear in the requirements rather than as competing alternatives. Subsequent behavioural changes record affected requirement IDs, old/new behaviour, rationale, reviewer, tests and implementation commit. A failed test does not justify silently removing a Must clause.
+Version 1.0 replaces all-night Panda combat with Fight Panda, Jumping Panda and Bomb Flags; Father adds a continuous fake-departure/recheck, and Shadow moves to Night 3 only. \texttt{standard-v3} fixes night mapping, courses/board and three threat clocks. \texttt{CHANGELOG.md} records revisions. Further changes record requirement IDs, old/new rules, rationale, reviewer, tests and implementation commit; never drop a Must clause to hide a failed test.
 
 The matrices record design coverage, not executed test results. Section~\ref{sec:problem} states the evidence limits; Section~\ref{sec:tests} records planned acceptance work and Section~\ref{sec:submission} lists the submission evidence. Local platform interfaces do not imply a backend/API implementation.
 
 \subsection{Campaign and online traceability}
 \begin{table}[H]\begin{tabularx}{\textwidth}{L{20mm}L{27mm}L{30mm}L{30mm}Y}
 \toprule Feature & Task & Screens & Components & Planned check\\\midrule
-FR-10 campaign & UC-06 & S7,S3,S5,S6 & C3,C5,C6 & AT-11\\
+FR-10 night mapping & UC-06 & S7,S3,S5,S6 & C2,C3,C5,C6 & AT-11\\
 FR-11 Shadow & UC-07 & S2,S3,S4,S6 & C1,C3,C4,C7 & AT-12\\
 FR-12 progress & UC-06,08 & S7,S8,S5 & C3,C6 & AT-13\\
 FR-13 records & UC-08 & S5,S6,S8 & C5,C6 & AT-14\\
 FR-14 online & UC-08 & S5,S9 & C5,C6,C8,backend & AT-15; NFR-09\\
 FR-15 Practice & UC-07 & S2,S3 & C3,C5,C7 & AT-16 (Should)\\\bottomrule
-\end{tabularx}\caption{New features are linked to screens, owners and planned checks. All checks remain Not run.}
+\end{tabularx}\caption{Campaign/online design coverage. All checks remain Not run.}
 \end{table}
-Version 0.9 replaces the former single-night/offline-only scope with three nights, one new threat, completed-night persistence and an optional-to-use online service. These are approved design commitments, not implemented features. The game itself remains playable offline; the leaderboard is a Must feature whose use is optional for players. Practice is Should.
+These are design commitments, not implemented features. Core play remains offline; leaderboard delivery is Must but player use is optional. Practice remains Should. Boards and bests separate night/version; old v2 results cannot enter v3.

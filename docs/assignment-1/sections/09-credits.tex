@@ -1,23 +1,7 @@
-\section{Source credits and supporting review}
+\section{Document and asset credits}
 \label{sec:credits}
-This report presents the team's touch rules, player flow, app structure, screen layouts and evaluation plan. Source material is credited separately from those design decisions.
+The team's current specification defines the three minigames and bedroom threats. Course material, genre research and the university logo are listed in the references. The report mockups and slide diagrams are authored illustrations, not screenshots of implemented gameplay.
 
-\textbf{Game source and assets.} The existing \texttt{WWWatsun/Way-Over-Bedtime} Unity project supplied reference code and game material~\cite{source-game}. Its bedroom, Rabbit/Panda artwork, parent animations and audio remain the work of their original authors. Before distributing an implementation, the team must confirm each item's author and licence. This report does not claim the referenced code or assets as the team's work.
-
-\textbf{Supporting code review.} This inventory records source observations and planned implementation work. It supports the design; it does not claim a mobile build or completed fixes.
-
-\begin{longtable}{L{40mm}L{110mm}}
-\caption{Reuse inventory and required corrections}\\
-\toprule Source / decision & Required change\\\midrule\endfirsthead
-\toprule Source / decision & Required change\\\endhead
-Scenes, art, animation, audio / Retain & Record author and licence for every asset; credit retained work and adapt landscape safe areas.\\
-\texttt{PlayerScript} health/hits / Adapt & Replace the /50 health-bar divisor with configured maximum 60. Replace \texttt{Invoke}-based cooldown with a session-owned timer; expose \texttt{TryAttack} and rejection reasons through C2.\\
-Phone/power toggles / Replace & Remove separate holding/power flags and matching actions; swipes set one authoritative phone-active state.\\
-\texttt{ToggleEyes} binding / Replace & Remove the discrete action; derive eye closure each frame from the current two-finger contact set.\\
-\texttt{ParentScript} cycle / Adapt & Remove the inherited 1.4 s delay after door opening/\texttt{parentCheckClip} and before \texttt{GameManager.Check()}; use the configured 4 s warning and evaluate safety from the first frame of the 5 s inspection.\\
-\texttt{GameManagerScript} / Adapt & Replace per-frame victory checks and repeatable jumpscare entry with one latched terminal transition; cancel parent and cooldown work on exit.\\
-Input bindings / Replace & Remove keyboard/gamepad gameplay bindings from mobile release scenes; keep debug bindings development-only.\\
-Haptics and preferences / Add & C4 capability-aware pattern adapter; C6 versioned JSON with validation, backup and failure reporting.\\\bottomrule
-\end{longtable}
+\textbf{Implementation assets.} Before distributing the game, record the author and licence of every external sprite, animation, sound and script actually used. Removing an earlier reference does not transfer ownership of its code or assets to the team.
 
 \textbf{AI assistance.} An AI coding assistant helped edit the document, draw diagrams/mockups and compile the PDF. It did not provide participant responses or measured test results. The team remains responsible for checking the design, source credits and individual contribution record.

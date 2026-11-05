@@ -1,20 +1,20 @@
 \begin{figure}[H]\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
 \node[dbox,text width=40mm] (input) at (2.5,0) {C1 Touch commands\\C5 UI / lifecycle};
-\node[dbox,text width=40mm] (player) at (8,0) {C2 Player rules\\phone, health, cooldown};
-\node[dbox,text width=40mm] (threat) at (13.5,0) {C7 Threat rules\\timers, beam, safety};
+\node[dbox,text width=40mm] (player) at (8,0) {C2 Phone / minigame\\Fight, Jump or Bomb state};
+\node[dbox,text width=40mm] (threat) at (13.5,0) {C7 Three threat clocks\\Mother, Father, Shadow};
 \node[dbox,text width=40mm] (night) at (8,-2.7) {C3 Run controller\\phase, final outcome};
-\node[dbox,text width=40mm] (view) at (2.5,-5.4) {C4 View / sound\\no save or win decisions};
+\node[dbox,text width=40mm] (view) at (2.5,-5.4) {C4 View / enemy music\\independent of phone audio};
 \node[dbox,text width=40mm] (local) at (8,-5.4) {C6 LocalStore\\atomic result / progress};
 \node[dbox,text width=40mm] (net) at (13.5,-5.4) {C8 API client\\explicit submissions};
 \node[dbox,text width=40mm] (api) at (13.5,-8.1) {FastAPI HTTPS service\\PostgreSQL database};
 \draw[dline] (input)--(player);\draw[dline] (input.north) -- ++(0,.9) -| (threat.north);
-\draw[dline] (player)--node[dlabel,right]{HP event}(night);
+\draw[dline] (player)--node[dlabel,left,text width=24mm]{objective /\\loss event}(night);
 \draw[dline] (threat)--node[dlabel,right]{success / failure}(night);
 \draw[dline] (night)--node[dlabel,above left]{view events}(view);
 \draw[dline] (night)--node[dlabel,right]{commit result}(local);
 \draw[dline] (local)--node[dlabel,below=9mm]{saved pending run}(net);
 \draw[dline] (net)--node[dlabel,right]{JSON / HTTPS}(api);
 \end{tikzpicture}
-\caption{Arrows show commands or events. Only C3 ends a run and requests a progress save. Only C7 schedules and evaluates threats. C5 sends Pause/Resume to C3, which suspends C2/C7. C4 never writes a victory.}\label{fig:architecture}
+\caption{C3 alone ends a run and saves progress. C7 evaluates whole encounters, including Father's recheck. Pause freezes C2/C7 and C4 cue playback together; presentation never decides victory.}\label{fig:architecture}
 \end{figure}

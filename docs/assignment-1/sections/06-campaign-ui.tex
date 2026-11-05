@@ -1,7 +1,7 @@
 \hypersetup{linkcolor=accent}
 \clearpage
 \subsection{Campaign, Shadow and leaderboard screens}
-These plates extend the Night 1 views. They show navigation and visible states, not a working network connection. S7-S9 follow the S1-S6 colour, type and spacing rules. The original victory/defeat views show the shared style; the expanded result card is the intended campaign version.
+These plates share the authored S1-S6 style. They show campaign and simulated online states, not a working service. Each night selects a different minigame and only its eligible enemies.
 \newcommand{\campaignplate}[4]{\par\medskip\noindent\begin{minipage}{\textwidth}\hypertarget{#1}{}\begin{center}\begin{tikzpicture}[x=.72cm,y=.72cm]
 \fill[ink] (0,0) rectangle (16,8);\draw[muted] (0,0) rectangle (16,8);
 \node[anchor=west,text=mist,font=\large\bfseries] at (.7,7.3) {#2};
@@ -13,39 +13,40 @@ These plates extend the Night 1 views. They show navigation and visible states, 
 \draw[mist,rounded corners] (\x-2,2.1) rectangle (\x+2,5.7);
 \node[text=mist,font=\large\bfseries] at (\x,5) {\title};
 \node[text=accent,font=\small] at (\x,3.7) {\state};}
+\node[text=mist,font=\small] at (3.1,4.4) {Fight Panda / Mother};
+\node[text=mist,font=\small] at (8,4.4) {Jump / Mother + Father};
+\node[text=mist,font=\small] at (12.9,4.4) {Bomb / all three};
 \node[text=mist,font=\small] at (3.1,2.7) {\hyperlink{ui-s3-stowed}{Replay}};
-\node[text=mist,font=\small] at (8,2.7) {\hyperlink{ui-s3-shadow}{Start}};
+\node[text=mist,font=\small] at (8,2.7) {\hyperlink{ui-s3-active}{Start}};
 \node[text=mist,font=\small] at (12.9,2.7) {Complete Night 2};
 }{S7: completed nights can be replayed, the next is available and later nights explain their lock. This example shows progress after winning Night 1.}
-\campaignplate{ui-s3-shadow}{SHADOW AT THE WARDROBE}{
+\campaignplate{ui-s3-shadow}{NIGHT 3}{
 \draw[muted] (11,1.6) rectangle (14.8,6.1);
 \fill[black] (11.3,1.8) rectangle (14.5,5.9);
-\node[text=mist] at (13,4) {SHADOW};
+\fill[muted!35!black] (12.2,2) ellipse (.55 and 1.6);
 \fill[accent,opacity=.22] (6,2.2)--(11,1.9)--(11,5.8)--cycle;
-\node[text=accent,font=\large\bfseries] at (5,5.6) {Hold flashlight};
-\node[text=mist,font=\small,align=center] at (5,4.3) {Phone hidden; eyes open\\Hold for 2 seconds};
+\node[text=mist,font=\small] at (5,5.3) {Beam 1.2 / 2 s};
 \draw[accent,line width=2pt] (5,2.4) circle (.8);
 \node[text=mist] at (5,2.4) {HOLD};
-\node[text=mist,font=\small] at (8,1) {Release resets the beam; no attacks during defence.};
-}{S3 Shadow defence: the wardrobe, beam and hold ring distinguish this response from closing eyes for a parent check.}
+}{S3 actual Shadow defence: a rising dissonant motif supplies the 4 s lead-in without a visual warning; the wardrobe encounter follows. Phone hidden, eyes open, 2 s continuous beam within 6 s. Release resets beam; fresh post-pause press resumes earned progress. Night 2 has no Shadow.}
 \clearpage
 \campaignplate{ui-s8-records}{YOUR RECORDS}{
 \node[text=mist,anchor=west] at (1,5.7) {Night 1: completed - best 02:14};
 \node[text=mist,anchor=west] at (1,4.7) {Night 2: no completed run};
 \node[text=mist,anchor=west] at (1,3.7) {Badges: First Night earned / Wide Awake locked};
-\node[text=mist,anchor=west] at (1,2.7) {Recent: Night 2 - caught by Shadow};
+\node[text=mist,anchor=west] at (1,2.7) {Recent: Night 2 - obstacle collision};
 \node[text=accent,anchor=west] at (1,1.6) {\hyperlink{ui-s9-board}{View leaderboard}};
 }{S8: local best times, badges and latest results. Times are illustrative layout data, not measurements. First launch shows ``No completed nights yet'' and Play.}
 \campaignplate{ui-s5-expanded}{NIGHT 1 COMPLETE}{
 \node[text=mist,anchor=west] at (1,5.8) {Time 02:14 - new local best};
-\node[text=mist,anchor=west] at (1,4.8) {Parent checks survived: 4};
+\node[text=mist,anchor=west] at (1,4.8) {Mother checks: 4 / Father: 0 / Shadow: 0};
 \node[text=mist,anchor=west] at (1,3.8) {Night 2 unlocked / First Night badge earned};
 \node[text=accent,anchor=west] at (1,2.6) {\hyperlink{ui-s7-nights}{Next Night / Replay}};
 \node[text=accent,anchor=west] at (1,1.5) {\hyperlink{ui-s9-guest}{Submit result} / \hyperlink{ui-s9-board}{Leaderboard}};
-}{S5 campaign result: separate local success from remote submission. Shadow defeat instead names the cause and offers Retry/Menu; no Submit is offered for defeat or Practice.}
+}{S5 campaign result: separate local success from remote submission. Show game-specific progress and only eligible threat counts; defeat names Mother, Father, Shadow, Obstacle or Mine. No Submit for defeat or Practice.}
 \clearpage
 \campaignplate{ui-s9-board}{LEADERBOARD - NIGHT 1}{
-\node[text=mist,anchor=west] at (1,5.8) {Night 1 / Night 2 / Night 3};
+\node[text=mist,anchor=west] at (1,5.8) {Night 1 / Night 2 / Night 3 - standard-v3};
 \node[text=mist,anchor=west] at (1,4.8) {1. MoonRabbit - 01:42};
 \node[text=mist,anchor=west] at (1,3.8) {2. NightOwl - 02:08};
 \node[text=accent,anchor=west] at (1,2.7) {OFFLINE - saved board, last updated 20:10};
@@ -62,7 +63,7 @@ Rejected & Explain unsupported run or invalid data without showing server intern
 Progress unsaved & Progress applies now but may be lost after closing. & Retry save / Continue\\
 Delete guest & Remove public nickname and runs? Local campaign stays. & Confirm / Cancel\\\bottomrule
 \end{tabularx}\end{table}
-Tutorial leads to separate parent and Shadow drills, labelled Practice throughout. Practice cannot change campaign progress or send a score. Guest setup is never required at launch. Online screens provide Back and readable errors, and disable repeat submission during a request.
+Tutorial offers minigame explanations and separate Mother, Father and Night 3 Shadow drills, labelled Practice. Practice never changes progress or sends a score. Guest setup is optional; online screens provide Back, readable errors and no repeat submission during a request.
 
 
 \clearpage

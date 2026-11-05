@@ -1,13 +1,17 @@
 \begin{figure}[H]\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
-\node[dbox] (play) at (8,0) {Playing\\approach timers};
-\node[dbox] (pw) at (3,-2.2) {Parent warning 4 s};
-\node[dbox] (sw) at (13,-2.2) {Shadow warning 4 s};
-\node[dbox] (pi) at (3,-4.4) {Inspection 5 s\\hide + two fingers};
-\node[dbox] (sd) at (13,-4.4) {Defence 6 s\\beam held for 2 s};
-\draw[dline] (play)--(pw);\draw[dline] (play)--(sw);
-\draw[dline] (pw)--(pi);\draw[dline] (sw)--(sd);
-\node[dlabel,text width=140mm] at (8,-6.2) {Success returns to Playing with 4 s threat grace. Failure ends the run once.\\Panda HP=0 during eligible play gives victory. Pause freezes any phase.};
+\node[dbox,text width=42mm] (play) at (8,0) {Playing\\eligible threat clocks};
+\node[dbox,text width=40mm] (mw) at (2.5,-2.0) {MotherCue\\4 s, all nights};
+\node[dbox,text width=40mm] (fw) at (8,-2.0) {FatherCue\\4 s, Nights 2/3};
+\node[dbox,text width=40mm] (sw) at (13.5,-2.0) {ShadowCue\\4 s, Night 3 only};
+\node[dbox,text width=40mm] (mi) at (2.5,-4.0) {Inspection 5 s\\hidden + two fingers};
+\node[dbox,text width=40mm] (fi) at (8,-4.0) {First inspection 5 s\\hidden + two fingers};
+\node[dbox,text width=40mm] (sd) at (13.5,-4.0) {Defence window 6 s\\continuous beam 2 s};
+\node[dbox,text width=40mm] (fr) at (8,-6.0) {Fake leave 1 s\\immediate recheck 3 s\\keep hidden + holding};
+\draw[dline] (play)--(mw);\draw[dline] (play)--(fw);\draw[dline] (play)--(sw);
+\draw[dline] (mw)--(mi);\draw[dline] (fw)--(fi);\draw[dline] (sw)--(sd);
+\draw[dline] (fi)--(fr);
+\node[dlabel,text width=148mm] at (8,-7.5) {Whole encounter survived: Playing + 4 s no-new-threat grace.\\Unsafe/deadline: defeat. Eligible objective complete: victory.};
 \end{tikzpicture}
-\caption{Only one branch is active. C7 selects the first due threat and preserves the other timer. Flashlight input cannot attack.}\label{fig:states}
+\caption{Cues are MusicLeadIn; minigame remains available. Earliest due wins; ties Mother, Father, Shadow. Other clocks freeze; only the resolved enemy advances its index. Cyclic seconds: Mother 12/10/15/11; Father 20/24/18/22; Shadow 14/12/18/16. Father's motif continues through recheck; pause freezes phase and music.}\label{fig:states}
 \end{figure}

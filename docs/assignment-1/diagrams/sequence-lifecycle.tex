@@ -6,13 +6,13 @@
 \seqhead[-5.35]{2.0}{OS / Player}
 \seqhead[-5.35]{5.8}{\textbf{C5}\\Lifecycle}
 \seqhead[-5.35]{9.6}{\textbf{C3}\\Night}
-\seqhead[-5.35]{13.8}{\textbf{C1 / C7}\\Input / threats}
-\seqmsg{2.0}{5.8}{-1.8}{1 focus loss:\\show pause overlay}
-\seqmsg{5.8}{9.6}{-2.9}{2 freeze timers,\\audio and haptics}
-\seqmsg{9.6}{13.8}{-4.0}{3 clear contacts;\\freeze beam progress}
+\seqhead[-5.35]{13.8}{\textbf{C1 / C2 / C4 / C7}\\Game / audio / threats}
+\seqmsg{2.0}{5.8}{-1.8}{1 pause / focus loss:\\show pause overlay}
+\seqmsg{5.8}{9.6}{-2.9}{2 freeze phase, cue\\and active elapsed}
+\seqmsg{9.6}{13.8}{-4.0}{3 clear contacts; save\\cue position and state}
 \seqmsg{5.8}{9.6}{-5.1}{4 acknowledge; prepare\\3 s, then resume}
 \node[font=\fontsize{8.5}{10}\selectfont,align=center,text width=145mm] at (8.1,-5.85)
-  {Preparation freezes inspection evaluation; resume preserves timers and earned beam progress; arm with a fresh press. Process death returns to Menu.};
+  {Preparation freezes phase and audio. Resume continues saved cue, cooldown, obstacle, jump, board and beam progress; fresh beam press required. Process death returns to Menu.};
 \end{tikzpicture}
 \captionof{figure}{Interruption: explicit resume prepares hands before the frozen phase continues.}
 \label{fig:sequence-lifecycle}
