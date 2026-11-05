@@ -1,6 +1,6 @@
 \section{UI/UX and linked mockups}
 \label{sec:ui}
-The nine primary screens share a moonlit bedroom, a landscape 16:9 layout and consistent controls. Gold identifies primary actions and warnings; mist carries essential text on navy; sage supports held-state feedback. Labels and shapes accompany colour.
+The nine primary screens share a moonlit bedroom, a 16:9 landscape layout and consistent controls. Gold marks primary actions and warnings; mist text sits on navy; sage marks held-state feedback. Labels and shapes also convey meaning.
 
 \subsection{Screen inventory and navigation}
 \begin{table}[H]
@@ -180,7 +180,7 @@ S9 & Leaderboard & Per-night board, guest setup, submission status and remote de
 }
 
 \subsection{Using the PDF prototype}
-The underlined index and labelled mockup buttons link to the prepared views. These static drawings do not execute gestures, timers, audio or persistence; scenery, contact rings and settings sliders are not controls. The closed-eye status is a proposed player-facing overlay, not a debug contact count or a timer. Its checking and safe-completion wording specifies the intended muted-play feedback; this PDF does not execute the transition. Settings returns to Menu when opened there and to Pause when opened during a night. The shared PDF view illustrates the pause route through Done; use viewer Back for the menu route. Resume links to a representative stowed view, whereas gameplay restores the frozen state.
+The underlined index and labelled buttons link to prepared views. These static drawings do not run gestures, timers, audio or persistence; scenery, contact rings and settings sliders are not controls. The closed-eye status is a proposed player overlay, not a debug contact count or timer. Its checking and safe-completion text specifies feedback for muted play; the PDF cannot perform the transition. Settings returns to Menu or Pause, depending on where it opened. The shared PDF view shows Done returning to Pause; use viewer Back for the Menu route. Resume links to an example stowed view, but gameplay restores the frozen state.
 
 \begingroup\raggedright\textbf{Prepared mockup views (review links).}\par
 \hyperlink{ui-s1-menu}{\textcolor{muted}{\underline{S1 menu}}}\quad
@@ -295,7 +295,7 @@ The underlined index and labelled mockup buttons link to the prepared views. The
   \draw[mist!70,line width=.6pt] (12.7,4.7) ellipse [x radius=.4,y radius=.18];
   \draw[mist!70,line width=.6pt] (12.82,4.7)--(13.28,4.92);
   \node[font=\fontsize{5.6}{6.6}\selectfont,text=mist,align=center,text width=2.2cm] at (13.05,3.7) {Keep both fingers down until the parent leaves.};
-  \node[font=\fontsize{6.0}{7.0}\selectfont,text=mist!82,align=center] at (8,2.6) {Warning 4 s, inspection 5 s \textemdash\ hold two fingers throughout.};
+  \node[font=\fontsize{6.0}{7.0}\selectfont,text=mist!82,align=center] at (8,2.6) {Warning 4 s, inspection 5 s - hold two fingers throughout.};
   \node[uibtn,minimum width=2.7cm,minimum height=1.0cm] at (6.3,1.55) {\uilinkink{ui-s1-menu}{Finish}};
   \node[uibtnghost,minimum width=2.0cm,minimum height=1.0cm] at (9.5,1.55) {\uilink{ui-s1-menu}{Skip}};
   \node[uibtnghost,minimum width=1.7cm,minimum height=1.0cm] at (12.3,1.55) {\uilink{ui-s1-menu}{Back}};
@@ -395,7 +395,7 @@ The underlined index and labelled mockup buttons link to the prepared views. The
   % Minimal player-facing overlay; scene and phone remain hidden.
   \node[uibtnghost,minimum width=1.05cm,minimum height=1.05cm,inner sep=0pt] at (1.15,8.05)
     {\uilink{ui-s4-pause}{\fontsize{7}{7}\selectfont\textbf{II}}};
-  \node[font=\fontsize{12}{14}\selectfont\bfseries,text=mist] at (8,5.2) {Parent checking---keep holding};
+  \node[font=\fontsize{12}{14}\selectfont\bfseries,text=mist] at (8,5.2) {Parent checking-keep holding};
   \node[font=\fontsize{8}{10}\selectfont,text=mist!85] at (8,4.35) {Keep at least two fingers on the screen.};
   \node[font=\fontsize{7}{9}\selectfont,text=mist!80] at (8,1.05) {Wait for ``Safe to open your eyes''.};
 \end{tikzpicture}
@@ -584,7 +584,7 @@ The underlined index and labelled mockup buttons link to the prepared views. The
 
 \clearpage
 \subsection{Secondary states and recovery}
-Recovery states distinguish local failures, session-only settings and documented platform degradation.
+These states distinguish local failures, session-only settings and platform limitations.
 
 \begin{table}[H]
 \caption{Secondary states, visible copy and recovery}
@@ -605,11 +605,11 @@ The muted-play notice detects the app's own zero audio settings, not every devic
 
 \subsection{Visual and interaction specification}
 \begin{itemize}
-\item \textbf{Layout and safe area.} The reference is 1920 by 1080 landscape, Canvas Scaler match 0.5. HUD and help use \texttt{Screen.safeArea}; gestures use the full display. The dashed inset is a layout guide, not a gesture boundary. Acceptance covers 16:9 and 20:9, both landscape orientations and display cutouts.
-\item \textbf{Touch targets.} Controls and settings rows target at least 48 dp (48 logical pixels), including Pause and Help. The phone itself is the attack surface; there is no separate attack button. Health and Pause sit away from the right/lower swipe origin region.
-\item \textbf{Legibility.} Essential text targets 4.5:1 contrast. Warnings combine words, light and audio rather than colour alone. Final text size, contrast, cutout clearance and finger occlusion require device measurement under AT-10.
-\item \textbf{Feedback and comfort.} Approach begins 10--15 seconds after night start or the previous inspection ends. Four footstep pulses pair with a banner, doorway light and vignette, plus supported haptics. Eyes closed removes room and phone vision; a small text overlay carries current checking/safe-completion status, alongside optional audio and haptics. It remains visible when both are disabled and reveals no future parent schedule. Haptics can be disabled, and reduced flash dims warning flashes without changing timing.
-\item \textbf{Accessibility boundary.} At least two contacts must be held throughout the five-second inspection; this limitation is explicit in Tutorial and Help. A player unable to maintain two contacts cannot complete the baseline night. Reduced flash and haptics-off do not change that rule; no single-finger alternative is specified.
+\item \textbf{Layout and safe area.} The reference is 1920 by 1080 landscape, with Canvas Scaler match 0.5. HUD and help use \texttt{Screen.safeArea}; gestures use the full display. The dashed inset guides layout, not gestures. Acceptance covers 16:9 and 20:9, both landscape orientations and display cutouts.
+\item \textbf{Touch targets.} Controls and settings rows, including Pause and Help, target at least 48 dp (48 logical pixels). The phone is the attack surface; there is no separate attack button. Health and Pause sit away from the right/lower swipe origin region.
+\item \textbf{Legibility.} Essential text targets 4.5:1 contrast. Warnings use words, light and audio, not colour alone. Final text size, contrast, cutout clearance and finger occlusion need device measurement under AT-10.
+\item \textbf{Feedback and comfort.} Approach begins 10-15 seconds after night start or the previous inspection ends. Four footstep pulses pair with a banner, doorway light, vignette and supported haptics. Closing eyes hides the room and phone; a small text overlay shows checking or safe-completion status, with optional audio and haptics. It stays visible when both are off and does not reveal the future parent schedule. Haptics can be disabled; reduced flash dims warnings without changing timing.
+\item \textbf{Accessibility boundary.} At least two contacts must be held throughout the five-second inspection, as Tutorial and Help state. A player unable to do this cannot complete the baseline night. Reduced flash and haptics-off do not change the rule; no single-finger alternative is specified.
 \end{itemize}
 
 

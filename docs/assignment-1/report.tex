@@ -23,7 +23,7 @@
 \definecolor{mist}{HTML}{EEF3F8}
 \definecolor{muted}{HTML}{53647B}
 \definecolor{sage}{HTML}{A9D3BF}
-\hypersetup{pdftitle={Way Over Bedtime -- Assignment 1 Specification},pdfauthor={Nguyen Duy Khang, Nguyen Thanh Dat, Truong Phuoc Minh Hoang},pdfsubject={Mobile Application Development CO3043}}
+\hypersetup{pdftitle={Way Over Bedtime - Assignment 1 Specification},pdfauthor={Nguyen Duy Khang, Nguyen Thanh Dat, Truong Phuoc Minh Hoang},pdfsubject={Mobile Application Development CO3043}}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\begin{tabular}{@{}m{10mm}l@{}}
@@ -31,7 +31,7 @@
 \begin{tabular}{@{}l@{}}\footnotesize\bfseries Ho Chi Minh City University of Technology\\
 \footnotesize Faculty of Computer Science and Engineering\end{tabular}
 \end{tabular}}
-\fancyfoot[L]{\footnotesize Mobile Development --- Assignment 1}
+\fancyfoot[L]{\footnotesize Mobile Development - Assignment 1}
 \fancyfoot[R]{\footnotesize Page \thepage\ of \pageref*{LastPage}}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
@@ -56,8 +56,8 @@
 \renewcommand{\arraystretch}{1.15}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\newcommand{\req}[4]{\subsubsection*{#1 --- #2 \hfill{\small #3}}#4}
-\newcommand{\uc}[6]{\par\medskip\textbf{#1 --- #2}\par\nopagebreak\textbf{Precondition:} #3 \textbf{Flow:} #4 \textbf{Alternative:} #5 \textbf{Outcome:} #6\par}
+\newcommand{\req}[4]{\subsubsection*{#1 - #2 \hfill{\small #3}}#4}
+\newcommand{\uc}[6]{\par\medskip\textbf{#1 - #2}\par\nopagebreak\textbf{Precondition:} #3 \textbf{Flow:} #4 \textbf{Alternative:} #5 \textbf{Outcome:} #6\par}
 \tikzset{box/.style={draw=ink,rounded corners,fill=mist,align=center,font=\small,minimum height=10mm,text width=33mm},arr/.style={-{Latex},thick,draw=ink},ucase/.style={ellipse,draw=ink,fill=mist,align=center,font=\small,text width=29mm,minimum height=12mm}}
 \input{diagrams/styles}
 \begin{document}
@@ -67,14 +67,14 @@
 \hypersetup{pageanchor=true}
 \section*{Executive summary}
 \addcontentsline{toc}{section}{Executive summary}
-\textbf{Way Over Bedtime} is a mobile horror--stealth game designed by the team. The player is a child secretly playing on a phone after bedtime. They must defeat a Panda boss while avoiding a parent who checks the bedroom.
+\textbf{Way Over Bedtime} is a mobile horror-stealth game designed by the team. The player is a child secretly playing on a phone after bedtime. They must defeat a Panda boss while avoiding a parent who checks the bedroom.
 
 The game uses four touch actions: swipe up to take out the phone, tap to attack, swipe down to put it away, and hold two fingers to pretend to sleep. During a five-second parent check, the phone stays hidden and at least two fingers remain held. Shadow instead requires keeping eyes open and holding a flashlight control.
 
 
 \begin{tabularx}{\textwidth}{@{}L{29mm}Y@{}}
 \toprule Item & Design overview\\\midrule
-Version & 0.9 --- clearer rules and complete review flows, 5 November 2026.\\
+Version & 0.9 - clearer rules and complete review flows, 5 November 2026.\\
 Required scope & Three nights, Panda, parent/Shadow threats, flashlight, tutorial, progress, records, badges, leaderboard and pause/resume. The Android build is planned for Assignment 2.\\
 Excluded & Email/password accounts, cloud saves, multiplayer, paid features, extra rooms and saving an unfinished night.\\
 Platforms & Android is the main target. iOS is included in the design, but has not been tested on a device.\\
@@ -90,12 +90,13 @@ Current work & Written game design, diagrams, screen mockups, a linked navigatio
 \clearpage
 \input{sections/01-problem}
 \clearpage\input{sections/02-requirements}
+\input{diagrams/expanded-modules}
 \clearpage\input{sections/03-quality}
 \clearpage\input{sections/04-architecture}
 \clearpage\input{sections/05-data-api}
 \clearpage\input{sections/06-ui}
 \clearpage\input{sections/07-traceability}
-\clearpage\appendix
+\clearpage
 \input{sections/08-delivery}
 \clearpage\input{sections/09-credits}
 \clearpage\input{references}

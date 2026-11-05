@@ -1,5 +1,5 @@
-\subsection{Examples a developer can follow}
-The service uses Python/FastAPI and PostgreSQL. These are design choices, not a deployed system. Pin the actual dependency versions in Assignment 2 and generate OpenAPI from the implemented routes. All timestamps use UTC; elapsed times use integer milliseconds.
+\subsection{API examples}
+Python/FastAPI and PostgreSQL are design choices, not a deployed system. Pin dependency versions in Assignment 2 and generate OpenAPI from the implemented routes. Timestamps use UTC; elapsed times use integer milliseconds.
 \begin{verbatim}
 POST /v1/runs
 Authorization: Bearer <secret kept off logs>
@@ -25,14 +25,14 @@ a retryable error:
 503 {"error":{"code":"SERVICE_UNAVAILABLE",
               "message":"Try again later.","retryable":true}}
 \end{verbatim}
-The examples are layout/contract data. They are not real people, results or a successful network test. All error responses use the same error object. The client maps codes to readable copy instead of showing database text.
+These examples illustrate the contract; they are not real people, results or evidence of a successful network test. All error responses use the same error object. The client maps codes to readable messages instead of showing database text.
 \begin{table}[H]\caption{Database fields that must be enforced}
 \begin{tabularx}{\textwidth}{L{29mm}YL{40mm}}
 \toprule Table & Main fields & Required checks\\\midrule
 Guest & id UUID PK; nickname varchar(16); tokenHash unique; createdAt timestamptz. & Nickname format; hashed random token; no public token/hash.\\
-Run & runId UUID PK; guestId UUID FK; nightId smallint; rulesVersion/profileId text; elapsedMs bigint; validHits integer; defence counters integer; createdAt timestamptz. & Guest exists; night 1--3; known profile; 60 hits; time at least 59000; nonnegative counters.\\
+Run & runId UUID PK; guestId UUID FK; nightId smallint; rulesVersion/profileId text; elapsedMs bigint; validHits integer; defence counters integer; createdAt timestamptz. & Guest exists; night 1-3; known profile; 60 hits; time at least 59000; nonnegative counters.\\
 DeletionReceipt & token hash; deletionId UUID; expiresAt timestamptz. & 24 h expiry; deletion retry only; no nickname/run payload.\\\bottomrule
 \end{tabularx}\end{table}
-Use a database transaction for validate/insert and a unique runId constraint to handle concurrent retries. Index the board by rulesVersion, nightId and elapsedMs, plus guestId for best-per-guest selection. Deleting a guest removes its runs in the same transaction. The receipt is stored independently so it survives that deletion until expiry. Never place raw tokens in receipts, URLs or request logs.
+Use a transaction to validate and insert, and a unique runId constraint for concurrent retries. Index the board by rulesVersion, nightId and elapsedMs, plus guestId for best-per-guest selection. Delete a guest and its runs in the same transaction. Store the receipt independently so it survives until expiry. Never put raw tokens in receipts, URLs or request logs.
 
-\textbf{Guest loss is not account recovery.} A guest has no email/password. If secure storage is lost, local progress remains but the app cannot prove ownership of old public runs. Tell the player before creating a replacement identity. Do not suggest that reinstalling or inventing another nickname recovers old results. A later account system would be a separate scope change.
+\textbf{Guest loss is not account recovery.} A guest has no email or password. If secure storage is lost, local progress remains, but the app cannot prove ownership of old public runs. Tell the player before creating a replacement identity. Reinstalling or choosing another nickname does not recover old results. An account system would be a separate scope change.

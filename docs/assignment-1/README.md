@@ -17,20 +17,20 @@ Open `report.pdf` in a viewer that supports internal links. Section 6 is a stati
 ## Content
 
 - `report.tex` — typography, one-page executive summary, section-level contents and assembly order.
-- `sections/01-problem.tex` … `08-delivery.tex` — sections 1–7 and the appendices.
-- `diagrams/` — TikZ architecture, use-case, state, sequence, data and navigation figures.
+- `sections/01-problem.tex` … `09-credits.tex` — numbered report sections, including delivery, acceptance and credits.
+- `diagrams/` — TikZ architecture, use-case, state, sequence, data, navigation and expanded-module flow figures.
 - `assets/hcmut-logo.png` — institutional logo, provenance in `SOURCES.md`.
 - `interviews.md` — anonymised summaries of the five participant responses provided in the interview spreadsheet.
 - `CHECKLIST.md` — outstanding submission, evidence and presentation work.
 
 The repository's `main` branch contains documentation only. The reused game lives in `WWWatsun/Way-Over-Bedtime`; the retired Jump King scaffold is preserved on `archive/jumpking-v0.3`.
 
-The seven numbered sections follow the rubric directly. Read Sections 1–2 for scope and behaviour, Sections 3–5 for engineering decisions, Section 6 for the visual journey, and Section 7 for traceability. The appendices contain delivery and acceptance detail. Lecture concepts are applied where useful rather than repeated as definitions.
+The first seven sections follow the rubric directly. Read Sections 1–2 for scope and behaviour, Sections 3–5 for engineering decisions, Section 6 for the visual journey, and Section 7 for traceability. Sections 8–11 contain delivery, acceptance, submission and source-credit detail. Lecture concepts are applied where useful rather than repeated as definitions.
 
 ## Before submission
 
 - Complete the cover fields: instructor, course/class, team, student names and IDs.
-- Confirm every reused asset and script has an author and licence entry; the source-credit inventory is in the credits appendix.
+- Confirm every reused asset and script has an author and licence entry; the source-credit inventory is in Section 11.
 - Add only genuine evidence. Five interviews cover mobile horror games generally; mockup sessions, device measurements and executed acceptance results remain unperformed.
 - Record individual contributions and keep the AI declaration consistent with the course policy.
 - Freeze the agreed baseline and maintain `CHANGELOG.md`; every later design change belongs in the Assignment 2 change log.

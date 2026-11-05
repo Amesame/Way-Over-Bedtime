@@ -13,7 +13,7 @@
 \draw[dline] (threat)--node[dlabel,right]{success / failure}(night);
 \draw[dline] (night)--node[dlabel,above left]{view events}(view);
 \draw[dline] (night)--node[dlabel,right]{commit result}(local);
-\draw[dline] (local)--node[dlabel,above]{saved pending run}(net);
+\draw[dline] (local)--node[dlabel,below=9mm]{saved pending run}(net);
 \draw[dline] (net)--node[dlabel,right]{JSON / HTTPS}(api);
 \end{tikzpicture}
 \caption{Arrows show commands or events. Only C3 ends a run and requests a progress save. Only C7 schedules and evaluates threats. C5 sends Pause/Resume to C3, which suspends C2/C7. C4 never writes a victory.}\label{fig:architecture}

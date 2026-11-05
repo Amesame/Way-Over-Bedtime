@@ -1,5 +1,5 @@
 \subsection{From structure to visual design}
-The course distinguishes wireframes (structure), mockups (appearance) and prototypes (flow)~\cite{design-slides,ui-slides}. The wireframe below records the selected layout. It is an additional design artefact, not a claim that several alternatives were user-tested before the existing mockups were drawn.
+The course distinguishes wireframes (structure), mockups (appearance) and prototypes (flow)~\cite{design-slides,ui-slides}. This wireframe records the selected layout. It does not claim that users tested several alternatives before the existing mockups were drawn.
 
 \begin{figure}[H]
 \centering
@@ -16,12 +16,12 @@ The course distinguishes wireframes (structure), mockups (appearance) and protot
 \caption{Low-fidelity bedroom wireframe: status above, interaction in the centre, threat on the right. Gesture regions use full-display coordinates; movement distance uses dp, not the drawn boxes.}
 \end{figure}
 
-\textbf{Information hierarchy and navigation.} Start Night is the primary menu action; Tutorial and Settings are secondary. Health, warnings and Pause are persistent gameplay information; settings remain in a separate panel. Campaign selection, Records and Leaderboard are separate screens reached from Menu. No bottom tabs or search are needed; guest setup appears only for online submission. The tutorial breaks the task into retrieve, attack, stash and hold; it is skippable. Results explain the outcome before offering a new night or Menu. Labels use player language rather than component names or debug states.
+\textbf{Information hierarchy and navigation.} Start Night is the primary menu action; Tutorial and Settings are secondary. Health, warnings and Pause remain visible during play; settings have a separate panel. Menu also opens campaign selection, Records and Leaderboard. No bottom tabs or search are needed; guest setup appears only for online submission. The skippable tutorial teaches retrieve, attack, stash and hold. Results explain the outcome before offering a new night or Menu. Labels use player language, not component names or debug states.
 
-\textbf{Fidelity and review boundary.} The coloured S1--S6 drawings specify the intended look. Linked buttons in this PDF form a navigation prototype: a reviewer can follow routes and recovery screens, but gestures, animations, timers, vibration and persistence are not executable. A later touch-capable prototype is needed to evaluate those interactions. No Figma file, runnable game or completed usability study is implied by the word prototype.
+\textbf{Fidelity and review boundary.} The coloured S1-S6 drawings show the intended look. PDF links let reviewers follow routes and recovery screens, but gestures, animations, timers, vibration and persistence do not run. These interactions need a later touch-capable prototype. ``Prototype'' does not imply a Figma file, runnable game or completed usability study.
 
 \subsection{Shared visual rules and component states}
-The following proposed tokens make the mockups implementable rather than treating the PDF drawing scale as a physical size. Use logical UI units with density-aware scaling; check actual targets on the device. Swipe and tap distance use 48 logical units (dp), after converting from physical coordinates. The same logical scale is used for controls. Review grip comfort on both display densities and both landscape orientations before changing this value.
+These proposed tokens guide implementation; the PDF scale is not a physical size. Use density-aware logical UI units and check targets on devices. Swipe and tap distance use 48 logical units (dp), converted from physical coordinates; controls use the same scale. Review grip comfort at both display densities and in both landscape orientations before changing this value.
 \begin{table}[H]
 \caption{Design tokens for implementation handoff}
 \begin{tabularx}{\textwidth}{L{35mm}Y}
@@ -47,4 +47,4 @@ Error & Plain-language cause and next action, not a raw exception. & Retry faile
 No saved data & Default settings; a new night begins normally. & Records shows ``No completed nights yet''; Leaderboard offers Play or Retry when empty/offline.\\\bottomrule
 \end{tabularx}
 \end{table}
-Animations support actions rather than delay the rules. Phone movement, hit response and warning cues follow the same state events as gameplay. Reduced flash lowers visual intensity without changing timing. Final sprite/font exports and engine animation clips belong to implementation, while these state and layout rules are the design handoff.
+Animations support actions without delaying rules. Phone movement, hit response and warning cues follow gameplay state events. Reduced flash lowers intensity without changing timing. Final sprite/font exports and engine animation clips belong to implementation; these state and layout rules form the design handoff.

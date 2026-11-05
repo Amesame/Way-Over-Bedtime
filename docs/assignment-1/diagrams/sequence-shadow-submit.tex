@@ -1,18 +1,18 @@
 \begin{figure}[H]\centering
 \begin{tikzpicture}[x=1cm,y=1cm,seqtext/.style={dlabel,text width=34mm,font=\small}]
-\seqhead[-4.2]{2}{C1 Input}\seqhead[-4.2]{6}{C7 Threats}\seqhead[-4.2]{10}{C3 Run}\seqhead[-4.2]{14}{C6 LocalStore}
-\seqmsg{2}{6}{-1.5}{hold / release beam}
-\seqmsg{6}{10}{-2.7}{deadline failure or defence success}
-\seqmsg{10}{14}{-3.9}{only on run end: commit once}
+\seqhead[-4.8]{2}{C1 Input}\seqhead[-4.8]{6}{C7 Threats}\seqhead[-4.8]{10}{C3 Run}\seqhead[-4.8]{14}{C6 LocalStore}
+\seqmsg{2}{6}{-2.0}{hold / release beam}
+\seqmsg{6}{10}{-3.2}{deadline failure or defence success}
+\seqmsg{10}{14}{-4.4}{only on run end: commit once}
 \end{tikzpicture}
 \caption{Shadow: C7 owns defence progress/deadlines; C3 alone owns the result. Pause freezes both progress and deadline.}
 \end{figure}
 \begin{figure}[H]\centering
 \begin{tikzpicture}[x=1cm,y=1cm,seqtext/.style={dlabel,text width=34mm,font=\small}]
-\seqhead[-4.2]{2}{C6 LocalStore}\seqhead[-4.2]{6}{C8 Client}\seqhead[-4.2]{10}{API}\seqhead[-4.2]{14}{Database}
-\seqmsg{2}{6}{-1.5}{persist Pending, then send}
-\seqmsg{6}{10}{-2.7}{POST immutable runId}
-\seqmsg{10}{14}{-3.9}{insert or return same run}
+\seqhead[-4.8]{2}{C6 LocalStore}\seqhead[-4.8]{6}{C8 Client}\seqhead[-4.8]{10}{API}\seqhead[-4.8]{14}{Database}
+\seqmsg{2}{6}{-2.0}{save Pending\\then send}
+\seqmsg{6}{10}{-3.2}{POST immutable runId}
+\seqmsg{10}{14}{-4.4}{insert or return\\the same run}
 \end{tikzpicture}
 \caption{Submission: acknowledge before marking Sent. A lost response leaves Pending; retry uses the same runId and cannot insert twice.}
 \end{figure}

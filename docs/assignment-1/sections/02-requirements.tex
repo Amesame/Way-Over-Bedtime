@@ -1,9 +1,9 @@
 \section{Functional requirements}
 \label{sec:requirements}
 \subsection{Required and optional features}
-\textbf{MoSCoW.} FR-01--FR-08 and FR-10--FR-14 are \emph{Must}: navigation, gestures, combat, parent cycle, feedback, tutorial/settings and lifecycle handling. FR-09 comfort options and FR-15 Practice are \emph{Should}. Nights beyond the three-night campaign, alternate bedroom art and phone skins are \emph{Could}, outside baseline acceptance. Email/password accounts, cloud saves, advertising, purchases, multiplayer and mid-night process persistence are \emph{Won't} for this release.
+\textbf{MoSCoW.} FR-01-FR-08 and FR-10-FR-14 are \emph{Must}: navigation, gestures, combat, threats, feedback, tutorial/settings and lifecycle handling. FR-09 comfort options and FR-15 Practice are \emph{Should}. Extra nights, alternate bedroom art and phone skins are \emph{Could}, outside baseline acceptance. Email/password accounts, cloud saves, ads, purchases, multiplayer and mid-night process persistence are \emph{Won't} for this release.
 
-The rules below define how the game should behave. Appendix~\ref{sec:tests} describes how to check them later, including invalid actions and error cases. Health, timing and gesture values are fixed before a night starts.
+The rules below define game behavior. Section~\ref{sec:tests} gives later checks, including invalid actions and errors. Health, timing and gesture values are fixed before a night starts.
 
 \begin{table}[htbp]
 \centering
@@ -21,10 +21,10 @@ Defeat / resume & Defeat scene 2 s after jumpscare begins; resume preparation fr
 \end{table}
 
 \subsection{Why these features come first}
-MoSCoW defines the acceptance commitment; the impact--effort assessment explains design and delivery order~\cite{design-slides}. Impact means supporting G1--G3 and the core fight/hide loop; effort is a relative team estimate, not measured person-days. High-effort Must work remains in scope.
+MoSCoW sets the acceptance commitment; impact-effort explains delivery order~\cite{design-slides}. Impact means support for G1-G3 and the fight/hide loop. Effort is a relative team estimate, not measured person-days. High-effort Must work remains in scope.
 
 \begin{table}[H]
-\caption{Impact--effort assessment for the MVP}
+\caption{Impact-effort assessment for the MVP}
 \begin{tabularx}{\textwidth}{L{30mm}L{55mm}Y}
 \toprule Quadrant & Features & Decision and reason\\\midrule
 High impact, lower effort & Warning/status copy, Retry/Menu routes, fixed health and timing configuration. & Quick wins: make the rules and recovery clear before visual polish.\\
@@ -33,17 +33,17 @@ Lower impact, lower effort & Reduced-flash/vibration switches and minor presenta
 Lower impact, higher effort & Nights beyond three, skins, cloud persistence and multiplayer. & Exclude from MVP; content and infrastructure do not resolve the main interaction risks.\\\bottomrule
 \end{tabularx}
 \end{table}
-The selected MVP is a complete start--learn--play--result journey, not only a combat scene. This assessment explains the roadmap; it does not override Must priority or add future features to acceptance.
+The MVP covers the complete start-learn-play-result journey, not just combat. This roadmap does not override Must priority or add future features to acceptance.
 
 \subsection{User stories linked to the design}
-Stories state player value; the functional requirements below specify exact behavior. The use cases retain preconditions, alternative paths and outcomes.
+Stories state player value; requirements specify behavior. Use cases give preconditions, alternatives and outcomes.
 \begin{table}[H]
 \caption{Player stories and requirement links}
 \begin{tabularx}{\textwidth}{L{12mm}YL{28mm}}
 \toprule Story & As a player, I want\ldots\ so that\ldots & Links\\\midrule
 US-01 & to learn one action at a time, so that I can enter the encounter knowing how to hide. & FR-07; UC-01\\
-US-02 & to reveal the phone and attack with distinct gestures, so that hiding never causes an accidental hit. & FR-02--04; UC-02\\
-US-03 & to recognise a warning and know when a check ends, so that survival depends on an understandable rule even with sound off. & FR-05--06; UC-03\\
+US-02 & to reveal the phone and attack with distinct gestures, so that hiding never causes an accidental hit. & FR-02-04; UC-02\\
+US-03 & to recognise a warning and know when a check ends, so that survival depends on an understandable rule even with sound off. & FR-05-06; UC-03\\
 US-04 & to pause and prepare before returning, so that an interruption does not cause an unavoidable loss. & FR-08; UC-04\\
 US-05 & to keep audio/feedback settings between launches, so that I do not repeat setup every session. & FR-07,09; UC-05\\\bottomrule
 \end{tabularx}
@@ -54,7 +54,7 @@ US-05 & to keep audio/feedback settings between launches, so that I do not repea
 
 \req{FR-02}{Take out and hide the phone}{Must}{A one-finger swipe must begin in the right half or lower half of the display. Moving up at least 48 dp takes out and turns on the phone; moving down at least 48 dp hides and turns it off. Music follows the phone state.
 
-Each swipe gives at most one action and never attacks. Asking for the current phone state again changes nothing: it does not restart sound/animation or affect the attack timer. A cancelled touch or one interrupted by a second finger gives no action. A large movement that does not reach the vertical threshold is ignored. Convert touch coordinates to dp before classification: dp = physical pixels / densityScale. Use Android densityDpi/160; the iOS adapter supplies points-to-pixels scale. If no valid scale is reported, use the 1920 by 1080 Canvas scale and record that fallback in the build notes. See AT-02.}
+Each swipe gives at most one action and never attacks. Repeating the current phone state changes nothing: it does not restart sound or animation, or affect the attack timer. A cancelled touch or one interrupted by a second finger gives no action. Ignore large movements that miss the vertical threshold. Before classification, convert coordinates using dp = physical pixels / densityScale. Use Android densityDpi/160; the iOS adapter supplies points-to-pixels scale. If no valid scale is reported, use the 1920 by 1080 Canvas scale and record the fallback in the build notes. See AT-02.}
 
 \req{FR-03}{Pretend to sleep}{Must}{Holding at least two fingers anywhere closes the eyes on the next frame. The room and phone are hidden, but a small inspection-status message stays visible. Taps and swipes are blocked while the eyes are closed; game timers, sound and vibration continue.
 
@@ -72,13 +72,13 @@ Throughout inspection, the phone must be hidden and at least two fingers must st
 
 Feedback includes four warning pulses, a door click/light change, breathing ticks, a light tap for an accepted hit and a double tap when moving the phone. If vibration is off or unsupported, skip it without affecting play.
 
-With eyes closed, show ``Parent checking---keep holding'' during inspection and ``Safe to open your eyes'' only after safe completion. Clear or replace the message on pause, preparation, a new phase or a result so that old safe text never misleads the player. The message does not reveal the room or change the safety rule. See AT-06.}
+With eyes closed, show ``Parent checking-keep holding'' during inspection and ``Safe to open your eyes'' only after safe completion. Clear or replace the message on pause, preparation, a new phase or a result so that old safe text never misleads the player. The message does not reveal the room or change the safety rule. See AT-06.}
 
 \req{FR-07}{Learn the controls and change settings}{Must}{The tutorial teaches taking out the phone, tapping, hiding it and holding two fingers through a scripted check. The player can skip it. Finish and Skip return to Menu without changing an existing night.
 
 Music volume, effect volume and vibration settings apply immediately and save after each change. Warnings and inspection status remain readable with sound and vibration off. Missing or invalid settings use the recovery rules in Section~\ref{sec:data}. If saving fails, tell the player the values apply only for this session and offer Retry. See AT-07.}
 
-\req{FR-08}{Pause and return safely}{Must}{Switching apps, locking the screen or losing audio focus pauses phase timers, the attack timer, sound and vibration. Clear the old touches. Returning shows Pause; the player must choose Resume. Then give 3 seconds to place fingers while the game remains frozen. Safety checking starts on the first frame after preparation.
+\req{FR-08}{Pause and return safely}{Must}{Switching apps, locking the screen or losing audio focus pauses phase timers, the attack timer, sound and vibration. Clear old touches. On return, show Pause and require Resume. Give 3 seconds to place fingers while the game stays frozen. Safety checking starts on the first frame after preparation.
 
 Old touches, including fingers left on the glass, cannot become attacks or swipes. If the operating system closes the app, discard the night and reopen at Menu. Android Back pauses gameplay; elsewhere it follows the screen hierarchy and asks before exiting Menu. See AT-08.}
 

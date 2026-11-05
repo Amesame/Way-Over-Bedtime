@@ -2,6 +2,16 @@
 
 Entries describe changes to the report and its LaTeX source. The game has not been migrated or measured; no entry claims an executed test or a measured result.
 
+## Diagram and numbering fixes
+
+- Separated overlapping diagram labels and sequence messages.
+- Used short hyphens in report text and continuous section numbering for delivery and credits.
+
+## Readability and module diagrams
+
+- Shortened explanations and simplified wording while keeping the requirements, planned checks and evidence limits.
+- Added campaign, Practice and Shadow flow diagrams. Gameplay and API contracts are unchanged.
+
 ## Report concision
 
 - Removed the report reading guide and repetitive explanations of assignment deliverables; retained the technical acceptance and evidence boundaries.

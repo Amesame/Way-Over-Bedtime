@@ -1,7 +1,7 @@
 \section{Links between requirements, design and tests}
 \label{sec:trace}
 \subsection{Requirement, design and test matrix}
-FR/UC identifiers are defined in Section~\ref{sec:requirements}, components C1--C8 in Section~\ref{sec:architecture}, screens S1--S9 in Section~\ref{sec:ui}, and AT-01--AT-16 in Appendix~\ref{sec:tests}. Tests verify all linked acceptance clauses, not merely the main flow.
+FR/UC identifiers are defined in Section~\ref{sec:requirements}, components C1-C8 in Section~\ref{sec:architecture}, screens S1-S9 in Section~\ref{sec:ui}, and AT-01-AT-16 in Section~\ref{sec:tests}. Tests verify all linked acceptance clauses, not merely the main flow.
 
 \begin{longtable}{L{14mm}L{27mm}L{21mm}L{24mm}L{24mm}L{14mm}}
 \caption{Functional requirement traceability}\\
@@ -11,7 +11,7 @@ FR-01 & Entry & UC-01 & S1,S2,S3,S5,S6 & C3,C5 & AT-01\\
 FR-02 & Phone as prop & UC-01,02,03 & S2,S3 & C1,C2,C4 & AT-02\\
 FR-03 & Stealth hold & UC-03 & S2,S3 & C1,C3,C4 & AT-03\\
 FR-04 & Panda battle & UC-02 & S3,S5 & C1,C2,C3,C4 & AT-04\\
-FR-05 & Fair inspection & UC-03 & S3,S6 & C1--C4,C7 & AT-05\\
+FR-05 & Fair inspection & UC-03 & S3,S6 & C1-C4,C7 & AT-05\\
 FR-06 & Results & UC-02,03 & S3,S5,S6 & C3,C4 & AT-06\\
 FR-07 & Learning/settings & UC-01,05 & S1,S2,S4 & C5,C6 & AT-07\\
 FR-08 & Interruptions & UC-04 & S3,S4 & C1,C3,C5,C7 & AT-08\\
@@ -23,7 +23,7 @@ FR-09 & Comfort & UC-05 & S4 & C4,C6 & AT-09\\\bottomrule
 \caption{Quality requirement traceability}
 \begin{tabularx}{\textwidth}{L{29mm}L{30mm}Y}
 \toprule Requirements & Owners & Evidence\\\midrule
-NFR-01, NFR-02 & C1--C5 & AT-10 frame timing, latency and cold launch.\\
+NFR-01, NFR-02 & C1-C5 & AT-10 frame timing, latency and cold launch.\\
 NFR-03 & C3,C5 & AT-08 lifecycle; AT-10 airplane mode.\\
 NFR-04, NFR-05 & C4,C5, build & AT-10 build/install, rotation and safe areas.\\
 NFR-06 & C4,C5 & AT-06 feedback; AT-10 contrast, targets, muted play.\\
@@ -34,12 +34,12 @@ NFR-08 & C4, build & AT-10 memory, package and background activity.\\\bottomrule
 \end{table}
 
 \subsection{Design rationale coverage}
-G1--G3 in Section~\ref{sec:problem} connect intended player value to review tasks D1--D6 in Section~\ref{sec:design-evaluation}. US-01 maps to tutorial screens S1/S2 and FR-07; US-02 to S3 and FR-02--04; US-03 to S3 and FR-05--06; US-04 to S4 and FR-08; US-05 to S4 and FR-07/09. The impact--effort assessment explains ordering rather than creating another set of requirements. Formative tasks review comprehension and usability; AT-01--AT-16 later verify the implemented contract. Neither set has executed results in this submission.
+G1-G3 in Section~\ref{sec:problem} connect intended player value to review tasks D1-D6 in Section~\ref{sec:design-evaluation}. US-01 maps to tutorial screens S1/S2 and FR-07; US-02 to S3 and FR-02-04; US-03 to S3 and FR-05-06; US-04 to S4 and FR-08; US-05 to S4 and FR-07/09. The impact-effort assessment explains ordering rather than creating another set of requirements. Formative tasks review comprehension and usability; AT-01-AT-16 later verify the implemented contract. Neither set has executed results in this submission.
 
 \subsection{Baseline and change control}
 Version 0.9 expands scope as recorded below. The original parent timings, health and four gestures remain; Shadow adds dedicated flashlight input and its own defence phase. The separate \texttt{CHANGELOG.md} records the revision history; the final decisions appear in the requirements rather than as competing alternatives. Subsequent behavioural changes record affected requirement IDs, old/new behaviour, rationale, reviewer, tests and implementation commit. A failed test does not justify silently removing a Must clause.
 
-The matrices record design coverage, not executed test results. Section~\ref{sec:problem} states the evidence limits; Appendix~\ref{sec:tests} records planned acceptance work and Section~\ref{sec:submission} lists the submission evidence. Local platform interfaces do not imply a backend/API implementation.
+The matrices record design coverage, not executed test results. Section~\ref{sec:problem} states the evidence limits; Section~\ref{sec:tests} records planned acceptance work and Section~\ref{sec:submission} lists the submission evidence. Local platform interfaces do not imply a backend/API implementation.
 
 \subsection{Campaign and online traceability}
 \begin{table}[H]\begin{tabularx}{\textwidth}{L{20mm}L{27mm}L{30mm}L{30mm}Y}

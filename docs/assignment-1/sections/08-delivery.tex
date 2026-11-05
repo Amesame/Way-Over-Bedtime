@@ -1,6 +1,6 @@
 \section{Development plan for Assignment 2}
 \label{sec:plan}
-The six weeks are relative to the start of Assignment 2, not a course deadline. The team allocation below is planned work, not a claim that implementation has happened. Version 0.9 is the acceptance baseline; implementation must produce the evidence below.
+The six weeks start with Assignment 2; they are not course deadlines. This is planned work, not evidence of implementation. Version 0.9 is the acceptance baseline; implementation must produce the evidence below.
 \begin{longtable}{L{13mm}L{69mm}L{49mm}L{16mm}}
 \caption{Six-week roadmap and exit evidence}\\
 \toprule Stage & Work & Exit evidence & Role\\\midrule\endfirsthead
@@ -10,9 +10,9 @@ Week 2 & Gesture origin, threshold, cancellation; \texttt{TryAttack}; authoritat
 Week 3 & Three night profiles, parent/Shadow scheduling, flashlight and result guards. & AT-04/05/11/12: fixed-profile scheduling and flashlight boundaries. & Game\\
 Week 4 & Campaign progress, records, guest registration, submission API and board cache; menus and lifecycle. & AT-07/08/13/14; AT-15 submission/cache subset. & UX / platform\\
 Week 5 & API fault/duplicate checks, privacy/deletion, comfort, accessibility and device tuning. & AT-09/10/15: full API fault/security checks and device profiling. & Quality\\
-Week 6 & Full acceptance, fixes, clean-checkout build, contribution/change records and demo rehearsal. & Complete AT-01--AT-15 Must suite on reference device and staging backend, build instructions and evidence pack. & All\\\bottomrule
+Week 6 & Full acceptance, fixes, clean-checkout build, contribution/change records and demo rehearsal. & Complete AT-01-AT-15 Must suite on reference device and staging backend, build instructions and evidence pack. & All\\\bottomrule
 \end{longtable}
-Milestone evidence covers only the named subcases. Passing a test requires every applicable subcase on the recorded build and device; failures and blocked cases remain explicit.
+Milestone evidence covers only the named subcases. A test passes only when every applicable subcase passes on the recorded build and device. Record failures and blocked cases explicitly.
 
 \subsection{Delivery risks}
 \begin{tabularx}{\textwidth}{L{43mm}Y}
@@ -29,7 +29,7 @@ Late build failure / Build & Install at Week 1 and each milestone; pin and recor
 
 \section{Planned checks for Assignment 2}
 \label{sec:tests}
-\textbf{Status: Not run for every test and subcase.} Each letter is a required runnable check; execute all applicable letters before assigning an overall Pass. Use the record template below for results, not this planned catalogue.
+\textbf{Status: Not run for every test and subcase.} Each letter is a required runnable check. Run all applicable letters before assigning an overall Pass. Record results using the template below; this catalogue is a plan.
 \begin{longtable}{L{14mm}L{112mm}L{24mm}}
 \caption{Acceptance subcase checklist (all Not run)}\\
 \toprule Test & Action $\rightarrow$ expected outcome & Evidence\\\midrule\endfirsthead
@@ -59,7 +59,7 @@ AT-05 & \textbf{a} Inject 10 s and 15 s test intervals, then restore Standard cy
 \textbf{d} Hold safely throughout $\rightarrow$ survive; schedule next interval.\newline
 \textbf{e} Release attack on unsafe evaluation frame $\rightarrow$ inspection takes priority. & Phase timeline; per-frame log.\\
 AT-06 & \textbf{a} Trigger warning/door/breathing/hit/phone movement $\rightarrow$ four footstep pulses, click, tick, light tap, double tap respectively.\newline
-\textbf{b} Mute audio and disable vibration $\rightarrow$ warning text is visible; closed-eye overlay says ``Parent checking---keep holding'' throughout inspection, then ``Safe to open your eyes'' only after safe completion. Verify pause/preparation, defeat and new phases do not leave stale safe-completion copy.\newline
+\textbf{b} Mute audio and disable vibration $\rightarrow$ warning text is visible; closed-eye overlay says ``Parent checking-keep holding'' throughout inspection, then ``Safe to open your eyes'' only after safe completion. Verify pause/preparation, defeat and new phases do not leave stale safe-completion copy.\newline
 \textbf{c} No vibrator $\rightarrow$ skip haptics without error or gameplay change.\newline
 \textbf{d} Lose $\rightarrow$ one scream, 1.5 s heavy vibration, defeat after 2 s; no later parent/cooldown/attack callback.\newline
 \textbf{e} Win $\rightarrow$ parent/cooldown stop before result. & Event/vibration capture; scene-load count.\\
@@ -90,18 +90,18 @@ AT-10 & Execute each NFR protocol:\newline
 \textbf{g} Manifest/repository review (NFR-07).\newline
 Report unavailable coverage, including iOS. & Measurement sheet; raw captures.\\\bottomrule
 \end{longtable}
-\textbf{Record template:} test/subcase; requirement; commit/build; tester/date; device/OS; preconditions; inputs; expected/actual outcome; Pass/Fail/Blocked; evidence path; defect; retest. Until executed, status remains Not run.
+\textbf{Record template:} test/subcase; requirement; commit/build; tester/date; device/OS; preconditions; inputs; expected/actual outcome; Pass/Fail/Blocked; evidence path; defect; retest. Until run, the status is Not run.
 
 
 \subsection{Campaign and online acceptance cases}
-Every case below is planned and Not run. Record each subcase with the same build/device/evidence template as AT-01--AT-16.
+Every case below is planned and Not run. Use the same build/device/evidence template for each AT-01-AT-16 subcase.
 \begin{longtable}{L{18mm}L{132mm}}
 \toprule Check & Required actions and expected outcomes\\\midrule\endhead
 AT-11 & First launch opens only Night 1. Reject direct start of a locked profile. Win Night 1/2 unlocks only the next night; defeat unlocks none. Retry preserves nightId but resets health/timers/runId. Replay of a completed night is allowed; Night 3 victory shows campaign completion.\\
 AT-12 & Night 1 never schedules Shadow. All Standard runs use the published cyclic intervals and reset indices on Retry. Warning lasts 4 s; defence lasts 6 s. Holds of 1.99/2.00 s reject/succeed; release/leave button/second finger resets hold. A carried warning hold counts from defence start only. Beam progress completing exactly at deadline wins. Parent and Shadow never overlap; test simultaneous timer expiry, deferred timer and 4 s grace. Pause preserves remaining deadline and earned beam progress, clears contacts and accepts a new armed press during frozen preparation. Verify the 1.8 s progress / 0.2 s remaining example, ordinary release reset, no progress during preparation and repeated interruptions. Invalid beam contacts cannot attack/swipe. Timeout yields one Shadow defeat.\\
 AT-13 & Win, relaunch and verify unlock, badge and best together. Inject failure before file replacement: old valid progress survives and current result is labelled unsaved. Retry saves once. Corrupt primary uses backup; both corrupt use defaults with notice; future schema is preserved. Kill mid-night keeps prior wins but no unfinished run. Migrating an existing settings-only install preserves preferences and starts campaign at Night 1.\\
 AT-14 & Parent/Shadow defeat names correct cause. Active time excludes loading/pause/preparation and stops at outcome. Faster replay improves best; slower replay does not. Latest history is capped at 20 without removing pending payloads. First Night/Wide Awake award once; locked conditions are visible. Practice affects no Standard statistic or unlock.\\
-AT-15 & Register valid/invalid nickname; verify token is absent from JSON/logs. Submit a Standard win, fetch correct per-night/rules board; one best per guest, stable ties. Reject defeat/Practice, forged counters, too-short duration and invalid auth. Drop connection before/after server insert: local progress remains, Pending is honest and identical Retry returns one run. Same ID changed payload yields 409. Test empty/cache/no-cache boards; timeout, 401, 422, 429 and 5xx copy/recovery. Kill after server acknowledgement before local Sent save: retry remains idempotent. Queue full offers a choice. Confirmed guest deletion removes remote guest/runs and token while retaining local campaign; offline deletion reports failure honestly. Lose the deletion response after commit: identical token/deletionId retry within 24 h returns 204, while an expired receipt reports unconfirmed status rather than success. A lost guest token offers no fake account recovery. Reject a run with the wrong fixed profile. Use a staging server and verify database records, not a hard-coded UI response.\\
+AT-15 & Register valid/invalid nickname; verify token is absent from JSON/logs. Submit a Standard win, fetch correct per-night/rules board; one best per guest, stable ties. Reject defeat/Practice, invalid counters, too-short duration and invalid auth. Plausible fabricated counters cannot be detected reliably. Drop connection before/after server insert: local progress remains, Pending is honest and identical Retry returns one run. Same ID changed payload yields 409. Test empty/cache/no-cache boards; timeout, 401, 422, 429 and 5xx copy/recovery. Kill after server acknowledgement before local Sent save: retry remains idempotent. Queue full offers a choice. Confirmed guest deletion removes remote guest/runs and token while retaining local campaign; offline deletion reports failure honestly. Lose the deletion response after commit: identical token/deletionId retry within 24 h returns 204, while an expired receipt reports unconfirmed status rather than success. A lost guest token offers no fake account recovery. Reject a run with the wrong fixed profile. Use a staging server and verify database records, not a hard-coded UI response.\\
 AT-16 & Parent/Shadow Practice drills can restart; they never unlock nights, award Standard badges or queue a submission. Mark as Should coverage.\\\bottomrule
 \end{longtable}
 
@@ -109,11 +109,11 @@ AT-16 & Parent/Shadow Practice drills can restart; they never unlock nights, awa
 \label{sec:submission}
 Assignment 1 supplies the specification, source credits, architecture/data contracts, wireframe, linked screen mockups, traceability, design-evaluation plan and implementation plan. It does not claim a playable build, participant findings or executed acceptance results.
 
-\textbf{Assignment 1 design-review checklist.} Confirm that (1) the problem, target users, assumptions and proposed research are explicit; (2) impact--effort decisions and user stories lead to the selected MVP; (3) each Must requirement has a use case, screen/component owner and future acceptance check; (4) the wireframe, visual tokens and mockups agree on controls, layout and secondary states; (5) the linked PDF routes can be followed without interpreting them as executable gameplay; and (6) the usability protocol and open evidence gaps are identified. These are document-review criteria. The APK, measurement and test-result items below belong to Assignment 2.
+\textbf{Assignment 1 design-review checklist.} Confirm that (1) the problem, target users, assumptions and proposed research are explicit; (2) impact-effort decisions and user stories lead to the selected MVP; (3) each Must requirement has a use case, screen/component owner and future acceptance check; (4) the wireframe, visual tokens and mockups agree on controls, layout and secondary states; (5) reviewers can follow the linked PDF routes without treating them as executable gameplay; and (6) the usability protocol and open evidence gaps are identified. These are document-review criteria. The APK, measurements and test results below belong to Assignment 2.
 
-\textbf{Design presentation (6--8 min):} problem and genre (1 min); scope and main design choices (1 min); trace FR-05 $\rightarrow$ UC-03 $\rightarrow$ C1--C3 $\rightarrow$ inspection sequence $\rightarrow$ AT-05 (2 min); navigate menu, tutorial, bedroom warning/closed eyes, pause/resume and results (2 min); roadmap, reference device and evidence gaps (1--2 min).
+\textbf{Design presentation (6-8 min):} problem and genre (1 min); scope and main design choices (1 min); trace FR-05 $\rightarrow$ UC-03 $\rightarrow$ C1-C3 $\rightarrow$ inspection sequence $\rightarrow$ AT-05 (2 min); navigate menu, tutorial, bedroom warning/closed eyes, pause/resume and results (2 min); roadmap, reference device and evidence gaps (1-2 min).
 
-\textbf{Assignment 2 demonstration (6--8 min):} tutorial gestures; accepted attack and cooldown rejection; survived inspection; deliberate failure and defeat; legitimate victory; muted visual cues; background/resume preparation; settings persistence after relaunch. Members explain their changes and credit reused work. Debug shortcuts do not demonstrate normal-course behaviour.
+\textbf{Assignment 2 demonstration (6-8 min):} tutorial gestures; accepted attack and cooldown rejection; survived inspection; deliberate failure and defeat; legitimate victory; muted visual cues; background/resume preparation; settings persistence after relaunch. Members explain their changes and credit reused work. Debug shortcuts do not demonstrate normal-course behaviour.
 
 \textbf{Submission checklist:} reproducible Android APK and repository build instructions; iOS status/gaps; exact Unity/package versions; code/asset provenance and licences; results for every acceptance subcase; external change log against version 0.9; individual contributions; limitations. The course caps implementation at 40/100 if the repository README cannot be used to build and run the app.
 
