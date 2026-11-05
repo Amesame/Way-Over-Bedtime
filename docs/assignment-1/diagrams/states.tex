@@ -1,43 +1,13 @@
-% Pause is a suspension flag, not an alternate gameplay phase.
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm,
-  st/.style={dbox,text width=26mm,minimum height=12mm,font=\fontsize{8.5}{10.5}\selectfont},
-  el/.style={dlabel,font=\fontsize{7.5}{9}\selectfont,align=center}]
-\node[st] (menu) at (2,-.8) {\textbf{Menu} (S1)};
-\node[st] (playing) at (6.2,-.8) {\textbf{Playing}\\phone stowed/active};
-\node[st] (warning) at (10.4,-.8) {\textbf{Warning} (4 s)\\footsteps, shadow};
-\node[st] (inspect) at (14.4,-.8) {\textbf{Inspection} (5 s)\\per-frame check};
-\node[st] (victory) at (2,-3.5) {\textbf{Victory} (S5)\\health 0, latched};
-\node[st] (paused) at (6.2,-5.8) {\textbf{Paused}\\3 s resume preparation};
-\node[st] (safe) at (10.4,-3.5) {\textbf{Safe return}\\parent leaves};
-\node[st] (jump) at (14.4,-3.5) {\textbf{Jumpscare}\\scream, latch set};
-\node[st] (defeat) at (14.4,-5.8) {\textbf{Defeat} (S6)\\latched};
-\fill[ink] (.15,-.8) circle (2.2pt);
-\draw[dline] (.15,-.8) -- (menu.west);
-\draw[dline] (menu.east) -- (playing.west);
-\node[el] at (4.1,-.4) {Start};
-\draw[dline] (playing.east) -- (warning.west);
-\node[el,text width=14mm] at (8.3,-.35) {10--15 s};
-\draw[dline] (warning.east) -- (inspect.west);
-\node[el] at (12.4,-.4) {4 s};
-\draw[dline] (playing.south west) -- (victory.north east);
-\node[el,text width=15mm] at (3.55,-1.95) {health 0};
-\draw[dline] (6.6,-1.55) -- (6.6,-5.05);
-\node[el,anchor=west,text width=16mm] at (6.76,-4.15) {focus loss};
-\draw[dline] (5.8,-5.05) -- (5.8,-1.55);
-\node[el,anchor=east,text width=17mm] at (5.64,-4.15) {resume / prep};
-\draw[dline] (inspect.south west) -- (safe.north east);
-\node[el,text width=11mm] at (12.4,-2.15) {5 s safe};
-\draw[dline] (inspect.south) -- (jump.north);
-\node[el,anchor=west,text width=15mm] at (14.55,-2.15) {any unsafe frame};
-\draw[dline] (safe.north west) -- (playing.south east);
-\node[el,text width=12mm] at (8.4,-2.05) {return};
-\draw[dline] (jump.south) -- (defeat.north);
-\node[el,anchor=west] at (14.55,-4.65) {2 s};
-\node[el,text width=145mm,align=left,anchor=west] at (.5,-7.4)
-  {Pause can suspend any phase, including Jumpscare and Result.\\Terminal outcomes accept no gameplay commands; Retry creates a fresh night, Menu returns to S1.};
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[dbox] (play) at (8,0) {Playing\\approach timers};
+\node[dbox] (pw) at (3,-2.2) {Parent warning 4 s};
+\node[dbox] (sw) at (13,-2.2) {Shadow warning 4 s};
+\node[dbox] (pi) at (3,-4.4) {Inspection 5 s\\hide + two fingers};
+\node[dbox] (sd) at (13,-4.4) {Defence 6 s\\beam held for 2 s};
+\draw[dline] (play)--(pw);\draw[dline] (play)--(sw);
+\draw[dline] (pw)--(pi);\draw[dline] (sw)--(sd);
+\node[dlabel,text width=140mm] at (8,-6.2) {Success returns to Playing with 4 s threat grace. Failure ends the run once.\\Panda HP=0 during eligible play gives victory. Pause freezes any phase.};
 \end{tikzpicture}
-\caption{Night transitions. Safe return is a transition, Victory/Defeat are Result outcomes, and the terminal latch prevents repeated entry.}
-\label{fig:states}
+\caption{Only one branch is active. C7 selects the first due threat and preserves the other timer. Flashlight input cannot attack.}\label{fig:states}
 \end{figure}

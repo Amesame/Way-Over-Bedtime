@@ -1,0 +1,67 @@
+\hypersetup{linkcolor=accent}
+\clearpage
+\subsection{Campaign, Shadow and leaderboard screens}
+The following plates extend the original Night 1 views. They specify navigation and visible states, not a working network connection. S7--S9 use the same colour, type and spacing rules as S1--S6. The original victory/defeat views illustrate their common style; the expanded result card below is the intended campaign version.
+\newcommand{\campaignplate}[4]{\par\medskip\noindent\begin{minipage}{\textwidth}\hypertarget{#1}{}\begin{center}\begin{tikzpicture}[x=.72cm,y=.72cm]
+\fill[ink] (0,0) rectangle (16,8);\draw[muted] (0,0) rectangle (16,8);
+\node[anchor=west,text=mist,font=\large\bfseries] at (.7,7.3) {#2};
+\draw[accent] (.7,6.75)--(15.3,6.75);#3
+\node[anchor=west,text=accent,font=\small] at (.7,.55) {\hyperlink{ui-s1-menu}{Back to Menu}};
+\end{tikzpicture}\end{center}\captionof{figure}{#4}\end{minipage}\par\medskip}
+\campaignplate{ui-s7-nights}{CHOOSE NIGHT}{
+\foreach \x/\title/\state in {3.1/NIGHT 1/COMPLETED,8/NIGHT 2/AVAILABLE,12.9/NIGHT 3/LOCKED}{
+\draw[mist,rounded corners] (\x-2,2.1) rectangle (\x+2,5.7);
+\node[text=mist,font=\large\bfseries] at (\x,5) {\title};
+\node[text=accent,font=\small] at (\x,3.7) {\state};}
+\node[text=mist,font=\small] at (3.1,2.7) {\hyperlink{ui-s3-stowed}{Replay}};
+\node[text=mist,font=\small] at (8,2.7) {\hyperlink{ui-s3-shadow}{Start}};
+\node[text=mist,font=\small] at (12.9,2.7) {Complete Night 2};
+}{S7: completed nights can be replayed, the next is available and later nights explain their lock. This example shows progress after winning Night 1.}
+\campaignplate{ui-s3-shadow}{SHADOW AT THE WARDROBE}{
+\draw[muted] (11,1.6) rectangle (14.8,6.1);
+\fill[black] (11.3,1.8) rectangle (14.5,5.9);
+\node[text=mist] at (13,4) {SHADOW};
+\fill[accent,opacity=.22] (6,2.2)--(11,1.9)--(11,5.8)--cycle;
+\node[text=accent,font=\large\bfseries] at (5,5.6) {Hold flashlight};
+\node[text=mist,font=\small,align=center] at (5,4.3) {Phone hidden; eyes open\\Hold for 2 seconds};
+\draw[accent,line width=2pt] (5,2.4) circle (.8);
+\node[text=mist] at (5,2.4) {HOLD};
+\node[text=mist,font=\small] at (8,1) {Release resets the beam; no attacks during defence.};
+}{S3 Shadow defence: the wardrobe, beam and hold ring distinguish this response from closing eyes for a parent check.}
+\clearpage
+\campaignplate{ui-s8-records}{YOUR RECORDS}{
+\node[text=mist,anchor=west] at (1,5.7) {Night 1: completed --- best 02:14};
+\node[text=mist,anchor=west] at (1,4.7) {Night 2: no completed run};
+\node[text=mist,anchor=west] at (1,3.7) {Badges: First Night earned / Wide Awake locked};
+\node[text=mist,anchor=west] at (1,2.7) {Recent: Night 2 --- caught by Shadow};
+\node[text=accent,anchor=west] at (1,1.6) {\hyperlink{ui-s9-board}{View leaderboard}};
+}{S8: local best times, badges and latest results. Times are illustrative layout data, not measurements. First launch shows ``No completed nights yet'' and Play.}
+\campaignplate{ui-s5-expanded}{NIGHT 1 COMPLETE}{
+\node[text=mist,anchor=west] at (1,5.8) {Time 02:14 --- new local best};
+\node[text=mist,anchor=west] at (1,4.8) {Parent checks survived: 4};
+\node[text=mist,anchor=west] at (1,3.8) {Night 2 unlocked / First Night badge earned};
+\node[text=accent,anchor=west] at (1,2.6) {\hyperlink{ui-s7-nights}{Next Night / Replay}};
+\node[text=accent,anchor=west] at (1,1.5) {\hyperlink{ui-s9-board}{Submit result / Leaderboard}};
+}{S5 campaign result: separate local success from remote submission. Shadow defeat instead names the cause and offers Retry/Menu; no Submit is offered for defeat or Practice.}
+\clearpage
+\campaignplate{ui-s9-board}{LEADERBOARD --- NIGHT 1}{
+\node[text=mist,anchor=west] at (1,5.8) {Night 1 / Night 2 / Night 3};
+\node[text=mist,anchor=west] at (1,4.8) {1. MoonRabbit --- 01:42};
+\node[text=mist,anchor=west] at (1,3.8) {2. NightOwl --- 02:08};
+\node[text=accent,anchor=west] at (1,2.7) {OFFLINE --- saved board, last updated 20:10};
+\node[text=mist,anchor=west] at (1,1.5) {Retry / Back / Guest settings};
+}{S9 cached leaderboard: labels distinguish a saved snapshot from live data. Names, ranks and times are example content, not real users/results.}
+\begin{table}[H]\caption{Online and progress states shown to players}
+\begin{tabularx}{\textwidth}{L{30mm}YL{33mm}}
+\toprule State & Message / behavior & Action\\\midrule
+Guest setup & Choose nickname; explain that name/time become public. & Create guest / Cancel\\
+Loading / empty & Loading board / No scores for this night yet. & Back / Play\\
+Offline, no cache & No saved leaderboard. Your local progress is safe. & Retry / Back\\
+Pending / failed & Result not sent. Keep run ID and local victory. & Retry / Remove pending\\
+Rejected & Explain unsupported run or invalid data without showing server internals. & Back; no false success\\
+Progress unsaved & Progress applies now but may be lost after closing. & Retry save / Continue\\
+Delete guest & Remove public nickname and runs? Local campaign stays. & Confirm / Cancel\\\bottomrule
+\end{tabularx}\end{table}
+Practice is reached from Tutorial as separate parent/Shadow drills and is labelled Practice throughout. It cannot change campaign progress or send a leaderboard score. Guest setup is never a launch gate. All online screens support Back, readable error text and disabled repeat-submit while a request is active.
+
+\hypersetup{linkcolor=black}

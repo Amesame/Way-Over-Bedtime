@@ -16,6 +16,17 @@ Entries describe changes to the report and its LaTeX source. The game has not be
 - Added three traceable public player reviews of another mobile horror game and linked their concerns to existing design decisions and evaluation tasks.
 - The reviews are secondary evidence, not interviews, participant studies or validation of this game's mockups; no game requirements were changed.
 
+## Version 0.8 — 5 November 2026
+
+Approved design expansion, with no implementation or device-test claims.
+
+- Three nights, an unlock/replay flow, Shadow/flashlight defence and a threat scheduler with no overlapping attacks.
+- Completed-night progress, history/bests and two defined badges; no unfinished-night/cloud save.
+- A real guest leaderboard service design: HTTPS API, relational model, stable run IDs, explicit submission, offline cache/queue, secure token storage and remote deletion. Basic validation is not presented as complete anti-cheat.
+- Practice is Should; further timed badges and content stay Could.
+- Updated components C6–C8, state/navigation/data diagrams, screen plates S7–S9, contracts, quality/privacy scope, traceability and AT-11–AT-16. All tests remain planned.
+- Existing interview evidence is preserved; the new design still requires user review, balance and device validation.
+
 ## Version 0.7 — 4 November 2026
 
 - Rewrote the executive summary around the team's mobile game design and A01 deliverables.

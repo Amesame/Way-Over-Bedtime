@@ -1,6 +1,6 @@
 # Assignment 1 — Way Over Bedtime (Mobile Development)
 
-Version 0.7 presents the team's mobile game design in plain English, based on the supplied specification, course slides and rubric. Source-code and asset credits are collected in a separate appendix. Assignment 1 covers design; implementation and device checks belong to Assignment 2.
+Version 0.8 presents the team's mobile game design in plain English, based on the supplied specification, course slides and rubric. Source-code and asset credits are collected in a separate appendix. Assignment 1 covers design; implementation and device checks belong to Assignment 2.
 
 ## Build
 
@@ -10,7 +10,7 @@ From this directory, run the provided script:
 ./build.sh
 ```
 
-It uses `latexmk` when available and falls back to Tectonic; both compile the same source. The equivalent explicit command is `latexmk -pdf -interaction=nonstopmode -halt-on-error report.tex`. For Overleaf, upload the whole directory, select `report.tex` as the main document and use pdfLaTeX. All diagrams, mockups and the logo are local; no BibTeX step is required.
+It prefers `latexmk -xelatex` with Liberation Serif, so Vietnamese names render without the T5 pdfLaTeX language pack. The explicit command is `latexmk -xelatex -interaction=nonstopmode -halt-on-error report.tex`. A fully equipped pdfLaTeX installation can also compile the conditional preamble. For Overleaf, upload the whole directory, select `report.tex` as the main document and use XeLaTeX with Liberation Serif. All diagrams, mockups and the logo are local; no BibTeX step is required.
 
 Open `report.pdf` in a viewer that supports internal links. Section 6 is a static navigation prototype: it shows screens and routes but does not execute gestures, timing, audio or persistence.
 
@@ -37,7 +37,7 @@ The seven numbered sections follow the rubric directly. Read Sections 1–2 for 
 
 ## Document state
 
-Version 0.7, 4 November 2026. Android is the primary target, not a verified build. iOS targets remain specified with no installation evidence. All application acceptance tests remain Not run. See [CHANGELOG.md](CHANGELOG.md) for revisions and [CHECKLIST.md](CHECKLIST.md) for unresolved submission inputs.
+Version 0.8, 5 November 2026. Android is the primary target, not a verified build. The leaderboard backend is specified, not deployed. iOS targets remain specified with no installation evidence. All application acceptance tests remain Not run. See [CHANGELOG.md](CHANGELOG.md) for revisions and [CHECKLIST.md](CHECKLIST.md) for unresolved submission inputs.
 
 ## Design revision 0.6
 
@@ -50,3 +50,9 @@ The player-needs section also includes a small, sourced review of public feedbac
 ## Readability revision 0.7
 
 The summary, player needs, game behavior and architecture now use shorter explanations. Source acknowledgements and supporting code notes are in `sections/09-credits.tex`. The core game rules are unchanged.
+
+## Design expansion 0.8
+
+Approved scope: three nights, parent and Shadow threats, flashlight, completed-night saves, local records/badges and an optional-to-use online guest leaderboard. Practice is Should. `02-expanded-game.tex` defines gameplay; `05-data-api.tex` defines local/remote contracts; `06-campaign-ui.tex` adds linked screen designs. AT-11–AT-16 cover the expanded scope. This is A01 design, not implemented gameplay or backend.
+
+The build script prefers XeLaTeX to render Vietnamese names without requiring the pdfLaTeX T5 language package. Install Liberation Serif and a TeX distribution with latexmk/XeLaTeX.

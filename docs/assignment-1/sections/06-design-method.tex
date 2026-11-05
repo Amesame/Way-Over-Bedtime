@@ -16,7 +16,7 @@ The course distinguishes wireframes (structure), mockups (appearance) and protot
 \caption{Low-fidelity bedroom wireframe: status above, interaction in the centre, threat on the right. Gesture regions use physical display coordinates, not the drawn boxes.}
 \end{figure}
 
-\textbf{Information hierarchy and navigation.} Start Night is the primary menu action; Tutorial and Settings are secondary. Health, warnings and Pause are persistent gameplay information; settings remain in a separate panel. Because this is one encounter, no bottom navigation, search or account area is needed. The tutorial breaks the task into retrieve, attack, stash and hold; it is skippable. Results explain the outcome before offering a new night or Menu. Labels use player language rather than component names or debug states.
+\textbf{Information hierarchy and navigation.} Start Night is the primary menu action; Tutorial and Settings are secondary. Health, warnings and Pause are persistent gameplay information; settings remain in a separate panel. Campaign selection, Records and Leaderboard are separate screens reached from Menu. No bottom tabs or search are needed; guest setup appears only for online submission. The tutorial breaks the task into retrieve, attack, stash and hold; it is skippable. Results explain the outcome before offering a new night or Menu. Labels use player language rather than component names or debug states.
 
 \textbf{Fidelity and review boundary.} The coloured S1--S6 drawings specify the intended look. Linked buttons in this PDF form a navigation prototype: a reviewer can follow routes and recovery screens, but gestures, animations, timers, vibration and persistence are not executable. A later touch-capable prototype is needed to evaluate those interactions. No Figma file, runnable game or completed usability study is implied by the word prototype.
 
@@ -44,7 +44,7 @@ Pressed & Darker fill/outline and immediate small visual change. & One activatio
 Disabled & Muted fill, readable label and reason where relevant. & Unsupported haptics cannot be switched on; no action is emitted.\\
 Loading & Short ``Loading bedroom\ldots'' status. & Block repeat Start; local failure replaces it with Retry/Menu.\\
 Error & Plain-language cause and next action, not a raw exception. & Retry failed loading/saving; retain valid preferences.\\
-No saved data & Default settings; a new night begins normally. & No empty leaderboard/history screen is invented for excluded features.\\\bottomrule
+No saved data & Default settings; a new night begins normally. & Records shows ``No completed nights yet''; Leaderboard offers Play or Retry when empty/offline.\\\bottomrule
 \end{tabularx}
 \end{table}
 Animations support actions rather than delay the rules. Phone movement, hit response and warning cues follow the same state events as gameplay. Reduced flash lowers visual intensity without changing timing. Final sprite/font exports and engine animation clips belong to implementation, while these state and layout rules are the design handoff.

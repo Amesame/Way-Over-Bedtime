@@ -1,43 +1,53 @@
-\section{Game data and component interfaces}
+\section{Game data and online API}
 \label{sec:data}
-\subsection{Data ownership and schema}
-The game uses three kinds of data. GameConfig stores fixed rules such as health and timing. Session stores the current night in memory. Preferences stores settings on the phone. Only preferences survive after the app closes; an unfinished night is discarded.
+The game works offline. Preferences, campaign progress and result history are saved locally. A small backend is used only for guest identity and leaderboard submissions. Signing in is not needed to play, and remote failure cannot roll back a local victory.
 \input{diagrams/data-model}
-\begin{longtable}{L{29mm}L{121mm}}
-\caption{Complete data schema and invariants}\\
-\toprule Entity & Fields and constraints\\\midrule\endfirsthead
-\toprule Entity & Fields and constraints\\\endhead
-GameConfig & \texttt{maxHealth}=60; \texttt{attackCooldown}=1.0; \texttt{parentIntervalMin}=10; \texttt{parentIntervalMax}=15; \texttt{warningSeconds}=4; \texttt{inspectionSeconds}=5; \texttt{defeatDelaySeconds}=2; \texttt{swipeThresholdPixels}=80; \texttt{resumePreparationSeconds}=3. Validate at load; no runtime mutation.\\
-Session & One per night: \texttt{phase} enum, integer \texttt{health} 0--60, \texttt{phoneActive}, \texttt{contactCount} $\ge0$, \texttt{cooldownRemaining} and \texttt{phaseRemaining} $\ge0$, \texttt{scheduledInterval}, \texttt{terminal}. Health never increases; each accepted hit decrements once; terminal sessions accept no further command.\\
-Preferences & One record per installation: \texttt{schemaVersion}=1, \texttt{savedAtUtc} timestamp, \texttt{audio.musicVolume} and \texttt{audio.sfxVolume} in [0,1], \texttt{feedback.hapticsEnabled}, \texttt{feedback.reducedFlash}, \texttt{feedback.reducedVibration}, \texttt{tutorialSeen}. Unknown fields may be preserved or ignored; clamp out-of-range values with a notice.\\
-Files & \texttt{preferences.json}, \texttt{preferences.bak}, temporary \texttt{preferences.tmp}; stored under \texttt{Application.persistentDataPath}.\\\bottomrule
+\subsection{Local data and recovery}
+\begin{longtable}{L{30mm}L{120mm}}
+\toprule Record & Fields and rules\\\midrule\endhead
+GameConfig & Read-only night profiles, 60 HP, 1 s cooldown, gesture threshold, parent/Shadow intervals and deadlines; freeze values during a run. Store rulesVersion with every result.\\
+Session & UUID runId, nightId 1--3, Standard/Practice, phase, activeThreat, health, contacts, phone, attack/approach/grace/defence timers, flashlight progress, elapsedActiveMs and one final outcome. Memory-only; no unfinished-night recovery.\\
+Preferences & schemaVersion=1; music/effect volume in [0,1], haptics, reduced effects and tutorial flags. Preserve existing valid preferences during upgrade.\\
+Progress & schemaVersion=1, completedNightIds, unlockedNight (derived as highest consecutive completion +1, capped at 3), best Standard times by night, earned badge IDs, latest 20 result summaries, pending submissions. No Practice result changes progression.\\
+RunResult & runId, nightId, rulesVersion, mode, outcome, failureCause, elapsedActiveMs, validHits, parentSurvivals, shadowDefences and endedAtUtc. An accepted victory requires exactly 60 valid hits. Keep pending submission payloads until acknowledged, even if the visible history exceeds 20.\\
+Guest identity & guestId and nickname cached locally; secret bearer token in platform-secure credential storage, never plain JSON, logs, screenshots or source control. Registration and submission require connectivity.\\
+Leaderboard cache & Top 20 for each night/rulesVersion, fetchedAtUtc and display order. Read-only snapshot; show its timestamp and an offline label. Never treat cached data as a live server result.\\\bottomrule
 \end{longtable}
-Deliberate settings changes write the temporary file, flush, parse and validate it, then replace the primary while retaining the previous valid primary as backup. Writes are small and synchronous outside gameplay frames. Failed saves retain the previous valid file and current in-memory values.
+Preferences and progress each use a primary JSON, temporary file and last-valid backup under the persistent app directory. Validate temporary contents before replacement. Save result, unlock, badge and pending-submission changes together in the progress file so retries cannot award twice. Unknown newer schemas are preserved and not overwritten. For corrupt primary, use backup with notice; if both fail, use defaults with a notice. Do not silently report recovered/default values as saved progress. An absent record on first launch is normal, not an error.
 
-\subsection{How components communicate (internal API)}
-\begin{longtable}{L{53mm}L{97mm}}
-\caption{Complete component interface contracts}\\
-\toprule Interface & Result and boundary\\\midrule\endfirsthead
-\toprule Interface & Result and boundary\\\endhead
-\texttt{GestureCommand NextCommand()} & \texttt{Retrieve}, \texttt{Stash}, \texttt{Attack} or \texttt{None}; at most one command per gesture. Cancellation or multi-touch interruption yields \texttt{None}.\\
-\texttt{ApplyPhoneState(bool active)} & Idempotently updates animation, power and music together; ignored while paused or terminal.\\
-\texttt{AttackResult TryAttack(GestureKind kind)} & \texttt{Accepted}, \texttt{Cooldown}, \texttt{PhoneHidden}, \texttt{InvalidPhase}, \texttt{Terminal} or \texttt{NotATap}. Only \texttt{Accepted} changes health and starts cooldown.\\
-\texttt{InspectionResult Evaluate(int contacts, bool phoneActive)} & Per inspection frame: \texttt{Safe} iff phone is stowed and contacts $\ge2$; otherwise \texttt{Unsafe}.\\
-\texttt{StateChange Pause(Reason reason)} / \texttt{Resume()} & Pause freezes timers, audio and haptics and clears contacts. Explicit resume starts the preparation window before simulation continues.\\
-\texttt{PreferenceLoad LoadPreferences()} & Record, source (\texttt{Primary}, \texttt{Backup}, \texttt{Defaults}) and optional corruption, unsupported-schema or correction notice.\\
-\texttt{SaveResult SavePreferences(record)} & \texttt{Saved}, \texttt{InvalidData} or \texttt{StorageUnavailable}; failed writes do not replace valid data.\\\bottomrule
-\end{longtable}
+A failed write leaves the previous valid file intact and current values in memory. Offer Retry save and warn that closing the app can lose unsaved changes. Clearing app data/uninstalling removes local progress. Progress is not cloud-synced; leaderboard records do not reconstruct unlocks. Keep up to 20 user-selected pending submissions; if full, ask the user to retry or remove an old pending item, never silently drop one.
 
-\subsection{Recovery and platform failures}
-\begin{longtable}{L{35mm}L{115mm}}
-\caption{Failure handling and visible recovery}\\
-\toprule Condition & Behaviour and recovery\\\midrule\endfirsthead
-\toprule Condition & Behaviour and recovery\\\endhead
-Primary corrupt & Validate and load backup: ``Some settings were restored.'' Retain corrupt file for diagnosis until the next successful save.\\
-Both files unreadable & Defaults with notice; write them only on the next deliberate settings change.\\
-Future schema & Preserve a structurally valid newer-version file; show ``This settings file is from a newer version.'' Use defaults for this session without overwriting it.\\
-Write failure / full storage & ``Settings apply now but could not be saved.'' Retry or continue session-only; no partial file is promoted. Free space and retry if full.\\
-Missing scene / asset & Loading failure offers Retry and Menu; reload or return without a partial night.\\
-Vibration unavailable & After one capability check, silently skip haptics; gameplay and other cues remain unchanged.\\
-Audio focus lost & Pause audio and session; show overlay and require explicit resume plus preparation.\\\bottomrule
+\subsection{Local component contracts}
+C1 emits Retrieve, Stash, Attack or None; a dedicated UI contact emits BeamStart/BeamStop to C7 and cannot also become a gesture. C2 TryAttack returns Accepted, Cooldown, PhoneHidden, InvalidPhase, Terminal or NotATap; only Accepted changes health. C3 ends the run once. C7 evaluates parent safety/Shadow deadlines and schedules the next threat. C6 CommitResult(runId) writes result/progress once and returns Saved or StorageUnavailable. C8 SubmitRun(runId) returns Sent, Pending, Rejected or NeedsIdentity without altering the gameplay result. Pause freezes all simulation timers and clears beam/touch progress.
+
+\subsection{Backend model and privacy}
+The proposed service is a small HTTPS REST API backed by PostgreSQL. Guest(id, nickname, tokenHash, createdAt) has many Run(runId primary key, guestId foreign key, nightId, rulesVersion, elapsedMs, validHits, counters, createdAt). A unique runId makes retry safe. Validate in one transaction before inserting. The leaderboard selects the best valid run per guest/night/rulesVersion; do not mix future balance versions. Nicknames need not be unique. Store no email, location or advertising identifier. Never return token hashes or bearer tokens in public responses.
+
+\subsection{REST contract}
+\label{sec:online-api}
+All bodies are JSON. HTTPS and a 5-second request timeout are required. Authenticated routes use Authorization: Bearer token. Limit responses to 20 leaderboard entries; no automatic upload or endless background retry.
+\begin{longtable}{L{46mm}L{104mm}}
+\toprule Route & Request, response and errors\\\midrule\endhead
+POST /v1/guests & Request: nickname (3--16 ASCII letters/digits/underscore). Response 201: guestId, nickname, bearerToken; show the returned nickname. Request failure offers Retry; an unacknowledged registration can leave an unused guest but creates no run.\\
+POST /v1/runs & Auth required. Request: runId UUID, nightId 1--3, rulesVersion, mode=Standard, outcome=Victory, elapsedMs, validHits=60, parentSurvivals and shadowDefences. Response 201: runId, status=accepted. Same owner and identical runId/payload returns 200 without inserting again; changed payload or different owner returns 409.\\
+GET /v1/leaderboards & Query: nightId, rulesVersion, limit (1--20). Response 200: nightId, rulesVersion, fetchedAtUtc, entries with rank, nickname, elapsedMs and runId. Empty entries is valid. Public read requires no token.\\
+DELETE /v1/guests/me & Auth required; confirmation in app. Delete this guest and its remote runs; return 204. Local campaign stays. Clear token/cache and detach pending payloads only after acknowledgement. Local pending runs need an explicit new registration/Submit action before upload.\\\bottomrule
 \end{longtable}
+\textbf{Common errors.} 400 malformed JSON/field values; 401 missing/expired identity; 409 reused run ID with different contents/owner; 422 unsupported rules, Practice/defeat, invalid counters or impossible duration; 429 rate limit (Retry-After); 500/503 temporary server failure. Return a stable error code and safe message, never raw database details. Start at 5 registrations and 10 submissions per minute per client/IP, and 60 reads per minute; tune server limits after deployment, not as a game rule.
+
+\textbf{Result validation.} Require night/rules to match a known profile, 60 accepted hits, non-negative counters and elapsedMs at least 59000 (60 hits separated by 1 s). Validate integer ranges, nickname format and payload size before database work. These checks reject obvious invalid results but do not prevent a modified client fabricating a plausible run. Rankings are for the course prototype; do not claim authoritative anti-cheat or verified player skill. A future server-authoritative session scheme is outside scope.
+
+\subsection{Offline and failure behavior}
+Save local progress first. Submit is explicit: after guest setup and confirmation, persist the selected payload as Pending, then send it. If persistence fails, request Retry save before network transmission. A timeout may occur after server insertion, so Retry must send the identical runId/payload. After acknowledgement, mark Sent locally; if that save fails, repeat submission safely later. No pending upload runs while the app is backgrounded. Connection recovery shows Retry; it does not silently spend mobile data.
+
+Offline boards show the last valid cached snapshot and its time, or ``No saved leaderboard'' with Retry. 401 requests guest recovery/new registration; never silently attribute an old submission to a new guest. 422 marks the item Rejected and explains why; 429 respects Retry-After; timeouts and 5xx retain Pending. Guest deletion offers clear confirmation and honest retry on network failure. Parent/Shadow timing never waits for network.
+
+\subsection{Submission sequence}
+\begin{enumerate}
+\item C3 ends a Standard run once; C6 saves result, unlocks and badge changes together.
+\item The player chooses Submit. C8 obtains a guest token if necessary, then asks C6 to persist the selected payload as Pending.
+\item C8 sends the request. The service validates the token, run fields and unique runId, then commits its database transaction.
+\item An accepted/duplicate acknowledgement lets C6 mark Sent. Timeout or temporary failure keeps Pending. Only an explicit Retry sends again.
+\item S9 fetches the board for the night and rulesVersion; success refreshes cache, while failure leaves a labelled cached view or an empty offline state.
+\end{enumerate}
+The outcome save precedes every network action. A later service response cannot reopen victory, award a second badge or change a gameplay timer.

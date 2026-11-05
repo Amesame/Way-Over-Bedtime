@@ -1,7 +1,7 @@
 \section{App structure and technology}
 \label{sec:architecture}
 \subsection{How the app is divided}
-The app has three parts: game rules, screens/feedback and saved settings. Each part has a clear job, following the course guidance on separating responsibilities~\cite{architecture-slides}. For example, a touch is read by the input component, checked by the game rules, then shown as an action on screen. The screen does not decide whether the player wins or loses.
+The app has three layers: game rules, screens/feedback and local/remote data. Each part has a clear job, following the course guidance on separating responsibilities~\cite{architecture-slides}. For example, a touch is read by the input component, checked by the game rules, then shown as an action on screen. The screen does not decide whether the player wins or loses.
 \input{diagrams/architecture}
 \begin{longtable}{L{10mm}L{43mm}L{97mm}}
 \caption{Component ownership and three-layer mapping}\\
@@ -9,10 +9,12 @@ The app has three parts: game rules, screens/feedback and saved settings. Each p
 \toprule ID & Component / course layer & Exclusive responsibility\\\endhead
 C1 & MobileGestureManager / Logic & Tracks contacts; validates origin, gestures and cancellation. Emits one command; never changes health or scenes.\\
 C2 & PlayerController / Logic & Owns phone state, health and cooldown; validates \texttt{TryAttack}; owns no UI.\\
-C3 & NightController / Logic & Owns phases, inspection safety and terminal transitions; cancels pending gameplay work.\\
+C3 & NightController / Logic & Owns run phase, elapsed time and one final result; commits the outcome once. C7 reports threat failures.\\
 C4 & Presentation \& Haptics / UI & Renders bedroom, characters and visual cues; drives audio and capability-aware haptics. No gameplay decisions.\\
-C5 & Screen \& Lifecycle / UI & Owns menus, tutorial, settings, safe areas and pause/preparation; forwards OS events.\\
-C6 & PreferenceStore / Data & Validates and stores preferences with backup and error results. Read-only \texttt{GameConfig} supplies constants; no night state is persisted.\\\bottomrule
+C5 & Screen \& Lifecycle / UI & Owns S1--S9, tutorial, guest screens, safe areas and pause/preparation; forwards OS events.\\
+C6 & LocalStore / Data & Saves preferences, completed progress, history and pending runs with backup. No unfinished night is persisted.\\
+C7 & ThreatDirector / Logic & Owns parent/Shadow approach, defence and grace timers; never overlaps threats.\\
+C8 & LeaderboardClient / Data & Owns guest requests, submission status, board cache and remote deletion.\\\bottomrule
 \end{longtable}
 
 \subsection{Technology decisions}
@@ -22,12 +24,12 @@ Unity, URP 2D & Supports 2D scenes, animation, sound and builds for Android/iOS 
 Enhanced Touch & Tracks each finger separately, including when it touches, moves or leaves the screen.\\
 Plain C\# core and state machine & Keeps the game rules separate from scene objects so they can be tested on their own.\\
 \texttt{ScriptableObject} configuration & Stores health, timing and gesture values in one place. These values stay fixed during a night.\\
-Versioned JSON & Stores the few settings this offline game needs. A backup protects the last valid file. There is no remote server.\\\bottomrule
+Versioned JSON & Stores the few settings this offline game needs. A backup protects the last valid file. A separate HTTPS backend serves the leaderboard; game progress remains local.\\\bottomrule
 \end{tabularx}
 
 \subsection{Night state model}
 \input{diagrams/states}
-A night moves through Playing, Warning and Inspection. An unsafe check leads to Jumpscare and then the defeat screen. Reaching zero Panda health leads to victory. Surviving a check returns to Playing. Pause holds the current phase and its timers. The app tracks the phone and eyes separately: hiding the phone does not automatically close the eyes.
+A night moves through Playing, Parent Warning/Inspection or Shadow Warning/Defence. C7 owns threat timing; C3 owns the final result. An unsafe check leads to Jumpscare and then the defeat screen. Reaching zero Panda health leads to victory. Surviving a check returns to Playing. Pause holds the current phase and its timers. The app tracks the phone and eyes separately: hiding the phone does not automatically close the eyes.
 
 Each frame is processed in this order: check whether the night has ended, check whether it is paused, evaluate inspection safety, then handle player actions. If the player is unsafe and attacks in the same frame, the unsafe check takes priority. Once a result is set, later actions cannot change it or open another result screen. The app can still pause after the result is set.
 

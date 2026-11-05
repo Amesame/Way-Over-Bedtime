@@ -1,16 +1,16 @@
 \section{Development plan for Assignment 2}
 \label{sec:plan}
-The six weeks are relative to the start of Assignment 2, not a course deadline. Roles denote responsibility areas, not assigned individuals. Version 0.7 is the acceptance baseline; implementation must produce the evidence below.
+The six weeks are relative to the start of Assignment 2, not a course deadline. Roles denote responsibility areas, not assigned individuals. Version 0.8 is the acceptance baseline; implementation must produce the evidence below.
 \begin{longtable}{L{13mm}L{69mm}L{49mm}L{16mm}}
 \caption{Six-week roadmap and exit evidence}\\
 \toprule Stage & Work & Exit evidence & Role\\\midrule\endfirsthead
 \toprule Stage & Work & Exit evidence & Role\\\endhead
-Week 1 & Set up the implementation branch; verify source credits; pin Unity/packages; configure Android identifier, API floor and landscape. & Installable APK, reproducible install and source-credit list; AT-01 launch subset. & Build / content\\
-Week 2 & Gesture origin, threshold, cancellation; \texttt{TryAttack}; authoritative phone state. & AT-02; AT-03 classification/cancellation; gesture unit tests. & Input\\
-Week 3 & Bedroom, Panda, parent, audio/visual integration; health, timing and terminal-latch corrections. & AT-04, AT-05; partial AT-01 navigation and AT-06 feedback. & Game\\
-Week 4 & Tutorial, menus, persistence, haptics, safe areas, pause/resume. & AT-07, AT-08, AT-10 layout; complete AT-01. & UX / platform\\
-Week 5 & Comfort options, art/copy, accessibility and reference-phone performance tuning. & AT-09; AT-10 frame, latency, memory and rotation measurements. & Quality\\
-Week 6 & Full acceptance, fixes, clean-checkout build, contribution/change records and demo rehearsal. & Complete Must suite on reference device, build instructions and evidence pack. & All\\\bottomrule
+Week 1 & Set up Unity and a backend skeleton; verify source credits; pin Unity/packages; configure Android identifier, API floor and landscape. & Installable APK, reproducible install and source-credit list; AT-01 launch subset. & Build / content\\
+Week 2 & Gesture origin, threshold, cancellation; \texttt{TryAttack}; authoritative phone state. & AT-02/03; gesture tests and guest API smoke check. & Input\\
+Week 3 & Three night profiles, parent/Shadow scheduling, flashlight and result guards. & AT-04/05/11/12: seeded scheduling and flashlight boundaries. & Game\\
+Week 4 & Campaign progress, records, guest registration, submission API and board cache; menus and lifecycle. & AT-07/08/13/14; AT-15 submission/cache subset. & UX / platform\\
+Week 5 & API fault/duplicate checks, privacy/deletion, comfort, accessibility and device tuning. & AT-09/10/15: full API fault/security checks and device profiling. & Quality\\
+Week 6 & Full acceptance, fixes, clean-checkout build, contribution/change records and demo rehearsal. & Complete AT-01--AT-15 Must suite on reference device and staging backend, build instructions and evidence pack. & All\\\bottomrule
 \end{longtable}
 Milestone evidence covers only the named subcases. Passing a test requires every applicable subcase on the recorded build and device; failures and blocked cases remain explicit.
 
@@ -52,7 +52,7 @@ AT-04 & \textbf{a} Tap inside/outside phone, stashed, during warning, and expose
 \textbf{b} Tap 0.99/1.00 s after a hit $\rightarrow$ reject/accept.\newline
 \textbf{c} Rapid taps $\rightarrow$ no queue; each accepted hit removes one; bar is current/60.\newline
 \textbf{d} Make 60 valid hits, then tap/deliver parent callback $\rightarrow$ one victory; no subsequent change.\newline
-\textbf{e} Rapid taps before defeat $\rightarrow$ cannot win after latch. & Health/cooldown trace; scene-load count.\\
+\textbf{e} Rapid taps before defeat $\rightarrow$ cannot win after latch. & HP/timer trace; scene-load count.\\
 AT-05 & \textbf{a} Seed 10 s and 15 s intervals $\rightarrow$ 4 s warning, then 5 s inspection.\newline
 \textbf{b} Expose phone or drop below two contacts at first/middle/last inspection frame $\rightarrow$ one jumpscare and defeat.\newline
 \textbf{c} Drop below two for one frame $\rightarrow$ unsafe.\newline
@@ -92,6 +92,19 @@ Report unavailable coverage, including iOS. & Measurement sheet; raw captures.\\
 \end{longtable}
 \textbf{Record template:} test/subcase; requirement; commit/build; tester/date; device/OS; preconditions; inputs; expected/actual outcome; Pass/Fail/Blocked; evidence path; defect; retest. Until executed, status remains Not run.
 
+
+\subsection{Campaign and online acceptance cases}
+Every case below is planned and Not run. Record each subcase with the same build/device/evidence template as AT-01--AT-16.
+\begin{longtable}{L{18mm}L{132mm}}
+\toprule Check & Required actions and expected outcomes\\\midrule\endhead
+AT-11 & First launch opens only Night 1. Reject direct start of a locked profile. Win Night 1/2 unlocks only the next night; defeat unlocks none. Retry preserves nightId but resets health/timers/runId. Replay of a completed night is allowed; Night 3 victory shows campaign completion.\\
+AT-12 & Night 1 never schedules Shadow. Night 2/3 use configured seeded intervals. Warning lasts 4 s; defence lasts 6 s. Holds of 1.99/2.00 s reject/succeed; release/leave button/second finger resets hold. A carried warning hold counts from defence start only. Beam progress completing exactly at deadline wins. Parent and Shadow never overlap; test simultaneous timer expiry, deferred timer and 4 s grace. Pause freezes deadlines, clears beam progress and requires fresh press after preparation. Invalid beam contacts cannot attack/swipe. Timeout yields one Shadow defeat.\\
+AT-13 & Win, relaunch and verify unlock, badge and best together. Inject failure before file replacement: old valid progress survives and current result is labelled unsaved. Retry saves once. Corrupt primary uses backup; both corrupt use defaults with notice; future schema is preserved. Kill mid-night keeps prior wins but no unfinished run. Migrating an existing settings-only install preserves preferences and starts campaign at Night 1.\\
+AT-14 & Parent/Shadow defeat names correct cause. Active time excludes loading/pause/preparation and stops at outcome. Faster replay improves best; slower replay does not. Latest history is capped at 20 without removing pending payloads. First Night/Wide Awake award once; locked conditions are visible. Practice affects no Standard statistic or unlock.\\
+AT-15 & Register valid/invalid nickname; verify token is absent from JSON/logs. Submit a Standard win, fetch correct per-night/rules board; one best per guest, stable ties. Reject defeat/Practice, forged counters, too-short duration and invalid auth. Drop connection before/after server insert: local progress remains, Pending is honest and identical Retry returns one run. Same ID changed payload yields 409. Test empty/cache/no-cache boards; timeout, 401, 422, 429 and 5xx copy/recovery. Kill after server acknowledgement before local Sent save: retry remains idempotent. Queue full offers a choice. Confirmed guest deletion removes remote guest/runs and token while retaining local campaign; offline deletion reports failure honestly. Use a staging server and verify database records, not a hard-coded UI response.\\
+AT-16 & Parent/Shadow Practice drills can restart; they never unlock nights, award Standard badges or queue a submission. Mark as Should coverage.\\\bottomrule
+\end{longtable}
+
 \section{Submission, presentation and demonstration}
 \label{sec:submission}
 Assignment 1 supplies the specification, source credits, architecture/data contracts, wireframe, linked screen mockups, traceability, design-evaluation plan and implementation plan. It does not claim a playable build, participant findings or executed acceptance results.
@@ -102,4 +115,4 @@ Assignment 1 supplies the specification, source credits, architecture/data contr
 
 \textbf{Assignment 2 demonstration (6--8 min):} tutorial gestures; accepted attack and cooldown rejection; survived inspection; deliberate failure and defeat; legitimate victory; muted visual cues; background/resume preparation; settings persistence after relaunch. Members explain their changes and credit reused work. Debug shortcuts do not demonstrate normal-course behaviour.
 
-\textbf{Submission checklist:} reproducible Android APK and repository build instructions; iOS status/gaps; exact Unity/package versions; code/asset provenance and licences; results for every acceptance subcase; external change log against version 0.7; individual contributions; limitations. The course caps implementation at 40/100 if the repository README cannot be used to build and run the app.
+\textbf{Submission checklist:} reproducible Android APK and repository build instructions; iOS status/gaps; exact Unity/package versions; code/asset provenance and licences; results for every acceptance subcase; external change log against version 0.8; individual contributions; limitations. The course caps implementation at 40/100 if the repository README cannot be used to build and run the app.

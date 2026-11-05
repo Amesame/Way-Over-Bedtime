@@ -1,29 +1,16 @@
-% Entity details live in the schema table; this figure shows ownership/lifetime.
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm,
-  ent/.style={dbox,font=\fontsize{8.5}{10.5}\selectfont,text width=55mm,minimum height=12mm},
-  rel/.style={dlabel,font=\fontsize{8}{9.5}\selectfont}]
-\draw[ink,rounded corners=3pt] (.2,.2) rectangle (16,-3.9);
-\node[anchor=south west,font=\fontsize{8.5}{10}\selectfont\bfseries,text=muted] at (.2,.25) {Runtime memory / discarded on exit};
-\node[ent] (config) at (3.6,-.7) {\textbf{GameConfig} (read-only)\\one validated configuration asset};
-\node[ent] (session) at (12.4,-.7) {\textbf{Session} (one per night)\\phase, health, phone, timers, latch};
-\node[ent] (store) at (3.6,-2.9) {\textbf{C6} PreferenceStore\\validates and caches one record};
-\node[ent] (record) at (12.4,-2.9) {\textbf{Preferences} (one per install)\\audio, feedback, tutorialSeen};
-\draw[dline] (config.east) -- (session.west);
-\node[rel,text width=23mm] at (8,-1.25) {1 configures 1\\at night start};
-\draw[dline,{Latex[length=2.2mm]}-{Latex[length=2.2mm]}] (store.east) -- (record.west);
-\node[rel,text width=23mm] at (8,-3.4) {1 caches 1};
-\draw[ink,rounded corners=3pt] (.2,-4.3) rectangle (16,-6.7);
-\node[ent] (primary) at (3.6,-5.4) {\textbf{preferences.json}\\one validated primary};
-\node[ent] (backup) at (12.4,-5.4) {\textbf{preferences.bak}\\zero or one last-valid backup};
-\draw[dline] (3.2,-3.65) -- (3.2,-4.65);
-\draw[dline,dashed] (4,-4.65) -- (4,-3.65);
-\draw[dline,dashed] (primary.east) -- (backup.west);
-\node[rel,text width=24mm] at (8,-5.95) {previous valid copy};
-\node[rel,text width=145mm] at (8,-7.2) {save: flush and validate temporary file, then replace;\quad load: primary $\rightarrow$ backup $\rightarrow$ defaults};
-\node[anchor=south west,font=\fontsize{9}{10.5}\selectfont\bfseries,text=muted] at (.32,-6.62) {Persistent storage / \texttt{Application.persistentDataPath}};
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[dbox,text width=48mm] (config) at (3,0) {Read-only GameConfig\\three night profiles};
+\node[dbox,text width=48mm] (session) at (11,0) {Memory-only Session\\one current run};
+\node[dbox,text width=48mm] (progress) at (3,-2.3) {Local Progress\\unlocks, bests, badges, queue};
+\node[dbox,text width=48mm] (result) at (11,-2.3) {RunResult\\one immutable runId};
+\node[dbox,text width=48mm] (guest) at (3,-4.6) {Remote Guest\\id, nickname, tokenHash};
+\node[dbox,text width=48mm] (run) at (11,-4.6) {Remote Run\\runId PK, guestId FK};
+\draw[dline] (config)--node[dlabel,above]{configures}(session);
+\draw[dline] (session)--node[dlabel,right]{ends once}(result);
+\draw[dline] (result)--node[dlabel,above]{atomic save}(progress);
+\draw[dline] (guest)--node[dlabel,above]{1 owns many}(run);
+\draw[dline] (result)--node[dlabel,right]{explicit Submit}(run);
 \end{tikzpicture}
-\caption{Data lifetimes and ownership. Only preferences persist; newer unsupported schemas are preserved rather than replaced by defaults.}
-\label{fig:data-model}
+\caption{Only completed progress persists; unfinished nights do not. Remote records are optional copies of user-selected Standard victories. Guest secrets use secure device storage.}\label{fig:data-model}
 \end{figure}

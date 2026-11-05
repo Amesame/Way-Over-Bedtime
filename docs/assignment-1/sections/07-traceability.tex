@@ -1,7 +1,7 @@
 \section{Links between requirements, design and tests}
 \label{sec:trace}
 \subsection{Requirement, design and test matrix}
-FR/UC identifiers are defined in Section~\ref{sec:requirements}, components C1--C6 in Section~\ref{sec:architecture}, screens S1--S6 in Section~\ref{sec:ui}, and AT-01--AT-10 in Appendix~\ref{sec:tests}. Tests verify all linked acceptance clauses, not merely the main flow.
+FR/UC identifiers are defined in Section~\ref{sec:requirements}, components C1--C8 in Section~\ref{sec:architecture}, screens S1--S6 in Section~\ref{sec:ui}, and AT-01--AT-16 in Appendix~\ref{sec:tests}. Tests verify all linked acceptance clauses, not merely the main flow.
 
 \begin{longtable}{L{14mm}L{27mm}L{21mm}L{24mm}L{24mm}L{14mm}}
 \caption{Functional requirement traceability}\\
@@ -33,9 +33,22 @@ NFR-08 & C4, build & AT-10 memory, package and background activity.\\\bottomrule
 \end{table}
 
 \subsection{Design rationale coverage}
-G1--G3 in Section~\ref{sec:problem} connect intended player value to formative tasks D1--D5 in Section~\ref{sec:design-evaluation}. US-01 maps to tutorial screens S1/S2 and FR-07; US-02 to S3 and FR-02--04; US-03 to S3 and FR-05--06; US-04 to S4 and FR-08; US-05 to S4 and FR-07/09. The impact--effort assessment explains ordering rather than creating another set of requirements. Formative tasks review comprehension and usability; AT-01--AT-10 later verify the implemented contract. Neither set has executed results in this submission.
+G1--G3 in Section~\ref{sec:problem} connect intended player value to formative tasks D1--D5 in Section~\ref{sec:design-evaluation}. US-01 maps to tutorial screens S1/S2 and FR-07; US-02 to S3 and FR-02--04; US-03 to S3 and FR-05--06; US-04 to S4 and FR-08; US-05 to S4 and FR-07/09. The impact--effort assessment explains ordering rather than creating another set of requirements. Formative tasks review comprehension and usability; AT-01--AT-16 later verify the implemented contract. Neither set has executed results in this submission.
 
 \subsection{Baseline and change control}
-Version 0.7 preserves the encounter scope and adds the closed-eye visual-status clarification to FR-03, FR-06, FR-07 and NFR-06, with AT-06b covering the muted/haptics-off path. Health, gestures and phase durations are unchanged. The separate \texttt{CHANGELOG.md} records the revision history; the final decisions appear in the requirements rather than as competing alternatives. Subsequent behavioural changes record affected requirement IDs, old/new behaviour, rationale, reviewer, tests and implementation commit. A failed test does not justify silently removing a Must clause.
+Version 0.8 expands scope as recorded below. The original parent timings, health and four gestures remain; Shadow adds dedicated flashlight input and its own defence phase. The separate \texttt{CHANGELOG.md} records the revision history; the final decisions appear in the requirements rather than as competing alternatives. Subsequent behavioural changes record affected requirement IDs, old/new behaviour, rationale, reviewer, tests and implementation commit. A failed test does not justify silently removing a Must clause.
 
 The matrices record design coverage, not executed test results. Section~\ref{sec:problem} states the evidence limits; Appendix~\ref{sec:tests} records planned acceptance work and Section~\ref{sec:submission} lists the submission evidence. Local platform interfaces do not imply a backend/API implementation.
+
+\subsection{Campaign and online traceability}
+\begin{table}[H]\begin{tabularx}{\textwidth}{L{20mm}L{27mm}L{30mm}L{30mm}Y}
+\toprule Feature & Task & Screens & Components & Planned check\\\midrule
+FR-10 campaign & UC-06 & S7,S3,S5,S6 & C3,C5,C6 & AT-11\\
+FR-11 Shadow & UC-07 & S2,S3,S4,S6 & C1,C3,C4,C7 & AT-12\\
+FR-12 progress & UC-06,08 & S7,S8,S5 & C3,C6 & AT-13\\
+FR-13 records & UC-08 & S5,S6,S8 & C5,C6 & AT-14\\
+FR-14 online & UC-08 & S5,S9 & C5,C6,C8,backend & AT-15; NFR-09\\
+FR-15 Practice & UC-07 & S2,S3 & C3,C5,C7 & AT-16 (Should)\\\bottomrule
+\end{tabularx}\caption{New features are linked to screens, owners and planned checks. All checks remain Not run.}
+\end{table}
+Version 0.8 replaces the former single-night/offline-only scope with three nights, one new threat, completed-night persistence and an optional-to-use online service. These are approved design commitments, not implemented features. The game itself remains playable offline; the leaderboard is a Must feature whose use is optional for players. Practice is Should.

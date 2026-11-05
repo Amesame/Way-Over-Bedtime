@@ -1,0 +1,52 @@
+\subsection{Three-night campaign}
+\label{sec:campaign}
+The player completes three nights in the same bedroom. Night 1 teaches the parent rule. Night 2 introduces a Shadow in the wardrobe. Night 3 combines both threats more often. Panda has 60 HP in every night; each hit removes one HP with a one-second cooldown. A victory completes the selected night, not the entire campaign. Completing Night 3 finishes the campaign.
+\begin{table}[H]
+\caption{Fixed rules for each night}
+\begin{tabularx}{\textwidth}{L{23mm}L{33mm}YL{32mm}}
+\toprule Night & Unlock & Threats & Shadow interval\\\midrule
+1: Past Bedtime & Available from first launch. & Panda and parent; parent interval 10--15 s. & Disabled\\
+2: Something in the Room & Complete Night 1. & Same parent rules plus Shadow. & 18--24 s\\
+3: One Last Game & Complete Night 2. & Same rules; Shadow appears more often. & 12--18 s\\\bottomrule
+\end{tabularx}
+\end{table}
+All parent warnings remain 4 seconds and inspections remain 5 seconds. These initial difficulty settings are design choices, not proven balance. They can change after playtesting only through a recorded specification revision. No extra room, currency, shop or skill tree is required.
+
+\subsection{Shadow and flashlight rules}
+The parent is avoided by hiding the phone and closing the eyes. Shadow requires the opposite response: keep eyes open and hold a visible Flashlight control to shine at the wardrobe. Its shape, wardrobe movement and text distinguish it from the parent's doorway/footsteps even with sound off.
+\begin{description}
+\item[Warning.] Shadow gives a 4-second wardrobe warning. The player must hide the phone before using the flashlight. Attacks are allowed during the warning until the flashlight is held, but never once defence begins.
+\item[Defence.] After the warning, a 6-second defence window begins. Hold the Flashlight control continuously for 2 seconds within this window, with phone hidden and eyes open, to make Shadow retreat. A warning-stage hold may carry into defence, but its 2-second progress begins only when defence starts. A fresh hold is required after pause/resume.
+\item[Input.] One finger must start inside the flashlight hit area and remain there. Moving outside, releasing, eye closure, or losing focus ends the beam and resets hold progress. The UI reserves that contact for the button: it cannot also swipe or attack. A second finger closes the eyes and cancels the beam. The button is disabled outside a Shadow warning/defence and when the phone is out.
+\item[Failure.] If the 6-second deadline ends before a valid 2-second hold completes, Shadow causes one jumpscare and defeat. Completion exactly at the deadline is accepted; evaluation order is pause/end guard, valid beam progress and completion, deadline failure, then other actions. Never allow an attack to bypass Shadow defeat.
+\end{description}
+A labelled progress ring shows the required hold. Pause freezes the defence deadline but clears contacts and hold progress. Explicit Resume provides the usual 3-second frozen preparation; a new hold then begins. Normal two-finger inspection rules remain unchanged.
+
+\subsection{Fair threat scheduling}
+C7 ThreatDirector owns both approach timers. They count down only during unpaused Playing with no active threat. The first timer to expire starts its threat and freezes the other; an exact tie chooses the parent. Parent warning/inspection and Shadow warning/defence never overlap. At resolution, draw a new interval for the resolved threat and keep the other threat's remaining time. Both timers resume during Playing, but no new threat can begin for 4 seconds after resolution. If a timer expires during this grace period, start it only when grace ends. This avoids impossible combinations without permanently postponing Shadow. Pause freezes approach and grace timers; a result cancels both. Test builds use a fixed random seed for repeatable scenarios.
+
+\subsection{Additional feature requirements}
+\req{FR-10}{Choose and unlock nights}{Must}{S7 shows all three nights as Available, Completed or Locked. Starting a locked night is rejected in UI and game logic. A completed night can be replayed. Winning records completion and unlocks the next night exactly once; defeat unlocks nothing. Retry keeps the selected night and starts a fresh session. Next Night is offered only after Night 1/2 victory. See AT-11.}
+\req{FR-11}{Defend against Shadow}{Must}{Implement the warning, flashlight, deadline and scheduling rules above. Show wardrobe warning, beam progress and retreat using visual cues as well as optional sound/vibration. Parent contact rules and flashlight contacts cannot issue an accidental attack. See AT-12.}
+\req{FR-12}{Keep campaign progress}{Must}{Save unlocked/completed nights, local best times and earned badges after each result using validated local JSON and a last-valid backup. Unlocks, best times and result records update as one transaction. If saving fails, retain the in-memory result, show ``Progress not saved'' and offer Retry; never claim that an unlock is durable. Relaunch restores the last valid progress. A killed unfinished night is discarded without losing earlier completed nights. See AT-13.}
+\req{FR-13}{Results, history and badges}{Must}{S5/S6 show selected night, victory or precise failure cause (Parent/Shadow), elapsed active-play time, survived parent checks, Shadow defences and the local best when available. Local S8 shows best time per night and the latest 20 results. Award First Night for first Night 1 victory and Wide Awake for first Night 3 victory. Badge awards are idempotent; show locked conditions. Additional timed/skill badges are Could until a balanced threshold is agreed. See AT-14.}
+\req{FR-14}{Online leaderboard}{Must}{S9 lists the best completed Standard run per guest per night, ranked by smallest elapsed time. Guest registration requires a chosen nickname but no email/password. The user explicitly chooses Submit on a winning result. Core play and local progress work without registration or internet. Loading, empty, cached/offline, pending, failed and successfully submitted states are distinct. Retry reuses the run ID; it cannot create a duplicate or submit Practice/defeat results. See Section~\ref{sec:online-api} and AT-15.}
+\req{FR-15}{Practice}{Should}{Offer guided parent and Shadow drills without unlocking nights, changing Standard best times or earning badges. Allow quick restart and show the relevant rule. Practice results never enter the submission queue. Mark all practice screens clearly. See AT-16.}
+\textbf{Run timing.} Elapsed time starts at the first interactive Playing frame and includes warnings, inspections and defences. Loading, pause and resume preparation are excluded. Stop it when victory/defeat is set; retry gets a new UUID. The leaderboard uses integer milliseconds. A client cannot edit a stored result through the normal UI. Equal times share a rank; display ties by submission time and run ID for stable ordering. No score is awarded for taking extra risks.
+
+\subsection{Additional player tasks}
+\uc{UC-06}{Continue the campaign}{Player at S7.}{Choose an unlocked night, win and choose Next Night.}{Locked night rejected; failed local save offers Retry save.}{The next night unlocks only after victory; durable progress is labelled honestly.}
+\uc{UC-07}{Repel Shadow}{Shadow warning/defence active.}{Hide phone, keep eyes open and hold flashlight for 2 s during defence.}{Release resets progress; missing deadline causes defeat.}{Return to Playing with a 4 s threat-free period, or one defeat.}
+\uc{UC-08}{Review and submit a result}{A Standard victory is recorded locally.}{Review result, create a guest identity if needed, explicitly submit, then open S9.}{Offline/failure remains pending; retry same run ID.}{Local result is kept; remote status shows Saved, Pending or Failed independently.}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[dactor] (player) at (1,0) {Player};
+\node[dcase] (campaign) at (7,1) {Choose / unlock a night};
+\node[dcase] (shadow) at (7,-1) {Repel Shadow};
+\node[dcase] (submit) at (7,-3) {Submit / view results};
+\node[dactor] (server) at (14,-3) {Leaderboard service};
+\draw[dline] (player)--(campaign);\draw[dline] (player)--(shadow);\draw[dline] (player)--(submit);\draw[dline] (submit)--(server);
+\end{tikzpicture}
+\caption{Additional use cases. The remote service participates in results only, never real-time threat defence.}
+\end{figure}

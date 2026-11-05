@@ -1,6 +1,6 @@
 \section{UI/UX and linked mockups}
 \label{sec:ui}
-The six primary screens share a moonlit bedroom, a landscape 16:9 layout and consistent controls. Gold identifies primary actions and warnings; mist carries essential text on navy; sage supports held-state feedback. Labels and shapes accompany colour.
+The nine primary screens share a moonlit bedroom, a landscape 16:9 layout and consistent controls. Gold identifies primary actions and warnings; mist carries essential text on navy; sage supports held-state feedback. Labels and shapes accompany colour.
 
 \subsection{Screen inventory and navigation}
 \begin{table}[H]
@@ -8,12 +8,15 @@ The six primary screens share a moonlit bedroom, a landscape 16:9 layout and con
 \label{tab:ui-primary}
 \begin{tabularx}{\textwidth}{L{12mm}L{32mm}Y}
 \toprule ID & Screen & Content and exits\\\midrule
-S1 & Menu & Start a fresh night, open Tutorial or Settings; recover from local loading failure.\\
+S1 & Menu & Open Choose Night, Tutorial, Records, Leaderboard or Settings.\\
 S2 & Tutorial & Introduce the four gestures; Finish, Skip and Back return to S1 without changing a night.\\
 S3 & Bedroom & Stowed, active, warning and inspection states; Pause opens S4; outcomes lead to S5 or S6.\\
 S4 & Pause / Settings & Freeze the current night, resume with preparation, change preferences or End Night; settings returns to its caller.\\
 S5 & Victory & Panda health is zero; Play again starts a fresh night, Menu returns to S1.\\
-S6 & Defeat & Follows the jumpscare; Retry starts a fresh night, Menu returns to S1.\\
+S6 & Defeat & Names Parent or Shadow after the jumpscare; Retry starts a fresh night, Menu returns to S1.\\
+S7 & Choose Night & Show completed/available/locked nights; start or replay an unlocked night.\\
+S8 & Records & Local bests, badges and recent results.\\
+S9 & Leaderboard & Per-night board, guest setup, submission status and remote deletion.\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -211,13 +214,13 @@ The underlined index and labelled mockup buttons link to fourteen prepared views
   \fill[ink!82!black,opacity=.94,rounded corners=4pt] (4.9,1.5) rectangle (11.1,6.85);
   \draw[mist!35,line width=.5pt,rounded corners=4pt] (4.9,1.5) rectangle (11.1,6.85);
   \node[font=\fontsize{5.8}{6.8}\selectfont,text=mist!75] at (8,6.5) {Choose how to begin.};
-  \node[uibtn,minimum width=4.4cm,minimum height=1.0cm] at (8,5.55) {\uilinkink{ui-s3-stowed}{Start Night}};
+  \node[uibtn,minimum width=4.4cm,minimum height=1.0cm] at (8,5.55) {\uilinkink{ui-s7-nights}{Choose Night}};
   \node[uibtnghost,minimum width=4.4cm,minimum height=1.0cm] at (8,4.15) {\uilink{ui-s2-tutorial}{Tutorial}};
   \node[uibtnghost,minimum width=4.4cm,minimum height=1.0cm] at (8,2.75) {\uilink{ui-s4-settings}{Settings}};
   \node[font=\fontsize{5.4}{6.4}\selectfont,text=mist!70] at (8,1.88) {A quiet room. A risky night.};
 \end{tikzpicture}
 \end{center}
-\captionof{figure}[S1 menu]{S1 menu: Start Night opens a fresh 60-health night with the phone stowed; Tutorial and Settings open S2 and S4. \hyperlink{ui-s1-loading}{\textcolor{muted}{\underline{Loading failure}}}.}
+\captionof{figure}[S1 menu]{S1 menu: Choose Night opens S7; starting an unlocked night gives 60 health with the phone stowed; Tutorial and Settings open S2 and S4. \hyperlink{ui-s1-loading}{\textcolor{muted}{\underline{Loading failure}}}.}
 \label{fig:ui-s1-menu}
 \end{minipage}\par\medskip
 
@@ -611,3 +614,5 @@ The muted-play notice detects the app's own zero audio settings, not every devic
 
 
 \input{sections/06-design-evaluation}
+
+\input{sections/06-campaign-ui}

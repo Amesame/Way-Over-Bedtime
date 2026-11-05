@@ -1,24 +1,16 @@
-% Navigation graph for S1--S6; screen IDs remain stable across variants.
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm,
-  scr/.style={dbox,text width=24mm,minimum height=11mm,font=\fontsize{8.5}{10.5}\selectfont},
-  el/.style={dlabel,font=\fontsize{8}{9.5}\selectfont,align=center}]
-\node[scr] (s1) at (1.8,0) {\textbf{S1} Menu};
-\node[scr] (s2) at (1.8,-3.2) {\textbf{S2} Tutorial};
-\node[scr] (s3) at (8.3,0) {\textbf{S3} Bedroom};
-\node[scr] (s4) at (14.8,0) {\textbf{S4} Pause /\\Settings};
-\node[scr] (s5) at (8.3,-3.2) {\textbf{S5} Victory};
-\node[scr] (s6) at (14.8,-3.2) {\textbf{S6} Defeat};
-\draw[dline] (s1.east) -- node[el,above]{Start Night} (s3.west);
-\draw[dline] (s3.east) -- node[el,above]{Pause} (s4.west);
-\draw[dline] (s1.south) -- (s2.north);
-\node[el,anchor=west] at (2.0,-1.6) {Tutorial};
-\draw[dline] (s3.south) -- (s5.north);
-\node[el,anchor=east] at (8.1,-1.6) {health 0};
-\draw[dline] (s3.south east) -- (s6.north west);
-\node[el,text width=28mm] at (12.2,-1.35) {unsafe inspection;\\jumpscare, then defeat};
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[dbox] (menu) at (1.8,0) {S1 Menu};
+\node[dbox] (choose) at (7.8,0) {S7 Choose Night};
+\node[dbox] (play) at (13.8,0) {S3 Bedroom};
+\node[dbox] (tut) at (1.8,-2.3) {S2 Tutorial\\optional Practice};
+\node[dbox] (records) at (7.8,-2.3) {S8 Records};
+\node[dbox] (result) at (13.8,-2.3) {S5 Victory / S6 Defeat};
+\node[dbox] (board) at (7.8,-4.6) {S9 Leaderboard\\guest setup / deletion};
+\draw[dline] (menu)--(choose);\draw[dline] (choose)--(play);
+\draw[dline] (menu)--(tut);\draw[dline] (menu)--(records);
+\draw[dline] (play)--(result);\draw[dline] (result)--(board);
+\draw[dline] (records)--(board);
 \end{tikzpicture}
-\caption{Primary screen flow. Return routes: Tutorial returns to S1; Play again and Retry start a fresh S3; result Menu buttons and End Night return to S1. S4 Resume restores S3 after 3 s preparation. Settings opens from Menu or Pause and Done returns to that caller.}
-\label{fig:navigation}
+\caption{S4 Pause/Settings remains reachable from play. Result Retry restarts the selected night; Next Night opens the next unlocked one. Menu reaches Records and Leaderboard directly. Guest setup is required only for submission. Every secondary screen has Back to its caller.}\label{fig:navigation}
 \end{figure}

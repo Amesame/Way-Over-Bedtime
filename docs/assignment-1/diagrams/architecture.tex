@@ -1,42 +1,18 @@
-% Fixed physical type sizes; labels occupy open lanes, not box borders.
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm,
-  comp/.style={dbox,text width=48mm,font=\fontsize{9}{11}\selectfont,minimum height=12mm},
-  lab/.style={dlabel,font=\fontsize{8}{9.5}\selectfont}]
-\draw[ink,rounded corners=3pt] (0,.2) rectangle (16.2,-1.4);
-\node[anchor=south west,font=\fontsize{8.5}{10}\selectfont\bfseries,text=muted] at (0,.25) {OS / device};
-\node[comp] (touch) at (3.2,-.6) {Enhanced Touch\\finger identities and phases};
-\node[comp] (os) at (11.5,-.6) {Lifecycle / safe area\\focus events, notch insets};
-\draw[ink,rounded corners=3pt] (0,-1.8) rectangle (16.2,-8.0);
-\node[comp] (c1) at (3.2,-2.7) {\textbf{C1} MobileGestureManager\\classification, cancellation};
-\node[comp] (c5) at (11.5,-2.7) {\textbf{C5} Screen \& Lifecycle\\S1--S6, settings, resume};
-\node[comp] (c2) at (3.2,-5.0) {\textbf{C2} PlayerController\\phone, health, cooldown, TryAttack};
-\node[comp] (c3) at (11.5,-5.0) {\textbf{C3} NightController\\phases, safety, terminal latch};
-\node[comp,text width=134mm,minimum height=10mm] (c4) at (8.1,-7.0)
-  {\textbf{C4} Presentation \& Haptics: bedroom, phone, eyelids, cues, audio, vibration};
-\node[anchor=south west,font=\fontsize{8.5}{10}\selectfont\bfseries,text=muted] at (.12,-7.92) {Unity application / one offline process};
-\draw[ink,rounded corners=3pt] (0,-8.4) rectangle (16.2,-10.4);
-\node[comp] (json) at (3.2,-9.25) {Preferences JSON\\primary + last-valid backup};
-\node[comp] (c6) at (11.5,-9.25) {\textbf{C6} PreferenceStore\\validate, write, restore};
-\node[anchor=south west,font=\fontsize{9}{10.5}\selectfont\bfseries,text=muted] at (.12,-10.32) {Local storage / preferences only};
-\draw[dline] (touch.south) -- (c1.north);
-\draw[dline] (os.south) -- (c5.north);
-\draw[dline] (c1.south) -- (c2.north);
-\node[lab,anchor=west,text width=36mm,align=left] at (3.45,-3.85) {retrieve, stash, attack;\\current contact count to C3};
-\draw[dline] (c2.east) -- (c3.west);
-\node[lab,text width=24mm] at (7.35,-4.65) {healthChanged};
-\draw[dline] (c5.south) -- (c3.north);
-\node[lab,anchor=west,text width=30mm,align=left] at (11.75,-3.85) {pause / resume,\\screen transitions};
-\draw[dline] (c2.south) -- (c2.south |- c4.north);
-\draw[dline] (c3.south) -- (c3.south |- c4.north);
-\draw[dline] (c5.east) -- (15.8,-2.7) -- (15.8,-9.25) -- (c6.east);
-\node[lab,rotate=90,text width=32mm] at (15.8,-5.1) {load / save settings};
-\draw[dline] (c6.west) -- (json.east);
-\node[lab] at (7.35,-8.87) {save};
-\draw[dline,dashed] (5.85,-9.55) -- (8.85,-9.55);
-\node[lab] at (7.35,-9.85) {load};
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[dbox,text width=46mm] (input) at (3,0) {C1 Touch input\\C5 Screens / lifecycle};
+\node[dbox,text width=46mm] (rules) at (11,0) {C2 Player rules\\C3 Run outcome};
+\node[dbox,text width=46mm] (threat) at (11,-2.3) {C7 ThreatDirector\\parent, Shadow, grace};
+\node[dbox,text width=46mm] (view) at (3,-2.3) {C4 Presentation\\room, beam, audio, haptics};
+\node[dbox,text width=46mm] (local) at (3,-4.6) {C6 LocalStore\\preferences, progress, queue};
+\node[dbox,text width=46mm] (net) at (11,-4.6) {C8 LeaderboardClient\\identity, requests, cache};
+\node[dbox,text width=46mm] (api) at (11,-7) {HTTPS REST service\\Guest and Run database};
+\draw[dline] (input)--node[dlabel,above]{commands}(rules);
+\draw[dline] (rules)--(threat);
+\draw[dline] (threat)--node[dlabel,above]{state events}(view);
+\draw[dline] (view)--(local);
+\draw[dline] (local)--node[dlabel,above]{explicit pending run}(net);
+\draw[dline] (net)--node[dlabel,right]{submit / read}(api);
 \end{tikzpicture}
-\caption{Component boundaries: C1/C5 adapt device events, C2/C3 own rules, C4 presents state and C6 alone persists preferences.}
-\label{fig:architecture}
+\caption{Game rules run locally. The leaderboard service cannot block a frame or decide a local victory. C6 stores progress; C8 alone handles remote calls.}\label{fig:architecture}
 \end{figure}
