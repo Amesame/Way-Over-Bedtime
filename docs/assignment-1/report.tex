@@ -1,7 +1,16 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
+\usepackage[T5,T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\usepackage[vietnamese,english]{babel}
 \usepackage{mathptmx}
+\usepackage{iftex}
+\ifPDFTeX
+  \newcommand{\vnames}[1]{\foreignlanguage{vietnamese}{#1}}
+\else
+  \usepackage{fontspec}
+  \newfontfamily\vietnameseNameFont{Liberation Serif}
+  \newcommand{\vnames}[1]{{\vietnameseNameFont #1}}
+\fi
 \usepackage[left=24mm,right=22mm,top=27mm,bottom=24mm,headheight=35pt,headsep=7mm]{geometry}
 \usepackage{microtype,graphicx,array,booktabs,longtable,tabularx,enumitem,amsmath}
 \usepackage[dvipsnames,table]{xcolor}
@@ -14,7 +23,7 @@
 \definecolor{mist}{HTML}{EEF3F8}
 \definecolor{muted}{HTML}{53647B}
 \definecolor{sage}{HTML}{A9D3BF}
-\hypersetup{pdftitle={Way Over Bedtime -- Assignment 1 Specification},pdfauthor={Project team -- details pending},pdfsubject={Mobile Development course project}}
+\hypersetup{pdftitle={Way Over Bedtime -- Assignment 1 Specification},pdfauthor={Nguyen Duy Khang, Nguyen Thanh Dat, Truong Phuoc Minh Hoang},pdfsubject={Mobile Application Development CO3043}}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\begin{tabular}{@{}m{10mm}l@{}}
@@ -62,7 +71,6 @@
 
 The game uses four touch actions: swipe up to take out the phone, tap to attack, swipe down to put it away, and hold two fingers to pretend to sleep. During a five-second check, the phone must stay hidden and at least two fingers must remain on the screen.
 
-Assignment 1 explains the game idea, player needs, rules, screen designs and app structure. It also describes how the design will be reviewed. Building the game and running device tests belong to Assignment 2.
 
 \begin{tabularx}{\textwidth}{@{}L{29mm}Y@{}}
 \toprule Item & Design overview\\\midrule
@@ -70,12 +78,10 @@ Version & 0.7 --- clearer game-design presentation, 4 November 2026.\\
 Required scope & One bedroom, a Panda fight, parent checks, tutorial, menus, settings and pause/resume. The Android build is planned for Assignment 2.\\
 Excluded & Accounts, online rankings, cloud saves, multiplayer, paid features and saving an unfinished night.\\
 Platforms & Android is the main target. iOS is included in the design, but has not been tested on a device.\\
-Current work & Written game design, diagrams, screen mockups and a linked PDF for reviewing navigation. User studies and device tests have not been carried out.\\
+Current work & Written game design, diagrams, screen mockups, a linked navigation PDF and five interviews about mobile horror games. Mockup usability and device tests have not been carried out.\\
 \bottomrule
 \end{tabularx}
 
-\subsection*{How to read this report}
-Sections 1--2 explain who the game is for and how it works. Sections 3--5 describe quality goals, app structure and saved data. Section 6 shows the screens and review plan. Section 7 links the requirements to the design and planned tests. The appendices provide the development plan, detailed test cases and source credits. The seven main sections follow the Assignment 1 rubric~\cite{rubric}.
 
 \textbf{Labels used in tables:} FR = game feature; NFR = quality goal; UC = player task; S = screen; C = app component; AT = planned acceptance test. Must means required; Should means desirable; Could means a possible later addition.
 

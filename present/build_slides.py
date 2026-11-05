@@ -44,13 +44,13 @@ s=new('Made for short, tense play sessions','Players & experience')
 text(s,.75,2.45,5.25,2.5,'Easy to start.\nHard to stay calm.',40,N,True)
 for y,a,b in [(2.5,'Students and young adults','Quick sessions between other activities.'),(3.85,'Simple touch controls','Four actions to learn in a short tutorial.'),(5.2,'Clear warnings','Players can still follow the danger with sound off.')]:
  text(s,6.5,y,5.8,.55,a,25,T,True);text(s,6.5,y+.62,5.8,.85,b,21,M)
-notes(s,'25 giây. Đối tượng hướng tới là sinh viên và người trẻ muốn chơi ngắn. Thiết kế dùng ít thao tác, có hướng dẫn từng bước và cảnh báo nhìn thấy được khi tắt âm thanh. Đây là định hướng thiết kế, chưa có nghiên cứu người dùng để xác nhận nhu cầu hoặc khả năng học thao tác.')
-s=new('What do we need to learn from players?','User research · planned')
-label(s,.8,2.5,'01','Playing habits','When do they play?\nHow often is sound off?',3.55)
-label(s,4.95,2.5,'02','Comfort','Are the gestures clear?\nIs holding two fingers tiring?',3.55)
-label(s,9.1,2.5,'03','Understanding','Do they know when to hide\nand when to open their eyes?',3.55)
-text(s,.8,6.25,11.7,.5,'Plan: five short interviews, then review the screen designs. No interviews completed yet.',21,M)
-notes(s,'25 giây. Theo quy trình thiết kế, nhóm lên kế hoạch phỏng vấn năm người chơi để tìm hiểu thói quen chơi ngắn, chơi tắt âm, cách xử lý gián đoạn và sự thoải mái với hai ngón. Hỏi thói quen trước khi cho xem ý tưởng để tránh dẫn dắt câu trả lời. Đây mới là kế hoạch, chưa có phỏng vấn hoặc kết quả. Persona và điểm khác biệt hiện là giả thuyết thiết kế. Các phương án nút ảo và nghiêng máy đã được cân nhắc; nhóm chọn cử chỉ vì phù hợp câu chuyện, nhưng phải kiểm chứng tính dễ học.')
+notes(s,'25 giây. Đối tượng hướng tới là sinh viên và người trẻ. Năm cuộc phỏng vấn về game kinh dị mobile cung cấp góc nhìn về điều khiển, âm thanh và nhịp độ; chúng chưa xác nhận người chơi hiểu thiết kế này hoặc chơi khi tắt âm.')
+s=new('What did we hear from players?','User research · 5 interviews')
+label(s,.8,2.5,'01','Touch and fairness','Slips and missed taps\ncan frustrate players.',3.55)
+label(s,4.95,2.5,'02','Fear and pacing','Preferences vary:\natmosphere or jumpscares.',3.55)
+label(s,9.1,2.5,'03','Saving','Players want different\ncheckpoint approaches.',3.55)
+text(s,.8,6.25,11.7,.5,'Genre interviews only. Test this game’s gestures and mockups separately.',21,M)
+notes(s,'25 giây. Bảng khảo sát ghi năm người chơi game kinh dị mobile. P1 và P4 nói có thể vuốt trượt hoặc cuống tay; P2 khó chịu khi bấm trượt dẫn đến thua. Sở thích jumpscare và lưu game khác nhau; P1–P4 muốn các dạng checkpoint, P5 thích lưu thủ công. Trò chơi hiện không lưu lượt dở, nên cần kiểm tra liệu chơi lại một lượt ngắn có chấp nhận được không. Bảng chưa ghi thử mockup hay thao tác hai ngón; ngày và phương pháp tuyển chọn chưa được ghi.')
 s=new('Four actions. No gamepad.','How to play')
 for x,num,t,b in [(.75,'↑','Swipe up','Take out the phone.'),(3.9,'•','Tap','Hit the Panda.'),(7.05,'↓','Swipe down','Put the phone away.'),(10.2,'Ⅱ','Hold 2 fingers','Close your eyes.')]:
  shape(s,x,2.6,2.35,1.15,N);text(s,x+.83,2.74,1,.8,num,43,A,True);text(s,x,4.16,2.6,.8,t,26,N,True);text(s,x,5.22,2.5,1,b,22,M)
@@ -144,5 +144,5 @@ Suggested talk: about 8 minutes. Every slide includes the HCMUT logo and page nu
 - `build_slides.py`: generator; requires python-pptx. Run `python present/build_slides.py` from the repository root.
 - `assets/`: static UI mockups from the report, including the updated closed-eye status.
 
-The talk covers the game idea, planned research, controls, rules, priorities, screen design, app structure, local data, quality goals, planned design review and A02 roadmap. Interviews and tests remain planned; no results are invented. Source/asset acknowledgements stay in notes and the report credits appendix.
+The talk covers the game idea, five interviews about mobile horror games, controls, rules, priorities, screen design, app structure, local data, quality goals, planned design review and A02 roadmap. The interviews did not document a mockup or gesture test. Source/asset acknowledgements stay in notes and the report credits appendix.
 """,encoding='utf8')

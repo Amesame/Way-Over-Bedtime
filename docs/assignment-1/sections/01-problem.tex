@@ -5,7 +5,7 @@ Way Over Bedtime is a single-player game about secretly using a phone after bedt
 
 The intended players are students and young adults who enjoy short suspense or horror games. The main design idea is to make touch actions match the story: take out the phone, tap to play, put it away and pretend to sleep. This gives the real handset a role in the game instead of adding a virtual gamepad.
 
-The design aims to be quick to learn, clear about danger and usable with sound off. These are design goals; they have not yet been confirmed through user research.
+The design aims to be quick to learn, clear about danger and usable with sound off. Five interviews about mobile horror games and public reviews of another game provide context for some related concerns below; they have not validated these goals for our game.
 
 \subsection{Scope and success conditions}
 The product is a landscape Android and iOS game built in Unity with URP 2D. Its required scope is one bedroom encounter: a 60-health Panda, a one-second attack cooldown, a parent cycle with a four-second warning and five-second inspection, a staged tutorial, menu, pause/settings, victory and defeat screens, audio/haptic feedback, interruption handling and a reproducible Android build. Section~\ref{sec:requirements} fixes the complete interaction contract; Section~\ref{sec:quality} fixes platform and measurement targets.
@@ -14,19 +14,12 @@ The team designs the touch controls, game rules, tutorial, screens, feedback and
 
 Accounts, online leaderboards, multiplayer, cloud saves, advertisements, purchases, additional nights and saving an unfinished night are excluded. The scope focuses on one complete encounter. A virtual gamepad is excluded because it would replace the phone-as-prop interaction. Two-finger eye closure is retained, with its one-handed and assistive-input limitations stated in help.
 
-\textbf{Assignment 1 deliverable.} This submission is a design specification: problem framing, proposed requirements, architecture, data contracts, screen designs, navigation prototype and evaluation plan. A working APK, measured performance and executed acceptance results are Assignment 2 deliverables, not prerequisites for claiming this design document complete. Design review checks that the decisions are consistent, traceable and sufficiently precise to implement.
 
 \textbf{Later implementation success.} Assignment 2 must demonstrate every Must acceptance clause on the reference device, both completion and deliberate failure through the taught gestures, an Android APK reproducible from the README, and clear records of each member's work and source credits. iOS installation evidence requires macOS/Xcode and an iOS device.
 
 \subsection{People and situations considered in the design}
 Players need clear warnings, fair timing and reliable controls. Testers need repeatable checks with visible outcomes. The instructor needs a clear scope and a design that can be assessed. The team needs responsibilities that are easy to divide and review. Requirement labels, repeatable test scenarios and clear component responsibilities help the team review these needs.
 
-The following personas guide design decisions rather than represent interviewed participants:
-\begin{description}
-\item[P1 --- short-session student.] Plays between classes and is interrupted by notifications. Needs quick entry, a safe pause/resume path and warnings that survive muted audio (FR-01, FR-08).
-\item[P2 --- stealth player.] Expects understandable failure and fair timing. Needs a visible warning, an explicit safety condition and predictable cooldown rejection (FR-04, FR-05).
-\item[P3 --- muted or low-vibration player.] Cannot rely on sound or a strong vibrator. Needs shadows, vignette and text to carry essential cues (FR-06, NFR-06).
-\end{description}
 
 \subsection{Design inputs and key decisions}
 The design uses the supplied game specification, course slides and assignment rubric~\cite{mobile-spec,pdf-spec,intro-slides,design-slides,rubric}. The team turns these inputs into the following decisions.
@@ -43,10 +36,10 @@ Play without sound & Keep warning text and checking/safe-completion status visib
 \end{tabularx}
 \end{table}
 
-\textbf{Work completed at this stage.} The report contains proposed rules, diagrams, screen designs and review procedures. Interviews, usability sessions and device measurements have not been carried out. Personas describe intended use situations, not interviewed participants. Supporting source-code notes are in Appendix~\ref{sec:credits}; they are not device-test results.
+\textbf{Work completed at this stage.} The report contains proposed rules, diagrams, screen designs, interview findings on mobile horror games and a small secondary review of public player feedback. The interview spreadsheet does not document a review of this game's mockups. Usability sessions and device measurements remain outstanding. Supporting source-code notes are in Appendix~\ref{sec:credits}; they are not device-test results.
 
 \subsection{Design process and product goals}
-The design follows the course sequence: idea and audience $\rightarrow$ research questions $\rightarrow$ feature priorities $\rightarrow$ user flows $\rightarrow$ wireframe and mockup $\rightarrow$ prototype review and revision~\cite{intro-slides,design-slides}. For this entertainment game, the aim is clear rules and suspense in a short session. User research is planned to check whether the design delivers that experience.
+The design follows the course sequence: idea and audience $\rightarrow$ research questions $\rightarrow$ feature priorities $\rightarrow$ user flows $\rightarrow$ wireframe and mockup $\rightarrow$ prototype review and revision~\cite{intro-slides,design-slides}. For this entertainment game, the aim is clear rules and suspense in a short session. The interviews below provide general genre context; a design review is still needed to check this experience.
 
 \begin{table}[H]
 \caption{Product goals and proposed design-review measures}
@@ -62,7 +55,23 @@ These are proposed formative review thresholds, not population estimates or achi
 \textbf{Three quality pillars.} User experience is addressed by G1--G3 and legible feedback; security/privacy by local-only preferences and minimal permissions; product goals by one coherent encounter that can be built within the course effort. Distribution is initially a classroom Android demonstration. Store publishing, acquisition campaigns and a revenue model are outside the MVP; the project has no monetisation. A single room and boss keep the workload manageable. Comfortable controls, clear asset rights and Android support still need attention. No budget, market size or commercial viability is asserted.
 
 \subsection{Research questions and positioning}
-No interviews, surveys or competitor playtests have been conducted. Before treating the personas as validated, the proposed research is five short, voluntary interviews with students/young adults who play on phones, including people who often mute audio. Ask about session length, interruptions, how they learn unfamiliar controls and comfortable two-handed use; use open questions before showing the concept. Keep anonymous notes of statements, contrary cases and resulting design changes, without collecting names or contact details in the game. This is a small formative sample, not representative demand evidence.
+\textbf{Player interviews.} The team-provided spreadsheet records responses from five mobile horror players to seven questions about mobile play, fear, touch controls, saving, sound, lighting and advertising~\cite{player-interviews}. Participants are identified here as P1--P5; an anonymised question-by-question summary is in \texttt{interviews.md}. The spreadsheet does not record the interview date, recruitment method, consent procedure, or a review of our concept or mockups. This small sample is not representative of all players.
+
+\begin{itemize}
+\item \textbf{Fear and feedback.} P1 and P3 dislike cheap or sensational jumpscares; P2 and P4 accept them in moderation, while P5 values pacing. This supports examining the existing warning and defeat sequence (FR-05/06) and reduced effects (FR-09), not assuming that their intensity is suitable.
+\item \textbf{Touch and fairness.} P1 reports slipping when panicked, P4 describes uncontrolled swipes, and P2 dislikes missed taps causing defeat. P3 prefers minimal controls, whereas P5 wants customisable buttons or gyro. The existing tutorial and gesture rules (FR-02/03/07) address clarity, but D5 must test our particular gestures; buttons and gyro remain outside scope.
+\item \textbf{Saving and interruptions.} P1--P4 request different checkpoints or autosaves; P5 prefers manual saving. The selected scope excludes saving an unfinished night. Pause and Retry do not replace checkpoints: evaluate whether restarting this short encounter is acceptable before changing scope.
+\item \textbf{Audio and advertisements.} Players discuss different audio preferences, and P4 sometimes uses a speaker because headphones are too frightening. All five mention objectionable ad or payment practices, although the details differ. Audio settings and visual feedback (FR-06/07) and the no-ads scope are relevant decisions; the interviews do not establish muted-play habits or actual retention.
+\end{itemize}
+The spreadsheet does not ask participants to operate our two-finger hold or explain when to release it. The planned D1--D5 review remains necessary; no mockup task results, device observations or population-wide conclusions are claimed.
+
+\textbf{Secondary player evidence, not interviews.} On 5 November 2026 we reviewed three publicly displayed Google Play reviews of \emph{The House Horror Game}, another mobile horror game~\cite{house-reviews}. These unsolicited comments concern that game, not Way Over Bedtime; the reviewers did not see our mockups or answer our questions. Their ages, session habits and suitability for our target audience are unknown. This convenience sample is neither representative nor a usability test.
+\begin{itemize}
+\item A review dated 20 August 2025 reports missing sound/graphics settings and uncomfortable, stiff controls. This motivates checking audio settings and touch comfort; FR-07 specifies sound controls, while D5 must still test our gestures.
+\item A review dated 1 January 2025 describes encountering a ghost after 10--15 minutes without a perceived way to run, hide or defend. This motivates testing whether players understand available responses; FR-07 teaches hiding and D2 checks the warning and safety rules. It does not prove our timing is fair.
+\item A review dated 2 March 2026 praises the graphics and story but questions the online requirement and asks for offline play. This motivates retaining the offline scope in Section~\ref{sec:quality}; it does not establish that our implementation works offline.
+\end{itemize}
+These observations inform questions and support existing design choices rather than establish a change or validate a requirement. They cannot answer whether players understand the two-finger hold, know when to release it, experience interruptions, or play muted. Further interviews and D1--D5 remain necessary for those questions.
 
 \begin{table}[H]
 \caption{Interaction alternatives: design assessment, not competitor findings}

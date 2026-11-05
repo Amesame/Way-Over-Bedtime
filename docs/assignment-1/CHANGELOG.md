@@ -2,6 +2,20 @@
 
 Entries describe changes to the report and its LaTeX source. The game has not been migrated or measured; no entry claims an executed test or a measured result.
 
+## Report concision
+
+- Removed the report reading guide and repetitive explanations of assignment deliverables; retained the technical acceptance and evidence boundaries.
+
+## Interview evidence update
+
+- Replaced the previously generated example responses with anonymised summaries of the five interviews supplied in the spreadsheet; linked the actual responses to design questions and existing requirements.
+- Documented conflicting save and control preferences and the absence of interview method, date and mockup-task evidence. No gameplay requirement was changed.
+
+## Research evidence update — 5 November 2026
+
+- Added three traceable public player reviews of another mobile horror game and linked their concerns to existing design decisions and evaluation tasks.
+- The reviews are secondary evidence, not interviews, participant studies or validation of this game's mockups; no game requirements were changed.
+
 ## Version 0.7 — 4 November 2026
 
 - Rewrote the executive summary around the team's mobile game design and A01 deliverables.

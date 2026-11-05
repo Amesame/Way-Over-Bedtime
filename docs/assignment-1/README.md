@@ -20,6 +20,7 @@ Open `report.pdf` in a viewer that supports internal links. Section 6 is a stati
 - `sections/01-problem.tex` … `08-delivery.tex` — sections 1–7 and the appendices.
 - `diagrams/` — TikZ architecture, use-case, state, sequence, data and navigation figures.
 - `assets/hcmut-logo.png` — institutional logo, provenance in `SOURCES.md`.
+- `interviews.md` — anonymised summaries of the five participant responses provided in the interview spreadsheet.
 - `CHECKLIST.md` — outstanding submission, evidence and presentation work.
 
 The repository's `main` branch contains documentation only. The reused game lives in `WWWatsun/Way-Over-Bedtime`; the retired Jump King scaffold is preserved on `archive/jumpking-v0.3`.
@@ -30,7 +31,7 @@ The seven numbered sections follow the rubric directly. Read Sections 1–2 for 
 
 - Complete the cover fields: instructor, course/class, team, student names and IDs.
 - Confirm every reused asset and script has an author and licence entry; the source-credit inventory is in the credits appendix.
-- Add only genuine evidence. Device measurements, executed acceptance results and participant studies are currently unperformed and must not be presented otherwise.
+- Add only genuine evidence. Five interviews cover mobile horror games generally; mockup sessions, device measurements and executed acceptance results remain unperformed.
 - Record individual contributions and keep the AI declaration consistent with the course policy.
 - Freeze the agreed baseline and maintain `CHANGELOG.md`; every later design change belongs in the Assignment 2 change log.
 
@@ -40,7 +41,9 @@ Version 0.7, 4 November 2026. Android is the primary target, not a verified buil
 
 ## Design revision 0.6
 
-The report now connects the course design process to product goals, research questions, an interaction-alternative assessment and hypothesis-based SWOT, impact–effort prioritisation, user stories, a low-fidelity wireframe, UI tokens/component states, and a planned formative/heuristic review. No interviews, usability findings or implementation results are claimed.
+The report connects the course design process to product goals, research questions, an interaction-alternative assessment and hypothesis-based SWOT, impact–effort prioritisation, user stories, a low-fidelity wireframe, UI tokens/component states, and a planned formative/heuristic review.
+
+The player-needs section also includes a small, sourced review of public feedback on another mobile horror game. This is secondary evidence, not interviews or feedback on our mockups.
 
 `sections/06-design-method.tex` and `sections/06-design-evaluation.tex` are included by the UI section. The eye-closure mockup now specifies a minimal checking/safe-completion status for muted play with haptics off; FR-03/06/07, NFR-06 and AT-06b follow that clarification.
 
