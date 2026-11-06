@@ -8,8 +8,10 @@
   \newcommand{\vnames}[1]{\foreignlanguage{vietnamese}{#1}}
 \else
   \usepackage{fontspec}
-  \setmainfont{Liberation Serif}
-  \newcommand{\vnames}[1]{#1}
+  \setmainfont{Carlito}
+  \setsansfont{Carlito}
+  \newfontfamily\vietnameseNameFont{Liberation Sans}
+  \newcommand{\vnames}[1]{{\vietnameseNameFont #1}}
 \fi
 \usepackage[left=24mm,right=22mm,top=27mm,bottom=24mm,headheight=35pt,headsep=7mm]{geometry}
 \usepackage{microtype,graphicx,array,booktabs,longtable,tabularx,enumitem,amsmath}
@@ -21,7 +23,8 @@
 \definecolor{ink}{HTML}{17263D}
 \definecolor{accent}{HTML}{E9B85B}
 \definecolor{mist}{HTML}{EEF3F8}
-\definecolor{muted}{HTML}{53647B}
+\definecolor{muted}{HTML}{40536B}
+\definecolor{reportBlue}{HTML}{195A7A}
 \definecolor{sage}{HTML}{A9D3BF}
 \hypersetup{pdftitle={Way Over Bedtime - Assignment 1 Specification},pdfauthor={Nguyen Duy Khang, Nguyen Thanh Dat, Truong Phuoc Minh Hoang},pdfsubject={Mobile Application Development CO3043}}
 \pagestyle{fancy}
@@ -31,20 +34,20 @@
 \begin{tabular}{@{}l@{}}\footnotesize\bfseries Ho Chi Minh City University of Technology\\
 \footnotesize Faculty of Computer Science and Engineering\end{tabular}
 \end{tabular}}
-\fancyfoot[L]{\footnotesize Mobile Development - Assignment 1}
-\fancyfoot[R]{\footnotesize Page \thepage\ of \pageref*{LastPage}}
+\fancyfoot[L]{\sffamily\color{muted}\footnotesize Mobile Development - Assignment 1}
+\fancyfoot[R]{\sffamily\color{muted}\footnotesize Page \thepage\ of \pageref*{LastPage}}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
-\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.7em}{}
-\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.7em}{}
+\titleformat{\section}{\Large\sffamily\bfseries\color{reportBlue}}{\thesection.}{0.6em}{}[\vspace{3pt}\titlerule]
+\titleformat{\subsection}{\large\sffamily\bfseries\color{reportBlue}}{\thesubsection}{0.7em}{}
 \titlespacing*{\section}{0pt}{14pt}{7pt}
 \titlespacing*{\subsection}{0pt}{10pt}{5pt}
 \titlespacing*{\subsubsection}{0pt}{8pt}{4pt}
-\setstretch{1.08}
+\setstretch{1.10}
 \raggedbottom
 \setcounter{tocdepth}{1}
 % Non-floating mockup plates link directly to their captions.
-\captionsetup{font=small,labelfont=bf,skip=5pt,hypcap=false}
+\captionsetup{font=small,labelfont={bf,sf},skip=6pt,hypcap=false}
 \numberwithin{figure}{section}
 \numberwithin{table}{section}
 \AtBeginEnvironment{longtable}{\small\setstretch{1.05}}

@@ -2,6 +2,13 @@
 
 Entries describe changes to the report and its LaTeX source. The game has not been migrated or measured; no entry claims an executed test or a measured result.
 
+## Visual update — 6 November 2026
+
+- Kept design 1.1 and standard-v4 game rules unchanged.
+- Changed the report body/headings to a readable sans-serif style, stronger heading colour and clearer section rules; kept game mockup colours separate from document styling.
+- Rebuilt slides for projection with white backgrounds, dark text, Carlito type, flat panels without decorative left bars, a five-part numbered roadmap and simpler English.
+- Restored the HCMUT logo on every slide, retained page numbers and Vietnamese speaker notes.
+
 ## Version 1.1 - simpler Night 3
 
 - Replaced the puzzle with Panda Lane Runner: three lanes, left/right taps, fixed speed and victory after 50 safely passed rows. Night 1/2, enemies and music-only cues are unchanged.

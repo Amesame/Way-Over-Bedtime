@@ -16,7 +16,7 @@ Father pretends to leave and immediately rechecks; Shadow appears only on Night 
 ./build.sh
 ```
 
-The script uses XeLaTeX/latexmk or Tectonic. Install Liberation Serif. For Overleaf, upload the directory, select `report.tex` and use XeLaTeX. All report figures are local; no BibTeX step is needed.
+The script uses XeLaTeX/latexmk or Tectonic. Install Carlito (with Liberation Sans for Vietnamese names). For Overleaf, upload the directory, select `report.tex` and use XeLaTeX. All report figures are local; no BibTeX step is needed.
 
 - `report.pdf`: consolidated specification with linked vector mockups.
 - `sections/`: requirements, quality, architecture/data, UI, traceability, delivery and credits; all sections use numeric numbering.
@@ -29,3 +29,7 @@ The script uses XeLaTeX/latexmk or Tectonic. Install Liberation Serif. For Overl
 ## Evidence limits
 
 Android is the primary target; no device build or measurement is claimed. The API is specified, not deployed. iOS installation, prototype usability sessions and all application acceptance tests remain unperformed. Interview dates, recruitment and consent details still need confirmation. Keep real asset authorship/licences and the AI declaration accurate; removing an earlier reference does not change ownership.
+
+## Visual update — 6 November 2026
+
+The document uses Carlito for body/headings, dark text on white paper, blue section headings and clearer section rules. The game mockup palette is unchanged. XeLaTeX requires Carlito and Liberation Sans installed; pdfLaTeX uses the existing fallback. Design 1.1 / standard-v4 is unchanged.
