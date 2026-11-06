@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the 27-slide design deck; optionally export its PDF with LibreOffice."""
+"""Generate the 22-slide design deck; optionally export its PDF with LibreOffice."""
 from pathlib import Path
 import argparse
 import shutil
@@ -11,6 +11,7 @@ from pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Inches, Pt
 from pptx.oxml.ns import qn
+from pptx.oxml.xmlchemy import OxmlElement
 
 ROOT = Path(__file__).resolve().parent
 BASENAME = "Way_Over_Bedtime_Assignment1"
@@ -84,17 +85,27 @@ def line(slide, x1, y1, x2, y2, fill=MUTED, width=2):
     return item
 
 
+def arrow(slide, x1, y1, x2, y2, fill=TEAL, width=2):
+    item=line(slide, x1, y1, x2, y2, fill, width)
+    tip=OxmlElement("a:tailEnd")
+    tip.set("type", "triangle")
+    tip.set("w", "sm")
+    tip.set("len", "sm")
+    item._element.spPr.ln.append(tip)
+    return item
+
+
 def tag(slide, x, y, label, fill=TEAL, w=2.0):
     shape(slide, x, y, w, .34, fill)
     text(slide, x+.08, y+.015, w-.16, .28, label, 12, PAPER, True)
 
 
 SECTIONS = [
-    ("1. Idea and players", {"NEEDS", "RESEARCH"}),
-    ("2. How the game works", {"GAMEPLAY", "CONTROLS", "MINIGAME 1", "MINIGAME 2", "MINIGAME 3", "MOTHER + FATHER", "SHADOW + SCHEDULING", "CAMPAIGN"}),
-    ("3. Screens and sound", {"NAVIGATION", "UI DESIGN", "MUSIC + ACCESSIBILITY", "PAUSE + RESUME"}),
-    ("4. App design", {"ARCHITECTURE", "DATA", "PROGRESS", "QUALITY", "GUEST + OFFLINE", "API CONTRACT"}),
-    ("5. Review and next steps", {"CLICKABLE WALKTHROUGH", "ACCEPTANCE", "DELIVERY PLAN", "CONCLUSION"}),
+    ("1. Idea and scope", {"RESEARCH", "PRIORITIES"}),
+    ("2. How to play", {"CONTROLS", "CAMPAIGN", "THREATS", "REQUIREMENTS"}),
+    ("3. Screens and experience", {"NAVIGATION", "UI DESIGN", "ERROR STATES", "PAUSE + RESUME"}),
+    ("4. App design", {"ARCHITECTURE", "SEQUENCE", "DATA", "API CONTRACT", "QUALITY"}),
+    ("5. Review and next steps", {"TRACEABILITY", "ACCEPTANCE", "DELIVERY PLAN", "CONCLUSION"}),
 ]
 
 
@@ -122,33 +133,7 @@ def card(s, x, y, w, h, heading, body, accent=TEAL, body_size=22):
 
 
 def footer(s, value):
-    simple = {
-        3: "These are design goals. We still need feedback from players.",
-        4: "The interviews covered horror games in general. This game still needs a usability review.",
-        5: "Hide the phone to freeze the minigame. Enemy music and the run timer continue.",
-        6: "A swipe never becomes a game tap. Each button responds only to its own touch.",
-        7: "Wait at least one second between hits. Hidden-phone taps do no damage.",
-        8: "Mother and Father appear. Shadow does not. Hiding freezes the game in place.",
-        9: "Start in the middle lane. Hiding freezes the course; Retry starts from the beginning.",
-        10: "Keep the phone hidden and two fingers held until Father's entire check ends.",
-        11: "Enemies never overlap. Every completed encounter gives four seconds to prepare.",
-        12: "Win to unlock the next night. Compare results only within the same night and rules.",
-        13: "Guest setup never blocks offline play.",
-        14: "These screens show the phone games. Enemy warnings come from music only.",
-        15: "Sound is required. There is no silent-play option.",
-        16: "Resume continues the saved game and music. Nothing advances during preparation.",
-        17: "The game checks danger first, then a possible defeat or victory.",
-        18: "Keep completed-night progress. An unfinished night starts over after closing the app.",
-        19: "If saving fails, show Retry. Do not claim that progress was saved.",
-        20: "These are targets for later device tests, not results already achieved.",
-        21: "Deleting a guest keeps local progress. Lost guest access cannot be recovered by email.",
-        22: "Retry the same run without adding it twice. Basic checks do not stop every form of cheating.",
-        23: "The prototype shows screen behavior. It is not the finished game or a live service.",
-        24: "Aim for four out of five reviewers to understand the rules. This review is still planned.",
-        25: "The six weeks start with Assignment 2. Record real test results as they become available.",
-        26: "Questions: game rules, sound, progress or the plan to build it?",
-    }
-    text(s, .65, 6.40, 12.0, .42, simple.get(len(prs.slides), value), 18, MUTED)
+    text(s, .65, 6.40, 12.0, .42, value, 18, MUTED)
 
 
 def flow(s, labels, y=2.5):
@@ -216,238 +201,267 @@ def face(s, x, y, who, scale=1):
         line(s, x+.31*scale, y+.70*scale, x+.54*scale, y+.70*scale, INK, 1.3)
 
 
-# 01
-s = base("Three nights. Three different games.", "DESIGN OVERVIEW")
-text(s, .65, 1.96, 5.7, 1.6, "WAY OVER\nBEDTIME", 49, GOLD, True)
-text(s, .7, 4.04, 5.4, 1.10, "Mother. Father. Shadow.\nLearn who is really leaving.", 25)
-tag(s, .72, 5.52, "THREE-NIGHT CAMPAIGN", w=3.0)
-phone(s, 6.73, 2.07, 1.78, 3.83, "Fight Panda")
-phone(s, 8.76, 2.07, 1.78, 3.83, "Jumping Panda")
-phone(s, 10.79, 2.07, 1.78, 3.83, "Panda Lane Runner")
-# Roadmap
-s = base("Five parts to follow", "ROADMAP")
-for i, (heading, detail) in enumerate([
-    ("Idea and players", "Who the game is for"),
-    ("How the game works", "Three games and three threats"),
-    ("Screens and sound", "What players see, hear and do"),
-    ("App design", "Progress, data and online results"),
-    ("Review and next steps", "How we will check and build it"),
-]):
-    y = 1.95 + i*.86
-    text(s, .85, y, .65, .6, str(i+1)+".", 30, TEAL, True)
-    text(s, 1.65, y+.03, 5.5, .5, heading, 27, WHITE, True)
-    text(s, 7.35, y+.09, 5.1, .47, detail, 22, MUTED)
+def speaker(s, value):
+    s.notes_slide.notes_text_frame.text = value
 
-# 02
-s = base("Who will play this game?", "NEEDS")
-card(s, .7, 2.05, 3.83, 3.83, "Short suspense", "Students and young adults\nOne room, three nights\nClear goals on a phone")
-card(s, 4.75, 2.05, 3.83, 3.83, "Fair danger", "A different tune for each enemy\nDifferent enemy responses\nNo impossible overlap", TEAL)
-card(s, 8.8, 2.05, 3.83, 3.83, "Interrupted play", "Sound is required\nPause and safe preparation\nOffline campaign")
-footer(s, "Player needs are design assumptions to check, not validated personas.")
-# 03
-s = base("What we learned from five interviews", "RESEARCH")
-text(s, .9, 2.04, 2.0, 1.0, "5", 76, GOLD, True)
-text(s, .92, 3.14, 2.4, 1.3, "face-to-face\ngenre interviews", 24)
-card(s, 3.8, 2.02, 4.22, 3.96, "What was discussed", "Mobile horror habits\nFear, fairness and saving\nNot a test of this game", TEAL)
-card(s, 8.25, 2.02, 4.22, 3.96, "What comes next", "Review the three games\nCheck if Father's return is clear\nRecord contrary feedback")
-footer(s, "Interview dates and recruitment were not recorded. Game usability is still untested.")
-# 04
-s = base("Play, listen, hide, then play again", "GAMEPLAY")
-flow(s, ["Reveal phone\nPlay minigame", "Hear music\nChoose defence", "Resolve whole\nencounter", "Resume same\nminigame"], 2.25)
-card(s, .75, 3.94, 5.75, 1.92, "Reach the goal for this night", "60 hits  /  100 safe obstacles  /  50 safe rows", body_size=20)
-card(s, 6.75, 3.94, 5.75, 1.92, "If danger and victory happen together", "Getting caught or hitting an obstacle means defeat.", TEAL, 20)
-footer(s, "Hidden phone, closed eyes or active inspection freezes minigame simulation, not active elapsed time.")
-# 05
-s = base("The same basic controls each night", "CONTROLS")
-for x, head, body in [( .75,"SWIPE UP","Reveal the phone"),(3.87,"TAP","Hit / jump / lane"),(6.99,"SWIPE DOWN","Hide the phone"),(10.11,"HOLD 2+","Close your eyes")]:
-    card(s,x,2.08,2.48,2.30,head,body,TEAL,20)
-text(s, .85, 4.84, 11.7, 1.12, "Swipe threshold: 48 dp. A second finger cancels a single-contact action.\nLeft / Right and Flashlight consume their own contacts.", 23)
-footer(s, "Phone out, eyes open; Only while playing or during the music cue. No double jump or extra action from one tap.")
-# 06
-s = base("Night 1 - Fight Panda", "MINIGAME 1")
-phone(s, .9, 1.94, 2.73, 4.24, "Fight Panda")
-card(s, 4.17, 2.08, 4.03, 3.65, "60 HP to zero", "One valid tap = 1 damage\nAt least 1 s between hits\nVictory at 0 HP", GOLD)
-card(s, 8.45, 2.08, 4.03, 3.65, "Watch out for Mother", "Phone out, eyes open\nWhile playing or during the music cue\nNo damage while the phone is hidden", TEAL)
-footer(s, "Cooldown freezes with the minigame. Victory is committed exactly once.")
-# 07
-s = base("Night 2 - Jumping Panda", "MINIGAME 2")
-phone(s, .9, 1.94, 2.73, 4.24, "Jumping Panda")
-card(s, 4.17, 2.08, 4.03, 3.92, "Pass 100 obstacles", "Auto-run, fixed course\nObstacle every 2 s\nFirst crossing at t = 2 s\nEach safe pass scores 1", GOLD, 21)
-card(s, 8.45, 2.08, 4.03, 3.92, "Tap while on the ground", "Jump lasts 0.8 s\nClear the obstacle at 0.4 s\nTouching an obstacle means defeat\nAny collision loses", TEAL, 21)
-footer(s, "Mother + Father. No Shadow. Motion, jump and obstacles resume from the frozen state.")
-# 08
-s = base("Night 3 - Panda Lane Runner", "MINIGAME 3")
-phone(s, .9, 1.94, 2.73, 4.24, "Panda Lane Runner")
-card(s, 4.17, 2.08, 4.03, 3.92, "Three lanes, 50 rows", "Run at a steady speed\nFirst row: 3 s; then every 3 s\nBlocked lane repeats: left, middle, right\nOne lane blocked, two lanes open", GOLD, 19)
-card(s, 8.45, 2.08, 4.03, 3.92, "Tap left / right", "One adjacent lane per tap\nAt the edge? Stay in the same lane.\nEach safe row scores 1 once\nHit an obstacle and lose", TEAL, 21)
-footer(s, "Start centre. Freeze lane, rows, time and score; retry resets. No jump, slide, powerups or speed increase.")
-# 09
-s = base("Father leaves. Then comes straight back.", "MOTHER + FATHER")
-face(s, .8, 2.03, "Mother", .9)
-text(s, 1.8, 2.1, 2.1, .5, "MOTHER", 22, GOLD, True)
-flow(s, ["4 s music cue", "5 s inspection", "Normal music"], 2.83)
-face(s, .8, 4.35, "Father", .9)
-text(s, 1.8, 4.4, 2.1, .5, "FATHER", 22, TEAL, True)
-labels = ["4 s music cue", "5 s first check", "1 s fake leave", "3 s recheck"]
-for i, label in enumerate(labels):
-    x = 4.0+i*2.12
-    shape(s, x, 4.32, 1.97, 1.22, PANEL)
-    text(s, x+.08, 4.57, 1.81, .8, label, 18, WHITE, True, PP_ALIGN.CENTER)
-text(s, 4.02, 5.72, 8.40, .40, "Keep holding until the normal music returns.", 19, TEAL, True)
-footer(s, "Phone hidden + 2+ fingers every frame through first check, fake leave and immediate recheck.")
-# 10
-s = base("Shadow is different. Only on Night 3.", "SHADOW + SCHEDULING")
-face(s, .83, 2.14, "Shadow", 1.6)
-card(s, 2.62, 2.10, 4.65, 3.98, "Hide phone. Keep eyes open.", "4 s music cue, 6 s defence\nHold Flashlight for 2 seconds\nThe hold counts after the music cue\nLet go and the hold starts over", TEAL, 21)
-card(s, 7.53, 2.10, 4.95, 3.98, "One enemy at a time", "Mother: all nights\nFather: nights 2 and 3\nShadow: night 3 only\n4 s before another enemy can start", GOLD, 21)
-footer(s, "Fixed clocks, earliest due first. Ties: Mother > Father > Shadow. Other clocks freeze.")
-# 11
-s = base("Three nights, distinct rules", "CAMPAIGN")
-card(s, .75, 2.02, 3.79, 3.98, "01  Fight Panda", "60 HP\nMother\nLearn hiding and holding", GOLD)
-card(s, 4.77, 2.02, 3.79, 3.98, "02  Jumping Panda", "Pass 100 obstacles\nMother + Father\nDo not trust a fake leave", TEAL)
-card(s, 8.79, 2.02, 3.79, 3.98, "03  Lane Runner", "50 safe rows\nMother + Father + Shadow\nSwitch defence correctly", GOLD, 21)
-footer(s, "Win to unlock the next night. Standard-v4 separates per-night leaderboards; prior records stay labeled.")
-# 12
-s = base("The player journey", "NAVIGATION")
-flow(s,["Menu", "Choose Night", "Bedroom", "Result"],2.2)
-card(s,.75,3.92,3.79,2.13,"Before play","Tutorial, Records\nLeaderboard, Settings",TEAL,20)
-card(s,4.77,3.92,3.79,2.13,"During play","Pause -> preparation\nResume the same state",GOLD,20)
-card(s,8.79,3.92,3.79,2.13,"After play","Retry or Next Night\nOptional guest Submit",TEAL,20)
-footer(s,"Only unlocked nights are selectable. Guest setup never blocks offline play.")
-# 13
-s = base("A different game on the phone each night", "UI DESIGN")
-phone(s,1.10,1.91,2.60,4.25,"Fight Panda")
-phone(s,5.36,1.91,2.60,4.25,"Jumping Panda")
-phone(s,9.62,1.91,2.60,4.25,"Panda Lane Runner")
-footer(s,"No threat banners or visual alerts. Runner obstacles are game content, not bedroom threat warnings.")
-# 14
-s = base("Listen for danger", "MUSIC + ACCESSIBILITY")
-card(s,.75,2.05,3.79,3.65,"Mother","A low, repeating tune\n4 s music cue, then a check\nHide phone + hold 2+\nNormal music after success",GOLD,20)
-card(s,4.77,2.05,3.79,3.65,"Father","A deeper, unfinished tune\nFirst check + fake + recheck\nKeep hiding + holding\nNo safe signal before the last check",TEAL,20)
-card(s,8.79,2.05,3.79,3.65,"Shadow","A rising, uneasy tune\n4 s music cue, then defend\nHide phone, eyes open\nHold Flashlight for 2 s",GOLD,20)
-text(s,.85,5.88,11.7,.38,"Deliberate access limits: hearing-dependent threat cues and a two-finger defence. Keep contrast and large targets.",17,MUTED)
-footer(s,"Setup / tutorial / settings: Sound on - music cues are required. No equivalent silent mode.")
-# 15
-s = base("Pause safely. Return when ready.", "PAUSE + RESUME")
-flow(s,["Pause / focus loss\nFreeze + clear touch","3 s to prepare\nGame and music stay frozen","Resume\nSaved cue position"],2.08)
-card(s,.78,3.72,5.75,2.37,"Keep the progress already earned","Keep cooldown, jump, lane, rows and beam.\nExample: 1.8 s earned + 0.2 s after resume.",GOLD,20)
-card(s,6.80,3.72,5.75,2.37,"Nothing advances while preparing","Preparation adds no time, score or music advance.\nFresh Flashlight press can arm, not earn.",TEAL,20)
-footer(s,"Resume cue and game phase together: never replay, skip or advance. Active elapsed excludes pause / preparation.")
-# 16
-s = base("Each part of the app has one job", "ARCHITECTURE")
-items=[(.78,2.05,3.6,1.25,"Touch input","Contacts and gestures"),(4.62,2.05,3.6,1.25,"Player and minigames","Phone, games + game audio"),(8.46,2.05,3.6,1.25,"Enemy rules","Enemy phases + music cues"),(.78,4.18,3.6,1.25,"Screens and interruptions","Pause via C3"),(4.62,4.18,3.6,1.25,"Current night and result","Set the result once"),(8.46,4.18,3.6,1.25,"Saved data and online service","Save first, submit later")]
-for x,y,w,h,head,body in items:
-    shape(s,x,y,w,h)
-    text(s,x+.12,y+.12,w-.24,.4,head,20,GOLD,True)
-    text(s,x+.12,y+.67,w-.24,.4,body,18)
-line(s,4.4,2.68,4.60,2.68,TEAL)
-line(s,6.42,3.33,6.42,4.12,TEAL)
-line(s,10.26,3.33,7.6,4.12,TEAL)
-line(s,4.40,4.81,4.60,4.81,TEAL)
-line(s,8.24,4.81,8.44,4.81,TEAL)
-footer(s,"C4/C7 enemy music ignores hidden phone / closed eyes. Check danger and defeat before victory.")
-# 17
-s = base("Save the result, not an unfinished night", "DATA")
-card(s,.75,2.04,3.79,3.99,"Saved on the phone","Unlocks, settings, badges\nBests by night + version\n20 recent runs\nResults waiting to be sent",GOLD,20)
-card(s,4.77,2.04,3.79,3.99,"A completed run","Night and game played\nGoal reached and time taken\nA unique run ID\nEnemy checks survived",TEAL,20)
-card(s,8.79,2.04,3.79,3.99,"During this night","Phone and contacts\nGame state and clocks\nEnemy stage and music position\nLost when the app closes",GOLD,20)
-footer(s,"rulesVersion = profileId = standard-v4. Course lane-v1 belongs in GameConfig, not the API.")
-# 18
-s = base("Results explain what happened", "PROGRESS")
-card(s,.77,2.06,5.75,3.92,"Victory","Show objective and active time\nNight-specific best and unlock\nFirst Night / Wide Awake badges\nNext Night, Retry or Submit",GOLD,22)
-card(s,6.80,2.06,5.75,3.92,"Defeat","Mother / Father / Shadow\nHit an obstacle on nights 2 or 3\nNo new night or online score\nRetry starts a fresh night",TEAL,22)
-footer(s,"runId prevents repeated rewards. Failed local save shows Retry, never false success.")
-# 19
-s = base("How fast should the game feel?", "QUALITY")
-for x,big,small in [( .85,"60 FPS","Rendering goal"),(4.95,"<= 100 ms","Touch response p95"),(9.05,"<= 5 s","Cold launch to Menu")]:
-    text(s,x,2.22,3.8,.95,big,40,GOLD,True)
-    text(s,x,3.22,3.8,.6,small,22)
-text(s,.93,4.43,11.55,1.30,"48 dp swipe threshold at 1x, 2x and 3x density\nLarge targets, contrast and text scaling to 200%\nMeasure on the reference device in Assignment 2",23)
-footer(s,"Targets, not measurements. Music volume affects cue audibility; silent play is not an accessibility equivalent.")
-# 20
-s = base("Play offline. Share results when you choose.", "GUEST + OFFLINE")
-card(s,.77,2.07,5.75,3.99,"Submit a Standard victory","Choose a nickname and agree to share\nCompare times for the same night\nNo email or password\nLost guest access cannot be recovered by email",GOLD,22)
-card(s,6.80,2.07,5.75,3.99,"Keep playing offline","Local campaign remains available\nCached board is clearly labeled\nFailed upload stays Pending\nRetry the same result",TEAL,22)
-footer(s,"Deleting a guest does not erase local campaign progress. Losing a token loses proof of old public identity.")
-# 21
-s = base("Save first. Check the result. Then send.", "API CONTRACT")
-flow(s,["Save on the phone", "Send the selected result", "Check and save once"],2.13)
-card(s,.78,3.74,5.75,2.36,"Check the correct goal","Night 1: FightPanda / 60\nNight 2: JumpingPanda / 100\nNight 3: LaneRunner / 50",GOLD,19)
-card(s,6.80,3.74,5.75,2.36,"Save each run once","Correct night and game rules\nNight 1 must take at least 59 s\nEach completed run is saved once",TEAL,19)
-footer(s,"Client results do not prove honest play. Deletion retry receipts expire after 24 h and cannot submit scores.")
-# 22
-s = base("Try the screen prototype", "CLICKABLE WALKTHROUGH")
-flow(s,["Select 1 / 2 / 3", "Inspect game UI", "Trigger danger", "Review result"],2.15)
-card(s,.78,3.81,5.75,2.22,"Key review scenarios","Father fake leave: keep holding\nNight 3: switch to flashlight defence\nPause late in defence; resume fairly",GOLD,20)
-card(s,6.80,3.81,5.75,2.22,"Recovery scenarios","Nickname validation and consent\nOffline Pending -> retry same run\nGuest deletion with lost response",TEAL,20)
-footer(s,"docs/assignment-1/prototype/index.html - screen simulation only, no live gameplay or backend.")
-# 23
-s = base("Can new players follow the rules?", "ACCEPTANCE")
-card(s,.75,2.05,3.79,3.98,"5 planned reviewers","Explain the three objectives\nRecognize each enemy's tune\nExplain Father's full loop\nUnderstand safe Resume",GOLD,21)
-card(s,4.77,2.05,3.79,3.98,"Check the game rules","All three minigames\nMother and Father checks\nNight selection and unlocks\nShadow and no overlapping threats",TEAL,20)
-card(s,8.79,2.05,3.79,3.98,"Check on a real phone","Music cues and safe Resume\nSound-required access limits\nNo phone-hide cue muting\nLoss before simultaneous win",GOLD,20)
-footer(s,"Target: 4 of 5 explain rules and recovery. Planned reviews are not completed user studies.")
-# 24
-s = base("Assignment 2 - six relative weeks", "DELIVERY PLAN")
-rows=[("01","Project setup, authored assets and installable APK"),("02","Gestures, Fight / Jump / Runner rules and boundary cases"),("03","Mother, Father's fake return, Shadow and scheduling"),("04","Lifecycle, saved progress, guest API and retries"),("05","Comfort, accessibility and device performance"),("06","Full acceptance, clean build and demo evidence")]
+
+def grid_table(s, x, y, widths, headings, rows, row_h=.83, font_size=21):
+    total=sum(widths)
+    shape(s,x,y,total,.55,TEAL)
+    pos=x
+    for w,h in zip(widths,headings):
+        text(s,pos+.14,y+.09,w-.25,.36,h,18,PAPER,True)
+        pos+=w
+    for i,row in enumerate(rows):
+        yy=y+.55+i*row_h
+        shape(s,x,yy,total,row_h,PANEL if i%2==0 else "FAFBFC")
+        pos=x
+        for w,cell in zip(widths,row):
+            text(s,pos+.14,yy+.15,w-.28,row_h-.18,cell,font_size,WHITE)
+            pos+=w
+
+
+# 1. Cover
+s=base("Three nights. Three different games.","DESIGN OVERVIEW")
+text(s,.65,1.96,5.7,1.6,"WAY OVER\nBEDTIME",49,GOLD,True)
+text(s,.7,4.04,5.4,1.1,"Play in secret.\nListen before you get caught.",27)
+tag(s,.72,5.52,"THREE-NIGHT CAMPAIGN",w=3)
+for x,game in [(6.73,"Fight Panda"),(8.76,"Jumping Panda"),(10.79,"Panda Lane Runner")]:phone(s,x,2.07,1.78,3.83,game)
+speaker(s, '15 giây. Giới thiệu Way Over Bedtime: lén chơi điện thoại sau giờ ngủ. Ba đêm có ba minigame và ba mối nguy. Đây là bản thiết kế A1, chưa phải game Unity hay backend đã triển khai.')
+
+# 2. Route
+s=base("Five parts to follow","ROADMAP")
+for i,(head,detail) in enumerate([
+("Idea and scope","Players, research and priorities"),
+("How to play","Controls, nights and a testable use case"),
+("Screens and experience","Mockups, errors and safe Resume"),
+("App design","Architecture, data and API"),
+("Review and next steps","Traceability, checks and delivery")]):
+    y=1.95+i*.86
+    text(s,.85,y,.65,.6,str(i+1)+".",30,TEAL,True)
+    text(s,1.65,y+.03,5.5,.5,head,27,WHITE,True)
+    text(s,7.35,y+.09,5.1,.47,detail,22,MUTED)
+speaker(s, '10 giây. Bài nói có năm phần: ý tưởng và phạm vi; cách chơi; màn hình và trải nghiệm; thiết kế app; đánh giá và kế hoạch. Các số phần giúp người nghe biết mình đang ở đâu.')
+
+# 3. Research -> design, not just interview count
+s=base("Player feedback shaped these choices","RESEARCH")
+text(s,.8,1.87,11.6,.58,"For students and young adults who enjoy mobile suspense.",25,TEAL,True)
+grid_table(s,.75,2.65,[4.1,4.05,3.65],["Interview concern","Design choice","Still needs checking"],[
+["Missed taps can feel unfair","Clear touch areas + tutorial","Our gestures on a real phone"],
+["Losing progress is frustrating","Save completed nights","Is replaying one night acceptable?"],
+["Cheap jumpscares can spoil fear","Music cues + reduced effects","Can players recognise the cues?"]],.95,21)
+footer(s,"Five face-to-face genre interviews. Shadow and the leaderboard are team ideas, still to be reviewed.")
+speaker(s, '30 giây. Năm cuộc phỏng vấn trực tiếp nói về game kinh dị mobile nói chung. Người chơi đề cập việc bấm trượt, mất tiến trình và jumpscare gây khó chịu. Nhóm chọn vùng chạm rõ, tutorial, lưu sau mỗi đêm và tùy chọn giảm hiệu ứng. Những điều này vẫn cần thử trên chính game của nhóm. Shadow và leaderboard là ý tưởng nhóm đề xuất, không phải yêu cầu đã được người dùng xác nhận. Ngày phỏng vấn và cách tuyển người chưa được ghi nhận.')
+
+# 4. Priorities
+s=base("Build the core. Keep the scope clear.","PRIORITIES")
+card(s,.75,2.05,3.79,3.95,"Must","Three games + enemy rules\nTutorial and safe Resume\nProgress, records + badges\nGuest leaderboard",TEAL,22)
+card(s,4.77,2.05,3.79,3.95,"Should","Practice drills\nReduced flashes\nReduced vibration",GOLD,23)
+card(s,8.79,2.05,3.79,3.95,"Could","More nights\nAlternate room art\nPhone skins",TEAL,23)
+footer(s,"Outside this version: multiplayer, cloud saves, ads and paid items. Online use is optional for players.")
+speaker(s, '25 giây. Must là các tính năng bắt buộc khi triển khai A2: chiến dịch ba đêm, enemy, tutorial, pause an toàn, tiến trình, records, badges và leaderboard. Người chơi vẫn có thể bỏ qua online. Should gồm Practice và giảm hiệu ứng. Could gồm đêm, phòng hoặc skin bổ sung, chưa thuộc nghiệm thu. Không thêm multiplayer, cloud save, ads hay mua hàng. Phạm vi này giúp nhóm tập trung hoàn thiện luồng chính.')
+
+# 5. Shared loop and controls
+s=base("Play, listen, hide, then continue","CONTROLS")
+flow(s,["Reveal phone\nPlay the game","Hear the music\nChoose a response","Survive the threat\nContinue playing"],2.08)
+for x,h,b in [(.75,"Swipe up","Reveal the phone"),(3.87,"Tap","Hit / jump / change lane"),(6.99,"Swipe down","Hide the phone"),(10.11,"Hold 2+ fingers","Close your eyes")]:card(s,x,3.65,2.48,2.3,h,b,TEAL,20)
+footer(s,"Hiding freezes the minigame. Enemy music and the run timer continue. A swipe never becomes a tap.")
+speaker(s, '25 giây. Người chơi mở điện thoại để chơi, nghe nhạc rồi chọn cách phòng thủ. Cất điện thoại làm minigame đóng băng nhưng không dừng nhạc enemy hay thời gian thành tích. Vuốt lên/xuống, tap và giữ hai ngón là các thao tác dùng chung. Nút đổi làn và đèn pin giữ contact riêng để không vô tình tạo một hành động khác. Report quy định ngưỡng 48 dp và kiểm tra ở nhiều mật độ màn hình.')
+
+# 6. One comparison replaces the three long minigame explanations.
+s=base("Three nights at a glance","CAMPAIGN")
+for x,num,game,goal,control,enemies in [
+(.75,"01","Fight Panda","60 HP to zero","Tap to hit; wait 1 s","Mother"),
+(4.77,"02","Jumping Panda","100 safe passes","Tap to jump when grounded","Mother + Father"),
+(8.79,"03","Panda Lane Runner","50 safe rows","Tap left / right; three lanes","Mother + Father + Shadow")]:
+    shape(s,x,2.02,3.79,4.1)
+    text(s,x+.23,2.2,3.3,.55,"Night "+num+" · "+game,22,TEAL,True)
+    text(s,x+.23,3.22,3.3,.7,goal,31,GOLD,True)
+    text(s,x+.23,4.34,3.3,.9,control,23)
+    text(s,x+.23,5.46,3.3,.45,enemies,18,MUTED,True)
+footer(s,"Win to unlock the next night. Collisions lose. Standard runs use fixed courses and threat intervals.")
+speaker(s, '35 giây. Đêm 1 đánh hết 60 HP, mỗi lần một máu và cách nhau ít nhất một giây. Đêm 2 tap khi chạm đất để nhảy qua 100 chướng ngại, mỗi hai giây có một chướng ngại; va chạm thật quyết định thua. Đêm 3 bắt đầu ở làn giữa, tap trái/phải để đổi một làn, vượt 50 hàng. Mỗi ba giây có một hàng chặn một làn theo chu kỳ trái, giữa, phải. Có thể chơi lại đêm đã mở; chỉ thắng mới mở đêm tiếp theo. Đây là cấu hình thiết kế, chưa được chứng minh cân bằng.')
+
+# 7. Threat responses, with sound limitation visible.
+s=base("Hear the threat. Choose the right response.","THREATS")
+card(s,.75,2.05,3.79,3.98,"Mother","4 s music cue\n5 s check\nHide + hold two fingers\nWait for normal music",TEAL,22)
+card(s,4.77,2.05,3.79,3.98,"Father","4 s cue + 5 s check\n1 s fake leave + 3 s recheck\nKeep hiding and holding\nNo early all-clear",GOLD,21)
+card(s,8.79,2.05,3.79,3.98,"Shadow","4 s cue, then 6 s defence\nHide phone, eyes open\nHold Flashlight for 2 s\nLet go: hold resets",TEAL,21)
+footer(s,"Sound is required; no visual threat alerts. Enemies never overlap, with four seconds between encounters.")
+speaker(s, '35 giây. Mother kiểm tra năm giây sau bốn giây nhạc báo. Father kiểm tra năm giây, giả rời đi một giây rồi quay lại ngay ba giây. Phải cất điện thoại và giữ ít nhất hai ngón xuyên suốt, chờ nhạc bình thường trở lại. Shadow chỉ có ở đêm 3: cất điện thoại, mở mắt và giữ Flashlight đủ hai giây trong cửa sổ phòng thủ sáu giây. Mỗi loại có một nhạc hiệu riêng. Không có banner hay rung báo nguy; sound required là giới hạn tiếp cận được công bố. Enemy không chồng nhau và có bốn giây nghỉ sau cả encounter.')
+
+# 8. A visible use case and concrete acceptance examples.
+s=base("A player task with a clear pass / fail rule","REQUIREMENTS")
+shape(s,1.1,2.65,.48,.48,TEAL,kind=MSO_SHAPE.OVAL)
+line(s,1.34,3.13,1.34,3.9,TEAL,3);line(s,.9,3.4,1.78,3.4,TEAL,3)
+line(s,1.34,3.9,.95,4.5,TEAL,3);line(s,1.34,3.9,1.73,4.5,TEAL,3)
+text(s,.7,4.67,1.4,.5,"Player",23,TEAL,True,PP_ALIGN.CENTER)
+for y,label in [(2.05,"Choose an unlocked night"),(3.35,"Survive an enemy check"),(4.65,"Review or submit a result")]:
+    shape(s,3,y,3.85,.95,PANEL,kind=MSO_SHAPE.OVAL)
+    text(s,3.18,y+.19,3.49,.6,label,21,WHITE,True,PP_ALIGN.CENTER)
+    line(s,1.82,3.55,2.95,y+.47,"7B8C9F",1.3)
+card(s,7.55,2.05,5.0,3.54,"Example: Mother's check","Phone hidden + two fingers\nfor all 5 seconds → survive\n\nAny unsafe frame → defeat",TEAL,23)
+footer(s,"Player story: “I want a clear hiding rule so I can understand why I survived or lost.”")
+speaker(s, '30 giây. Đây là sơ đồ use case rút gọn: chọn đêm, sống sót kiểm tra và xem hoặc gửi kết quả. Ví dụ UC-03 có điều kiện đầu là Mother đang kiểm tra. Cất điện thoại và giữ hai ngón trong mọi frame của năm giây thì sống sót. Thiếu một điều kiện ở bất kỳ frame nào thì thua ngay một lần. Vì vậy yêu cầu FR-05 có thể kiểm tra bằng AT-05 ở đầu, giữa và cuối cuộc kiểm tra. User story nói rõ lợi ích: người chơi hiểu vì sao mình sống hoặc thua.')
+
+# 9. The full player journey, not just minigame controls.
+s=base("The complete player journey","NAVIGATION")
+flow(s,["Menu","Choose Night","Bedroom","Result"],2.18)
+card(s,.75,3.88,3.79,2.22,"Before play","Tutorial, Records\nLeaderboard and Settings",TEAL,21)
+card(s,4.77,3.88,3.79,2.22,"During play","Pause → prepare → Resume\nReturn to the same state",GOLD,21)
+card(s,8.79,3.88,3.79,2.22,"After play","Retry or Next Night\nSubmit only if the player chooses",TEAL,20)
+footer(s,"Guest setup never blocks offline play. Starting a locked night is rejected.")
+speaker(s, '20 giây. Menu dẫn đến chọn đêm, tutorial, records, leaderboard và settings. Bedroom có Pause và Resume qua ba giây chuẩn bị. Kết quả có Retry, Next Night nếu hợp lệ và Submit tùy chọn cho Standard victory. Settings trả về nơi đã mở nó. Guest setup không chặn chơi offline, và game logic cũng phải từ chối một đêm đang khóa.')
+
+# 10. Authored screen mockups, intentionally fictional example values.
+s=base("From choosing a night to sharing a result","UI DESIGN")
+for x,title in [(.75,"Choose Night"),(4.77,"Night Complete"),(8.79,"Leaderboard")]:
+    shape(s,x,2.05,3.79,3.95)
+    text(s,x+.22,2.26,3.35,.55,title,24,TEAL,True)
+for yy,label in [(3.2,"Night 1 · Completed"),(4.05,"Night 2 · Available"),(4.9,"Night 3 · Locked")]:
+    shape(s,.99,yy,3.31,.6,PAPER)
+    text(s,1.12,yy+.12,3.04,.4,label,20)
+text(s,5.0,3.2,3.3,1.65,"Night 2 unlocked\nNew best: 02:14\nFirst Night badge earned",22)
+shape(s,5.0,5.12,3.3,.58,TEAL);text(s,5.1,5.22,3.1,.35,"Next Night / Submit",20,PAPER,True,PP_ALIGN.CENTER)
+text(s,9.02,3.2,3.3,1.5,"1. MoonRabbit   01:42\n2. NightOwl      02:08",21)
+text(s,9.02,4.9,3.3,.9,"Offline · saved board\nLast updated 20:10",20,GOLD,True)
+footer(s,"Example screen content, not real scores. Labels and recovery actions stay consistent.")
+speaker(s, '25 giây. Ba mockup minh họa những màn hình ngoài gameplay. Choose Night phân biệt Completed, Available và Locked. Victory nêu thành tích, mở đêm và hành động tiếp theo. Leaderboard khi offline phải có nhãn và giờ cache, tránh làm người chơi tưởng đang xem dữ liệu mới. Tên và thời gian trên hình là dữ liệu ví dụ, không phải kết quả thật. Các màn hình là shape có thể sửa trong PowerPoint.')
+
+# 11. Error states and prototype access.
+s=base("A local victory stays safe when sending fails","ERROR STATES")
+card(s,.75,2.05,3.79,3.92,"1. Saved locally","Victory and unlock saved\nThe player chooses Submit\nGuest form checks nickname",TEAL,22)
+card(s,4.77,2.05,3.79,3.92,"2. Connection lost","Show Pending, not Sent\nKeep the same run ID\nOffer Retry or Back",GOLD,22)
+card(s,8.79,2.05,3.79,3.92,"3. Retry safely","Send that same result\nServer saves it only once\nShow Sent after confirmation",TEAL,22)
+box=text(s,.75,6.35,5.5,.46,"Open interactive screen prototype",20,TEAL,True)
+box.text_frame.paragraphs[0].runs[0].hyperlink.address="../docs/assignment-1/prototype/index.html"
+text(s,6.6,6.4,6,.38,"Loading, empty, invalid and failed states are included.",17,MUTED)
+speaker(s, '30 giây. Lưu kết quả và tiến trình local trước khi gửi online. Nếu mất mạng, hiển thị Pending thay vì Sent và giữ nguyên run ID để Retry. Server có thể đã lưu dù response bị mất; gửi lại cùng ID phải trả bản đã nhận thay vì tạo trùng. Prototype có form nickname, lỗi, trạng thái chờ và xóa guest mất response. Bấm liên kết để mở walkthrough nếu máy trình chiếu cho phép. Đây là mô phỏng màn hình, chưa chứng minh Unity hay API hoạt động thật.')
+
+# 12. Mobile lifecycle, including late Shadow return.
+s=base("Pause safely. Return when ready.","PAUSE + RESUME")
+flow(s,["Interruption\nFreeze game + music","3 s to prepare\nNo progress advances","Resume\nContinue saved state"],2.08)
+card(s,.78,3.78,5.75,2.32,"Keep what was already earned","Example: 1.8 s of beam held\nResume needs only the final 0.2 s",TEAL,22)
+card(s,6.8,3.78,5.75,2.32,"Require a fresh touch","Clear old contacts\nA new press can arm during preparation",GOLD,21)
+footer(s,"Phone calls, lock and audio-focus loss pause the night. Closing the app loses only the unfinished night.")
+speaker(s, '25 giây. Cuộc gọi, khóa máy hoặc mất audio focus làm timer, nhạc, minigame và tiến trình đèn đóng băng. Xóa contact cũ rồi cho ba giây đặt tay. Nếu đã giữ đèn 1,8 giây và còn 0,2 giây, một press mới có thể tiếp tục phần còn thiếu sau Resume. Trong preparation không cộng tiến trình. Thả tay trong gameplay bình thường vẫn reset. A2 phải kiểm tra việc này trên thiết bị, đặc biệt audio focus và contact thật.')
+
+# 13. Overall and in-app architecture with justified choices.
+s=base("The app, service and database have separate jobs","ARCHITECTURE")
+flow(s,["Unity app\n2D game + mobile UI","FastAPI service\nHTTPS / JSON","PostgreSQL\nGuests + winning runs"],2.05)
+text(s,.85,3.52,11.6,.5,"Inside the app",23,TEAL,True)
+card(s,.75,4.13,3.79,1.87,"Screens","Show state; send player actions",TEAL,20)
+card(s,4.77,4.13,3.79,1.87,"Game rules","Judge threats and set one result",GOLD,20)
+card(s,8.79,4.13,3.79,1.87,"Data access","Save locally; call the service",TEAL,20)
+footer(s,"Unity fits the 2D game. A small API handles scores. The game never waits for the network.")
+speaker(s, '35 giây. Kiến trúc tổng thể gồm Unity app, FastAPI qua HTTPS/JSON và PostgreSQL. Unity phù hợp scene và animation 2D cùng build mobile. API nhỏ phục vụ leaderboard; cơ sở dữ liệu giữ guest và run. Trong app tách UI, game rules và data. C7 sở hữu enemy và lịch; C3 là nơi duy nhất chốt kết quả; C6 lưu; C8 gọi mạng. UI không tự ghi chiến thắng. Lõi C# tách scene để dễ kiểm thử, và game loop không đợi server.')
+
+# 14. A readable sequence, not just component names.
+s=base("What happens after a winning run?","SEQUENCE")
+xs=[1.9,5.0,8.1,11.2]
+for x,label in zip(xs,["Run controller","Local store","API client","Service + DB"]):
+    shape(s,x-1.2,1.95,2.4,.62,TEAL)
+    text(s,x-1.1,2.09,2.2,.37,label,19,PAPER,True,PP_ALIGN.CENTER)
+    line(s,x,2.75,x,5.8,"BAC8D5",1)
+for y,left,right,label in [(3.12,0,1,"1. Save result + unlock"),(3.92,1,2,"2. Save Pending; then send"),(4.72,2,3,"3. Validate and insert once")]:
+    arrow(s,xs[left],y,xs[right],y,TEAL,2)
+    text(s,(xs[left]+xs[right])/2-1.7,y-.52,3.4,.42,label,18,WHITE,True,PP_ALIGN.CENTER)
+arrow(s,xs[3],5.55,xs[1],5.55,GOLD,2)
+text(s,6.7,5.73,5.7,.37,"4. Confirm, then mark Sent",19,GOLD,True,PP_ALIGN.CENTER)
+footer(s,"If the reply is lost, Retry sends the same run ID. The database does not insert a second run.")
+speaker(s, '30 giây. Sequence chính là C3 chốt một kết quả, C6 lưu result/unlock/badge cùng nhau. Người chơi chọn Submit thì lưu Pending trước, C8 mới gửi. Backend kiểm tra và ghi trong transaction với run ID duy nhất. Nhận acknowledgement mới đánh dấu Sent. Response mất thì giữ Pending; Retry dùng cùng ID và payload. Response về muộn không được mở Victory hoặc cấp badge lần nữa. Đây là luồng thiết kế cần nghiệm thu bằng backend thật ở A2.')
+
+# 15. Small ERD plus local storage boundary.
+s=base("One guest can have many completed runs","DATA")
+card(s,.75,2.05,4.25,3.1,"Guest","guestId · primary key\nnickname\ntokenHash · private",TEAL,23)
+card(s,7.3,2.05,5.25,3.1,"Run","runId · primary key\nguestId · link to Guest\nNight, game, progress and time",GOLD,23)
+arrow(s,5.06,3.35,7.24,3.35,TEAL,2)
+text(s,5.1,2.76,2.1,.45,"1 → many",23,TEAL,True,PP_ALIGN.CENTER)
+text(s,.85,5.48,11.6,.72,"On the phone: settings, unlocks, best times, badges and pending runs.\nDuring play only: current game, fingers, timers and enemy state.",22)
+footer(s,"Keep guest secrets in secure storage. Only selected Standard victories are sent online.")
+speaker(s, '30 giây. ERD gọn có Guest với khóa chính guestId và Run với khóa chính runId, khóa ngoại guestId. Một guest có nhiều run. Run ghi đêm, minigame, tiến trình mục tiêu, thời gian và phiên bản luật. Token hash là riêng tư. Trên máy, JSON và backup giữ settings, tiến trình, best, badge, lịch sử và queue. Session chưa hoàn thành chỉ ở RAM. Guest token của client dùng secure storage. Board lấy best theo guest, đêm và phiên bản; không trộn luật cũ với standard-v4.')
+
+# 16. Endpoint and result examples, kept deliberately small.
+s=base("A small API with clear requests and replies","API CONTRACT")
+text(s,.85,1.93,6.2,.5,"Operations",24,TEAL,True)
+for i,(route,meaning) in enumerate([
+("POST /v1/guests","Create a nickname guest"),
+("POST /v1/runs","Submit a Standard victory"),
+("GET /v1/leaderboards","Read the board for one night"),
+("DELETE /v1/guests/me","Delete that guest and public runs")]):
+    y=2.68+i*.78
+    text(s,.85,y,6.0,.35,route,21,WHITE,True)
+    text(s,.85,y+.37,6,.34,meaning,18,MUTED)
+shape(s,7.45,2.0,5.0,4.03)
+text(s,7.68,2.2,4.54,.5,"Example: submit Night 3",23,TEAL,True)
+text(s,7.68,3.03,4.54,1.3,"nightId: 3\nminigameId: LaneRunner\nobjectiveProgress: 50",21)
+text(s,7.68,4.64,4.54,1.08,"201 → accepted\n200 → same run already saved\n422 → invalid result",20,GOLD,True)
+footer(s,"Requests use HTTPS and guest authentication where required. Timeouts keep Pending and offer Retry.")
+speaker(s, '35 giây. Có bốn endpoint: tạo guest, gửi run, đọc board và xóa guest. Ví dụ trên slide chỉ lấy các trường dễ thấy của Night 3, không phải toàn bộ JSON. Payload thật còn có runId, mode, outcome, phiên bản, thời gian và ba counter. 201 là nhận mới, 200 là cùng run đã có, 422 là dữ liệu không hợp lệ. 401 yêu cầu kiểm tra guest; 409 là xung đột; 429 giới hạn tần suất; timeout và 5xx giữ Pending. Minimum 59 giây chỉ dùng cho đêm 1. Metadata không chứng minh client trung thực hoàn toàn.')
+
+# 17. Measurable quality and real mobile constraints.
+s=base("Mobile goals we can check later","QUALITY")
+for x,big,label in [(.85,"60 FPS","Smooth rendering"),(4.95,"≤100 ms","Touch response p95"),(9.05,"≤5 s","Cold launch to Menu")]:
+    text(s,x,2.1,3.7,.8,big,40,GOLD,True)
+    text(s,x,3.06,3.7,.55,label,23)
+text(s,.85,4.1,11.6,1.7,"Android API 26+; landscape; 16:9 and 20:9 layouts\n48-dp touch targets, readable contrast and text up to 200%\nHTTPS and secure tokens; no camera, microphone or location access",23)
+footer(s,"Targets, not measurements. iOS is specified but unverified. Music is required, so silent play is unsupported.")
+speaker(s, '25 giây. Mục tiêu là 60 FPS, p95 touch dưới 100 mili giây và cold launch vào Menu dưới năm giây. Android tối thiểu API 26, landscape và hai tỷ lệ màn hình. Vùng chạm 48 dp, tương phản rõ và menu/form phóng chữ 200%. Dùng HTTPS và secure token, không xin camera, microphone hay location. iOS mới là mục tiêu chưa có bằng chứng cài đặt. Âm thanh và giữ hai ngón là giới hạn tiếp cận cần công bố. Các số trên slide đều là mục tiêu, chưa đo.')
+
+# 18. Traceability as concrete examples, not a wall of IDs.
+s=base("Each requirement has a design and a check","TRACEABILITY")
+grid_table(s,.75,2.05,[2.7,2.4,2.7,4.0],["Requirement","Screen","App owner","Planned check"],[
+["Unlock the next night","Choose Night\nResult","Run controller\nLocal store","Win → next unlocks\nDefeat → no unlock"],
+["Repel Shadow","Bedroom\nPause","Input + threat rules","Hold 1.99 s → not enough\nHold 2.00 s → success"],
+["Submit a run once","Result\nLeaderboard","Local store\nAPI + database","Lose reply, Retry same ID\n→ one remote record"]],1.12,20)
+footer(s,"These examples link player needs to screens, component responsibilities and acceptance tests.")
+speaker(s, '30 giây. Bảng này cho thấy mỗi yêu cầu có thiết kế và cách kiểm tra. Unlock nối FR-10, UC-06, S7/S5, C2/C3/C5/C6 và AT-11. Shadow nối FR-11, UC-07, S3/S4, C1/C3/C4/C7 và AT-12. Submit nối FR-14, UC-08, S5/S9, C5/C6/C8/backend và AT-15. Các mã đầy đủ ở report; slide dùng tên dễ hiểu. Mốc giữ đèn chỉ có ý nghĩa khi phone hidden, mắt mở và trong cửa sổ defence hợp lệ. Các test vẫn chưa chạy trên Unity hoặc backend.')
+
+# 19. Planned evaluation and honest evidence boundary.
+s=base("Can new players follow the design?","ACCEPTANCE")
+card(s,.75,2.05,3.79,3.98,"Review with 5 people","Start an unlocked night\nExplain each enemy response\nUnderstand Resume\nExplain Pending vs Sent",TEAL,22)
+card(s,4.77,2.05,3.79,3.98,"Record what happens","Success or help needed\nWrong turns and confusion\nWhat the player expected\nWhat we changed afterwards",GOLD,22)
+card(s,8.79,2.05,3.79,3.98,"Test in Assignment 2","Real touches and audio focus\nMinigame collisions + timing\nFile and network failures\nBuild and device performance",TEAL,22)
+footer(s,"Aim for 4 of 5 to explain key rules. User review and device tests are still planned.")
+speaker(s, '25 giây. Năm người dự kiến review prototype khác năm người đã phỏng vấn về thể loại. Mục tiêu bốn trên năm hiểu luật là tiêu chí dự kiến, chưa phải kết quả. Ghi họ làm độc lập hay cần giúp, đi nhầm ở đâu, mong đợi gì và nhóm sửa thế nào. Các assertion đã chạy trong prototype chỉ kiểm tra screen model, không thay thế usability, Unity hay API tests. Những bài kiểm tra thiết bị và hiệu năng thuộc A2.')
+
+# 20. Roadmap, keeping commitments realistic.
+s=base("Build in steps, then demonstrate the evidence","DELIVERY PLAN")
+rows=[("01","Set up Unity, a test service and an installable Android APK"),
+("02","Build and test the shared controls and three minigames"),
+("03","Add Mother, Father, Shadow and fair scheduling"),
+("04","Connect progress, guest API, offline cache and retries"),
+("05","Check access limits, security and device performance"),
+("06","Run full acceptance, rebuild cleanly and rehearse the demo")]
 for i,(week,body) in enumerate(rows):
-    y=1.95+i*.68
-    tag(s,.85,y,"WEEK "+week,w=1.42,fill=TEAL if i%2 else GOLD)
-    text(s,2.55,y-.015,9.7,.52,body,23)
-footer(s,"Relative to the start of Assignment 2, not a claimed course deadline. Status must be Pass, Fail or Blocked.")
-# 25
-s = base("Play three games. Hear three threats.", "CONCLUSION")
-text(s,.86,2.14,11.6,1.42,"Fight Panda. Time your jump. Change lanes.\nMother checks. Father returns. Shadow waits.",34,GOLD,True)
-card(s,.82,4.10,5.73,1.87,"Clear rules and simple controls","Listen for danger. Pause and return safely.",TEAL,20)
-card(s,6.82,4.10,5.73,1.87,"Review, build and test","Implement, measure and review in Assignment 2",GOLD,20)
-footer(s,"Q&A - campaign, controls, threat rules, data or evaluation")
-# 26
-s = base("Who will do what?", "APPENDIX")
-card(s,.75,2.03,3.79,3.18,"Duy Khang","2352475\nInput and three minigames\nMother / Father / Shadow\nReview score fairness",GOLD,20)
-card(s,4.77,2.03,3.79,3.18,"Thanh Dat","2352237\nProgress and result data\nAPI and offline recovery\nReview screen errors",TEAL,20)
-card(s,8.79,2.03,3.79,3.18,"Minh Hoang","2352359\nScreens and tutorial\nMobile build integration\nReview pause and Resume",GOLD,20)
-text(s,.86,5.49,11.7,.78,"All share device tests, fixes and demo. Planned work, not completed contributions.\nDeck art: team-authored editable vectors. Any future external assets require license review.",18,MUTED)
+    y=1.95+i*.68;tag(s,.85,y,"WEEK "+week,w=1.42,fill=TEAL if i%2 else GOLD);text(s,2.55,y-.015,9.7,.52,body,22)
+footer(s,"Six weeks relative to the start of Assignment 2. Scope changes must be recorded.")
+speaker(s, '20 giây. Kế hoạch sáu tuần bắt đầu từ Assignment 2. Sớm có APK và service nhỏ để phát hiện vấn đề build. Sau đó làm controls, ba game, enemy, dữ liệu và online recovery. Cuối cùng đo thiết bị, nghiệm thu Must, dựng từ checkout sạch và tập demo. Mọi thay đổi luật phải ghi lý do và kiểm tra liên quan. Công việc chia ba người và có review chéo.')
 
-NOTES = [
-"25 giây. Way Over Bedtime là thiết kế game mobile ba đêm trong một phòng. Mỗi đêm có một minigame riêng: Fight Panda, Jumping Panda và Panda Lane Runner. Mẹ có từ đêm 1, bố có từ đêm 2 và Shadow chỉ có ở đêm 3. Đây là thiết kế Assignment 1 phiên bản 1.1, không phải gameplay hay backend đã chạy. Hình trong slide là vector tự tạo, chỉnh sửa được.",
-"25 giây. Nhóm hướng tới sinh viên và người trẻ muốn một lượt chơi hồi hộp ngắn trên điện thoại. Mục tiêu là luật dễ hiểu, motif nhạc phân biệt được và quay lại an toàn khi bị gián đoạn. Âm thanh là bắt buộc; không có tín hiệu hình hoặc rung tương đương để chơi tắt âm. Đây là giả định thiết kế, chưa phải persona đã được xác thực.",
-"25 giây. Người dùng xác nhận năm cuộc hỏi đáp trực tiếp về game kinh dị nói chung. Nội dung về thói quen, nỗi sợ, công bằng và lưu tiến trình giúp định hướng thiết kế. Chưa ghi nhận ngày và cách tuyển người; chưa ai được tính là đã thử game này. Bước tiếp theo là kiểm tra ba mục tiêu, luật bố quay lại và khả năng hiểu Resume, đồng thời ghi cả ý kiến trái chiều.",
-"30 giây. Vòng lặp chung là lấy điện thoại chơi minigame, nghe motif nhạc, chọn phòng thủ, giải quyết toàn bộ encounter rồi tiếp tục trạng thái cũ. music cue dài bốn giây và vẫn cho phép chơi minigame. An toàn và điều kiện thua được xét trước chiến thắng. Giấu điện thoại, nhắm mắt hoặc bị kiểm tra làm dừng mô phỏng minigame nhưng không dừng thời gian thành tích hay nhạc enemy. Không có banner, chớp hình, rung hoặc nhãn đếm ngược báo nguy.",
-"30 giây. Vuốt lên hoặc xuống đạt 48 dp để lấy hoặc giấu điện thoại. Chạm đúng vùng để đánh, nhảy hoặc đổi làn. Giữ ít nhất hai ngón để nhắm mắt và hủy thao tác một ngón. Nút Left / Right và Flashlight chiếm contact riêng, không phát thêm swipe, đánh, nhảy hay đèn. Runner nhận press/release dưới 48 dp, mỗi chạm đổi một làn liền kề; chạm ra ngoài ở biên bị bỏ qua. Input chỉ khi phone mở, mắt mở và Playing hoặc music cue.",
-"25 giây. Đêm 1 là Fight Panda và chỉ có mẹ. Panda có 60 HP. Mỗi chạm hợp lệ gây 1 sát thương, cách nhau ít nhất một giây; chạm sớm không xếp hàng. Chỉ đánh khi điện thoại mở và mắt mở. Cooldown dừng cùng minigame, không thể gây sát thương lúc đang giấu điện thoại. HP về 0 mới thắng và kết quả chỉ được chốt một lần.",
-"35 giây. Đêm 2 là Jumping Panda, có mẹ và bố nhưng không có Shadow. Panda tự chạy trên đường cố định. Người chơi chỉ nhảy khi đang chạm đất, không có nhảy đôi hoặc hàng đợi. Mỗi cú nhảy dài 0,8 giây, vị trí vượt chướng ngại an toàn ở giữa khoảng 0,4 giây; va chạm dùng hitbox thực tế, không chỉ kiểm tra đang trên không. Chướng ngại đầu đi qua lúc hai giây và lặp mỗi hai giây mô phỏng. Mỗi lần vượt an toàn chỉ cộng một điểm; đủ 100 thì thắng, va chạm bất kỳ thì thua. Khi tạm dừng minigame, cả vị trí chạy, nhảy và chướng ngại đều giữ nguyên.",
-"35 giây. Đêm 3 là Panda Lane Runner: tự chạy tốc độ cố định, ba làn, bắt đầu giữa. Course lane-v1 có 50 hàng: hàng đầu qua lúc 3 giây mô phỏng, sau đó mỗi 3 giây. Mỗi hàng chặn đúng một làn theo chu kỳ trái, giữa, phải; luôn hai làn trống. Left / Right đổi một làn mỗi chạm, không xếp hàng, nhảy, trượt, powerup hay tăng tốc. Mỗi hàng an toàn cộng 1 đúng một lần; 50 điểm thắng. Hitbox cùng làn chồng nhau thì thua Obstacle; đổi làn xa điểm giao không gây thua. Thua được xét trước điểm cuối. Giấu phone, nhắm mắt, check/fake/recheck, Shadow defence, pause/preparation giữ nguyên làn, hàng, thời gian course và điểm. Retry về giữa, điểm 0, hàng đầu, UUID mới. Cân bằng mới đề xuất, chưa chứng minh dễ.",
-"40 giây. Mẹ có motif thấp lặp lại, dẫn nhạc bốn giây rồi kiểm tra năm giây. Bố có motif thấp hơn, chưa giải quyết: bốn giây dẫn nhạc, kiểm tra đầu năm giây, giả rời một giây rồi kiểm tra lại ngay ba giây. Motif của bố tiếp tục xuyên suốt lần đầu, giả rời và recheck; không có cue, grace hay âm báo an toàn mới trước recheck. Điện thoại phải giấu và ít nhất hai ngón giữ liên tục mọi frame trong cả ba giai đoạn kiểm tra. Nhạc bình thường chỉ trở lại khi toàn bộ encounter thành công. Đây là timing thiết kế, chưa có thử nghiệm cân bằng.",
-"40 giây. Shadow chỉ ở đêm 3, dùng motif nghịch âm đi lên. Sau bốn giây dẫn nhạc là sáu giây defence: giấu điện thoại, mở mắt và giữ Flashlight đủ hai giây liên tục trong defence. Đặt tay từ lead-in chưa được cộng tiến trình. Thả tay trong gameplay hoặc thêm ngón làm tiến trình về 0. Nhạc bình thường chỉ trở lại sau thành công toàn bộ encounter. Clock mẹ lặp 12,10,15,11 giây; bố 20,24,18,22; Shadow 14,12,18,16. Chỉ chạy clock hợp lệ khi Playing không có threat; hạn sớm nhất thắng, hòa thì mẹ trước bố trước Shadow. Clock khác đóng băng; enemy vừa xong chỉ tăng chỉ số của nó. Grace bốn giây bắt đầu sau toàn bộ encounter, với bố là sau recheck.",
-"30 giây. Ba đêm có mục tiêu riêng. Đêm 1 thắng ở 60 sát thương và chỉ gặp mẹ. Đêm 2 thắng ở 100 chướng ngại vượt an toàn, gặp mẹ và bố. Đêm 3 thắng ở 50 hàng an toàn, gặp cả ba enemy. Thắng mới mở đêm kế tiếp; có thể chơi lại đêm đã mở. Mỗi đêm và rules version có leaderboard riêng. Bản 1.1 dùng standard-v4; record cũ giữ nhãn, không vào bảng hiện tại.",
-"25 giây. Menu dẫn tới chọn đêm, tutorial, records, leaderboard và settings. Setup, tutorial và settings nêu Sound on - music cues are required. Music slider ảnh hưởng trực tiếp khả năng nghe cue. Chỉ đêm đã mở mới vào được. Bedroom có Pause và ba giây chuẩn bị. Kết quả có Retry, Next Night khi hợp lệ và Submit tùy chọn cho Standard victory. Tạo guest không chặn chiến dịch offline.",
-"30 giây. Ba hình là vector tự tạo, không dùng ảnh hoặc tài sản ngoài. Phone là vùng tương tác: Fight có HP, Jump có điểm, Runner có ba làn, chướng ngại, điểm và Left / Right. Chướng ngại Runner là nội dung minigame, không báo nguy phòng ngủ. Không thêm cảnh báo, nhãn an toàn, bóng báo trước hoặc countdown gameplay. Cửa, tủ và enemy có thể hiện trong encounter thực tế; beam chỉ là tiến trình phòng thủ, không báo enemy đến.",
-"35 giây. Mẹ dùng motif thấp lặp lại, bố dùng motif thấp hơn chưa giải quyết, Shadow dùng motif nghịch âm đi lên. Không hứa bốn nhịp bước chân đếm được. Người chơi suy ra nguy hiểm và lúc kết thúc bằng nhạc; không có chữ yêu cầu giữ tay trong fake leave hay nhãn safe khi mở mắt. Nhạc bố không giải quyết ở lần kiểm tra đầu hoặc giả rời. Âm thanh bắt buộc là đánh đổi accessibility có chủ đích, không hỗ trợ tắt âm tương đương. Vẫn giữ tương phản, nút lớn và bố cục rõ; hai ngón là giới hạn khác. Rung tùy chọn chỉ cho hit hợp lệ, chuyển điện thoại hoặc defeat, không báo nguy.",
-"35 giây. Pause hoặc mất audio focus đóng băng cue cùng phase, mọi clock, minigame và beam rồi xóa contact. Runner giữ làn, vị trí hàng, course elapsed và điểm. Ba giây chuẩn bị không cộng điểm, thời gian hay beam. Resume từ đúng cue đã lưu, không phát lại, bỏ qua hoặc chạy trước phase. Beam 1,8 giây cần thêm 0,2 giây sau press mới. Sau preparation, clock chạy dù tay chưa đúng. Active elapsed gồm lead-in, check, fake, recheck và defence; loại loading, pause, preparation. App đóng thì về Menu, lượt chưa xong bắt đầu lại.",
-"35 giây. C1 giải mã input; C2 sở hữu phone, ba minigame và chỉ âm thanh minigame. C7 sở hữu enemy phase và lịch; C4 trình bày nhạc enemy theo C7. Giấu phone hoặc nhắm mắt không tắt soundtrack enemy. C3 chốt một final result, C5 gửi lifecycle qua C3. Terminal outcome dừng cue đúng một lần; sau đó C6 lưu, C8 submit nếu được yêu cầu. Thứ tự là terminal guard, an toàn và deadline enemy, thua do va chạm, rồi mới thắng minigame. Không có hai kết quả trong một frame.",
-"30 giây. Local JSON và backup giữ settings, đêm đã mở, best, badge và 20 lượt gần nhất. Pending upload giữ riêng. Session giữ phone, contact, trạng thái minigame, clock và phase; không save giữa lượt. A completed run dùng night, minigameId, objectiveProgress và motherSurvivals, fatherSurvivals, shadowDefences; enemy vắng mặt có bộ đếm 0. Tiến trình FightPanda 0..60, JumpingPanda 0..100, LaneRunner 0..50. rulesVersion = profileId = standard-v4; tài liệu 1.1. Course lane-v1 nằm trong GameConfig, không thêm trường API.",
-"30 giây. Kết quả thắng nói rõ mục tiêu, active elapsed, best và unlock. First Night dành cho thắng đêm 1, Wide Awake cho thắng đêm 3, không thêm speed badge chưa cân bằng. Thua phân biệt Mother, Father, Shadow hoặc Obstacle; Obstacle dùng ở đêm 2 và 3. Thua không mở khóa hoặc gửi leaderboard. runId tránh thưởng lặp, save lỗi hiện Retry. Practice không mở đêm, đổi thành tích Standard hoặc submit.",
-"25 giây. Mục tiêu là 60 FPS, touch p95 không quá 100 mili giây và cold launch vào Menu không quá năm giây, chưa có kết quả thiết bị. Kiểm tra gesture 47,48,49 dp ở ba mật độ, target lớn, tương phản, chữ menu hoặc form 200% và screen reader native. Cần đo thoải mái khi giữ hai ngón. Nhạc bắt buộc và slider nhạc quyết định cue có nghe được không; không tuyên bố người tắt âm hoặc không nghe được vẫn chơi tương đương. Đây là giới hạn tiếp cận cần công bố, không phải test silent thành công.",
-"30 giây. Leaderboard là tùy chọn sau Standard victory, cần nickname và consent. Không có email hoặc password, nên mất token không có recovery qua email và không chứng minh được sở hữu điểm công khai cũ. Local campaign vẫn chơi được. Khi offline, dùng cache có nhãn và giữ lượt Pending để retry cùng runId. Xóa guest không xóa tiến trình campaign local; tạo guest mới phải báo rõ giới hạn này.",
-"35 giây. C6 lưu trước rồi C8 gửi HTTPS. Validation đối chiếu night và minigame: FightPanda với objectiveProgress 60, JumpingPanda với 100, LaneRunner với 50. rulesVersion và profileId đều standard-v4. Mốc tối thiểu 59 giây chỉ cho đêm 1. Server kiểm tra metadata, không chứng minh client trung thực. Retry cùng runId trả kết quả đã nhận, không chèn trùng. Receipt xóa guest chỉ retry DELETE trong 24 giờ, không submit. Đây là contract thiết kế, chưa có server thật.",
-"30 giây. Mở docs/assignment-1/prototype/index.html để review điều hướng và trạng thái. Chọn từng đêm xem phone UI, rồi dùng điều khiển reviewer mô phỏng mẹ, cả vòng bố giả rời và Shadow chỉ ở đêm 3. Review quy tắc motif, không dùng caption báo nguy làm cơ chế chơi. Kiểm tra pause cuối defence, nickname, Pending, retry và xóa guest mất response. Prototype là mô phỏng màn hình, không thực thi gameplay Unity hoặc backend thật; nút reviewer không phải nút gameplay.",
-"35 giây. Dự kiến năm reviewer, mục tiêu ít nhất bốn người giải thích đúng mục tiêu, motif nhạc, cả vòng bố và recovery; chưa phải nghiên cứu hoàn thành. Giữ AT04 ba minigame, AT05 mẹ và bố, AT11 mapping và unlock, AT12 Shadow và lịch. AT06 và AT10 phải kiểm tra giới hạn bắt buộc âm thanh, nhạc enemy không tắt khi giấu phone, pause hoặc mất focus giữ đúng vị trí cue cùng phase và resume không phát lại hoặc nhảy cue. Không có mục tiêu thành công khi tắt âm. Khi triển khai ghi evidence gesture, hitbox, freeze và loss-before-win; không suy prototype thành test gameplay hay API.",
-"30 giây. Sáu tuần tính tương đối từ lúc bắt đầu Assignment 2. Tuần một setup và quyền sử dụng assets. Tuần hai triển khai input cùng ba minigame. Tuần ba ghép mẹ, fake return của bố, Shadow và lịch. Tuần bốn làm lifecycle, lưu, API và retry. Tuần năm đo comfort, accessibility và performance trên máy tham chiếu. Tuần sáu chạy acceptance, clean build và demo. Mọi bằng chứng phải ghi Pass, Fail hoặc Blocked, không biến kế hoạch thành kết quả đã chạy.",
-"20 giây. Điểm chính là ba mục tiêu khác nhau nhưng dùng chung điều khiển điện thoại và nhắm mắt. Mẹ kiểm tra trực tiếp, bố giả rời đi để kiểm tra lại, Shadow chỉ ở đêm 3 và buộc dùng đèn khi mở mắt. Assignment 1 chốt thiết kế và contract; Assignment 2 mới triển khai, cân bằng, đo và thu evidence. Online không chặn trải nghiệm offline. Mời câu hỏi về game, enemy, data và evaluation.",
-"25 giây, chỉ mở khi cần. Nguyễn Duy Khang 2352475 phụ trách input, ba minigame và luật enemy. Nguyễn Thành Đạt 2352237 phụ trách progress, result, API và offline recovery. Trương Phước Minh Hoàng 2352359 phụ trách UI, tutorial và tích hợp mobile. Cả ba cùng review chéo, kiểm tra thiết bị, sửa lỗi và demo. Đây là phân công A2 dự kiến, không phải công việc đã hoàn thành. Art trong deck là vector tự tạo, có thể chỉnh từng shape; tài sản ngoài nếu dùng về sau vẫn phải kiểm tra giấy phép, không nhận là của nhóm."
-]
+# 21. Closing.
+s=base("A clear game design, ready for review","CONCLUSION")
+text(s,.85,2.04,11.6,1.4,"Three games. Shared controls. Distinct threats.\nClear screens, saved progress and a small online service.",32,GOLD,True)
+card(s,.82,4.1,5.73,1.87,"Design decisions are connected","Needs → rules → screens → app owners",TEAL,22)
+card(s,6.82,4.1,5.73,1.87,"Next: collect real evidence","Review, build, test and improve",GOLD,22)
+footer(s,"Questions about the experience, design choices or planned checks?")
+speaker(s, '15 giây. Bài thiết kế liên kết nhu cầu với luật chơi, màn hình, kiến trúc và kiểm tra. Game có ba mục tiêu khác nhau nhưng dùng chung điều khiển, cùng một căn phòng và các quy tắc phòng thủ rõ ràng. A1 chốt thiết kế; A2 triển khai và thu bằng chứng. Mời câu hỏi về trải nghiệm, lựa chọn kỹ thuật hoặc cách kiểm tra.')
+
+# 22. Team appendix.
+s=base("Who will do what?","APPENDIX")
+card(s,.75,2.03,3.79,3.65,"Duy Khang","2352475\nControls and three games\nEnemy rules and results\nReview score fairness",TEAL,22)
+card(s,4.77,2.03,3.79,3.65,"Thanh Dat","2352237\nProgress and result data\nAPI and offline recovery\nReview screen errors",GOLD,22)
+card(s,8.79,2.03,3.79,3.65,"Minh Hoang","2352359\nScreens and tutorial\nMobile build integration\nReview pause and Resume",TEAL,22)
+footer(s,"All share device tests, bug fixes and the demo. This is planned work, not completed contributions.")
+speaker(s, 'Chỉ mở khi cần. Khang phụ trách input, ba game, kết quả và enemy. Đạt phụ trách dữ liệu, API và offline recovery. Hoàng phụ trách UI, tutorial và tích hợp mobile. Cả ba review chéo, cùng đo thiết bị, sửa lỗi và demo. Đây là phân công A2 dự kiến, không phải đóng góp đã hoàn thành. Tài sản ngoài nếu sử dụng thực tế vẫn cần ghi tác giả và giấy phép. Logo HCMUT có nguồn riêng; minh họa game trong deck là vector có thể chỉnh sửa.')
 
 
 def generate():
-    notes = NOTES[:1] + ["15 giây. Bài trình bày gồm năm phần: ý tưởng và người chơi; cách chơi; màn hình và âm thanh; thiết kế app; đánh giá và kế hoạch triển khai. Các số phần ở đầu mỗi slide giúp người nghe theo dõi."] + NOTES[1:]
-    for slide, note in zip(prs.slides, notes):
-        slide.notes_slide.notes_text_frame.text = note
-    pptx_path = ROOT / (BASENAME + ".pptx")
+    pptx_path=ROOT/(BASENAME+".pptx")
     prs.save(pptx_path)
-    lines = ["# Ghi chú thuyết trình - thiết kế 1.1", "", "26 slide chính và 1 phụ lục. Năm phần được đánh số rõ ràng. Khớp deck standard-v4; thiết kế, không phải gameplay hoặc backend đã triển khai.", ""]
-    for i, note in enumerate(notes, 1):
-        lines.extend([f"## Slide {i:02d}", "", note, ""])
-    (ROOT / "Way_Over_Bedtime_Speaker_Notes_VI.md").write_text("\n".join(lines), encoding="utf-8")
+    lines=["# Ghi chú thuyết trình — thiết kế 1.1", "", "21 slide chính + 1 phụ lục. Năm phần, nội dung thiết kế bám rubric A1; luật standard-v4 không đổi.", ""]
+    for i,s in enumerate(prs.slides,1):
+        lines.extend([f"## Slide {i:02d}","",s.notes_slide.notes_text_frame.text,""])
+    (ROOT/"Way_Over_Bedtime_Speaker_Notes_VI.md").write_text("\n".join(lines),encoding="utf-8")
     return pptx_path
 
 
