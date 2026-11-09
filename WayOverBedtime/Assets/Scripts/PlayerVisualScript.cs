@@ -50,4 +50,16 @@ public class PlayerVisualScript : MonoBehaviour
     {
         gameUI.sprite = rabbitStabPandaSprite;
     }
+
+    public bool IsPointOnPhoneScreen(Vector2 worldPosition, float padding = 0.2f)
+    {
+        if (!isPhoneOn || phoneVisual == null || !phoneVisual.activeInHierarchy || gameUI == null)
+        {
+            return false;
+        }
+
+        Bounds bounds = gameUI.bounds;
+        return (worldPosition.x >= bounds.min.x - padding && worldPosition.x <= bounds.max.x + padding &&
+                worldPosition.y >= bounds.min.y - padding && worldPosition.y <= bounds.max.y + padding);
+    }
 }

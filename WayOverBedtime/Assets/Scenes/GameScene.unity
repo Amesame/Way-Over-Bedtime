@@ -1375,16 +1375,13 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Shift - Close eyes
+  m_text: 'Hold 2 fingers - Close eyes & hold breath
 
-    Space - Toggle phone
+    Swipe up - Pull phone out
 
-    E - Turn phone on /
-    off
+    Swipe down - Put phone away
 
-    Left Click - Attack enemy in game
-
-    Tab - Show / hide tutorial'
+    Tap phone screen - Play minigame'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

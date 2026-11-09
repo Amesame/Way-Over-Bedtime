@@ -5,6 +5,7 @@ public class PlayerScript : MonoBehaviour
     public static PlayerScript Instance { get; private set; }
 
     [SerializeField] private PlayerVisualScript playerVisual;
+    public PlayerVisualScript PlayerVisual => playerVisual;
 
     private float eyesOpenValue = 1f;
     private bool isHoldingPhone = false;
@@ -50,8 +51,44 @@ public class PlayerScript : MonoBehaviour
 
     public void ToggleHoldingPhone()
     {
-        isHoldingPhone = !isHoldingPhone;
-        AudioManagerScript.Instance.PlaySFX(AudioManagerScript.Instance.phoneToggleClip);
+        if (isHoldingPhone)
+        {
+            PutPhoneAway();
+        }
+        else
+        {
+            PullPhoneOut();
+        }
+    }
+
+    public void PullPhoneOut()
+    {
+        if (!isHoldingPhone)
+        {
+            isHoldingPhone = true;
+            AudioManagerScript.Instance.PlaySFX(AudioManagerScript.Instance.phoneToggleClip);
+        }
+
+        if (!isPhoneOn)
+        {
+            isPhoneOn = true;
+            AudioManagerScript.Instance.PlayMusic(AudioManagerScript.Instance.phonePowerToggleClip);
+        }
+    }
+
+    public void PutPhoneAway()
+    {
+        if (isHoldingPhone)
+        {
+            isHoldingPhone = false;
+            AudioManagerScript.Instance.PlaySFX(AudioManagerScript.Instance.phoneToggleClip);
+        }
+
+        if (isPhoneOn)
+        {
+            isPhoneOn = false;
+            AudioManagerScript.Instance.PauseMusic();
+        }
     }
 
     public bool IsHoldingPhone()
