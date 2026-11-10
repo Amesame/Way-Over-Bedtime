@@ -15,7 +15,7 @@ This plan is the working checklist. The report remains the acceptance contract; 
 - [x] PlayMode scene/audio tests: 2/2 passed.
 - [x] Bundle ID `com.smaicao.wayoverbedtime`, minSdk 26, landscape-only, ARM64/IL2CPP build script.
 - [x] Android Build Support installed through Unity Hub.
-- [ ] Baseline APK: IL2CPP build repeated after adding a 16 GB swapfile; result pending.
+- [x] Baseline APK: IL2CPP/ARM64 build succeeded (`Builds/Android/WayOverBedtime.apk`, 41 MB). Device install/run pending (no adb device).
 
 ---
 
