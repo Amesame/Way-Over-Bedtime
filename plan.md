@@ -7,6 +7,16 @@
 
 This plan is the working checklist. The report remains the acceptance contract; where this plan and the report disagree, the report wins and the difference must be logged in `CHANGELOG.md`.
 
+## Progress log — 2026-11-10
+
+- [x] C1 `MobileGestureManager`, C3 `NightController`, C7 `ThreatDirector` extracted from `GameManagerScript`; scene rewired.
+- [x] Enemy soundtrack and phone audio use separate `AudioSource`s.
+- [x] Core asmdef + EditMode tests: 20/20 passed.
+- [x] PlayMode scene/audio tests: 2/2 passed.
+- [x] Bundle ID `com.smaicao.wayoverbedtime`, minSdk 26, landscape-only, ARM64/IL2CPP build script.
+- [x] Android Build Support installed through Unity Hub.
+- [ ] Baseline APK: IL2CPP build repeated after adding a 16 GB swapfile; result pending.
+
 ---
 
 ## 0. Current state (verified on branch `Hoang`)
