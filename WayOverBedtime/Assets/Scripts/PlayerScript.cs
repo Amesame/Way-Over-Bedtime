@@ -72,7 +72,7 @@ public class PlayerScript : MonoBehaviour
         if (!isPhoneOn)
         {
             isPhoneOn = true;
-            AudioManagerScript.Instance.PlayMusic(AudioManagerScript.Instance.phonePowerToggleClip);
+            AudioManagerScript.Instance.PlayPhoneAudio(AudioManagerScript.Instance.phonePowerToggleClip);
         }
     }
 
@@ -87,7 +87,7 @@ public class PlayerScript : MonoBehaviour
         if (isPhoneOn)
         {
             isPhoneOn = false;
-            AudioManagerScript.Instance.PauseMusic();
+            AudioManagerScript.Instance.PausePhoneAudio();
         }
     }
 
@@ -102,10 +102,10 @@ public class PlayerScript : MonoBehaviour
 
         if (isPhoneOn)
         {
-            AudioManagerScript.Instance.PlayMusic(AudioManagerScript.Instance.phonePowerToggleClip);
+            AudioManagerScript.Instance.PlayPhoneAudio(AudioManagerScript.Instance.phonePowerToggleClip);
         } else
         {
-            AudioManagerScript.Instance.PauseMusic();
+            AudioManagerScript.Instance.PausePhoneAudio();
         }
     }
 
@@ -120,7 +120,7 @@ public class PlayerScript : MonoBehaviour
         {
             pandaHealth -= 1;
             //AudioManagerScript.Instance.PlaySFX(AudioManagerScript.Instance.jumpScareClip);
-            playerVisual.SetPandaHealth((float)pandaHealth / 50f);
+            playerVisual.SetPandaHealth((float)pandaHealth / 60f);
             playerVisual.SetGameUIToStabbed();
 
             canAttack = false;

@@ -1689,6 +1689,8 @@ GameObject:
   m_Component:
   - component: {fileID: 857201205}
   - component: {fileID: 857201204}
+  - component: {fileID: 857201206}
+  - component: {fileID: 857201207}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1705,14 +1707,42 @@ MonoBehaviour:
   m_GameObject: {fileID: 857201203}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f1eef08ebf24756498c44fb2388c951f, type: 3}
+  m_Script: {fileID: 11500000, guid: c0043a87775141ee9f70f23ac774176f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: '::'
-  minParentCheckInterval: 15
-  maxParentCheckInterval: 30
+  m_EditorClassIdentifier: 
   jumpScare: {fileID: 330653830}
   mainGame: {fileID: 977175741}
   tutorialUI: {fileID: 769238666}
+--- !u!114 &857201206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 857201203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4208c08d5e54a4ab24103a39fdad5fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tapMaxDuration: 0.4
+--- !u!114 &857201207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 857201203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d675d9e6381041d088d6df1bc0727e66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  minParentCheckInterval: 15
+  maxParentCheckInterval: 30
+  leadInSeconds: 4
+  inspectionSeconds: 5
+  postEncounterGraceSeconds: 4
 --- !u!4 &857201205
 Transform:
   m_ObjectHideFlags: 0

@@ -1,51 +1,39 @@
 using UnityEngine;
-using System.Collections;
 
+/// <summary>
+/// Presentation adapter for the parent character. Timing and safety decisions
+/// belong to ThreatDirector; this script only drives the visuals.
+/// </summary>
 public class ParentScript : MonoBehaviour
 {
     public static ParentScript Instance { get; private set; }
-    
-    [SerializeField] private float checkDuration = 5f;
+
     [SerializeField] private ParentVisualScript parentVisual;
-    
-    void Awake()
+
+    private void Awake()
     {
         if (Instance != null && Instance != this)
         {
-            Destroy(this.gameObject);
+            Destroy(gameObject);
+            return;
         }
-        else
+
+        Instance = this;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
         {
-            Instance = this;
+            Instance = null;
         }
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void SetChecking(bool checking)
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
-    
-    public IEnumerator CheckCoroutine()
-    {
-        Debug.Log("Parent is checking...");
-
-        parentVisual.SetChecking(true);
-        AudioManagerScript.Instance.PlaySFX(AudioManagerScript.Instance.parentCheckClip);
-        yield return new WaitForSeconds(1.4f); // Small delay before checking
-
-        GameManagerScript.Instance.Check();
-        AudioManagerScript.Instance.PlaySFX(AudioManagerScript.Instance.parentBreatheClip);
-        yield return new WaitForSeconds(checkDuration); // Simulate check duration
-
-        parentVisual.SetChecking(false);
-        GameManagerScript.Instance.EndCheck();
-        AudioManagerScript.Instance.PlaySFX(AudioManagerScript.Instance.parentLeaveClip);
+        if (parentVisual != null)
+        {
+            parentVisual.SetChecking(checking);
+        }
     }
 }
