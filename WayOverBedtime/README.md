@@ -21,8 +21,6 @@ UNITY="$HOME/Unity/Hub/Editor-Android/6000.3.8f1/Editor/Unity"
 
 Output: `Builds/Android/WayOverBedtime.apk` (ignored by Git).
 
-On a memory-constrained machine, `-executeMethod BuildAndroid.BuildMono` produces a Mono/ARM64 baseline at `Builds/Android/WayOverBedtime-baseline.apk` for device and UI checks. The final release still uses `BuildAndroid.Build` (IL2CPP/ARM64).
-
 Build settings written by `Assets/Editor/BuildAndroid.cs`:
 
 | Setting | Value |

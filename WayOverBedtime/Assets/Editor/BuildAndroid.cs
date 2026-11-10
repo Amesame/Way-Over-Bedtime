@@ -10,7 +10,6 @@ public static class BuildAndroid
 {
     private const string BundleId = "com.smaicao.wayoverbedtime";
     private const string Il2CppOutputPath = "Builds/Android/WayOverBedtime.apk";
-    private const string MonoOutputPath = "Builds/Android/WayOverBedtime-baseline.apk";
 
     /// <summary>Release target: IL2CPP + ARM64.</summary>
     public static void Build()
@@ -19,17 +18,6 @@ public static class BuildAndroid
         PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
         BuildPlayer(Il2CppOutputPath);
-    }
-
-    /// <summary>
-    /// Low-memory baseline for device/UI checks. The final release build must use Build().
-    /// </summary>
-    public static void BuildMono()
-    {
-        ConfigurePlayer();
-        PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.Mono2x);
-        PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
-        BuildPlayer(MonoOutputPath);
     }
 
     private static void ConfigurePlayer()
