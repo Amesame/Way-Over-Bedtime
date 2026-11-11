@@ -41,6 +41,10 @@ limiter = RateLimiter()
 
 
 def client_ip(request: Request) -> str:
+    real_ip = request.headers.get("x-real-ip", "")
+    if real_ip:
+        return real_ip.strip()[:128]
+
     forwarded = request.headers.get("x-forwarded-for", "")
     if forwarded:
         parts = [part.strip() for part in forwarded.split(",") if part.strip()]
