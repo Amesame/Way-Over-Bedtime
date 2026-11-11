@@ -145,6 +145,18 @@ public sealed class NightController : MonoBehaviour
             return JumpingPandaHost.Instance != null && JumpingPandaHost.Instance.TryJump();
         }
 
+        if (minigame == MinigameId.LaneRunner)
+        {
+            LaneRunnerHost host = LaneRunnerHost.Instance;
+            if (host == null)
+            {
+                return false;
+            }
+
+            Bounds bounds = player.PlayerVisual.PhoneScreenBounds;
+            return host.TryMove(worldPoint.x < bounds.center.x ? -1 : 1);
+        }
+
         player.Attack();
         return true;
     }
@@ -172,6 +184,9 @@ public sealed class NightController : MonoBehaviour
         {
             case MinigameId.JumpingPanda:
                 objectiveComplete = JumpingPandaHost.Instance != null && JumpingPandaHost.Instance.Won;
+                break;
+            case MinigameId.LaneRunner:
+                objectiveComplete = LaneRunnerHost.Instance != null && LaneRunnerHost.Instance.Won;
                 break;
             default:
                 objectiveComplete = player != null && player.ReturnPandaHealth() <= 0;
