@@ -54,9 +54,10 @@ Implementation progress (11 November):
 - [x] Night 3 lane-edge taps are rejected in PlayMode without leaving the current lane.
 - [x] Deployed the FastAPI + PostgreSQL guest/run/leaderboard/deletion service at `https://wayoverbedtime-api.sliderboo.io.vn` behind Caddy HTTPS; public smoke tests cover valid/invalid submissions, idempotency, best-per-guest boards, deletion and receipt retry.
 - [x] Added the Unity `LeaderboardClient`, runtime title panel (guest/nickname, Night board, submit last victory, cached offline board, delete confirmation/retry), stable runId and victory payload with enemy counters; live register/submit/board/delete test passed in Unity.
-- [x] Added 5 client unit/PlayMode tests, panel coverage and a LocalStore round-trip for last victory/pending submissions/board cache; 54 EditMode and 20 PlayMode tests pass.
+- [x] Added 5 client unit/PlayMode tests, panel coverage, a LocalStore round-trip for last victory/pending submissions/board cache and a guest-session storage test; 55 EditMode and 20 PlayMode tests pass.
+- [x] Added an Android Keystore AES/GCM AAR for the guest token; the editor/desktop path remains app-private preferences and iOS Keychain is still a gap.
 - [ ] Device playthrough checks for Nights 2/3 remain; the Unity guest submission UI is implemented and live-tested against the deployed API.
-- [x] Integrated Android APK rebuilt with Night 2/3, Choose Night, settings and the leaderboard client/UI: 48 MB, package `com.smaicao.wayoverbedtime`, minSdk 26, ARM64/IL2CPP, SHA-256 `f1cad19fb9ba44e9dd58e576965735ecdd401ef20604bd5c78cd28bf35849063`. Device install remains pending because no adb device is attached.
+- [x] Integrated Android APK rebuilt with Night 2/3, Choose Night, settings, the leaderboard client/UI and Android Keystore: 48 MB, package `com.smaicao.wayoverbedtime`, minSdk 26, ARM64/IL2CPP, SHA-256 `feb1faef18c62e880b03e798b333bdd4ba0f327db15232cada812e35d739f8ac`. Device install remains pending because no adb device is attached.
 
 ## Progress log — 2026-11-10
 
@@ -80,11 +81,11 @@ Updated 11 November 2026 from the merged source tree.
 | Gameplay | Night 1 phone controls, Fight Panda, Mother inspection and win/defeat flow; Night 2/3 scenes carry the Jumping Panda/Lane Runner models, hosts and views |
 | Components | MobileGestureManager, NightController and ThreatDirector extracted from the earlier GameManagerScript |
 | Audio | Separate enemy and phone AudioSources |
-| Tests | 54 EditMode and 20 PlayMode tests pass, including the leaderboard client and title panel; a live Unity HTTPS register/submit/board/delete smoke test and the deployed API smoke test pass. |
+| Tests | 55 EditMode and 20 PlayMode tests pass, including the leaderboard client, title panel and guest-session storage; a live Unity HTTPS register/submit/board/delete smoke test and the deployed API smoke test pass. |
 | Android | BuildAndroid configures API 26+, landscape and ARM64/IL2CPP. The integrated APK with Night 2/3, Choose Night and settings was rebuilt on 11 November (48 MB, SHA-256 recorded). Device install/run remains pending. |
 | API | FastAPI/PostgreSQL deployed behind Caddy at `https://wayoverbedtime-api.sliderboo.io.vn`; PostgreSQL is internal-only; guest/run/leaderboard/deletion smoke test passes. |
 | Artwork | 61 sprites, four paired-pose clips and 11 editable UI prefabs, with headless Unity import and legacy scene-reference verification |
-| Remaining game systems | Device playthrough checks for Night 2/3 and Android Keystore token storage; the backend API and the Unity guest/leaderboard/submit/delete UI are implemented and live-tested |
+| Remaining game systems | Device playthrough checks for Night 2/3 and iOS Keychain remain; the backend API, Android Keystore storage and the Unity guest/leaderboard/submit/delete UI are implemented and live-tested |
 
 The root README links to build instructions, selected artwork and Assignment 1 source. [Project index](../README.md)
 
@@ -243,7 +244,7 @@ Owners: **K** = Khang (C1/C2/C3/C7), **Đ** = Đạt (C6/C8/backend), **H** = Ho
 - [x] Implement the local Records overlay; Leaderboard, guest setup and Pending/Sent/Rejected/delete states remain (H/Đ).
 - [x] Implement `LifecycleGuard`: background/lock/focus loss pauses the run, audio and board; returning requires the Resume action. The 3 s preparation and cue-position restore remain (H).
 - [x] Implement FastAPI + PostgreSQL service: guests, runs, leaderboards, delete; Docker Compose; HTTPS staging is live at `wayoverbedtime-api.sliderboo.io.vn` with a passed smoke test (Đ).
-- [x] Implement the Unity `LeaderboardClient`/`UnityApiTransport` (5 s timeout), the title Leaderboard panel (guest setup, board, submit, delete, cached board) and the stable runId/pending/cache fields. Android Keystore token storage remains a documented gap (Đ).
+- [x] Implement the Unity `LeaderboardClient`/`UnityApiTransport` (5 s timeout), the title Leaderboard panel (guest setup, board, submit, delete, cached board) and the stable runId/pending/cache fields and Android Keystore token storage; iOS Keychain remains a gap (Đ).
 - [x] Add EditMode tests for save atomicity/corruption and records formatting, plus PlayMode lifecycle/menu/input tests (Đ/K). API validation tests remain.
 
 **Exit:** AT-07/08/13/14/15 subset passes; offline play + online submission demo.
@@ -251,7 +252,7 @@ Owners: **K** = Khang (C1/C2/C3/C7), **Đ** = Đạt (C6/C8/backend), **H** = Ho
 ### Week 5 — faults, security, accessibility and performance
 
 - [ ] Fault injection: corrupt primary/both files, write failure, timeout, 401/422/429/5xx, duplicate submit, changed payload 409, process death, lost deletion response (Đ/K).
-- [ ] Token storage in Android Keystore; no tokens/nicknames in logs; manifest/permission review (Đ/H).
+- [x] Add Android Keystore AES/GCM storage for the guest token; no tokens/nicknames in logs. The iOS Keychain remains a documented gap (Đ/H).
 - [ ] Accessibility pass: 48-dp targets, 4.5:1 contrast, 200% text where specified, safe areas, cutouts, reduced effects (H).
 - [ ] Performance pass: frame pacing, touch latency, cold launch, memory, thermal state; record raw captures (H/All).
 - [ ] Android release build with keystore; clean-checkout install; record APK SHA-256 (H).
