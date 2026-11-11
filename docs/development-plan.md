@@ -50,8 +50,10 @@ Implementation progress (11 November):
 - [x] PlayMode Father fake-departure/recheck and Shadow flashlight-beam tests pass; all 15 PlayMode tests pass.
 - [x] Fixed `HandleTap` screen-to-world depth so taps are tested against the phone plane instead of the camera near plane.
 - [x] Title Settings and Records overlays load and save music/effects preferences through LocalStore; Choose Night lists Cleared/Available/Locked and loads the selected scene; required-sound notice added.
+- [x] Settings also opens from gameplay, freezes the run/audio and resumes it on Back; a PlayMode test covers pause/resume.
+- [x] Night 3 lane-edge taps are rejected in PlayMode without leaving the current lane.
 - [ ] Device playthrough checks for Nights 2/3 and the guest API remain.
-- [x] Integrated Android APK rebuilt with Night 2/3 scenes: 48 MB, package `com.smaicao.wayoverbedtime`, minSdk 26, ARM64/IL2CPP, SHA-256 `33cf81c433dc8bd7b5ec551572d576c97b69397075e84e6746aa736a6bc20249`. Device install remains pending because no adb device is attached.
+- [x] Integrated Android APK rebuilt with Night 2/3, Choose Night and settings: 48 MB, package `com.smaicao.wayoverbedtime`, minSdk 26, ARM64/IL2CPP, SHA-256 `2c63cd4b987fc8a4fb3883a7644302b79fce9e94d8c65c2f7d2bcaa2c2a3d932`. Device install remains pending because no adb device is attached.
 
 ## Progress log — 2026-11-10
 
@@ -213,7 +215,7 @@ Owners: **K** = Khang (C1/C2/C3/C7), **Đ** = Đạt (C6/C8/backend), **H** = Ho
 - [x] Implement `LaneRunner` model: 3 lanes, centre start, row every 3 s, blocked lane L/C/R cycle, 50 points, edge taps ignored. Rule model, EditMode tests, scene host and PlayMode tap/freeze tests are present (K).
 - [ ] Complete C1: lane buttons/flashlight consume contacts; two-finger cancel; no swipe-to-tap (K).
 - [x] Wire the Tutorial prefab and Night 1 HUD pause; the result prefabs are instanced and bound. The runtime Choose Night panel lists Cleared/Available/Locked and loads the selected scene (H).
-- [x] Add PlayMode host-freeze tests; jump timing, lane edges and collision/scoring remain covered by EditMode rule tests, with full PlayMode playthrough pending (K).
+- [x] Add PlayMode host-freeze and lane-edge rejection tests; jump timing and collision/scoring remain covered by EditMode rule tests, with full PlayMode playthrough pending (K).
 - [ ] Profile both minigames on the reference device; remove per-frame allocations (H/All).
 
 **Exit:** all three minigames playable in dev; AT-04 passes; no input conflict.

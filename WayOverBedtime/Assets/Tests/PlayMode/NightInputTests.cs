@@ -61,6 +61,8 @@ public class NightInputTests
 
         Assert.IsTrue(night.HandleTap(left));
         Assert.AreEqual(Lane.Left, host.Model.CurrentLane);
+        Assert.IsFalse(night.HandleTap(left));
+        Assert.AreEqual(Lane.Left, host.Model.CurrentLane);
         Assert.IsTrue(night.HandleTap(right));
         Assert.AreEqual(Lane.Centre, host.Model.CurrentLane);
     }
