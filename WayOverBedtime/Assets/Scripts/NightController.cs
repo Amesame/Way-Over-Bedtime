@@ -89,6 +89,19 @@ public sealed class NightController : MonoBehaviour
         }
 
         Phase = paused ? NightPhase.Paused : NightPhase.Playing;
+        Time.timeScale = paused ? 0f : 1f;
+
+        if (AudioManagerScript.Instance != null)
+        {
+            if (paused)
+            {
+                AudioManagerScript.Instance.PauseSessionAudio();
+            }
+            else
+            {
+                AudioManagerScript.Instance.ResumeSessionAudio();
+            }
+        }
     }
 
     public void ReportEnemyFailure(DefeatCause cause)
@@ -175,6 +188,7 @@ public sealed class NightController : MonoBehaviour
 
         resultCommitted = true;
         Phase = NightPhase.Victory;
+        Time.timeScale = 1f;
         SceneManager.LoadScene("WinScene");
     }
 
@@ -187,6 +201,7 @@ public sealed class NightController : MonoBehaviour
 
         resultCommitted = true;
         Phase = NightPhase.Defeat;
+        Time.timeScale = 1f;
         StartCoroutine(DefeatSequence(cause));
     }
 

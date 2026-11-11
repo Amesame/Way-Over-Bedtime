@@ -136,12 +136,36 @@ public class AudioManagerScript : MonoBehaviour
         }
     }
 
+    public void ResumePhoneAudio()
+    {
+        if (phoneAudioSource != null)
+        {
+            phoneAudioSource.UnPause();
+        }
+    }
+
     public void StopPhoneAudio()
     {
         if (phoneAudioSource != null)
         {
             phoneAudioSource.Stop();
         }
+    }
+
+    public void PauseSessionAudio()
+    {
+        PauseEnemyMusic();
+        PausePhoneAudio();
+        if (ambientSource1 != null) ambientSource1.Pause();
+        if (ambientSource2 != null) ambientSource2.Pause();
+    }
+
+    public void ResumeSessionAudio()
+    {
+        ResumeEnemyMusic();
+        ResumePhoneAudio();
+        if (ambientSource1 != null) ambientSource1.UnPause();
+        if (ambientSource2 != null) ambientSource2.UnPause();
     }
 
     // --- One-shot effects and defeat ---------------------------------------

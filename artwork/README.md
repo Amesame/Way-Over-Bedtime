@@ -49,6 +49,17 @@ Four SpriteRenderer clips are installed in `Assets/Artwork/Animations`. MotherId
 
 The editor menu **Tools → Way Over Bedtime → Rebuild artwork motion clips** regenerates them. `ArtworkMotionBuilder.BuildAndExport` rebuilds the clips, verifies sprite imports and exports to `WOB_ARTWORK_PACKAGE`. Seven new PNGs use the built-in image generation tool. The light spill is an editable SVG with a PNG export. Prompts and source references are in the batch manifest.
 
+## Unity integration captures — 11 November
+
+The first integrated Night 1 composition uses the installed room layers and editable prefabs in `GameScene`:
+
+- [Room composition](reviews/night1-unity-room.png) — base, curtain, bedside props, blanket and Mother idle.
+- [Phone revealed](reviews/night1-unity-phone.png) — lit phone screen with the room behind it.
+- [Pause overlay](reviews/night1-unity-pause.png) — instanced Pause prefab with HUD pause action.
+- [Tutorial overlay](reviews/night1-unity-tutorial.png) — instanced Tutorial prefab with gesture cards.
+
+These are editor/play-mode captures, not device acceptance results. The room builder and UI binder are under `WayOverBedtime/Assets/Editor`.
+
 ## Next integration work
 
 The current collection covers the planned three-night visuals. The immediate work is to place the room layers, bind phone-light visibility, attach the four clips to gameplay Animator states and connect the UI Button events. Review that integrated build on the reference device. Additional frames can then target a visible transition issue, such as Rabbit wind-up/recovery or Panda landing. [Ordered implementation tasks](../docs/development-plan.md)
