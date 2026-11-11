@@ -15,6 +15,7 @@ public sealed class NightController : MonoBehaviour
     public static NightController Instance { get; private set; }
 
     [SerializeField] private int nightId = 1;
+    [SerializeField] private MinigameId minigame = MinigameId.FightPanda;
     [SerializeField] private GameObject jumpScare;
     [SerializeField] private GameObject mainGame;
     [SerializeField] private GameObject tutorialUI;
@@ -23,6 +24,7 @@ public sealed class NightController : MonoBehaviour
     private bool resultCommitted;
 
     public NightPhase Phase { get; private set; } = NightPhase.Playing;
+    public MinigameId Minigame => minigame;
     public float ActiveElapsed => clock.ActiveElapsed;
     public bool IsTerminal => resultCommitted || Phase == NightPhase.Victory || Phase == NightPhase.Defeat;
     public bool CanAcceptMinigameTap => !IsTerminal && (Phase == NightPhase.Playing || Phase == NightPhase.MusicLeadIn);
@@ -133,13 +135,18 @@ public sealed class NightController : MonoBehaviour
         }
 
         Vector3 worldPoint = mainCamera.ScreenToWorldPoint(screenPosition);
-        if (player.PlayerVisual != null && player.PlayerVisual.IsPointOnPhoneScreen(worldPoint))
+        if (player.PlayerVisual == null || !player.PlayerVisual.IsPointOnPhoneScreen(worldPoint))
         {
-            player.Attack();
-            return true;
+            return false;
         }
 
-        return false;
+        if (minigame == MinigameId.JumpingPanda)
+        {
+            return JumpingPandaHost.Instance != null && JumpingPandaHost.Instance.TryJump();
+        }
+
+        player.Attack();
+        return true;
     }
 
     private static bool CountsActiveTime(NightPhase phase)
@@ -160,7 +167,16 @@ public sealed class NightController : MonoBehaviour
         }
 
         PlayerScript player = PlayerScript.Instance;
-        bool objectiveComplete = player != null && player.ReturnPandaHealth() <= 0;
+        bool objectiveComplete;
+        switch (minigame)
+        {
+            case MinigameId.JumpingPanda:
+                objectiveComplete = JumpingPandaHost.Instance != null && JumpingPandaHost.Instance.Won;
+                break;
+            default:
+                objectiveComplete = player != null && player.ReturnPandaHealth() <= 0;
+                break;
+        }
         RunResult result = ResultResolver.Resolve(
             false,
             enemyUnsafe,

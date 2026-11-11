@@ -51,6 +51,8 @@ public class PlayerVisualScript : MonoBehaviour
         gameUI.sprite = rabbitStabPandaSprite;
     }
 
+    public Bounds PhoneScreenBounds => gameUI != null ? gameUI.bounds : new Bounds();
+
     public bool IsPointOnPhoneScreen(Vector2 worldPosition, float padding = 0.2f)
     {
         if (!isPhoneOn || phoneVisual == null || !phoneVisual.activeInHierarchy || gameUI == null)
