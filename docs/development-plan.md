@@ -45,6 +45,7 @@ Implementation progress (11 November):
 - [x] Jumping Panda and Lane Runner rule models with EditMode tests.
 - [x] standard-v4 threat scheduler, Mother/Father encounter phases and grace; Shadow hold scaffolding.
 - [x] Atomic local save store with backup/future-schema handling, victory progress save and focus/background pause.
+- [x] Integrated Night 1 Android APK rebuilt: 46 MB, package `com.smaicao.wayoverbedtime`, minSdk 26, ARM64/IL2CPP, SHA-256 `33fadbf4b246149dfe45913313e7fc7b7055eef0ef4c433a95ce2c42d612478e`. Device install remains pending because no adb device is attached.
 
 ## Progress log — 2026-11-10
 
@@ -69,7 +70,7 @@ Updated 11 November 2026 from the merged source tree.
 | Components | MobileGestureManager, NightController and ThreatDirector extracted from the earlier GameManagerScript |
 | Audio | Separate enemy and phone AudioSources |
 | Tests | Core test assembly and EditMode/PlayMode tests are present. The 10 November baseline records 20 EditMode and two PlayMode passes. |
-| Android | BuildAndroid configures API 26+, landscape and ARM64/IL2CPP. The baseline APK build was recorded on 10 November. Device install/run remains pending. |
+| Android | BuildAndroid configures API 26+, landscape and ARM64/IL2CPP. The integrated Night 1 APK was rebuilt on 11 November (46 MB, SHA-256 recorded). Device install/run remains pending. |
 | Artwork | 61 sprites, four paired-pose clips and 11 editable UI prefabs, with headless Unity import and legacy scene-reference verification |
 | Remaining game systems | Night 2/3, Father recheck, Shadow defence, campaign storage, lifecycle, records, settings and API |
 
@@ -177,7 +178,7 @@ Owners: **K** = Khang (C1/C2/C3/C7), **Đ** = Đạt (C6/C8/backend), **H** = Ho
 - [x] BuildAndroid configures `com.smaicao.wayoverbedtime`, minSdk **26**, highest installed target SDK, ARM64/IL2CPP and landscape (K/H).
 - [ ] Verify safe areas and record the SDK used by the integrated device build (K/H).
 - [x] Baseline Android APK build recorded on 10 November with Unity 6000.3.8f1 (H).
-- [ ] Build the integrated revision, record APK SHA-256 and install it on the reference device (H).
+- [x] Build the integrated revision and record APK SHA-256; install on the reference device is pending because no adb device is attached (H).
 - [x] Core/Game and EditMode/PlayMode assembly definitions are present; baseline test discovery and results were recorded on 10 November (K).
 - [ ] Asset licence/provenance audit; remove or replace unknown assets; add `CREDITS.md` (H).
 - [x] Unity README contains build and test commands (All).
