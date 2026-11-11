@@ -1,0 +1,181 @@
+using UnityEngine;
+
+/// <summary>
+/// C4 audio boundary: the enemy soundtrack has its own source and continues
+/// when the phone is hidden. Phone/minigame audio uses a separate source.
+/// </summary>
+public class AudioManagerScript : MonoBehaviour
+{
+    public static AudioManagerScript Instance { get; private set; }
+
+    [Header("Audio Sources")]
+    [SerializeField] private AudioSource ambientSource1;
+    [SerializeField] private AudioSource ambientSource2;
+    [SerializeField] private AudioSource musicSource;
+    [SerializeField] private AudioSource sfxSource;
+
+    [Header("Audio Clips")]
+    public AudioClip ambienceClip1;
+    public AudioClip ambienceClip2;
+    public AudioClip phoneToggleClip;
+    public AudioClip phonePowerToggleClip;
+    public AudioClip parentFootstepsClip;
+    public AudioClip parentCheckClip;
+    public AudioClip parentBreatheClip;
+    public AudioClip parentLeaveClip;
+    public AudioClip breatheClip1;
+    public AudioClip breatheClip2;
+    public AudioClip jumpScareClip;
+
+    private AudioSource phoneAudioSource;
+
+    public AudioSource EnemySource => musicSource;
+    public AudioSource PhoneSource => phoneAudioSource;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+
+        phoneAudioSource = gameObject.AddComponent<AudioSource>();
+        phoneAudioSource.playOnAwake = false;
+        phoneAudioSource.loop = true;
+
+        if (musicSource != null)
+        {
+            musicSource.playOnAwake = false;
+            musicSource.loop = true;
+        }
+    }
+
+    private void Start()
+    {
+        if (ambientSource1 != null && ambienceClip1 != null)
+        {
+            ambientSource1.clip = ambienceClip1;
+            ambientSource1.Play();
+        }
+
+        if (ambientSource2 != null && ambienceClip2 != null)
+        {
+            ambientSource2.clip = ambienceClip2;
+            ambientSource2.Play();
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
+    }
+
+    // --- Enemy soundtrack: survives phone hide/eye close -------------------
+
+    public void PlayEnemyMusic(AudioClip clip)
+    {
+        if (musicSource == null || clip == null)
+        {
+            return;
+        }
+
+        musicSource.clip = clip;
+        musicSource.loop = true;
+        musicSource.Play();
+    }
+
+    public void StopEnemyMusic()
+    {
+        if (musicSource != null)
+        {
+            musicSource.Stop();
+        }
+    }
+
+    public void PauseEnemyMusic()
+    {
+        if (musicSource != null)
+        {
+            musicSource.Pause();
+        }
+    }
+
+    public void ResumeEnemyMusic()
+    {
+        if (musicSource != null)
+        {
+            musicSource.UnPause();
+        }
+    }
+
+    // --- Phone/minigame audio: follows phone state only --------------------
+
+    public void PlayPhoneAudio(AudioClip clip)
+    {
+        if (phoneAudioSource == null || clip == null)
+        {
+            return;
+        }
+
+        phoneAudioSource.clip = clip;
+        phoneAudioSource.loop = true;
+        phoneAudioSource.Play();
+    }
+
+    public void PausePhoneAudio()
+    {
+        if (phoneAudioSource != null)
+        {
+            phoneAudioSource.Pause();
+        }
+    }
+
+    public void StopPhoneAudio()
+    {
+        if (phoneAudioSource != null)
+        {
+            phoneAudioSource.Stop();
+        }
+    }
+
+    // --- One-shot effects and defeat ---------------------------------------
+
+    public void PlaySFX(AudioClip clip)
+    {
+        if (sfxSource == null || clip == null)
+        {
+            return;
+        }
+
+        sfxSource.pitch = clip != jumpScareClip ? Random.Range(0.9f, 1.1f) : 1f;
+        sfxSource.PlayOneShot(clip);
+    }
+
+    public void JumpScare()
+    {
+        if (ambientSource1 != null)
+        {
+            ambientSource1.Stop();
+        }
+
+        if (ambientSource2 != null)
+        {
+            ambientSource2.Stop();
+        }
+
+        StopEnemyMusic();
+        StopPhoneAudio();
+
+        if (sfxSource != null && jumpScareClip != null)
+        {
+            sfxSource.pitch = 1f;
+            sfxSource.PlayOneShot(jumpScareClip);
+        }
+    }
+}

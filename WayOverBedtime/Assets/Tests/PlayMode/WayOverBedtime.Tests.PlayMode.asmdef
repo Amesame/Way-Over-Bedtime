@@ -1,0 +1,22 @@
+{
+    "name": "WayOverBedtime.Tests.PlayMode",
+    "rootNamespace": "",
+    "references": [
+        "WayOverBedtime.Game",
+        "WayOverBedtime.Core",
+        "UnityEngine.TestRunner"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [
+        "Android"
+    ],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

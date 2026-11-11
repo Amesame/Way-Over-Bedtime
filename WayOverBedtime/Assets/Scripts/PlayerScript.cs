@@ -1,0 +1,143 @@
+using UnityEngine;
+
+public class PlayerScript : MonoBehaviour
+{
+    public static PlayerScript Instance { get; private set; }
+
+    [SerializeField] private PlayerVisualScript playerVisual;
+    public PlayerVisualScript PlayerVisual => playerVisual;
+
+    private float eyesOpenValue = 1f;
+    private bool isHoldingPhone = false;
+    private bool isPhoneOn = false;
+    private int pandaHealth = 60;
+    private float attackCooldown = 1f;
+    private bool canAttack = true;
+    
+    void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this.gameObject);
+        }
+        else
+        {
+            Instance = this;
+        }
+    }
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        playerVisual.SetPhone(isHoldingPhone);
+        playerVisual.SetPhonePower(isPhoneOn);
+    }
+
+    public void SetEyesOpenValue(float value)
+    {
+        eyesOpenValue = value;
+    }
+
+    public float GetEyesOpenValue()
+    {
+        return eyesOpenValue;
+    }
+
+    public void ToggleHoldingPhone()
+    {
+        if (isHoldingPhone)
+        {
+            PutPhoneAway();
+        }
+        else
+        {
+            PullPhoneOut();
+        }
+    }
+
+    public void PullPhoneOut()
+    {
+        if (!isHoldingPhone)
+        {
+            isHoldingPhone = true;
+            AudioManagerScript.Instance.PlaySFX(AudioManagerScript.Instance.phoneToggleClip);
+        }
+
+        if (!isPhoneOn)
+        {
+            isPhoneOn = true;
+            AudioManagerScript.Instance.PlayPhoneAudio(AudioManagerScript.Instance.phonePowerToggleClip);
+        }
+    }
+
+    public void PutPhoneAway()
+    {
+        if (isHoldingPhone)
+        {
+            isHoldingPhone = false;
+            AudioManagerScript.Instance.PlaySFX(AudioManagerScript.Instance.phoneToggleClip);
+        }
+
+        if (isPhoneOn)
+        {
+            isPhoneOn = false;
+            AudioManagerScript.Instance.PausePhoneAudio();
+        }
+    }
+
+    public bool IsHoldingPhone()
+    {
+        return isHoldingPhone;
+    }
+
+    public void TogglePhonePower()
+    {
+        isPhoneOn = !isPhoneOn;
+
+        if (isPhoneOn)
+        {
+            AudioManagerScript.Instance.PlayPhoneAudio(AudioManagerScript.Instance.phonePowerToggleClip);
+        } else
+        {
+            AudioManagerScript.Instance.PausePhoneAudio();
+        }
+    }
+
+    public bool IsPhoneOn()
+    {
+        return isPhoneOn;
+    }
+
+    public void Attack()
+    {
+        if (isHoldingPhone && isPhoneOn && canAttack)
+        {
+            pandaHealth -= 1;
+            //AudioManagerScript.Instance.PlaySFX(AudioManagerScript.Instance.jumpScareClip);
+            playerVisual.SetPandaHealth((float)pandaHealth / 60f);
+            playerVisual.SetGameUIToStabbed();
+
+            canAttack = false;
+            Invoke("ResetAttackCooldown", attackCooldown);
+
+            Debug.Log("Attacked panda! Health now: " + pandaHealth);
+        }
+    }
+
+    void ResetAttackCooldown()
+    {
+        canAttack = true;
+        playerVisual.SetGameUIToNormal();
+    }
+
+    public int ReturnPandaHealth()
+    {
+        return pandaHealth;
+    }
+}
