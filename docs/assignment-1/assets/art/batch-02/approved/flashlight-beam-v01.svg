@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <title>Way Over Bedtime — separate soft flashlight beam</title>
+  <desc>Transparent light layer. Origin at 512,948, pointing upward. Irregular feathered boundary; body and character are separate assets. Display only as held-flashlight action feedback.</desc>
+  <defs>
+    <linearGradient id="distance" x1="512" y1="948" x2="512" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e4e2d9" stop-opacity=".42"/>
+      <stop offset=".24" stop-color="#deddd6" stop-opacity=".27"/>
+      <stop offset=".66" stop-color="#d7d7d2" stop-opacity=".17"/>
+      <stop offset=".9" stop-color="#cfcfca" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#c7c7c3" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="core" x1="506" y1="949" x2="510" y2="104" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#efede3" stop-opacity=".21"/>
+      <stop offset=".55" stop-color="#dfdfd8" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#d7d7d0" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="feather" x="-25%" y="-15%" width="150%" height="135%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="17"/>
+    </filter>
+    <filter id="core-feather" x="-25%" y="-15%" width="150%" height="135%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+  <path d="M512 948 C480 867 430 739 390 635 C330 477 260 307 187 174 C259 116 372 93 499 101 C628 88 754 121 836 188 C760 342 700 480 644 626 C583 786 540 895 512 948Z" fill="url(#distance)" filter="url(#feather)"/>
+  <path d="M512 948 C479 820 442 660 390 505 C342 355 302 234 273 170 C336 135 413 125 503 134 C603 122 679 138 746 179 C703 291 662 408 621 543 C575 697 537 853 512 948Z" fill="url(#core)" filter="url(#core-feather)"/>
+  <path d="M511 947 C499 833 475 718 447 615 C422 524 395 449 366 368 C390 354 413 347 436 350 C463 515 485 693 511 947Z" fill="#deddd5" opacity=".022" filter="url(#feather)"/>
+  <path d="M514 946 C552 814 587 699 624 581 C655 483 690 392 721 323 C741 329 759 339 769 353 C709 488 658 618 615 739 C571 857 536 922 514 946Z" fill="#deddd5" opacity=".025" filter="url(#feather)"/>
+</svg>

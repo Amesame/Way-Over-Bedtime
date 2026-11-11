@@ -55,3 +55,11 @@ Open `WayOverBedtime` from Unity Hub. The current build scenes are `TitleScene`,
 ## Current scope
 
 Night 1 (Fight Panda + Mother check) is implemented as a prototype. Night 2, Night 3, Father's fake departure/recheck, Shadow/flashlight, progress, records, settings and the leaderboard/API are planned in `plan.md`.
+
+## Artwork
+
+The four artwork batches are installed in `Assets/Artwork`. The collection contains 53 sprites and 11 editable UI prefabs. Eight replacements in `Hoang` preserve the original GUIDs and sprite local IDs used by existing scenes. Original source drawings and prompts are recorded in the artwork documentation. [Artwork documentation](../docs/assignment-1/assets/art/batch-04/README.md)
+
+Use `WayOverBedtime-Artwork.unitypackage` to import the collection into another project. Result layouts are in `Assets/Artwork/Prefabs/Results`. The remaining prefabs provide Tutorial, Pause and night-state badges. Connect the Button events to gameplay controllers when using these layouts.
+
+The Unity editor menu **Tools → Way Over Bedtime → Rebuild artwork UI prefabs** regenerates the layouts. `VerifyArtwork.Run` verifies sprite imports and scene references and exports the collection to the path provided by the `WOB_ARTWORK_PACKAGE` environment variable. `ArtworkUiBuilder.BuildAndVerify` performs both steps. The recorded verification used Unity 6000.3.8f1 headless. [Asset catalog](Assets/Artwork/asset-catalog.json)

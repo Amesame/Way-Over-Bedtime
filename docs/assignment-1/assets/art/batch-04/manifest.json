@@ -1,0 +1,225 @@
+{
+  "date": "2026-11-11",
+  "batch": "04",
+  "path_base": "batch-04 directory",
+  "generated": [
+    {
+      "file": "approved/bedroom-dawn-v01.png",
+      "origin": "generated",
+      "tool": "built-in image_gen",
+      "model": null,
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "sha256": "ed11b75b055ae2dc1b8ada4629830f252e49cc7f922a26ec6b99eb6745c4a5ab",
+      "prompt_file": "prompts/D04-bedroom-dawn-v01.txt"
+    },
+    {
+      "file": "approved/fight-arena-v01.png",
+      "origin": "generated",
+      "tool": "built-in image_gen",
+      "model": null,
+      "size": [
+        1890,
+        832
+      ],
+      "mode": "RGB",
+      "sha256": "a4cdf14253804e733f88c72ebe5c1d61909dacad58964bf33d1a4fca26488962",
+      "prompt_file": "prompts/D05-fight-arena-v01.txt"
+    },
+    {
+      "file": "approved/mother-inspect-redraw-v01.png",
+      "origin": "generated",
+      "tool": "built-in image_gen",
+      "model": null,
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGBA",
+      "sha256": "a4ea08a9cd03b17816473b927e240915bcc87d0d591c5f375442841adb0c5225",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "prompt_file": "prompts/D03-mother-inspect-redraw-v01.txt"
+    },
+    {
+      "file": "approved/phone-redraw-v01.png",
+      "origin": "generated",
+      "tool": "built-in image_gen",
+      "model": null,
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGBA",
+      "sha256": "bc21678c0fe627b425346173a796661fbe6e4914c523f21a4f02f95869e95065",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "prompt_file": "prompts/D02-phone-redraw-v01.txt"
+    },
+    {
+      "file": "approved/title-redraw-v01.png",
+      "origin": "generated",
+      "tool": "built-in image_gen",
+      "model": null,
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGBA",
+      "sha256": "59bed5fe3268e0e7866a8c86ae3b9e228fd86d9069d5048d2bb1ce2db8e553f7",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "prompt_file": "prompts/D01-title-redraw-v01.txt"
+    }
+  ],
+  "vectors": [
+    {
+      "file": "approved/gestures/hold-flashlight-v01.svg",
+      "origin": "native SVG",
+      "tool": "SVG paths and gradients",
+      "sha256": "4cf92b2191582ae1ca451b621c01a2d85a7532f2c1344f77f135571efc8fefe1"
+    },
+    {
+      "file": "approved/gestures/hold-two-v01.svg",
+      "origin": "native SVG",
+      "tool": "SVG paths and gradients",
+      "sha256": "197ebf0c80fbe9d383b18a8be97059b6f5b009e9e7c44923498ed75046c3aa65"
+    },
+    {
+      "file": "approved/gestures/swipe-down-v01.svg",
+      "origin": "native SVG",
+      "tool": "SVG paths and gradients",
+      "sha256": "aac14a0a575467e55441ee3dbce786ca9e56cf1864f34dd8b7f6d9696c6148a4"
+    },
+    {
+      "file": "approved/gestures/swipe-up-v01.svg",
+      "origin": "native SVG",
+      "tool": "SVG paths and gradients",
+      "sha256": "1ba9622a85c05fae55390a023cc34e12776815f3eff86dd68f93a93896f8fdba"
+    },
+    {
+      "file": "approved/gestures/tap-v01.svg",
+      "origin": "native SVG",
+      "tool": "SVG paths and gradients",
+      "sha256": "5ee093e25684d8b05cc67dac980ded5c8f55a468d8ae3891b3ef98eabac7dc15"
+    },
+    {
+      "file": "approved/icons/back-v01.svg",
+      "origin": "native SVG",
+      "tool": "SVG paths and gradients",
+      "sha256": "772a78963f5049dc617ff20c1b03c7c3405ab74f1609ff2641d72ec694e7d726"
+    },
+    {
+      "file": "approved/icons/check-v01.svg",
+      "origin": "native SVG",
+      "tool": "SVG paths and gradients",
+      "sha256": "2b45ada97337c3b09c853a78e6619bf7437cf487a77e4923c84d6ac2539f1259"
+    },
+    {
+      "file": "approved/icons/flashlight-v01.svg",
+      "origin": "native SVG",
+      "tool": "SVG paths and gradients",
+      "sha256": "1d66236ca27c04421490d1b1aec06a3f2aae90ffe20f89dabcfec9854f3bba23"
+    },
+    {
+      "file": "approved/icons/lock-v01.svg",
+      "origin": "native SVG",
+      "tool": "SVG paths and gradients",
+      "sha256": "bd6371725334422419938fe7ae78501d5fe27b9fffc9744243080c27f38ead6e"
+    },
+    {
+      "file": "approved/icons/pause-v01.svg",
+      "origin": "native SVG",
+      "tool": "SVG paths and gradients",
+      "sha256": "73c0e529eb6394c2979525e82ca66a2dbbbce0b65cae3e02b55a00c6660718cb"
+    },
+    {
+      "file": "approved/icons/play-v01.svg",
+      "origin": "native SVG",
+      "tool": "SVG paths and gradients",
+      "sha256": "462fa99e6be837613706d1a829c2ad855529161050d278675dc5aef7a9b2e7b4"
+    },
+    {
+      "file": "approved/icons/retry-v01.svg",
+      "origin": "native SVG",
+      "tool": "SVG paths and gradients",
+      "sha256": "62b039c5e360548e241de06738ac90890dce62935d37c3869f45b8fa9e9298fc"
+    },
+    {
+      "file": "approved/icons/sound-off-v01.svg",
+      "origin": "native SVG",
+      "tool": "SVG paths and gradients",
+      "sha256": "82f65bfd29695f8c9faa107a4222e0a990f5588128dfbedc9b566b0f013aa6c8"
+    },
+    {
+      "file": "approved/icons/sound-on-v01.svg",
+      "origin": "native SVG",
+      "tool": "SVG paths and gradients",
+      "sha256": "10490f8955de6715ee43665fb9e2ad6d60bf2b3260fc82f8a75a9bb8497ca28c"
+    },
+    {
+      "file": "approved/overlays/eyelid-upper-v01.svg",
+      "origin": "native SVG",
+      "tool": "SVG paths and gradients",
+      "sha256": "2c89f0d015e241f596285b76a27328ac1471eac09f5ae98f07d8f0e899acb04d"
+    },
+    {
+      "file": "approved/overlays/eyes-closed-v01.svg",
+      "origin": "native SVG",
+      "tool": "SVG paths and gradients",
+      "sha256": "ba99f07d9c1b9d6c7e5271665b786fe1fc6abb6a3b13859009a589c86157ca99"
+    },
+    {
+      "file": "approved/overlays/eyes-closing-v01.svg",
+      "origin": "native SVG",
+      "tool": "SVG paths and gradients",
+      "sha256": "e9aab0994369c923ee85f68b568b2bed44ad2d352d3fdfbc81e98788d6e062eb"
+    }
+  ],
+  "unity": {
+    "folder": "WayOverBedtime/Assets/Artwork",
+    "sprite_count": 53,
+    "prefab_count": 11,
+    "catalog": "WayOverBedtime/Assets/Artwork/asset-catalog.json",
+    "package": "WayOverBedtime/WayOverBedtime-Artwork.unitypackage",
+    "package_sha256": "f4a65acff6db454ddf37e0b2294ac172d0e691f74c2d2edd3bd1f1cefa8354c0",
+    "legacy_guids_preserved": 8,
+    "scene_sprite_references_verified": 7,
+    "verification": "Unity 6000.3.8f1 headless import, prefab authoring and package export passed",
+    "prefabs": [
+      "Prefabs/NightStateBadges.prefab",
+      "Prefabs/Pause.prefab",
+      "Prefabs/Results/FatherDefeat.prefab",
+      "Prefabs/Results/JumpObstacleDefeat.prefab",
+      "Prefabs/Results/LaneObstacleDefeat.prefab",
+      "Prefabs/Results/MotherDefeat.prefab",
+      "Prefabs/Results/Night1Clear.prefab",
+      "Prefabs/Results/Night2Clear.prefab",
+      "Prefabs/Results/Night3Clear.prefab",
+      "Prefabs/Results/ShadowDefeat.prefab",
+      "Prefabs/Tutorial.prefab"
+    ]
+  },
+  "results": [
+    "Night1Clear",
+    "Night2Clear",
+    "Night3Clear",
+    "MotherDefeat",
+    "FatherDefeat",
+    "ShadowDefeat",
+    "JumpObstacleDefeat",
+    "LaneObstacleDefeat"
+  ],
+  "credits": "Hoang original identities and compositions; AI-assisted raster redraws and Codex-authored vectors and layouts.",
+  "review": "Layered HTML previews. Unity prefabs have editable text, images and Button components. Connect Button events in gameplay.",
+  "device_testing": false
+}

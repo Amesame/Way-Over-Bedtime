@@ -1,0 +1,7 @@
+B08 — native vector effect brief (not an AI image-generation prompt)
+
+Create a separate transparent soft flashlight beam, with no flashlight body, hand, character, room or UI.
+1024 × 1024 viewBox; light origin at (512,948); principal direction upward; broad soft far edge near y=100..200.
+Use slightly asymmetrical curved cone boundaries, feathered edges, low-opacity warm-neutral gray and a faint inner core. Keep it quiet enough for the soft black painted character art. No hard white triangle, warning flash or lens flare.
+Build in editable SVG using paths, gradients and blur filters. PNG is a browser-rendered export of this native effect, not a generated bitmap edit.
+The review UI may rotate/place the layer and change opacity independently. Show the effect only for the player's held flashlight action, never as an arrival warning.

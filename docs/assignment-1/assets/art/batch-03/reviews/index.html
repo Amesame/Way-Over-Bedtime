@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Way Over Bedtime / Batch 03</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{color-scheme:dark;--ink:#24201c;--paper:#eadfc8;--muted:#bbb4a9;background:#151413;color:#f0e8da;font:16px/1.5 system-ui,sans-serif}
+body{margin:0}main{max-width:1380px;margin:auto;padding:32px clamp(16px,3vw,48px)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(32px,5vw,56px);line-height:1.05;letter-spacing:-.04em;margin-bottom:10px}
+.kicker,.tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#dac5a1;font-weight:700}.kicker{margin-bottom:10px}.intro{max-width:70ch;color:var(--muted)}
+a{color:#eadfc8;text-underline-offset:3px}.controls{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:24px 0 16px}label{display:grid;gap:4px;color:#d6cabc;font-size:13px}label.check{display:flex;align-items:center;min-height:44px;font-size:15px}
+select,button{font:inherit;color:inherit;background:#27241f;border:1px solid #6a5f51;border-radius:5px;padding:9px 11px;min-height:44px}button{cursor:pointer}input[type=checkbox]{width:18px;height:18px}
+.hero{width:100%;position:relative;overflow:hidden;max-width:1280px}.room{position:relative;aspect-ratio:16/9;overflow:hidden;background:#151413}.room-base,.phone-layer{display:block;position:absolute;pointer-events:none}.room-base{inset:0;width:100%;height:100%;object-fit:cover}.phone-layer{z-index:2}.room .stage{position:absolute;z-index:1;aspect-ratio:auto}
+.stage{position:relative;aspect-ratio:970/428;overflow:hidden;background:#eadfc8;color:var(--ink);container-type:inline-size;isolation:isolate}.stage--Fight{background:radial-gradient(ellipse at 44% 24%,#f3e9d3,transparent 67%),linear-gradient(#d9c9ac 0 81.75%,#b1a189 82%,#c6b79c 100%)}
+.plate,.guides,.ground{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}.plate{object-fit:cover}.sprite{position:absolute;display:block;overflow:hidden;pointer-events:none}.sprite img{position:absolute;display:block;max-width:none}
+.hud{position:absolute;inset:5% 4.5% auto;display:flex;justify-content:space-between;align-items:center;font-size:2.35cqw;font-weight:850;letter-spacing:.055em;text-transform:uppercase;pointer-events:none;color:#322a23}.hud span{background:#f5ead2dd;border:1px solid #6a5a47aa;border-radius:4px;padding:.25em .65em}
+.readout{color:var(--muted);margin:10px 0 24px}.gallery{margin-top:34px}.gallery header{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card,figure{background:#23201c;border:1px solid #4c443a;min-width:0}.card{padding:14px}.card h3{font-size:16px;margin:4px 0 10px}.card p{font-size:13px;color:#ccc0af;margin:10px 0}.card a{font-size:13px}.thumb{height:200px;background:#d9cbb3;display:grid;place-items:center;overflow:hidden}.thumb img{display:block;width:100%;height:100%;object-fit:contain;min-height:0}.thumb--track img{height:auto}.checker .thumb{background:#a9a6a2;background-image:conic-gradient(#88837e 25%,#a9a6a2 0 50%,#88837e 0 75%,#a9a6a2 0);background-size:22px 22px}
+.board{display:none}.board-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}figure{margin:0}figcaption{padding:10px 12px;color:#d5c8b6;font-size:14px}figcaption strong{color:#fff2df;display:block;margin-bottom:2px}
+footer{color:var(--muted);margin-top:24px;font-size:14px}.capture main{margin:0;padding:0;max-width:none}.capture .outside,.capture .gallery,.capture .board{display:none}.capture .hero{max-width:none}.capture[data-view=room] .hero{width:1280px}.capture[data-view=screen] .hero{width:970px}
+[data-view=board] .review,[data-view=board] .gallery,[data-view=sheet] .review{display:none}[data-view=board] .board{display:block}[data-view=sheet] .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.board-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid,.board-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.thumb{height:150px}}
+</style>
+<main>
+<header class="outside">
+  <p class="kicker">Way Over Bedtime / Assignment 1 / Batch 03</p>
+  <h1>Mực trên màn hình</h1>
+  <p class="intro">Rabbit và Panda của Hoàng, phát triển thành các pose riêng. Xem ba minigame trên nền giấy sáng, rồi thu về cửa sổ Phone gốc để kiểm tra độ đọc.</p>
+</header>
+<section class="review">
+  <div class="controls outside">
+    <label>Minigame <select id="game"><option value="Fight">Fight Panda</option><option value="Jump">Jumping Panda</option><option value="Lane">Panda Lane Runner</option></select></label>
+    <label id="pose-label">Tư thế <select id="pose"></select></label>
+    <label id="lane-label">Làn Panda <select id="lane"><option value="0">Trái</option><option value="1" selected>Giữa</option><option value="2">Phải</option></select></label>
+    <label id="block-label">Làn có obstacle <select id="block"><option value="0">Trái</option><option value="1">Giữa</option><option value="2" selected>Phải</option></select></label>
+    <label class="check"><input id="hud" type="checkbox" checked> HUD mẫu</label>
+    <button id="zoom" type="button" aria-pressed="false">Phóng màn hình</button>
+  </div>
+  <div class="hero" id="hero"></div>
+  <p class="readout outside" id="readout">Review tĩnh: chuyển pose và đổi vị trí để xem bố cục. Không mô phỏng va chạm, nhịp chơi hay encounter.</p>
+</section>
+<section class="board">
+  <div class="board-grid" id="board"></div>
+  <p class="readout">Cảnh tĩnh, phóng cửa sổ điện thoại để so silhouette và phối cảnh. <a href="index.html">Mở review tương tác</a></p>
+</section>
+<section class="gallery">
+  <header><h2>12 lớp artwork</h2><button id="checker" type="button" aria-pressed="false">Đổi nền kiểm tra alpha</button></header>
+  <div class="grid" id="gallery"></div>
+</section>
+<footer class="outside"><a href="../README.md">Cách sử dụng và nguồn</a> · <a href="../manifest.json">Manifest</a> · <a href="index.html?view=board">Storyboard</a> · <a href="../batch-03-assets.zip">Tải ZIP</a></footer>
+</main>
+<script src="catalog.js"></script>
+<script src="preview.js"></script>
+</html>
