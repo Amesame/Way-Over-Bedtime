@@ -12,12 +12,15 @@ public sealed class MetaMenuController : MonoBehaviour
     private LocalStore store;
     private PreferencesData preferences;
     private ProgressData progress;
+    private GameObject chooseNightPanel;
     private GameObject settingsPanel;
     private GameObject recordsPanel;
     private Text recordsText;
     private Slider musicSlider;
     private Slider effectsSlider;
+    private readonly Button[] nightButtons = new Button[3];
 
+    public bool ChooseNightVisible => chooseNightPanel != null && chooseNightPanel.activeSelf;
     public bool SettingsVisible => settingsPanel != null && settingsPanel.activeSelf;
     public bool RecordsVisible => recordsPanel != null && recordsPanel.activeSelf;
     public float MusicVolume => preferences != null ? preferences.musicVolume : 1f;
@@ -58,6 +61,21 @@ public sealed class MetaMenuController : MonoBehaviour
         ApplyAudio();
     }
 
+    public void ShowChooseNight()
+    {
+        HidePanels();
+        if (store != null)
+        {
+            store.LoadProgress(out progress);
+        }
+
+        RefreshChooseNight();
+        if (chooseNightPanel != null)
+        {
+            chooseNightPanel.SetActive(true);
+        }
+    }
+
     public void ShowSettings()
     {
         HidePanels();
@@ -89,6 +107,7 @@ public sealed class MetaMenuController : MonoBehaviour
 
     public void HidePanels()
     {
+        if (chooseNightPanel != null) chooseNightPanel.SetActive(false);
         if (settingsPanel != null) settingsPanel.SetActive(false);
         if (recordsPanel != null) recordsPanel.SetActive(false);
     }
@@ -108,6 +127,10 @@ public sealed class MetaMenuController : MonoBehaviour
 
         Transform root = canvas.transform;
 
+        Button chooseNightButton = CreateButton(root, "ChooseNightButton", "Choose Night",
+            new Vector2(0.5f, 0f), new Vector2(0f, 92f), new Vector2(200f, 42f));
+        chooseNightButton.onClick.AddListener(ShowChooseNight);
+
         Button settingsButton = CreateButton(root, "SettingsButton", "Settings",
             new Vector2(0.5f, 0f), new Vector2(-100f, 42f), new Vector2(160f, 42f));
         settingsButton.onClick.AddListener(ShowSettings);
@@ -116,6 +139,10 @@ public sealed class MetaMenuController : MonoBehaviour
             new Vector2(0.5f, 0f), new Vector2(100f, 42f), new Vector2(160f, 42f));
         recordsButton.onClick.AddListener(ShowRecords);
 
+        chooseNightPanel = CreatePanel(root, "ChooseNightPanel");
+        BuildChooseNight(chooseNightPanel.transform);
+        chooseNightPanel.SetActive(false);
+
         settingsPanel = CreatePanel(root, "SettingsPanel");
         BuildSettings(settingsPanel.transform);
         settingsPanel.SetActive(false);
@@ -123,6 +150,70 @@ public sealed class MetaMenuController : MonoBehaviour
         recordsPanel = CreatePanel(root, "RecordsPanel");
         BuildRecords(recordsPanel.transform);
         recordsPanel.SetActive(false);
+    }
+
+    private void BuildChooseNight(Transform panel)
+    {
+        RectTransform card = CreateCard(panel, new Vector2(700f, 460f));
+        CreateText(card, "Title", "CHOOSE NIGHT", new Vector2(0f, 180f), new Vector2(600f, 40f), 30,
+            TextAnchor.MiddleCenter, Color.white);
+
+        string[] titles =
+        {
+            "Night 1 - Fight Panda",
+            "Night 2 - Jumping Panda",
+            "Night 3 - Lane Runner"
+        };
+
+        for (int i = 0; i < 3; i++)
+        {
+            int night = i + 1;
+            Button button = CreateButton(card, "Night" + night + "Button", titles[i],
+                new Vector2(0.5f, 0.5f), new Vector2(0f, 90f - i * 70f), new Vector2(560f, 56f));
+            button.onClick.AddListener(() => LoadNight(night));
+            nightButtons[i] = button;
+        }
+
+        Button back = CreateButton(card, "ChooseNightBack", "Back", new Vector2(0.5f, 0f),
+            new Vector2(0f, 54f), new Vector2(160f, 44f));
+        back.onClick.AddListener(HidePanels);
+    }
+
+    private void RefreshChooseNight()
+    {
+        int unlocked = progress != null ? Mathf.Clamp(progress.unlockedNight, 1, 3) : 1;
+        for (int i = 0; i < nightButtons.Length; i++)
+        {
+            Button button = nightButtons[i];
+            if (button == null)
+            {
+                continue;
+            }
+
+            int night = i + 1;
+            bool cleared = progress != null
+                && progress.completedNightIds != null
+                && System.Array.IndexOf(progress.completedNightIds, night) >= 0;
+            string status = cleared ? "Cleared" : unlocked >= night ? "Available" : "Locked";
+            button.interactable = unlocked >= night;
+            Text label = button.GetComponentInChildren<Text>();
+            if (label != null)
+            {
+                label.text = "Night " + night + " - " + status;
+            }
+        }
+    }
+
+    private void LoadNight(int night)
+    {
+        int unlocked = progress != null ? Mathf.Clamp(progress.unlockedNight, 1, 3) : 1;
+        if (night < 1 || night > 3 || night > unlocked)
+        {
+            return;
+        }
+
+        string[] scenes = { "GameScene", "Night2Scene", "Night3Scene" };
+        SceneManager.LoadScene(scenes[night - 1]);
     }
 
     private void BuildSettings(Transform panel)
@@ -150,7 +241,8 @@ public sealed class MetaMenuController : MonoBehaviour
         });
 
         CreateText(card, "SettingsNote",
-            "Preferences are stored on this device.", new Vector2(0f, -100f), new Vector2(600f, 30f), 16,
+            "Preferences are stored on this device.\nSound is required: threat cues are music-only.",
+            new Vector2(0f, -100f), new Vector2(600f, 40f), 16,
             TextAnchor.MiddleCenter, new Color(0.6f, 0.66f, 0.72f));
 
         Button back = CreateButton(card, "SettingsBack", "Back", new Vector2(0.5f, 0f),

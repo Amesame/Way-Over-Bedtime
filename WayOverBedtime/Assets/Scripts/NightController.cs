@@ -134,7 +134,14 @@ public sealed class NightController : MonoBehaviour
             return false;
         }
 
-        Vector3 worldPoint = mainCamera.ScreenToWorldPoint(screenPosition);
+        float cameraDistance = Mathf.Abs(mainCamera.transform.position.z);
+        if (cameraDistance <= 0.001f)
+        {
+            cameraDistance = 1f;
+        }
+
+        Vector3 worldPoint = mainCamera.ScreenToWorldPoint(
+            new Vector3(screenPosition.x, screenPosition.y, cameraDistance));
         if (player.PlayerVisual == null || !player.PlayerVisual.IsPointOnPhoneScreen(worldPoint))
         {
             return false;

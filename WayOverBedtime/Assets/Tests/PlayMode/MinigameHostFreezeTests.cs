@@ -1,0 +1,64 @@
+using System.Collections;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+public class MinigameHostFreezeTests
+{
+    [UnityTest]
+    public IEnumerator Night2HostFreezesWhilePhoneIsHidden()
+    {
+        SceneManager.LoadScene("Night2Scene");
+        yield return null;
+        yield return null;
+
+        PlayerScript player = PlayerScript.Instance;
+        JumpingPandaHost host = JumpingPandaHost.Instance;
+        Assert.IsNotNull(player);
+        Assert.IsNotNull(host);
+
+        player.SetEyesOpenValue(1f);
+        player.PullPhoneOut();
+        yield return new WaitForSeconds(0.3f);
+
+        float before = host.Model.SimulationTime;
+        Assert.Greater(before, 0f);
+
+        player.PutPhoneAway();
+        yield return new WaitForSeconds(0.3f);
+        Assert.AreEqual(before, host.Model.SimulationTime, 0.001f);
+
+        player.PullPhoneOut();
+        yield return new WaitForSeconds(0.3f);
+        Assert.Greater(host.Model.SimulationTime, before);
+    }
+
+    [UnityTest]
+    public IEnumerator Night3HostFreezesWhilePhoneIsHidden()
+    {
+        SceneManager.LoadScene("Night3Scene");
+        yield return null;
+        yield return null;
+
+        PlayerScript player = PlayerScript.Instance;
+        LaneRunnerHost host = LaneRunnerHost.Instance;
+        Assert.IsNotNull(player);
+        Assert.IsNotNull(host);
+
+        player.SetEyesOpenValue(1f);
+        player.PullPhoneOut();
+        yield return new WaitForSeconds(0.3f);
+
+        float before = host.Model.SimulationTime;
+        Assert.Greater(before, 0f);
+
+        player.PutPhoneAway();
+        yield return new WaitForSeconds(0.3f);
+        Assert.AreEqual(before, host.Model.SimulationTime, 0.001f);
+
+        player.PullPhoneOut();
+        yield return new WaitForSeconds(0.3f);
+        Assert.Greater(host.Model.SimulationTime, before);
+    }
+}

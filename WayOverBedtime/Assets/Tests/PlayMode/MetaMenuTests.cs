@@ -18,6 +18,15 @@ public class MetaMenuTests
         Assert.IsNotNull(menu);
         Assert.IsNotNull(Find(menu.transform, "SettingsButton"));
         Assert.IsNotNull(Find(menu.transform, "RecordsButton"));
+        Assert.IsNotNull(Find(menu.transform, "ChooseNightButton"));
+
+        menu.ShowChooseNight();
+        Assert.IsTrue(menu.ChooseNightVisible);
+        Button nightOne = Find(menu.transform, "Night1Button")?.GetComponent<Button>();
+        Button nightTwo = Find(menu.transform, "Night2Button")?.GetComponent<Button>();
+        Assert.IsNotNull(nightOne);
+        Assert.IsNotNull(nightTwo);
+        Assert.IsTrue(nightOne.interactable);
 
         menu.ShowSettings();
         Assert.IsTrue(menu.SettingsVisible);
