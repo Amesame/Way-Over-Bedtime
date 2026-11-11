@@ -47,6 +47,30 @@ public class MetaMenuTests
         Assert.IsFalse(menu.RecordsVisible);
     }
 
+    [UnityTest]
+    public IEnumerator GameplaySettingsPausesAndResumesRun()
+    {
+        SceneManager.LoadScene("GameScene");
+        yield return null;
+        yield return null;
+
+        NightController night = NightController.Instance;
+        MetaMenuController menu = Object.FindFirstObjectByType<MetaMenuController>();
+        Assert.IsNotNull(night);
+        Assert.IsNotNull(menu);
+        Assert.IsNotNull(Find(menu.transform, "GameplaySettingsButton"));
+
+        menu.ShowSettings();
+        Assert.IsTrue(menu.SettingsVisible);
+        Assert.IsTrue(night.IsPaused);
+        Assert.AreEqual(0f, Time.timeScale);
+
+        menu.HidePanels();
+        Assert.IsFalse(menu.SettingsVisible);
+        Assert.IsFalse(night.IsPaused);
+        Assert.AreEqual(1f, Time.timeScale);
+    }
+
     private static Transform Find(Transform root, string name)
     {
         if (root.name == name)

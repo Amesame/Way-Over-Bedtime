@@ -19,6 +19,9 @@ public sealed class MetaMenuController : MonoBehaviour
     private Slider musicSlider;
     private Slider effectsSlider;
     private readonly Button[] nightButtons = new Button[3];
+    private NightController gameNight;
+    private bool gameplayMode;
+    private bool pausedBySettings;
 
     public bool ChooseNightVisible => chooseNightPanel != null && chooseNightPanel.activeSelf;
     public bool SettingsVisible => settingsPanel != null && settingsPanel.activeSelf;
@@ -35,7 +38,10 @@ public sealed class MetaMenuController : MonoBehaviour
 
     private static void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (scene.name != "TitleScene")
+        if (scene.name != "TitleScene"
+            && scene.name != "GameScene"
+            && scene.name != "Night2Scene"
+            && scene.name != "Night3Scene")
         {
             return;
         }
@@ -54,10 +60,20 @@ public sealed class MetaMenuController : MonoBehaviour
 
     private void Start()
     {
+        gameplayMode = SceneManager.GetActiveScene().name != "TitleScene";
+        gameNight = gameplayMode ? NightController.Instance : null;
         store = new LocalStore();
         store.LoadPreferences(out preferences);
         store.LoadProgress(out progress);
-        BuildUi();
+        if (gameplayMode)
+        {
+            BuildGameplayUi();
+        }
+        else
+        {
+            BuildUi();
+        }
+
         ApplyAudio();
     }
 
@@ -79,6 +95,12 @@ public sealed class MetaMenuController : MonoBehaviour
     public void ShowSettings()
     {
         HidePanels();
+        if (gameplayMode && gameNight != null && !gameNight.IsPaused)
+        {
+            gameNight.SetPaused(true);
+            pausedBySettings = true;
+        }
+
         SyncSliders();
         if (settingsPanel != null)
         {
@@ -110,6 +132,35 @@ public sealed class MetaMenuController : MonoBehaviour
         if (chooseNightPanel != null) chooseNightPanel.SetActive(false);
         if (settingsPanel != null) settingsPanel.SetActive(false);
         if (recordsPanel != null) recordsPanel.SetActive(false);
+
+        if (pausedBySettings && gameNight != null)
+        {
+            pausedBySettings = false;
+            gameNight.SetPaused(false);
+        }
+    }
+
+    private void BuildGameplayUi()
+    {
+        Canvas canvas = GetComponent<Canvas>();
+        if (canvas == null)
+        {
+            canvas = Object.FindFirstObjectByType<Canvas>();
+        }
+
+        if (canvas == null)
+        {
+            return;
+        }
+
+        Transform root = canvas.transform;
+        Button settingsButton = CreateButton(root, "GameplaySettingsButton", "Settings",
+            new Vector2(1f, 1f), new Vector2(-80f, -46f), new Vector2(130f, 40f));
+        settingsButton.onClick.AddListener(ShowSettings);
+
+        settingsPanel = CreatePanel(root, "SettingsPanel");
+        BuildSettings(settingsPanel.transform);
+        settingsPanel.SetActive(false);
     }
 
     private void BuildUi()

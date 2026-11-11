@@ -47,7 +47,7 @@ Implementation progress (11 November):
 - [x] Atomic local save store with backup/future-schema handling, victory progress save and focus/background pause.
 - [x] Night2Scene and Night3Scene built from the composed scene; Jumping Panda and Lane Runner hosts/views are wired and Shadow has a flashlight button/HUD.
 - [x] PlayMode tap tests route Night 1 taps into Fight Panda, Night 2 into Jumping Panda and Night 3 into lane changes; hidden-phone/eyes/cooldown and host-freeze cases pass.
-- [x] PlayMode Father fake-departure/recheck and Shadow flashlight-beam tests pass; all 14 PlayMode tests pass.
+- [x] PlayMode Father fake-departure/recheck and Shadow flashlight-beam tests pass; all 15 PlayMode tests pass.
 - [x] Fixed `HandleTap` screen-to-world depth so taps are tested against the phone plane instead of the camera near plane.
 - [x] Title Settings and Records overlays load and save music/effects preferences through LocalStore; Choose Night lists Cleared/Available/Locked and loads the selected scene; required-sound notice added.
 - [ ] Device playthrough checks for Nights 2/3 and the guest API remain.
@@ -75,7 +75,7 @@ Updated 11 November 2026 from the merged source tree.
 | Gameplay | Night 1 phone controls, Fight Panda, Mother inspection and win/defeat flow; Night 2/3 scenes carry the Jumping Panda/Lane Runner models, hosts and views |
 | Components | MobileGestureManager, NightController and ThreatDirector extracted from the earlier GameManagerScript |
 | Audio | Separate enemy and phone AudioSources |
-| Tests | 53 EditMode and 14 PlayMode tests pass after the Night 1 input, Night 2/3 freeze, threat-phase/beam, Choose Night, settings and records additions. |
+| Tests | 53 EditMode and 15 PlayMode tests pass after the Night 1 input, Night 2/3 freeze, threat-phase/beam, Choose Night, title/pause settings and records additions. |
 | Android | BuildAndroid configures API 26+, landscape and ARM64/IL2CPP. The integrated APK with Night 2/3 scenes was rebuilt on 11 November (48 MB, SHA-256 recorded). Device install/run remains pending. |
 | Artwork | 61 sprites, four paired-pose clips and 11 editable UI prefabs, with headless Unity import and legacy scene-reference verification |
 | Remaining game systems | Device playthrough checks for Night 2/3 and the guest API; campaign storage, lifecycle, settings and local records are implemented |
@@ -233,7 +233,7 @@ Owners: **K** = Khang (C1/C2/C3/C7), **Đ** = Đạt (C6/C8/backend), **H** = Ho
 
 - [x] Implement `LocalStore`: preferences and progress JSON, `.tmp` + `.bak`, atomic replace, schema version, future-schema preservation (Đ).
 - [x] Implement progress storage: unlocks, best times per night/version, badges and latest 20 results; victory saves them atomically; the Records overlay renders them (Đ). Pending submission queue remains.
-- [x] Implement a Settings overlay with persisted music/effects volumes, immediate audio application and the required-sound notice; haptics and reduced flash/vibration remain (H).
+- [x] Implement a Settings overlay on the title and pause screens with persisted music/effects volumes, immediate audio application, gameplay pause/resume and the required-sound notice; haptics and reduced flash/vibration remain (H).
 - [x] Implement the local Records overlay; Leaderboard, guest setup and Pending/Sent/Rejected/delete states remain (H/Đ).
 - [x] Implement `LifecycleGuard`: background/lock/focus loss pauses the run, audio and board; returning requires the Resume action. The 3 s preparation and cue-position restore remain (H).
 - [ ] Implement FastAPI + PostgreSQL service: guests, runs, leaderboards, delete; Docker Compose; HTTPS staging (Đ).
