@@ -1,0 +1,499 @@
+{
+  "date": "2026-11-10",
+  "batch": "02",
+  "style_baseline": "Mother original + Batch 01 soft silhouette v02",
+  "scope": "Eight encounter assets; seven image_gen sprites and one native SVG beam with transparent PNG export.",
+  "path_base": "repository root",
+  "references": [
+    {
+      "file": "artwork/references/hoang/Mother silhouette.png",
+      "sha256": "bd8850de2158627f5234eaa8e8428faf17ee6acdfe7d5f2d935585b9bdfde1e2",
+      "source": "artwork/references/hoang/Mother silhouette.png"
+    },
+    {
+      "file": "artwork/references/hoang/Phone.png",
+      "sha256": "bd1e38c4df3472a4b983eb6094f31721e94537b9acd35de081d52f3006691042",
+      "source": "artwork/references/hoang/Phone.png"
+    },
+    {
+      "file": "artwork/approved/bedroom-base-v02.png",
+      "sha256": "666ceb09701c240e54287c6d3b1c0ef5154822810252de820b99b71e4b7e2aa4",
+      "source": "artwork/approved/bedroom-base-v02.png"
+    },
+    {
+      "file": "artwork/approved/door-ajar-v03.png",
+      "sha256": "1aff424b6d0939be9749f4f38e68b264b24e4852ba3c246bbd55f3b0ccd1fa3e",
+      "source": "artwork/approved/door-ajar-v03.png"
+    },
+    {
+      "file": "artwork/approved/door-closed-v02.png",
+      "sha256": "f0b8e369655085e94cdbf4c84a3a4f764689d1ee84eda41ff69607625bd452d6",
+      "source": "artwork/approved/door-closed-v02.png"
+    },
+    {
+      "file": "artwork/approved/father-inspect-v02.png",
+      "sha256": "d21b6950208bed3cdcc081a6a1eb72deb708fdf1d8c62d9e2d6aa76796b8c6bd",
+      "source": "artwork/approved/father-inspect-v02.png"
+    },
+    {
+      "file": "artwork/approved/flashlight-body-v02.png",
+      "sha256": "7211a88ac6f6eb85c5ea3796d2e6adef50a037a33387397edad73409b49082bb",
+      "source": "artwork/approved/flashlight-body-v02.png"
+    },
+    {
+      "file": "artwork/references/style/mother-on-gray.png",
+      "sha256": "f1853190bb8a90efad9c3db1fe27cbaaabdf2eb512ee5117c2aa45eb68427dee",
+      "source": "artwork/references/style/mother-on-gray.png"
+    },
+    {
+      "file": "artwork/approved/shadow-active-v02.png",
+      "sha256": "6ccdaa326e7c0528e2d305d9cd690037e1730bbe619b86383954f1924a86ef41",
+      "source": "artwork/approved/shadow-active-v02.png"
+    }
+  ],
+  "assets": [
+    {
+      "id": "B01",
+      "name": "Cửa mở",
+      "file": "artwork/batch-02/approved/door-open-v01.png",
+      "version": "v01",
+      "origin": "generated",
+      "tool": "built-in image_gen",
+      "model": null,
+      "source_refs": [
+        "door-ajar-v03.png",
+        "door-closed-v02.png"
+      ],
+      "prompt_file": "artwork/batch-02/prompts/B01-door-open-v01.txt",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "crop_bounds": [
+        376,
+        112,
+        872,
+        1146
+      ],
+      "kind": "negative_space",
+      "composition": "Cánh cửa thu về bên bản lề trái; phần lớn khoảng cửa trống.",
+      "sha256": "f093d0954cb2afd8693fa9b6992858baefa85bcfcbff9aee87d1665670338ba3",
+      "qa": {
+        "png_opens": true,
+        "has_real_transparency": true,
+        "alpha_range": [
+          0,
+          255
+        ],
+        "visible_bbox_alpha_16": [
+          376,
+          112,
+          872,
+          1146
+        ],
+        "edge_crop": "Visible figure/object inside canvas.",
+        "full_body_inside_canvas": null,
+        "style_review": "Inspected on gray/light checkerboards and in layered room compositions against Mother and Batch 01 v02; team review pending.",
+        "device_testing": false,
+        "reviewer": "Codex; final team art approval pending"
+      },
+      "status": "review_ready",
+      "figma_status": "not_imported",
+      "author": "AI-assisted artwork directed and reviewed by Codex"
+    },
+    {
+      "id": "B02",
+      "name": "Mother / jumpscare",
+      "file": "artwork/batch-02/approved/mother-jumpscare-v01.png",
+      "version": "v01",
+      "origin": "generated",
+      "tool": "built-in image_gen",
+      "model": null,
+      "source_refs": [
+        "mother-on-gray.png",
+        "Mother silhouette.png"
+      ],
+      "prompt_file": "artwork/batch-02/prompts/B02-mother-jumpscare-v01.txt",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "crop_bounds": [
+        0,
+        17,
+        1254,
+        1254
+      ],
+      "kind": "close_up",
+      "composition": "Mặt nghiêng và tóc quét ngang; góc nhìn từ gối.",
+      "sha256": "39a243402c850ee6b3e0879abe9a2ae50ddf4d0836b6060b9597e2ca688e6f68",
+      "qa": {
+        "png_opens": true,
+        "has_real_transparency": true,
+        "alpha_range": [
+          0,
+          255
+        ],
+        "visible_bbox_alpha_16": [
+          0,
+          17,
+          1254,
+          1254
+        ],
+        "edge_crop": "Intentional upper-body / foreground crop; eyes and main pose reviewed.",
+        "full_body_inside_canvas": null,
+        "style_review": "Inspected on gray/light checkerboards and in layered room compositions against Mother and Batch 01 v02; team review pending.",
+        "device_testing": false,
+        "reviewer": "Codex; final team art approval pending"
+      },
+      "status": "review_ready",
+      "figma_status": "not_imported",
+      "author": "AI-assisted artwork directed and reviewed by Codex"
+    },
+    {
+      "id": "B03",
+      "name": "Father / rời đi giả",
+      "file": "artwork/batch-02/approved/father-fake-departure-v01.png",
+      "version": "v01",
+      "origin": "generated",
+      "tool": "built-in image_gen",
+      "model": null,
+      "source_refs": [
+        "father-inspect-v02.png",
+        "mother-on-gray.png"
+      ],
+      "prompt_file": "artwork/batch-02/prompts/B03-father-fake-departure-v01.txt",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "crop_bounds": [
+        357,
+        53,
+        862,
+        1223
+      ],
+      "kind": "full_body",
+      "composition": "Lưng ba phần tư, một chân bước, mặt quay đi.",
+      "sha256": "58540befd28fec5e42f82e0d85144a75da7922b6d5415c9cf575f17a9d242119",
+      "qa": {
+        "png_opens": true,
+        "has_real_transparency": true,
+        "alpha_range": [
+          0,
+          255
+        ],
+        "visible_bbox_alpha_16": [
+          357,
+          53,
+          862,
+          1223
+        ],
+        "edge_crop": "Visible figure/object inside canvas.",
+        "full_body_inside_canvas": true,
+        "style_review": "Inspected on gray/light checkerboards and in layered room compositions against Mother and Batch 01 v02; team review pending.",
+        "device_testing": false,
+        "reviewer": "Codex; final team art approval pending"
+      },
+      "status": "review_ready",
+      "figma_status": "not_imported",
+      "author": "AI-assisted artwork directed and reviewed by Codex"
+    },
+    {
+      "id": "B04",
+      "name": "Father / kiểm tra lại",
+      "file": "artwork/batch-02/approved/father-recheck-v01.png",
+      "version": "v01",
+      "origin": "generated",
+      "tool": "built-in image_gen",
+      "model": null,
+      "source_refs": [
+        "father-inspect-v02.png",
+        "B03",
+        "mother-on-gray.png"
+      ],
+      "prompt_file": "artwork/batch-02/prompts/B04-father-recheck-v01.txt",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "crop_bounds": [
+        288,
+        48,
+        1000,
+        1238
+      ],
+      "kind": "full_body",
+      "composition": "Torso xoắn, đầu nghiêng nhìn lại, một tay bám jamb.",
+      "sha256": "a03b099dda9a0a8f2b775f6ddee6c9a2724f05360f0d98987f615ff825492dc5",
+      "qa": {
+        "png_opens": true,
+        "has_real_transparency": true,
+        "alpha_range": [
+          0,
+          255
+        ],
+        "visible_bbox_alpha_16": [
+          288,
+          48,
+          1000,
+          1238
+        ],
+        "edge_crop": "Visible figure/object inside canvas.",
+        "full_body_inside_canvas": true,
+        "style_review": "Inspected on gray/light checkerboards and in layered room compositions against Mother and Batch 01 v02; team review pending.",
+        "device_testing": false,
+        "reviewer": "Codex; final team art approval pending"
+      },
+      "status": "review_ready",
+      "figma_status": "not_imported",
+      "author": "AI-assisted artwork directed and reviewed by Codex"
+    },
+    {
+      "id": "B05",
+      "name": "Father / jumpscare",
+      "file": "artwork/batch-02/approved/father-jumpscare-v01.png",
+      "version": "v01",
+      "origin": "generated",
+      "tool": "built-in image_gen",
+      "model": null,
+      "source_refs": [
+        "father-inspect-v02.png",
+        "mother-on-gray.png"
+      ],
+      "prompt_file": "artwork/batch-02/prompts/B05-father-jumpscare-v01.txt",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "crop_bounds": [
+        6,
+        59,
+        1254,
+        1254
+      ],
+      "kind": "close_up",
+      "composition": "Bàn tay lớn vào tiền cảnh; mặt và vai nằm lùi phía sau.",
+      "sha256": "a79f90d4be8363b0945e874d97aa70d0db85dc328506e2e19c6dbcdea3ca0600",
+      "qa": {
+        "png_opens": true,
+        "has_real_transparency": true,
+        "alpha_range": [
+          0,
+          255
+        ],
+        "visible_bbox_alpha_16": [
+          6,
+          59,
+          1254,
+          1254
+        ],
+        "edge_crop": "Intentional upper-body / foreground crop; eyes and main pose reviewed.",
+        "full_body_inside_canvas": null,
+        "style_review": "Inspected on gray/light checkerboards and in layered room compositions against Mother and Batch 01 v02; team review pending.",
+        "device_testing": false,
+        "reviewer": "Codex; final team art approval pending"
+      },
+      "status": "review_ready",
+      "figma_status": "not_imported",
+      "author": "AI-assisted artwork directed and reviewed by Codex"
+    },
+    {
+      "id": "B06",
+      "name": "Shadow / bị đẩy lùi",
+      "file": "artwork/batch-02/approved/shadow-repelled-v01.png",
+      "version": "v01",
+      "origin": "generated",
+      "tool": "built-in image_gen",
+      "model": null,
+      "source_refs": [
+        "shadow-active-v02.png",
+        "mother-on-gray.png"
+      ],
+      "prompt_file": "artwork/batch-02/prompts/B06-shadow-repelled-v01.txt",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "crop_bounds": [
+        288,
+        141,
+        1157,
+        1180
+      ],
+      "kind": "full_body",
+      "composition": "Tay che mặt, lưng cong, chân kéo lùi; beam tách lớp.",
+      "sha256": "5c2d594e43856d186914989546abf50dacec309e5de5d6d4a21129335517e46e",
+      "qa": {
+        "png_opens": true,
+        "has_real_transparency": true,
+        "alpha_range": [
+          0,
+          255
+        ],
+        "visible_bbox_alpha_16": [
+          288,
+          141,
+          1157,
+          1180
+        ],
+        "edge_crop": "Visible figure/object inside canvas.",
+        "full_body_inside_canvas": true,
+        "style_review": "Inspected on gray/light checkerboards and in layered room compositions against Mother and Batch 01 v02; team review pending.",
+        "device_testing": false,
+        "reviewer": "Codex; final team art approval pending"
+      },
+      "status": "review_ready",
+      "figma_status": "not_imported",
+      "author": "AI-assisted artwork directed and reviewed by Codex"
+    },
+    {
+      "id": "B07",
+      "name": "Shadow / jumpscare",
+      "file": "artwork/batch-02/approved/shadow-jumpscare-v01.png",
+      "version": "v01",
+      "origin": "generated",
+      "tool": "built-in image_gen",
+      "model": null,
+      "source_refs": [
+        "shadow-active-v02.png",
+        "mother-on-gray.png"
+      ],
+      "prompt_file": "artwork/batch-02/prompts/B07-shadow-jumpscare-v01.txt",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "crop_bounds": [
+        4,
+        0,
+        1254,
+        1254
+      ],
+      "kind": "close_up",
+      "composition": "Mặt trống áp sát, mắt nhỏ, tay cong bao quanh; không miệng/răng.",
+      "sha256": "3d523b179c4a23a956a1824212f6a31617aeb0367658f5b1a0d78b682d126f7b",
+      "qa": {
+        "png_opens": true,
+        "has_real_transparency": true,
+        "alpha_range": [
+          0,
+          255
+        ],
+        "visible_bbox_alpha_16": [
+          4,
+          0,
+          1254,
+          1254
+        ],
+        "edge_crop": "Intentional upper-body / foreground crop; eyes and main pose reviewed.",
+        "full_body_inside_canvas": null,
+        "style_review": "Inspected on gray/light checkerboards and in layered room compositions against Mother and Batch 01 v02; team review pending.",
+        "device_testing": false,
+        "reviewer": "Codex; final team art approval pending"
+      },
+      "status": "review_ready",
+      "figma_status": "not_imported",
+      "author": "AI-assisted artwork directed and reviewed by Codex"
+    },
+    {
+      "id": "B08",
+      "name": "Flashlight / beam",
+      "file": "artwork/batch-02/approved/flashlight-beam-v01.png",
+      "version": "v01",
+      "origin": "vector",
+      "tool": "SVG paths/gradients + Chromium PNG export",
+      "model": null,
+      "source_refs": [
+        "flashlight-body-v02.png"
+      ],
+      "prompt_file": "artwork/batch-02/prompts/B08-flashlight-beam-v01.txt",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "crop_bounds": [
+        213,
+        155,
+        815,
+        949
+      ],
+      "kind": "effect",
+      "composition": "Cone cong bất đối xứng, mép feather, opacity chỉnh độc lập.",
+      "sha256": "ba28d0182e26ce347dfa6f36957b40c420e7bf0baaccca86459f8cbba67b4094",
+      "qa": {
+        "png_opens": true,
+        "has_real_transparency": true,
+        "alpha_range": [
+          0,
+          119
+        ],
+        "visible_bbox_alpha_16": [
+          213,
+          155,
+          815,
+          949
+        ],
+        "edge_crop": "Visible figure/object inside canvas.",
+        "full_body_inside_canvas": null,
+        "style_review": "Inspected on gray/light checkerboards and in layered room compositions against Mother and Batch 01 v02; team review pending.",
+        "device_testing": false,
+        "reviewer": "Codex; final team art approval pending"
+      },
+      "status": "review_ready",
+      "figma_status": "not_imported",
+      "editable_source": "artwork/batch-02/approved/flashlight-beam-v01.svg",
+      "editable_source_sha256": "7ad694f74460d422513a0e01cc8cc132ba37b22093815ab98ef0050bd3ccab3b",
+      "beam_origin": [
+        512,
+        948
+      ],
+      "beam_direction": "up",
+      "review_note": "Action feedback only; never anticipatory threat cue.",
+      "author": "Codex / native SVG effect"
+    }
+  ],
+  "qa_summary": {
+    "asset_count": 8,
+    "png_files": 8,
+    "editable_beam_svg": true,
+    "transparent_pngs": 8,
+    "full_body_pose_files": 3,
+    "intentional_closeups": 3,
+    "open_door_hole_alpha_at_700_700": 0,
+    "no_device_gameplay_or_usability_results": true,
+    "visual_review_artifacts": [
+      "reviews/contact-sheet-gray.png",
+      "reviews/contact-sheet-light.png",
+      "reviews/storyboard.png",
+      "reviews/scene-door-open.png",
+      "reviews/scene-shadow-repelled.png"
+    ],
+    "reviewer": "Codex; final team art approval pending"
+  },
+  "figma": {
+    "status": "not_imported",
+    "previous_integration_note": "Earlier Batch 01 integration reached Starter MCP quota; no Batch 02 Figma upload attempted."
+  },
+  "placement_notes": {
+    "door_family_common_crop": [
+      376,
+      112,
+      872,
+      1146
+    ],
+    "door_preview_position": [
+      1017,
+      162
+    ],
+    "door_preview_height": 374,
+    "father_ground_y": 536,
+    "father_native_scale": 0.2879799666110184,
+    "beam_preview_box": [
+      850,
+      106,
+      512,
+      512
+    ],
+    "beam_origin_in_preview": [
+      1106,
+      580
+    ],
+    "beam_export_canvas": [
+      1024,
+      1024
+    ]
+  }
+}

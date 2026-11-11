@@ -29,3 +29,25 @@ Matching same-lane hitboxes must overlap to lose (`Obstacle`); changing lanes fa
 `index.html?test=1` passed 38 browser screen-model checks for objectives, rendered lane edges, once-only scoring, collision priority, victory, freeze/resume, retry, practice and simulated recovery. Pointer-driven smoke also exercised adjacent lane changes, edge taps, hidden-phone freeze, a 50-point win and collision defeat. These are not Unity, device, accessibility, listening-study or real-service results.
 
 Participant review is pending. Record anonymous task success, assistance, wrong turns and actual comments; do not treat screen assertions as usability findings.
+
+## 5. Pixel UI and a one-minute presentation route
+
+The proposed game uses black/white characters, a dark grayscale background, square panels/buttons and readable monospace text. The report and deck keep their light reading background. `../assets/pixel-sprites.json` stores the original sprite grids; the HTML embeds the same data so it opens without a server. No external pixel font or downloaded character art is required.
+
+1. **0–10 s:** Menu → Choose Night; explain Completed / Available / Locked.
+2. **10–20 s:** Start Night 1; use the reviewer **Show / hide phone** action, then tap once.
+3. **20–30 s:** Hide the phone; Pause → Resume. End the three-second preparation using the reviewer control below the device.
+4. **30–40 s:** Reveal the phone, use **Set objective one action from win**, then land the final hit. Show the saved result.
+5. **40–50 s:** Set offline, choose Submit and enter a nickname if prompted. Show Pending and local progress remaining safe.
+6. **50–60 s:** Set online → Retry submission. Show Sent; then Menu → Leaderboard.
+
+This is a guided screen demonstration; it does not measure actual timing or call a server. The art-direction sheet is an export view, not a gameplay threat overlay.
+
+Re-export the mockups used by both report and slides:
+
+```sh
+python docs/assignment-1/prototype/capture_mockups.py
+# Or supply --browser /path/to/chromium
+```
+
+The exporter checks sprite-source consistency and captures 24 deterministic 1280×720 views. Export-only loading/deletion illustrations do not exercise real failures. To run the existing screen-model checks, open `index.html?test=1` and inspect the PASS summary.

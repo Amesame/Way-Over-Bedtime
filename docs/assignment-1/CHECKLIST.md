@@ -24,7 +24,7 @@
 
 - [ ] Run `./build.sh`; resolve errors, undefined references and visible layout collisions.
 - [ ] Review updated diagram pages and paired mockup pages at readable zoom.
-- [ ] Regenerate `../assignment-1-source.zip` without auxiliary build files.
+- [ ] Regenerate `../../dist/assignment-1-source.zip` without auxiliary build files.
 - [ ] Extract the archive to an empty directory and build it independently.
 - [ ] Keep the retired scaffold on its archive branch; do not merge it into `main`.
 

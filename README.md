@@ -1,23 +1,27 @@
-# Way Over Bedtime - Mobile Development
+# Way Over Bedtime
 
-A mobile horror-stealth game design for Assignment 1. A child secretly plays a different phone minigame each night while avoiding bedroom threats.
+Mobile horror game project for CO3043. Each night combines a phone minigame with bedroom threats. The design baseline is version 1.1 / `standard-v4`.
 
-| Night | Minigame | Enemies |
+| Night | Phone game | Enemies |
 |---|---|---|
-| 1 | Fight Panda: 60 HP, 1 damage per hit. | Mother |
-| 2 | Jumping Panda: 100 obstacles, 1 point each, win at 100. | Mother + Father |
-| 3 | Panda Lane Runner: switch lanes, safely pass 50 obstacle rows. | Mother + Father + Shadow |
+| 1 | Fight Panda, 60 HP | Mother |
+| 2 | Jumping Panda, 100 obstacles | Mother and Father |
+| 3 | Panda Lane Runner, 50 rows | Mother, Father and Shadow |
 
-Swipe up/down to reveal/hide the phone; hold two fingers to pretend to sleep. Music alone signals danger, without threat banners or countdowns; sound is required. Father pretends to leave and rechecks immediately; Shadow requires open eyes and a held flashlight. The campaign works offline, with optional guest-score submission.
+The Unity project currently implements the Night 1 prototype. The merged baseline includes Android build tooling and EditMode/PlayMode tests. The artwork collection contains 61 sprites, four paired-pose animation clips and 11 editable UI prefabs. Device acceptance and the remaining nights are tracked in the development plan.
 
-Version 1.1 is design only. Unity gameplay, the backend and device acceptance work belong to Assignment 2. The browser walkthrough simulates screen behaviour, not an implemented mobile build.
+## Project files
 
-## Documents
+| Location | Contents |
+|---|---|
+| [WayOverBedtime](WayOverBedtime/README.md) | Unity project, build commands and tests |
+| [Gameplay specification](docs/mobile_game_spec.md) | Current rules and acceptance baseline |
+| [Development plan](docs/development-plan.md) | Implementation status and remaining work |
+| [Artwork](artwork/README.md) | Selected sources, original drawings, prompts and previews |
+| [Assignment 1](docs/assignment-1/README.md) | Report source/PDF, presentation, browser walkthrough and Figma records |
+| [Course rubric](docs/mobile_development_grading_rubric.md) | Assignment grading criteria |
+| [Course syllabus](docs/references/course-syllabus.pdf) | Supplied CO3043 syllabus |
 
-- [Current gameplay specification](docs/mobile_game_spec.md)
-- [Report PDF](docs/assignment-1/report.pdf) and [build instructions](docs/assignment-1/README.md)
-- [Slides](present/Way_Over_Bedtime_Assignment1.pptx), [viewing PDF](present/Way_Over_Bedtime_Assignment1.pdf), [Vietnamese notes](present/Way_Over_Bedtime_Speaker_Notes_VI.md)
-- [Clickable screen walkthrough](docs/assignment-1/prototype/index.html)
-- [Change log](docs/assignment-1/CHANGELOG.md), [submission checklist](docs/assignment-1/CHECKLIST.md), [implementation plan](docs/implementation-plan.md)
+Import the complete artwork collection through **Assets → Import Package → Custom Package**. The installed version lives in `WayOverBedtime/Assets/Artwork`. [Unity artwork package](dist/WayOverBedtime-Artwork.unitypackage)
 
-Build the report with `./docs/assignment-1/build.sh` using XeLaTeX/latexmk or Tectonic and Liberation Serif. The earlier illustrated specification is superseded by the current Markdown and report.
+Build the report with `./docs/assignment-1/build.sh`. Rebuild the presentation with `python docs/assignment-1/presentation/generate_slides.py --pdf`. Unity build and test commands are in the project README.

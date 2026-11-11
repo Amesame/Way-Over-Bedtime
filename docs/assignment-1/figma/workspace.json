@@ -1,0 +1,62 @@
+{
+  "fileKey": "6YiiDavrcF0oA02xelidKY",
+  "fileUrl": "https://www.figma.com/design/6YiiDavrcF0oA02xelidKY",
+  "pageId": "0:1",
+  "screenIds": {
+    "menu": "7:46",
+    "nights": "7:67",
+    "tutorial": "7:96",
+    "fight": "7:113",
+    "jump": "7:136",
+    "lane": "7:161",
+    "pause": "7:187",
+    "prepare": "7:203",
+    "settings": "7:215",
+    "victory": "7:232",
+    "defeat": "7:254",
+    "records": "7:271",
+    "board": "7:284",
+    "guest": "7:301",
+    "pending": "7:318"
+  },
+  "assetNodeIds": {
+    "Title.png": "2:22",
+    "Phone.png": "2:24",
+    "Mother silhouette.png": "2:26",
+    "Rabbit and Panda.png": "2:28",
+    "Rabbit stab Panda.png": "2:30",
+    "Rabbit kill Panda.png": "2:32",
+    "Eyelid.png": "2:34",
+    "hand.png": "2:36"
+  },
+  "buttonComponentIds": {
+    "Primary": "2:37",
+    "Secondary": "2:39",
+    "Disabled": "2:41"
+  },
+  "validation": {
+    "screenCount": 15,
+    "screenSize": [
+      1280,
+      720
+    ],
+    "prototypeLinkCount": 44,
+    "flowStart": "7:46",
+    "fonts": [
+      "Roboto Mono"
+    ],
+    "descendantCount": 272,
+    "nodeCounts": {
+      "FRAME": 105,
+      "TEXT": 129,
+      "INSTANCE": 44,
+      "RECTANGLE": 9
+    },
+    "layoutOverflowCount": 0,
+    "buttonLabelOverflowCount": 0,
+    "originalAssetsImported": 8,
+    "fullUiRasterScreenshotsUsed": false,
+    "visualReview": "Canvas composition inspected; multiline sizing, button labels and result art contrast corrected.",
+    "limits": "Static navigation prototype. No gameplay, device, service or usability testing."
+  }
+}

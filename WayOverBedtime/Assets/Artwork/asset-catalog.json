@@ -6,7 +6,7 @@
     {
       "file": "Bedroom/bedroom-base-v02.png",
       "sources": [
-        "docs/assignment-1/assets/art/approved/bedroom-base-v02.png"
+        "artwork/approved/bedroom-base-v02.png"
       ],
       "guid": "24be1f99db5159a5af446171b67c778e",
       "sha256": "666ceb09701c240e54287c6d3b1c0ef5154822810252de820b99b71e4b7e2aa4",
@@ -19,7 +19,7 @@
     {
       "file": "Bedroom/bedroom-dawn-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-04/approved/bedroom-dawn-v01.png"
+        "artwork/batch-04/approved/bedroom-dawn-v01.png"
       ],
       "guid": "8f79aa0b859157c3bcb8afb0e1d02b1d",
       "sha256": "ed11b75b055ae2dc1b8ada4629830f252e49cc7f922a26ec6b99eb6745c4a5ab",
@@ -30,9 +30,35 @@
       "mode": "RGB"
     },
     {
+      "file": "Bedroom/bedside-props-v01.png",
+      "sources": [
+        "artwork/batch-05/approved/bedside-props-v01.png"
+      ],
+      "guid": "9d05e91581a85ea2a56d517f78bca06f",
+      "sha256": "4d95c63334f613f23efca8120530a8aa5676d3592b1175d6066f2a588531c5df",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "file": "Bedroom/blanket-foreground-v01.png",
+      "sources": [
+        "artwork/batch-05/approved/blanket-foreground-v01.png"
+      ],
+      "guid": "015ff2802b8d57d29005dbb180124734",
+      "sha256": "7c97f3f8d436d597defcc4111c079bc77ad3cd93911170088242cd521436042c",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGBA"
+    },
+    {
       "file": "Bedroom/door-ajar-v03.png",
       "sources": [
-        "docs/assignment-1/assets/art/approved/door-ajar-v03.png"
+        "artwork/approved/door-ajar-v03.png"
       ],
       "guid": "aaa9b7101e27515888b1764127c5b564",
       "sha256": "1aff424b6d0939be9749f4f38e68b264b24e4852ba3c246bbd55f3b0ccd1fa3e",
@@ -45,7 +71,7 @@
     {
       "file": "Bedroom/door-closed-v02.png",
       "sources": [
-        "docs/assignment-1/assets/art/approved/door-closed-v02.png"
+        "artwork/approved/door-closed-v02.png"
       ],
       "guid": "3bd9e70d5c1e5be58d2978f1bd2713d8",
       "sha256": "f0b8e369655085e94cdbf4c84a3a4f764689d1ee84eda41ff69607625bd452d6",
@@ -58,7 +84,7 @@
     {
       "file": "Bedroom/door-open-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-02/approved/door-open-v01.png"
+        "artwork/batch-02/approved/door-open-v01.png"
       ],
       "guid": "adac5fef1ba65ba7a850ecb58d381f00",
       "sha256": "f093d0954cb2afd8693fa9b6992858baefa85bcfcbff9aee87d1665670338ba3",
@@ -69,9 +95,22 @@
       "mode": "RGBA"
     },
     {
+      "file": "Bedroom/window-curtain-v01.png",
+      "sources": [
+        "artwork/batch-05/approved/window-curtain-v01.png"
+      ],
+      "guid": "68a4c715740852758f5127b1c2419ef7",
+      "sha256": "e6d39b77b0db1e6d4de6bf2d42a95a9369e796315ccaa9c65ce97a82c1a98152",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA"
+    },
+    {
       "file": "Encounters/father-fake-departure-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-02/approved/father-fake-departure-v01.png"
+        "artwork/batch-02/approved/father-fake-departure-v01.png"
       ],
       "guid": "7231e1b265035c14baf0d5544af068b8",
       "sha256": "58540befd28fec5e42f82e0d85144a75da7922b6d5415c9cf575f17a9d242119",
@@ -82,9 +121,22 @@
       "mode": "RGBA"
     },
     {
+      "file": "Encounters/father-idle-b-v01.png",
+      "sources": [
+        "artwork/batch-05/approved/father-idle-b-v01.png"
+      ],
+      "guid": "c001a9d55c0758f59a912c90213e2df8",
+      "sha256": "03aff8eea2d119e5915a07d400f014b50ae23f32b0529b7e27e8376753dc08c0",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA"
+    },
+    {
       "file": "Encounters/father-inspect-v02.png",
       "sources": [
-        "docs/assignment-1/assets/art/approved/father-inspect-v02.png"
+        "artwork/approved/father-inspect-v02.png"
       ],
       "guid": "9ba8f7ce3d1a596eb04d9d52210ce667",
       "sha256": "d21b6950208bed3cdcc081a6a1eb72deb708fdf1d8c62d9e2d6aa76796b8c6bd",
@@ -97,7 +149,7 @@
     {
       "file": "Encounters/father-jumpscare-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-02/approved/father-jumpscare-v01.png"
+        "artwork/batch-02/approved/father-jumpscare-v01.png"
       ],
       "guid": "3ec000a3300d58de9933f2afa9e0418a",
       "sha256": "a79f90d4be8363b0945e874d97aa70d0db85dc328506e2e19c6dbcdea3ca0600",
@@ -110,7 +162,7 @@
     {
       "file": "Encounters/father-recheck-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-02/approved/father-recheck-v01.png"
+        "artwork/batch-02/approved/father-recheck-v01.png"
       ],
       "guid": "5dc0fb8d4bda5eb7824164efecf4882a",
       "sha256": "a03b099dda9a0a8f2b775f6ddee6c9a2724f05360f0d98987f615ff825492dc5",
@@ -123,7 +175,7 @@
     {
       "file": "Encounters/flashlight-beam-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-02/approved/flashlight-beam-v01.png"
+        "artwork/batch-02/approved/flashlight-beam-v01.png"
       ],
       "guid": "268617127f425a1295abd714a994c0e4",
       "sha256": "ba28d0182e26ce347dfa6f36957b40c420e7bf0baaccca86459f8cbba67b4094",
@@ -136,7 +188,7 @@
     {
       "file": "Encounters/flashlight-body-v02.png",
       "sources": [
-        "docs/assignment-1/assets/art/approved/flashlight-body-v02.png"
+        "artwork/approved/flashlight-body-v02.png"
       ],
       "guid": "3377552402ba5b45bd0e718ad3905480",
       "sha256": "7211a88ac6f6eb85c5ea3796d2e6adef50a037a33387397edad73409b49082bb",
@@ -147,9 +199,23 @@
       "mode": "RGBA"
     },
     {
+      "file": "Encounters/mother-idle-b-v01.png",
+      "sources": [
+        "artwork/batch-05/approved/mother-idle-b-v01.png",
+        "artwork/batch-04/approved/mother-inspect-redraw-v01.png"
+      ],
+      "guid": "2f46dbd1191b5df6b2062975f3e6746e",
+      "sha256": "0820da991fabf0c6afca1c87465129829d3bc34650d03a806be70b445983fa2c",
+      "size": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA"
+    },
+    {
       "file": "Encounters/mother-jumpscare-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-02/approved/mother-jumpscare-v01.png"
+        "artwork/batch-02/approved/mother-jumpscare-v01.png"
       ],
       "guid": "62f2f78bc2e256f8adcf8052e8507a10",
       "sha256": "39a243402c850ee6b3e0879abe9a2ae50ddf4d0836b6060b9597e2ca688e6f68",
@@ -162,7 +228,7 @@
     {
       "file": "Encounters/shadow-active-v02.png",
       "sources": [
-        "docs/assignment-1/assets/art/approved/shadow-active-v02.png"
+        "artwork/approved/shadow-active-v02.png"
       ],
       "guid": "230658a2b6735e16a01627cebe014526",
       "sha256": "6ccdaa326e7c0528e2d305d9cd690037e1730bbe619b86383954f1924a86ef41",
@@ -175,7 +241,7 @@
     {
       "file": "Encounters/shadow-jumpscare-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-02/approved/shadow-jumpscare-v01.png"
+        "artwork/batch-02/approved/shadow-jumpscare-v01.png"
       ],
       "guid": "b67e2020dcaf5fa09b0b5f6b24ff17c1",
       "sha256": "3d523b179c4a23a956a1824212f6a31617aeb0367658f5b1a0d78b682d126f7b",
@@ -188,7 +254,7 @@
     {
       "file": "Encounters/shadow-repelled-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-02/approved/shadow-repelled-v01.png"
+        "artwork/batch-02/approved/shadow-repelled-v01.png"
       ],
       "guid": "6b6be961606e561294ca92c983718e88",
       "sha256": "5c2d594e43856d186914989546abf50dacec309e5de5d6d4a21129335517e46e",
@@ -201,8 +267,8 @@
     {
       "file": "Hoang/Eyelid.png",
       "sources": [
-        "docs/assignment-1/assets/art/references/hoang/Eyelid.png",
-        "docs/assignment-1/assets/art/batch-04/approved/overlays/eyelid-upper-v01.svg"
+        "artwork/references/hoang/Eyelid.png",
+        "artwork/batch-04/approved/overlays/eyelid-upper-v01.svg"
       ],
       "guid": "480ef0fb90afd534ea7f8591655463ba",
       "sha256": "6af6bd1485650cd3cdee7a9e45f291e54a5b69c242267a6d7d502ea195811060",
@@ -215,8 +281,8 @@
     {
       "file": "Hoang/Mother silhouette.png",
       "sources": [
-        "docs/assignment-1/assets/art/references/hoang/Mother silhouette.png",
-        "docs/assignment-1/assets/art/batch-04/approved/mother-inspect-redraw-v01.png"
+        "artwork/references/hoang/Mother silhouette.png",
+        "artwork/batch-04/approved/mother-inspect-redraw-v01.png"
       ],
       "guid": "8b268861289070b489cb4dd9ed3bf893",
       "sha256": "c79b53bb8623a1a8d0c685a36a9d2c512fccf3bb4f0acd04fefef58261de9e02",
@@ -229,8 +295,8 @@
     {
       "file": "Hoang/Phone.png",
       "sources": [
-        "docs/assignment-1/assets/art/references/hoang/Phone.png",
-        "docs/assignment-1/assets/art/batch-04/approved/phone-redraw-v01.png"
+        "artwork/references/hoang/Phone.png",
+        "artwork/batch-04/approved/phone-redraw-v01.png"
       ],
       "guid": "a3769baedc0a1f54cb7f1f984d4b7050",
       "sha256": "90ca7da964392bc256ce28bd45b2eec4170f7529dc801ac91ad5eb288b4fe455",
@@ -243,9 +309,9 @@
     {
       "file": "Hoang/Rabbit and Panda.png",
       "sources": [
-        "docs/assignment-1/assets/art/references/hoang/Rabbit and Panda.png",
-        "docs/assignment-1/assets/art/batch-03/approved/rabbit-idle-v01.png",
-        "docs/assignment-1/assets/art/batch-03/approved/panda-idle-v01.png"
+        "artwork/references/hoang/Rabbit and Panda.png",
+        "artwork/batch-03/approved/rabbit-idle-v01.png",
+        "artwork/batch-03/approved/panda-idle-v01.png"
       ],
       "guid": "8cb232cde2bfa1141b6e705284c97424",
       "sha256": "69d968edb78d9347db0903e7f32afe55f897d025d7378fce6e2a6cc11a5119a8",
@@ -258,9 +324,9 @@
     {
       "file": "Hoang/Rabbit kill Panda.png",
       "sources": [
-        "docs/assignment-1/assets/art/references/hoang/Rabbit kill Panda.png",
-        "docs/assignment-1/assets/art/batch-03/approved/rabbit-idle-v01.png",
-        "docs/assignment-1/assets/art/batch-03/approved/panda-defeated-v01.png"
+        "artwork/references/hoang/Rabbit kill Panda.png",
+        "artwork/batch-03/approved/rabbit-idle-v01.png",
+        "artwork/batch-03/approved/panda-defeated-v01.png"
       ],
       "guid": "7862491e53f23f942b649f2c892f0187",
       "sha256": "9aa82c8eaf701eb8cddec65da869814b2bdc036aa15d5c1424b8bbb6d4afbc73",
@@ -273,9 +339,9 @@
     {
       "file": "Hoang/Rabbit stab Panda.png",
       "sources": [
-        "docs/assignment-1/assets/art/references/hoang/Rabbit stab Panda.png",
-        "docs/assignment-1/assets/art/batch-03/approved/rabbit-strike-v01.png",
-        "docs/assignment-1/assets/art/batch-03/approved/panda-hurt-v01.png"
+        "artwork/references/hoang/Rabbit stab Panda.png",
+        "artwork/batch-03/approved/rabbit-strike-v01.png",
+        "artwork/batch-03/approved/panda-hurt-v01.png"
       ],
       "guid": "8aa7561f07cdb4a4ebe0fa3e706f936a",
       "sha256": "c2e8ffb302ef11c576b5b98f19a6471aa6d4f7fa9cb88ad78da5744a5a59ef1e",
@@ -288,8 +354,8 @@
     {
       "file": "Hoang/Title.png",
       "sources": [
-        "docs/assignment-1/assets/art/references/hoang/Title.png",
-        "docs/assignment-1/assets/art/batch-04/approved/title-redraw-v01.png"
+        "artwork/references/hoang/Title.png",
+        "artwork/batch-04/approved/title-redraw-v01.png"
       ],
       "guid": "7b93d7ac73b4bc64a9e53078189bedbf",
       "sha256": "376eb5ff5c6e39f2ffdc4c21173af86ad6402f14bffc94edcd83745d7223ead1",
@@ -302,11 +368,11 @@
     {
       "file": "Hoang/hand.png",
       "sources": [
-        "docs/assignment-1/assets/art/references/hoang/hand.png",
-        "docs/assignment-1/assets/art/batch-04/approved/gestures/swipe-up-v01.svg",
-        "docs/assignment-1/assets/art/batch-04/approved/gestures/swipe-down-v01.svg",
-        "docs/assignment-1/assets/art/batch-04/approved/gestures/hold-two-v01.svg",
-        "docs/assignment-1/assets/art/batch-04/approved/gestures/hold-flashlight-v01.svg"
+        "artwork/references/hoang/hand.png",
+        "artwork/batch-04/approved/gestures/swipe-up-v01.svg",
+        "artwork/batch-04/approved/gestures/swipe-down-v01.svg",
+        "artwork/batch-04/approved/gestures/hold-two-v01.svg",
+        "artwork/batch-04/approved/gestures/hold-flashlight-v01.svg"
       ],
       "guid": "18259c9af50ee55408872a655f6a1b64",
       "sha256": "d32fa5b4b6a8cfc00dc0f9fe6feff85ab735aa7715bd8c0dfb0513852953ad97",
@@ -319,7 +385,7 @@
     {
       "file": "Minigames/fight-arena-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-04/approved/fight-arena-v01.png"
+        "artwork/batch-04/approved/fight-arena-v01.png"
       ],
       "guid": "2755983a37ad51ceadcc48fa86364d88",
       "sha256": "a4cdf14253804e733f88c72ebe5c1d61909dacad58964bf33d1a4fca26488962",
@@ -332,7 +398,7 @@
     {
       "file": "Minigames/jump-obstacle-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-03/approved/jump-obstacle-v01.png"
+        "artwork/batch-03/approved/jump-obstacle-v01.png"
       ],
       "guid": "062af6525bb657758bc9408827e1f42d",
       "sha256": "beb1fee3fb5aaacfddc5b5c13fecf09e9933eddf05e06c828b408e8c134a21a3",
@@ -345,7 +411,7 @@
     {
       "file": "Minigames/jump-track-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-03/approved/jump-track-v01.png"
+        "artwork/batch-03/approved/jump-track-v01.png"
       ],
       "guid": "92d4e589ec8b5c909f35db988b7129ca",
       "sha256": "283b013b4e03f88338fc35b3e266afbc2d38afaa08a3150d13a608367a3eae9b",
@@ -358,7 +424,7 @@
     {
       "file": "Minigames/lane-guides-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-03/approved/lane-guides-v01.svg"
+        "artwork/batch-03/approved/lane-guides-v01.svg"
       ],
       "guid": "bbdbe793abe8514894c40633cca4b226",
       "sha256": "91080df85053aec2a5f903c8713fc37e02c4c2246be7e34df0ce3e09022a1204",
@@ -371,7 +437,7 @@
     {
       "file": "Minigames/lane-obstacle-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-03/approved/lane-obstacle-v01.png"
+        "artwork/batch-03/approved/lane-obstacle-v01.png"
       ],
       "guid": "1ac80099909050ef90290f67644eb1fd",
       "sha256": "e49cf81215d2a5eaa2739a5e0c8695647c3d5fdc29bb769feb7ec4bf803c2c61",
@@ -384,7 +450,7 @@
     {
       "file": "Minigames/lane-track-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-03/approved/lane-track-v01.png"
+        "artwork/batch-03/approved/lane-track-v01.png"
       ],
       "guid": "91915de4f0c6531d9474921e470c119a",
       "sha256": "c1333d56fe55edeb74c81b76fa93dc6ac6a4dd6ca4204a7817241d962d719f46",
@@ -397,7 +463,7 @@
     {
       "file": "Minigames/panda-airborne-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-03/approved/panda-airborne-v01.png"
+        "artwork/batch-03/approved/panda-airborne-v01.png"
       ],
       "guid": "f6ce8b82d20c52a5ad3437f7d1e52b77",
       "sha256": "b5eef50f4a2928998ef1d7ec7404926c263d75d7c2721067ea3b4fbfda00237b",
@@ -410,7 +476,7 @@
     {
       "file": "Minigames/panda-defeated-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-03/approved/panda-defeated-v01.png"
+        "artwork/batch-03/approved/panda-defeated-v01.png"
       ],
       "guid": "1b7af2445ebf5180b9b9844e2e3c5fe8",
       "sha256": "8c5fbd184b9a4d44cc90984b86de1ba4606652307b39b5abbfcbf95f7f5aa43a",
@@ -421,9 +487,22 @@
       "mode": "RGBA"
     },
     {
+      "file": "Minigames/panda-grounded-b-v02.png",
+      "sources": [
+        "artwork/batch-05/approved/panda-grounded-b-v02.png"
+      ],
+      "guid": "a8a3ac408cb251d3b0279a4ab0dc7a6c",
+      "sha256": "63ac75cebe908f0f740ab75bc25b5c7b4b01a900bae5754577a82a4672ebf4ce",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA"
+    },
+    {
       "file": "Minigames/panda-grounded-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-03/approved/panda-grounded-v01.png"
+        "artwork/batch-03/approved/panda-grounded-v01.png"
       ],
       "guid": "7ca27e9c995c56d8a79f831b59fb6d53",
       "sha256": "0691c8f971d9538b807901074da5fa0619329fdb39971ac371c46e41cc6ddda6",
@@ -436,7 +515,7 @@
     {
       "file": "Minigames/panda-hurt-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-03/approved/panda-hurt-v01.png"
+        "artwork/batch-03/approved/panda-hurt-v01.png"
       ],
       "guid": "9bf4f2236ffc53299f28207b36a046dc",
       "sha256": "549cf8eb5c1b3278533572ca54e61dbfbc4935fb2972f8b426cf79993f1315ff",
@@ -449,7 +528,7 @@
     {
       "file": "Minigames/panda-idle-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-03/approved/panda-idle-v01.png"
+        "artwork/batch-03/approved/panda-idle-v01.png"
       ],
       "guid": "243b12de02ae59439ad181434a190d51",
       "sha256": "44532ed89ea235dd284b56d44b753e5bde94b7027ce26eea1557a87a203f8f26",
@@ -460,9 +539,22 @@
       "mode": "RGBA"
     },
     {
+      "file": "Minigames/panda-lane-run-b-v01.png",
+      "sources": [
+        "artwork/batch-05/approved/panda-lane-run-b-v01.png"
+      ],
+      "guid": "852577712928588fa5dbf95a57eb8fcf",
+      "sha256": "8a382a13a2c7fb0d63ae518c8f777b556f5e027ab8b57d6166738778dfdcea53",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA"
+    },
+    {
       "file": "Minigames/panda-lane-run-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-03/approved/panda-lane-run-v01.png"
+        "artwork/batch-03/approved/panda-lane-run-v01.png"
       ],
       "guid": "fc64c1a0818a5d8590ffc659228ec660",
       "sha256": "2edb1fdb6f88a9b2c9afdc625ebeea56bda9500c91ad5fd430c16834230be46a",
@@ -475,7 +567,7 @@
     {
       "file": "Minigames/rabbit-idle-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-03/approved/rabbit-idle-v01.png"
+        "artwork/batch-03/approved/rabbit-idle-v01.png"
       ],
       "guid": "e2fe26e871a35d5ebcf390f7d34b0121",
       "sha256": "7aefc20daa9ed51d2fceef7c36f91d5a3d4f7695fd63ad78ee72a6f6eb5548bc",
@@ -488,7 +580,7 @@
     {
       "file": "Minigames/rabbit-strike-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-03/approved/rabbit-strike-v01.png"
+        "artwork/batch-03/approved/rabbit-strike-v01.png"
       ],
       "guid": "aef4c3dad2e25ac2a9b28e825b7ba8f4",
       "sha256": "1fc47859976fd2baead1c392e1f29f72a033bb0c55b3479b42990d87ce8ca1c0",
@@ -501,7 +593,7 @@
     {
       "file": "Overlays/eyes-closed-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-04/approved/overlays/eyes-closed-v01.svg"
+        "artwork/batch-04/approved/overlays/eyes-closed-v01.svg"
       ],
       "guid": "c419b71ffb75566ab6340e1468e13e1e",
       "sha256": "72d94394bc94ffb06f95dc01380c2b46d810ceb689678a951c9813df90d4d533",
@@ -514,7 +606,7 @@
     {
       "file": "Overlays/eyes-closing-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-04/approved/overlays/eyes-closing-v01.svg"
+        "artwork/batch-04/approved/overlays/eyes-closing-v01.svg"
       ],
       "guid": "c224097648175bc6800b87af6e4e0d2a",
       "sha256": "43d5d3479470dab05f2b7861dce8c526c8784e6872f9a9d9637baf36e0be7b4a",
@@ -525,9 +617,22 @@
       "mode": "RGBA"
     },
     {
+      "file": "Overlays/phone-light-spill-v01.png",
+      "sources": [
+        "artwork/batch-05/approved/phone-light-spill-v01.png"
+      ],
+      "guid": "ffdde4aa3b6f55e7bc75b8ef9813c564",
+      "sha256": "18b2fb6ec6e4e7e3192b90c05b126ebd4cd83e7972056164ebe4a8d4e2550b5d",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "RGBA"
+    },
+    {
       "file": "Tutorial/hold-flashlight-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-04/approved/gestures/hold-flashlight-v01.svg"
+        "artwork/batch-04/approved/gestures/hold-flashlight-v01.svg"
       ],
       "guid": "1f9c3ed17aa659a883e62a157e95d649",
       "sha256": "774d08ff5fc118de209b935172a778c50937ee2163c815c3e67f9f49f05ee7aa",
@@ -540,7 +645,7 @@
     {
       "file": "Tutorial/hold-two-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-04/approved/gestures/hold-two-v01.svg"
+        "artwork/batch-04/approved/gestures/hold-two-v01.svg"
       ],
       "guid": "1e0750dffeea5f09b21e6728cd4ea96f",
       "sha256": "0613d63e4b96aa715fc0bf5160c24566a02203559404534d2bc5863139cfc567",
@@ -553,7 +658,7 @@
     {
       "file": "Tutorial/swipe-down-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-04/approved/gestures/swipe-down-v01.svg"
+        "artwork/batch-04/approved/gestures/swipe-down-v01.svg"
       ],
       "guid": "b9c0c65b1c075575beba877180bbe368",
       "sha256": "7d8b6727fc52093241de3a3860958a7d83d7ce29daae14c88108c032eac6f03c",
@@ -566,7 +671,7 @@
     {
       "file": "Tutorial/swipe-up-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-04/approved/gestures/swipe-up-v01.svg"
+        "artwork/batch-04/approved/gestures/swipe-up-v01.svg"
       ],
       "guid": "085bf5db63215a5a8cd6e574dd37dd59",
       "sha256": "cd736394a6c3c976583a7c24c8222c8ddec6d797e302d8575f4d0f82cfb3080c",
@@ -579,7 +684,7 @@
     {
       "file": "Tutorial/tap-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-04/approved/gestures/tap-v01.svg"
+        "artwork/batch-04/approved/gestures/tap-v01.svg"
       ],
       "guid": "2621d7d065e0504889c51391d5a80d30",
       "sha256": "4de22abe8fc0c3f76eafe5d01532c0be6c52c09cd131583d48eafa6e5ec7adf4",
@@ -592,7 +697,7 @@
     {
       "file": "UI/back-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-04/approved/icons/back-v01.svg"
+        "artwork/batch-04/approved/icons/back-v01.svg"
       ],
       "guid": "334954f2d4365013bff12379068ae2dd",
       "sha256": "a2e498d1645d630c195ed424cc4cdab85fd2f6f8bebbe8a64f884e341f680622",
@@ -605,7 +710,7 @@
     {
       "file": "UI/check-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-04/approved/icons/check-v01.svg"
+        "artwork/batch-04/approved/icons/check-v01.svg"
       ],
       "guid": "551cd04af1f651dcb2b40d4172ed8cb8",
       "sha256": "5d37c53ed8089e08128fbe20339c2f433f3be0e6e204c2792408b777296cf374",
@@ -618,7 +723,7 @@
     {
       "file": "UI/flashlight-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-04/approved/icons/flashlight-v01.svg"
+        "artwork/batch-04/approved/icons/flashlight-v01.svg"
       ],
       "guid": "91d263f5f34b53239c345f304b332f79",
       "sha256": "a6da03426cbd759f1c47c90bd806bbf9db4cece345c93e40375510d6550ba37c",
@@ -631,7 +736,7 @@
     {
       "file": "UI/lock-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-04/approved/icons/lock-v01.svg"
+        "artwork/batch-04/approved/icons/lock-v01.svg"
       ],
       "guid": "c14fb506327a58c5ac24d7088db34d2e",
       "sha256": "ddf1e5607fd25931282c8a1174263be442170853cb5ccb48c15efa2ced56a00f",
@@ -644,7 +749,7 @@
     {
       "file": "UI/pause-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-04/approved/icons/pause-v01.svg"
+        "artwork/batch-04/approved/icons/pause-v01.svg"
       ],
       "guid": "9ced9f93e9d85211bb938d9e2281e1ce",
       "sha256": "f2e08ec11da4803e9c691916b9a7897fd047d22fc47d34d761030cc549103bc0",
@@ -657,7 +762,7 @@
     {
       "file": "UI/play-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-04/approved/icons/play-v01.svg"
+        "artwork/batch-04/approved/icons/play-v01.svg"
       ],
       "guid": "9b5d73062fb85766b3fcf66d4fe78a5e",
       "sha256": "0a749bb3753eeba5f5adb40ccbcf2ba5469860ea8239e59764b479ba3a4ee756",
@@ -670,7 +775,7 @@
     {
       "file": "UI/retry-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-04/approved/icons/retry-v01.svg"
+        "artwork/batch-04/approved/icons/retry-v01.svg"
       ],
       "guid": "0a054a0558375e5ea48e8ac89c5a933e",
       "sha256": "f8dbfb97c7b8d13380abffbca32bd4dcc02a5c898be75440c480a08dd5a2ac66",
@@ -683,7 +788,7 @@
     {
       "file": "UI/sound-off-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-04/approved/icons/sound-off-v01.svg"
+        "artwork/batch-04/approved/icons/sound-off-v01.svg"
       ],
       "guid": "8c9272eab04b5c1287230a77921f2671",
       "sha256": "bd4ee175f6a6cf559da094244a6241d85153ec59b67d3a058e7627285cf723b9",
@@ -696,7 +801,7 @@
     {
       "file": "UI/sound-on-v01.png",
       "sources": [
-        "docs/assignment-1/assets/art/batch-04/approved/icons/sound-on-v01.svg"
+        "artwork/batch-04/approved/icons/sound-on-v01.svg"
       ],
       "guid": "32bc9b04bab15c0dbbfd9388647aa369",
       "sha256": "36b47d121ff5496610971440d9a53383e25c2c39df988ae8e76c1ae3b6c0ce1a",
@@ -705,6 +810,40 @@
         96
       ],
       "mode": "RGBA"
+    }
+  ],
+  "animations": [
+    {
+      "file": "Animations/MotherIdle.anim",
+      "frames": [
+        "Hoang/Mother silhouette.png",
+        "Encounters/mother-idle-b-v01.png"
+      ],
+      "duration_seconds": 3.2
+    },
+    {
+      "file": "Animations/FatherIdle.anim",
+      "frames": [
+        "Encounters/father-inspect-v02.png",
+        "Encounters/father-idle-b-v01.png"
+      ],
+      "duration_seconds": 3.6
+    },
+    {
+      "file": "Animations/PandaSideRun.anim",
+      "frames": [
+        "Minigames/panda-grounded-v01.png",
+        "Minigames/panda-grounded-b-v02.png"
+      ],
+      "duration_seconds": 0.42
+    },
+    {
+      "file": "Animations/PandaRearRun.anim",
+      "frames": [
+        "Minigames/panda-lane-run-v01.png",
+        "Minigames/panda-lane-run-b-v01.png"
+      ],
+      "duration_seconds": 0.42
     }
   ]
 }

@@ -1,6 +1,6 @@
 
 # Lecture material is supplied course content; keep it out of the repo.
-docs/slide/
+docs/references/lectures/
 
 # Unity-generated folders, ignored if a Unity project is imported again.
 **/[Ll]ibrary/
@@ -17,3 +17,12 @@ docs/slide/
 **/[Tt]est[Rr]esults/
 **/build.log
 **/Resources/PerformanceTestRun*.json
+
+# Local document locks and Python caches.
+.~lock.*#
+~$*
+__pycache__/
+*.py[cod]
+
+# Rebuild the source archive when preparing a submission.
+/dist/assignment-1-source.zip

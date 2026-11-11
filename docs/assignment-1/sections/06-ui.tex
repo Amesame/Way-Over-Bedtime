@@ -1,6 +1,6 @@
 \section{UI/UX and linked mockups}
 \label{sec:ui}
-The nine primary screens share a moonlit bedroom, a 16:9 landscape layout and consistent controls. Gold marks primary actions; mist text sits on navy. Gameplay threat information comes only from music, not banners, flashes or haptics.
+The game uses a black-and-white pixel style: square panels, clear text and distinct character shapes. Gray separates surfaces; white marks the main action. The layout is landscape 16:9, with safe-area adjustments planned for 20:9. Music alone signals approaching threats; the art does not add warning banners, flashes or haptics.
 
 \subsection{Screen inventory and navigation}
 \begin{table}[H]
@@ -24,576 +24,52 @@ S9 & Leaderboard & Per-night board, guest setup, submission status and remote de
 \input{diagrams/navigation}
 \input{sections/06-design-method}
 
-% ---------------------------------------------------------------------------
-% Shared 16:9 mockup vocabulary
-% ---------------------------------------------------------------------------
-\tikzset{
-  uibtn/.style={draw=accent,line width=.7pt,rounded corners=2.5pt,fill=accent,text=ink,align=center,font=\fontsize{8}{9}\selectfont,inner xsep=4pt,inner ysep=3pt},
-  uibtnghost/.style={draw=mist!60,line width=.6pt,rounded corners=2.5pt,fill=ink!74!black,text=mist,align=center,font=\fontsize{8}{9}\selectfont,inner xsep=4pt,inner ysep=3pt}
-}
-\newcommand{\uilink}[2]{\hyperlink{#1}{\textcolor{mist}{#2}}}
-\newcommand{\uilinkink}[2]{\hyperlink{#1}{\textcolor{ink}{#2}}}
-\newcommand{\uilinkgold}[2]{\hyperlink{#1}{\textcolor{accent}{#2}}}
-\newcommand{\uiveil}[1]{\fill[ink,opacity=#1] (0,0) rectangle (16,9);}
-\newcommand{\uicanvas}{\path[use as bounding box] (0,0) rectangle (16,9);}
-\newcommand{\uisafearea}{\draw[mist,opacity=.26,dash pattern=on 2pt off 2pt,line width=.35pt] (0.35,0.35) rectangle (15.65,8.65);}
 
-% Parent silhouette in the doorway.
-\newcommand{\uiparentdoor}{%
-  \fill[ink!97!black]
-    (12.55,1.0) -- (12.48,3.45)
-    .. controls (12.48,4.18) and (12.78,4.48) .. (13.15,4.48)
-    .. controls (13.52,4.48) and (13.82,4.18) .. (13.82,3.45)
-    -- (13.75,1.0) -- cycle;%
-  \fill[ink!97!black] (13.15,4.78) circle (.35);%
-}
-% Larger silhouette at the threshold with a reaching arm.
-\newcommand{\uiparentinspect}{%
-  \fill[ink!97!black]
-    (13.0,1.0) -- (12.9,3.55)
-    .. controls (12.9,4.35) and (13.25,4.72) .. (13.7,4.72)
-    .. controls (14.15,4.72) and (14.5,4.3) .. (14.5,3.55)
-    -- (14.4,1.0) -- cycle;%
-  \fill[ink!97!black] (13.7,5.05) circle (.47);%
-  \fill[ink!97!black]
-    (13.0,4.05) .. controls (12.45,3.85) and (12.05,3.55) .. (11.8,3.3)
-    -- (12.1,3.08) .. controls (12.4,3.36) and (12.75,3.58) .. (13.2,3.72) -- cycle;%
-}
+\subsection{Reading the mockups and trying the flow}
+The images below come from the local browser screen model, not a Unity build. Open \texttt{index.html} in the \texttt{prototype} folder for clickable routes; the PDF index jumps between views. Screenshot buttons are images, so use the index for PDF navigation. Names, ranks and times are examples. Browser reviewer controls are outside the pictured game UI.
 
-% Authored Fight Panda phone illustration, not an engine screenshot.
-\newcommand{\uiphoneactive}{%
-  \fill[accent,opacity=.06,rounded corners=10pt] (6.1,1.5) rectangle (10.3,7.6);%
-  \fill[accent,opacity=.09,rounded corners=8pt] (6.3,1.7) rectangle (10.1,7.45);%
-  \fill[ink!55!black,opacity=.35,rounded corners=8pt] (6.7,1.75) rectangle (10.05,7.05);%
-  \fill[ink!95!black,rounded corners=5pt] (6.5,1.9) rectangle (9.9,7.25);%
-  \draw[muted!65,line width=.55pt,rounded corners=5pt] (6.5,1.9) rectangle (9.9,7.25);%
-  \fill[muted!55!ink,rounded corners=3pt] (6.68,2.07) rectangle (9.72,7.07);%
-  \begin{scope}
-    \clip[rounded corners=3pt] (6.68,2.07) rectangle (9.72,7.07);
-    \fill[ink!90!black] (6.68,6.42) rectangle (9.72,7.07);%
-    \node[anchor=west,font=\fontsize{5}{5.8}\selectfont,text=mist] at (6.8,6.75) {PANDA};
-    \node[anchor=east,font=\fontsize{5}{5.8}\selectfont,text=accent] at (9.6,6.75) {60/60};
-    \fill[muted!55,rounded corners=1pt] (6.8,6.5) rectangle (9.6,6.64);%
-    \fill[accent,rounded corners=1pt] (6.8,6.5) rectangle (9.6,6.64);%
-    % Rabbit
-    \fill[mist!90!white] (7.32,5.45) ellipse [x radius=.075,y radius=.2];%
-    \fill[mist!90!white] (7.5,5.45) ellipse [x radius=.075,y radius=.2];%
-    \fill[muted!35] (7.32,5.45) ellipse [x radius=.028,y radius=.12];%
-    \fill[muted!35] (7.5,5.45) ellipse [x radius=.028,y radius=.12];%
-    \fill[mist!90!white] (7.42,4.62) ellipse [x radius=.33,y radius=.38];%
-    \fill[mist!90!white] (7.42,5.0) circle (.27);%
-    \fill[ink] (7.5,5.03) circle (.03);%
-    \fill[muted!55] (7.62,4.95) circle (.02);%
-    % Panda
-    \fill[muted!65!mist] (8.65,5.35) circle (.155);%
-    \fill[muted!65!mist] (8.95,5.35) circle (.155);%
-    \fill[ink] (8.65,5.35) circle (.135);%
-    \fill[ink] (8.95,5.35) circle (.135);%
-    \fill[mist!92!white] (8.8,4.55) ellipse [x radius=.33,y radius=.35];%
-    \fill[mist!92!white] (8.8,4.95) circle (.3);%
-    \fill[ink] (8.62,5.02) ellipse [x radius=.07,y radius=.1];%
-    \fill[ink] (8.98,5.02) ellipse [x radius=.07,y radius=.1];%
-    \fill[mist] (8.63,5.02) circle (.028);%
-    \fill[mist] (8.97,5.02) circle (.028);%
-    \fill[ink] (8.8,4.78) -- (8.76,4.72) -- (8.84,4.72) -- cycle;%
-    % Impact and tap ripple
-    \fill[accent] (8.3,4.85) -- (8.36,4.93) -- (8.44,4.85) -- (8.36,4.77) -- cycle;%
-    \draw[accent,line width=.5pt] (8.8,4.9) circle (.44);%
-    \draw[accent,opacity=.55,line width=.4pt] (8.8,4.9) circle (.61);%
-    \node[font=\fontsize{3.8}{4.4}\selectfont,text=mist!70] at (7.62,3.55) {RABBIT};
-    \node[font=\fontsize{3.8}{4.4}\selectfont,text=mist!70] at (8.9,3.55) {PANDA};
-    \draw[muted!65,line width=.3pt] (6.9,3.85)--(9.5,3.85);%
-    \node[font=\fontsize{4.4}{5}\selectfont,text=accent] at (8.2,2.55) {TAP TO ATTACK};
-  \end{scope}
-  \draw[muted!60,line width=.4pt,rounded corners=3pt] (6.68,2.07) rectangle (9.72,7.07);%
-}
-% Phone, face down and dark.
-\newcommand{\uiphonestowed}{%
-  \fill[ink!55!black,opacity=.32,rounded corners=8pt] (6.7,1.75) rectangle (10.05,7.05);%
-  \fill[ink!88!black,rounded corners=5pt] (6.5,1.9) rectangle (9.9,7.25);%
-  \draw[muted!45,line width=.55pt,rounded corners=5pt] (6.5,1.9) rectangle (9.9,7.25);%
-  \fill[ink!62!muted,rounded corners=3pt] (6.68,2.07) rectangle (9.72,7.07);%
-  \fill[muted!35] (8.2,6.75) circle (.07);%
-  \fill[mist,opacity=.05] (6.8,5.8)--(9.6,2.3)--(9.6,2.6)--(7.0,6.0)--cycle;%
-  \fill[muted!52!ink] (6.2,1.4)
-    .. controls (7.1,2.75) and (9.0,2.75) .. (10.2,1.5)
-    -- (10.2,0.95) -- (6.2,0.95) -- cycle;%
-  \draw[muted!30,line width=.4pt] (6.5,1.35) .. controls (7.2,2.1) and (8.8,2.15) .. (9.9,1.4);%
-}
+\textbf{One-minute walkthrough.} (1) Menu $\rightarrow$ Choose Night; point out Completed, Available and Locked. (2) Open Night 1 and use the reviewer control to reveal the phone. (3) Tap once, then demonstrate hiding. (4) Pause and show the frozen three-second preparation. (5) Use the labelled near-win reviewer state, land the final hit and show the result. (6) Simulate offline submission: Pending $\rightarrow$ reconnect $\rightarrow$ Retry $\rightarrow$ Sent. This demonstrates the proposed flow, not device timing or a live service.
 
-% The shared room.
-\newcommand{\bedroomart}[2]{%
-  \fill[ink!92!black] (0,0) rectangle (16,9);%
-  \foreach \x in {1.1,2.2,...,15.1}{%
-    \draw[ink!84!muted,line width=.35pt] (\x,2.4)--(\x,8.9);%
-  }
-  \fill[ink!72!black] (0,0) rectangle (16,1.35);%
-  \draw[ink!48!muted,line width=.4pt] (0,1.35)--(16,1.35);%
-  % Window and moon.
-  \fill[muted!45!ink] (0.6,4.35) rectangle (4.0,7.8);%
-  \fill[ink!30!muted] (0.85,4.6) rectangle (3.75,7.55);%
-  \fill[mist!8] (0.85,4.6) rectangle (3.75,7.55);%
-  \fill[mist!85!white] (3.05,6.85) circle (.4);%
-  \fill[mist!50!white,opacity=.35] (2.95,6.75) circle (.62);%
-  \fill[muted!40!ink] (2.22,4.6) rectangle (2.38,7.55);%
-  \fill[muted!40!ink] (0.85,6.0) rectangle (3.75,6.16);%
-  \fill[muted!45!ink] (0.45,4.15) rectangle (4.15,4.4);%
-  \fill[mist,opacity=.05] (0.85,4.6)--(3.75,4.6)--(6.5,0)--(2.2,0)--cycle;%
-  % Doorway and open leaf.
-  \fill[muted!38!ink] (11.65,0.75) rectangle (14.65,6.6);%
-  \fill[ink!18!black] (11.95,1.0) rectangle (14.35,6.35);%
-  \fill[muted!30!ink] (14.35,1.0) -- (15.35,1.55) -- (15.35,5.95) -- (14.35,6.35) -- cycle;%
-  \draw[ink!55!muted,line width=.4pt] (14.35,1.0) -- (15.35,1.55) -- (15.35,5.95) -- (14.35,6.35);%
-  \fill[accent!80] (15.05,3.55) circle (.07);%
-  \fill[accent,opacity=.05] (11.95,1.0)--(14.35,1.0)--(15.4,0)--(10.9,0)--cycle;%
-  \ifstrequal{#2}{door}{\uiparentdoor}{}%
-  \ifstrequal{#2}{inspect}{\uiparentinspect}{}%
-  % Bed and covers.
-  \fill[muted!36!ink] (1.3,0.15) rectangle (11.5,1.55);%
-  \fill[mist!20!ink] (1.5,1.3) rectangle (11.35,2.25);%
-  \fill[mist!55!ink,rounded corners=5pt] (1.7,1.65) rectangle (3.65,2.75);%
-  \draw[muted!35,line width=.4pt,rounded corners=5pt] (1.95,2.55)--(3.45,2.55);%
-  \fill[muted!50!ink] (1.15,0.0)
-    .. controls (2.6,2.35) and (4.4,1.3) .. (6.35,1.85)
-    .. controls (8.3,2.4) and (10.3,1.3) .. (11.55,1.9)
-    -- (11.55,0.0) -- cycle;%
-  \draw[muted!28,line width=.45pt] (2.0,0.35) .. controls (2.45,1.15) and (3.05,1.3) .. (3.4,1.7);%
-  \draw[muted!28,line width=.45pt] (4.6,0.3) .. controls (4.9,1.0) and (5.4,1.15) .. (5.7,1.55);%
-  \draw[muted!28,line width=.45pt] (8.2,0.3) .. controls (8.5,1.05) and (9.0,1.2) .. (9.35,1.65);%
-  \ifstrequal{#1}{active}{\uiphoneactive}{}%
-  \ifstrequal{#1}{stowed}{\uiphonestowed}{}%
-}
+\newcommand{\screenplate}[4]{%
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\hypertarget{#1}{}\centering
+\includegraphics[width=.94\textwidth]{assets/mockups/#2.png}
+\captionof{figure}{#3}\label{#4}
+\smallskip\hyperlink{ui-index}{\textcolor{muted}{Back to mockup index}}
+\end{minipage}\par\medskip}
 
-\subsection{Using the PDF prototype}
-The index and labelled buttons link to authored vector views, not engine screenshots. These drawings do not run gestures, timers, audio or persistence. Gameplay has no checking or safe-to-open overlays; music continues behind closed eyes and a hidden phone. Settings returns to its caller. Resume restores frozen gameplay and the saved music position after preparation.
+\hypertarget{ui-index}{}
+\begin{table}[H]\caption{Mockup index: select a view}
+\begin{tabularx}{\textwidth}{YYY}\toprule
+Before play & During play & Results and online\\\midrule
+\hyperlink{ui-s1-menu}{S1 Menu} & \hyperlink{ui-s3-active}{S3 Fight Panda} & \hyperlink{ui-s5-victory}{S5 Victory}\\
+\hyperlink{ui-s7-nights}{S7 Choose Night} & \hyperlink{ui-s3-jump}{S3 Jumping Panda} & \hyperlink{ui-s6-defeat}{S6 Defeat}\\
+\hyperlink{ui-s2-tutorial}{S2 Tutorial} & \hyperlink{ui-s3-runner}{S3 Lane Runner} & \hyperlink{ui-s8-records}{S8 Records}\\
+\hyperlink{ui-s4-settings}{S4 Settings} & \hyperlink{ui-s3-stowed}{S3 Hidden / closed eyes} & \hyperlink{ui-s9-board}{S9 Leaderboard}\\
+\hyperlink{ui-s1-loading}{S1 Load failure} & \hyperlink{ui-s4-pause}{S4 Pause / prepare} & \hyperlink{ui-s9-guest}{S9 Guest / Pending}\\
+ & \hyperlink{ui-s3-shadow}{S3 Shadow defence} & \hyperlink{ui-s9-delete}{S9 Delete / retry}\\\bottomrule
+\end{tabularx}\end{table}
 
-\begingroup\raggedright\textbf{Prepared mockup views (review links).}\par
-\hyperlink{ui-s1-menu}{\textcolor{muted}{\underline{S1 menu}}}\quad
-\hyperlink{ui-s1-loading}{\textcolor{muted}{\underline{S1 loading failure}}}\quad
-\hyperlink{ui-s2-tutorial}{\textcolor{muted}{\underline{S2 tutorial}}}\quad
-\hyperlink{ui-s3-stowed}{\textcolor{muted}{\underline{S3 stowed}}}\quad
-\hyperlink{ui-s3-active}{\textcolor{muted}{\underline{S3 three minigames}}}\quad
-\hyperlink{ui-s3-cue}{\textcolor{muted}{\underline{S3 music lead-in}}}\quad
-\hyperlink{ui-s3-unsafe}{\textcolor{muted}{\underline{S3 unsafe}}}\quad
-\hyperlink{ui-s3-father}{\textcolor{muted}{\underline{S3 Father return}}}\quad
-\hyperlink{ui-s4-pause}{\textcolor{muted}{\underline{S4 pause}}}\quad
-\hyperlink{ui-s4-settings}{\textcolor{muted}{\underline{S4 settings}}}\quad
-\hyperlink{ui-s4-savefail}{\textcolor{muted}{\underline{S4 save failure}}}\quad
-\hyperlink{ui-s5-victory}{\textcolor{muted}{\underline{S5 victory}}}\quad
-\hyperlink{ui-s6-jumpscare}{\textcolor{muted}{\underline{S6 jumpscare}}}\quad
-\hyperlink{ui-s6-defeat}{\textcolor{muted}{\underline{S6 defeat}}}.
-\par\endgroup
+\screenplate{ui-s1-menu}{menu}{S1 Menu: Choose Night is the main action. Tutorial, Records, Leaderboard and Settings remain easy to find.}{fig:ui-s1-menu}
+\screenplate{ui-s2-tutorial}{tutorial}{S2 Tutorial: teach the four gestures, phone-game actions and enemy responses. Practice does not unlock nights or send scores.}{fig:ui-s2-tutorial}
 
-\clearpage
-\begin{minipage}{\linewidth}
-\hypertarget{ui-s1-menu}{}%
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
-  \uicanvas
-  \bedroomart{none}{door}
-  \uiveil{.62}
-  \uisafearea
-  \node[font=\fontsize{18}{20}\selectfont\bfseries,text=mist] at (8,7.85) {WAY OVER BEDTIME};
-  \draw[accent,line width=1pt] (6.1,7.45)--(9.9,7.45);
-  \node[font=\fontsize{7.5}{9}\selectfont,text=mist!88] at (8,7.14) {A bedtime stealth microgame};
-  \fill[ink!82!black,opacity=.94,rounded corners=4pt] (4.9,1.5) rectangle (11.1,6.85);
-  \draw[mist!35,line width=.5pt,rounded corners=4pt] (4.9,1.5) rectangle (11.1,6.85);
-  \node[font=\fontsize{5.8}{6.8}\selectfont,text=mist!75] at (8,6.5) {Choose how to begin.};
-  \node[uibtn,minimum width=4.4cm,minimum height=1.0cm] at (8,5.55) {\uilinkink{ui-s7-nights}{Choose Night}};
-  \node[uibtnghost,minimum width=2.2cm,minimum height=1cm] at (6.5,4.1) {\uilink{ui-s2-tutorial}{Tutorial}};
-  \node[uibtnghost,minimum width=2.2cm,minimum height=1cm] at (9.5,4.1) {\uilink{ui-s8-records}{Records}};
-  \node[uibtnghost,minimum width=2.2cm,minimum height=1cm] at (6.5,2.7) {\uilink{ui-s9-board}{Leaderboard}};
-  \node[uibtnghost,minimum width=2.2cm,minimum height=1cm] at (9.5,2.7) {\uilink{ui-s4-settings}{Settings}};
-  \node[font=\fontsize{5.4}{6.4}\selectfont,text=mist!70] at (8,1.88) {A quiet room. A risky night.};
-\end{tikzpicture}
-\end{center}
-\captionof{figure}[S1 menu]{S1 menu: Choose Night opens S7 and starts the selected minigame with the phone stowed; other buttons open S2, S8, S9 and S4. \hyperlink{ui-s1-loading}{\textcolor{muted}{\underline{Loading failure}}}.}
-\label{fig:ui-s1-menu}
-\end{minipage}\par\medskip
+\hypertarget{ui-s3-cue}{}\label{fig:ui-s3-cue}
+\screenplate{ui-s3-active}{fight}{S3 Fight Panda: tap the phone to remove one HP, with a one-second cooldown. A music lead-in leaves this view unchanged: there is no visible threat warning.}{fig:ui-s3-active}
+\screenplate{ui-s3-jump}{jump}{S3 Jumping Panda: a grounded tap starts a jump; the goal is 100 safely passed obstacles. Hidden phone, closed eyes and encounters freeze the minigame.}{fig:ui-s3-jump}
+\screenplate{ui-s3-runner}{runner}{S3 Panda Lane Runner: Left/Right moves one adjacent lane. Pass 50 fixed obstacle rows; a same-lane collision loses. Square controls capture their own contacts.}{fig:ui-s3-runner}
+\screenplate{ui-s3-stowed}{hidden}{S3 Phone hidden: the minigame freezes, while enemy music and encounter time continue. Hiding alone does not satisfy a parent's check.}{fig:ui-s3-stowed}
+\hypertarget{ui-s3-safe}{}
+\screenplate{ui-s3-father}{closed}{S3 Closed eyes: no checking or all-clear label. Keep the phone hidden and two fingers held through Father's full check, fake leave and recheck; wait for normal music.}{fig:ui-s3-father}
+\screenplate{ui-s4-pause}{pause}{S4 Pause freezes game state and music position. Resume first opens a frozen three-second preparation; old contacts are cleared.}{fig:ui-s4-pause}
+\screenplate{ui-s4-prepare}{prepare}{S4 Preparation lets the player restore the required hold before the saved game and music continue. The reviewer advances the preview from outside the game UI; the implemented game must time these three seconds itself.}{fig:ui-s4-prepare}
+\screenplate{ui-s4-settings}{settings}{S4 Settings explains required sound. The browser demonstrates music volume only; full settings and device persistence remain specified implementation work.}{fig:ui-s4-settings}
+\hypertarget{ui-s5-expanded}{}
+\screenplate{ui-s5-victory}{result}{S5 Victory confirms saved progress and offers Replay, Next Night, Records and optional submission. The time shown is an example.}{fig:ui-s5-victory}
+\hypertarget{ui-s3-unsafe}{}\hypertarget{ui-s6-jumpscare}{}
+\screenplate{ui-s6-defeat}{defeat}{S6 Defeat explains the cause, keeps earlier completed nights and offers Retry. The specified two-second jumpscare transition is not animated in this browser view.}{fig:ui-s6-defeat}
+\screenplate{ui-s1-loading}{load-error}{S1 Load failure: explain the local scene problem, then offer Retry or Menu. This is an export-only illustration, not a real file-failure test.}{fig:ui-s1-loading}
+\screenplate{ui-s4-savefail}{save-error}{S5 Save failure: do not claim progress was saved. Retry saving before online submission; the preview response is simulated.}{fig:ui-s4-savefail}
 
-\begin{minipage}{\linewidth}
-\hypertarget{ui-s1-loading}{}%
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
-  \uicanvas
-  \bedroomart{none}{door}
-  \uiveil{.66}
-  \uisafearea
-  \node[font=\fontsize{12}{14}\selectfont\bfseries,text=mist] at (8,7.75) {WAY OVER BEDTIME};
-  \fill[ink!82!black,opacity=.95,rounded corners=4pt] (4.4,2.0) rectangle (11.6,6.9);
-  \draw[mist!35,line width=.5pt,rounded corners=4pt] (4.4,2.0) rectangle (11.6,6.9);
-  \fill[accent] (8,6.05) circle (.32);
-  \node[font=\fontsize{11}{11}\selectfont\bfseries,text=ink] at (8,6.05) {!};
-  \node[font=\fontsize{10.5}{12}\selectfont\bfseries,text=mist,align=center,text width=5.5cm] at (8,5.35) {Could not load the bedroom};
-  \node[font=\fontsize{6.5}{7.8}\selectfont,text=mist!85,align=center,text width=5.4cm] at (8,4.55) {Required scene data is missing or unreadable. Nothing was changed.};
-  \node[uibtn,minimum width=2.5cm,minimum height=1.0cm] at (6.2,3.15) {\uilinkink{ui-s3-stowed}{Retry}};
-  \node[uibtnghost,minimum width=2.1cm,minimum height=1.0cm] at (9.8,3.15) {\uilink{ui-s1-menu}{Menu}};
-  \node[font=\fontsize{5.4}{6.4}\selectfont,text=mist!65] at (8,2.3) {No network connection is required.};
-\end{tikzpicture}
-\end{center}
-\captionof{figure}{S1 loading failure: missing or unreadable local scene data offers Retry or Menu; no network connection is required.}
-\label{fig:ui-s1-loading}
-\end{minipage}
-
-\clearpage
-\begin{minipage}{\linewidth}
-\hypertarget{ui-s2-tutorial}{}%
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
-  \uicanvas
-  \bedroomart{none}{door}
-  \uiveil{.72}
-  \uisafearea
-  \node[font=\fontsize{6.4}{7.4}\selectfont,text=accent] at (8,8.2) {TUTORIAL};
-  \node[font=\fontsize{15}{17}\selectfont\bfseries,text=mist] at (8,7.52) {Learn the four gestures};
-  \node[font=\fontsize{6.2}{7.2}\selectfont,text=mist!78] at (8,6.98) {Sound on - music cues are required.};
-  % Tile 1
-  \fill[ink!80!black,opacity=.93,rounded corners=3pt] (1.5,3.2) rectangle (4.5,6.6);
-  \draw[mist!28,line width=.45pt,rounded corners=3pt] (1.5,3.2) rectangle (4.5,6.6);
-  \node[font=\fontsize{6.4}{7.4}\selectfont\bfseries,text=accent] at (3.0,6.22) {1 SWIPE UP};
-  \draw[mist!70,line width=.6pt,rounded corners=1.5pt] (2.8,4.4) rectangle (3.2,4.7);
-  \draw[accent,line width=1.1pt,-{Latex[length=1.6mm]}] (3.0,4.8)--(3.0,5.5);
-  \node[font=\fontsize{5.6}{6.6}\selectfont,text=mist,align=center,text width=2.2cm] at (3.0,3.7) {Retrieve the phone from the covers.};
-  % Tile 2
-  \fill[ink!80!black,opacity=.93,rounded corners=3pt] (4.85,3.2) rectangle (7.85,6.6);
-  \draw[mist!28,line width=.45pt,rounded corners=3pt] (4.85,3.2) rectangle (7.85,6.6);
-  \node[font=\fontsize{6.4}{7.4}\selectfont\bfseries,text=accent] at (6.35,6.22) {2 TAP ONCE};
-  \draw[mist!70,line width=.6pt,rounded corners=1.5pt] (6.15,4.45) rectangle (6.55,5.3);
-  \draw[accent,line width=.5pt] (6.35,4.9) circle (.17);
-  \draw[accent,opacity=.6,line width=.45pt] (6.35,4.9) circle (.29);
-  \fill[accent] (6.8,5.08) -- (6.87,5.15) -- (6.94,5.08) -- (6.87,5.01) -- cycle;
-  \node[font=\fontsize{5.6}{6.6}\selectfont,text=mist,align=center,text width=2.2cm] at (6.35,3.7) {Fight: hit. Jump: jump. Runner: left/right.};
-  % Tile 3
-  \fill[ink!80!black,opacity=.93,rounded corners=3pt] (8.2,3.2) rectangle (11.2,6.6);
-  \draw[mist!28,line width=.45pt,rounded corners=3pt] (8.2,3.2) rectangle (11.2,6.6);
-  \node[font=\fontsize{6.4}{7.4}\selectfont\bfseries,text=accent] at (9.7,6.22) {3 SWIPE DOWN};
-  \draw[mist!70,line width=.6pt,rounded corners=1.5pt] (9.5,4.95) rectangle (9.9,5.6);
-  \draw[accent,line width=1.1pt,-{Latex[length=1.6mm]}] (9.7,4.85)--(9.7,4.15);
-  \draw[mist!45,line width=.5pt] (9.35,4.1) .. controls (9.7,4.35) and (10.05,4.2) .. (10.1,4.05);
-  \node[font=\fontsize{5.6}{6.6}\selectfont,text=mist,align=center,text width=2.2cm] at (9.7,3.7) {Stash the phone before inspection.};
-  % Tile 4
-  \fill[ink!80!black,opacity=.93,rounded corners=3pt] (11.55,3.2) rectangle (14.55,6.6);
-  \draw[mist!28,line width=.45pt,rounded corners=3pt] (11.55,3.2) rectangle (14.55,6.6);
-  \node[font=\fontsize{6.4}{7.4}\selectfont\bfseries,text=accent] at (13.05,6.22) {4 HOLD TWO};
-  \fill[mist!75] (12.82,5.25) circle (.13);
-  \fill[mist!75] (13.2,5.25) circle (.13);
-  \draw[mist!70,line width=.6pt] (12.7,4.7) ellipse [x radius=.4,y radius=.18];
-  \draw[mist!70,line width=.6pt] (12.82,4.7)--(13.28,4.92);
-  \node[font=\fontsize{5.6}{6.6}\selectfont,text=mist,align=center,text width=2.2cm] at (13.05,3.7) {Hold through every check, including Father's return.};
-  \node[font=\fontsize{6.0}{7.0}\selectfont,text=mist!82,align=center] at (8,2.6) {Mother: 5 s check. Father: 5 s check + 1 s fake leave + 3 s recheck.};
-  \node[uibtn,minimum width=2.7cm,minimum height=1.0cm] at (6.3,1.55) {\uilinkink{ui-s1-menu}{Finish}};
-  \node[uibtnghost,minimum width=2.0cm,minimum height=1.0cm] at (9.5,1.55) {\uilink{ui-s1-menu}{Skip}};
-  \node[uibtnghost,minimum width=1.7cm,minimum height=1.0cm] at (12.3,1.55) {\uilink{ui-s1-menu}{Back}};
-\end{tikzpicture}
-\end{center}
-\captionof{figure}{S2 tutorial: music gives a 4 s lead-in; retrieve, tap, stash, then hold two fingers throughout inspection. Father's unresolved motif continues through his return. Finish, Skip and Back return to S1.}
-\label{fig:ui-s2-tutorial}
-\end{minipage}\par\medskip
-
-% Shared Night 1 example HUD; other nights show passed-obstacle or row score.
-\newcommand{\uihud}{%
-  \node[uibtnghost,minimum width=1.05cm,minimum height=1.05cm,inner sep=0pt] at (1.05,8.0) {\uilink{ui-s4-pause}{\fontsize{7}{7}\selectfont\textbf{II}}};%
-  \node[uibtnghost,minimum width=1.9cm,minimum height=1.0cm] at (2.9,8.0) {\uilinkgold{ui-s2-tutorial}{? Gestures}};%
-  \fill[ink!88!black,opacity=.9,rounded corners=2pt] (10.95,7.5) rectangle (15.3,8.5);%
-  \node[anchor=west,font=\fontsize{5}{6}\selectfont,text=mist] at (11.1,8.25) {PANDA};%
-  \node[anchor=east,font=\fontsize{5}{6}\selectfont,text=accent] at (15.15,8.25) {60/60};%
-  \fill[muted!50,rounded corners=1pt] (11.1,7.72) rectangle (15.15,7.92);%
-  \fill[accent,rounded corners=1pt] (11.1,7.72) rectangle (15.15,7.92);%
-}
-
-\begin{minipage}{\linewidth}
-\hypertarget{ui-s3-stowed}{}%
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
-  \uicanvas
-  \bedroomart{stowed}{none}
-  \uisafearea
-  \uihud
-\end{tikzpicture}
-\end{center}
-\captionof{figure}{S3 stowed: the phone is dark and face down. Swipe up from the right or lower display region to retrieve it; two-finger holds work anywhere.}
-\label{fig:ui-s3-stowed}
-\end{minipage}
-
-\clearpage
-\begin{minipage}{\linewidth}
-\hypertarget{ui-s3-active}{}%
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
-  \uicanvas
-  \fill[ink] (0,0) rectangle (16,9);
-  \node[text=mist,font=\large\bfseries] at (8,8.2) {ONE PHONE, THREE NIGHT OBJECTIVES};
-  \foreach \x/\title/\goal in {3/FIGHT PANDA/HP 60 to 0,8/JUMPING PANDA/Passed 42 of 100,13/PANDA LANE RUNNER/Passed 24 of 50}{
-    \draw[muted,line width=2pt,rounded corners=5pt] (\x-2,1.5) rectangle (\x+2,7.4);
-    \node[text=mist,font=\fontsize{8}{9}\selectfont\bfseries] at (\x,6.95) {\title};
-    \node[text=accent,font=\fontsize{7}{8}\selectfont] at (\x,6.4) {\goal};
-  }
-  % Fight: team-authored Rabbit and Panda shapes.
-  \fill[mist] (2.2,4.1) ellipse (.35 and .5);
-  \fill[mist] (2.05,4.85) ellipse (.1 and .4);
-  \fill[mist] (2.35,4.85) ellipse (.1 and .4);
-  \fill[mist] (3.8,4.4) circle (.5);
-  \foreach \x in {3.45,4.15}{\fill[muted] (\x,4.8) circle (.18);}
-  \foreach \x in {3.6,4}{\fill[ink] (\x,4.45) ellipse (.09 and .14);}
-  \draw[accent] (3.8,4.4) circle (.7);
-  \node[text=mist,font=\fontsize{7}{8}\selectfont,align=center] at (3,2.4) {Tap: hit 1\\Cooldown 1 s};
-  % Jump: runner, raised trajectory and obstacle hitbox.
-  \draw[sage,line width=1pt] (6.4,3.8)--(9.6,3.8);
-  \draw[accent,dashed] (6.8,4.1) parabola bend (7.8,5.6) (8.8,4.1);
-  \fill[mist] (7.8,5.3) circle (.28);
-  \foreach \x in {7.6,8}{\fill[muted] (\x,5.5) circle (.1);}
-  \fill[accent] (8.9,3.8) rectangle (9.2,4.45);
-  \node[text=mist,font=\fontsize{7}{8}\selectfont,align=center] at (8,2.4) {Grounded tap: jump\\0.8 s; obstacle every 2 s};
-  % lane-v1: three lanes, one blocked lane per row; original editable vectors.
-  \fill[muted!20!ink] (11.4,2.9) rectangle (14.6,6.05);
-  \foreach \x in {12.47,13.53}{
-    \draw[mist!45,dashed] (\x,2.9)--(\x,6.05);
-  }
-  \fill[accent] (11.65,5.35) rectangle (12.2,5.7);
-  \fill[mist] (13,3.75) ellipse (.22 and .3);
-  \fill[mist] (13,4.12) circle (.24);
-  \foreach \x in {12.82,13.18}{\fill[ink] (\x,4.3) circle (.09);}
-  \foreach \x in {12.91,13.09}{\fill[ink] (\x,4.13) ellipse (.05 and .07);}
-  \draw[accent,rounded corners=2pt] (11.6,2.1) rectangle (12.8,2.7);
-  \draw[accent,rounded corners=2pt] (13.2,2.1) rectangle (14.4,2.7);
-  \node[text=accent,font=\fontsize{7}{8}\selectfont] at (12.2,2.4) {Tap left};
-  \node[text=accent,font=\fontsize{7}{8}\selectfont] at (13.8,2.4) {Tap right};
-  \node[text=mist,font=\fontsize{6}{7}\selectfont] at (13,1.8) {1 blocked lane / 3 s; 50 to win};
-\end{tikzpicture}
-\end{center}
-\captionof{figure}{S3 authored minigames: Fight Panda, Jumping Panda and Panda Lane Runner. Runner starts centre; left/right taps move one lane. Fixed \texttt{lane-v1} cycles one blocked lane Left/Centre/Right every 3 s, leaving two open. Same-lane hitbox overlap loses; each safe row scores once. Buttons consume their contacts.}
-\label{fig:ui-s3-active}
-\end{minipage}\par\medskip
-
-\begin{minipage}{\linewidth}
-\hypertarget{ui-s3-cue}{}%
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
-  \uicanvas
-  \bedroomart{active}{none}
-  \uisafearea
-  \uihud
-\end{tikzpicture}
-\end{center}
-\captionof{figure}{S3 Mother music lead-in: the ordinary room and playable phone remain unchanged for 4 s while a low repeated motif begins. Father uses an unresolved lower motif; Shadow uses rising dissonance. No banner, countdown, early silhouette or light cue reveals the threat.}
-\label{fig:ui-s3-cue}
-\end{minipage}
-
-\clearpage
-\begin{minipage}{\linewidth}
-\hypertarget{ui-s3-unsafe}{}%
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
-  \uicanvas
-  \bedroomart{active}{inspect}
-  \uisafearea
-  \uihud
-\end{tikzpicture}
-\end{center}
-\captionof{figure}{S3 unsafe inspection: an unstowed phone or fewer than two contacts fails immediately on the evaluated frame, leading to the jumpscare and S6.}
-\label{fig:ui-s3-unsafe}
-\end{minipage}\par\medskip
-
-\begin{minipage}{\linewidth}
-\hypertarget{ui-s3-father}{}%
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
-  \uicanvas
-  \fill[ink] (0,0) rectangle (16,9);
-  % Closed eyelids remain unlabelled throughout the encounter.
-  \fill[muted!22!ink] (0,9) .. controls (4,7.55) and (12,7.55) .. (16,9) -- (16,9) -- (0,9) -- cycle;
-  \fill[muted!22!ink] (0,0) .. controls (4,1.45) and (12,1.45) .. (16,0) -- (16,0) -- (0,0) -- cycle;
-  \draw[muted!60,line width=1pt] (0,7.85) .. controls (4,7.5) and (12,7.5) .. (16,7.85);
-  \draw[muted!60,line width=1pt] (0,1.35) .. controls (4,1.7) and (12,1.7) .. (16,1.35);
-  \uisafearea
-  % Pause is the only overlay; music carries encounter information.
-  \node[uibtnghost,minimum width=1.05cm,minimum height=1.05cm,inner sep=0pt] at (1.15,8.05)
-    {\uilink{ui-s4-pause}{\fontsize{7}{7}\selectfont\textbf{II}}};
-\end{tikzpicture}
-\end{center}
-\captionof{figure}{S3 Father return: the same unlabelled closed-eye view spans his 5 s check, 1 s fake departure and immediate 3 s recheck. His music never resolves between phases; normal music resumes only after the whole encounter. Mother ends after her single 5 s check. Proposed timings are not measured balance.}
-\label{fig:ui-s3-father}
-\end{minipage}
-
-\clearpage
-\begin{minipage}{\linewidth}
-\hypertarget{ui-s4-pause}{}%
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
-  \uicanvas
-  \bedroomart{none}{door}
-  \uiveil{.78}
-  \uisafearea
-  \fill[ink!84!black,opacity=.96,rounded corners=4pt] (4.4,0.7) rectangle (11.6,7.0);
-  \draw[mist!35,line width=.5pt,rounded corners=4pt] (4.4,0.7) rectangle (11.6,7.0);
-  \node[font=\fontsize{8.5}{10}\selectfont\bfseries,text=accent] at (8,6.55) {NIGHT PAUSED};
-  \draw[mist!25,line width=.4pt] (5.1,6.25)--(10.9,6.25);
-  \draw[accent,line width=2pt] (6.1,4.95) circle (.8);
-  \draw[accent,opacity=.35,line width=.5pt] (6.1,4.95) circle (.95);
-  \node[font=\fontsize{18}{20}\selectfont\bfseries,text=accent] at (6.1,4.95) {3};
-  \node[font=\fontsize{8.5}{10}\selectfont\bfseries,text=mist,align=center,text width=3.5cm] at (9.2,5.45) {Resume starts a 3 s preparation};
-  \node[font=\fontsize{6.2}{7.4}\selectfont,text=mist!85,align=center,text width=3.5cm] at (9.2,4.55) {Place two fingers anywhere, then hold.};
-  \node[font=\fontsize{5.6}{6.6}\selectfont,text=mist!70] at (8,3.85) {Timers stay frozen during preparation.};
-  \node[uibtn,minimum width=4.4cm,minimum height=1.0cm] at (8,2.95) {\uilinkink{ui-s3-stowed}{Resume}};
-  \node[uibtnghost,minimum width=2.2cm,minimum height=1.0cm] at (6.2,1.65) {\uilink{ui-s4-settings}{Settings}};
-  \node[uibtnghost,minimum width=2.2cm,minimum height=1.0cm] at (9.8,1.65) {\uilink{ui-s1-menu}{End Night}};
-\end{tikzpicture}
-\end{center}
-\captionof{figure}{S4 pause: gameplay and music freeze together. Three-second preparation remains frozen; resume restores the saved phase and cue position, without replay or skip. End Night discards the current night.}
-\label{fig:ui-s4-pause}
-\end{minipage}\par\medskip
-
-\begin{minipage}{\linewidth}
-\hypertarget{ui-s4-settings}{}%
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
-  \uicanvas
-  \bedroomart{none}{door}
-  \uiveil{.8}
-  \uisafearea
-  \fill[ink!84!black,opacity=.96,rounded corners=4pt] (3.2,0.4) rectangle (12.8,7.4);
-  \draw[mist!35,line width=.5pt,rounded corners=4pt] (3.2,0.4) rectangle (12.8,7.4);
-  \node[font=\fontsize{9}{10.5}\selectfont\bfseries,text=accent] at (8,7.0) {SETTINGS};
-  \node[font=\fontsize{5.6}{6.6}\selectfont,text=mist!72] at (8,6.6) {Sound on - music cues are required.};
-  \node[anchor=west,font=\fontsize{6.6}{7.8}\selectfont,text=mist] at (4.15,5.8) {Music};
-  \fill[muted!55,rounded corners=1pt] (6.1,5.74) rectangle (8.9,5.86);
-  \fill[accent,rounded corners=1pt] (6.1,5.74) rectangle (7.9,5.86);
-  \fill[mist!90] (7.9,5.8) circle (.14);
-  \node[anchor=west,font=\fontsize{6.6}{7.8}\selectfont,text=mist] at (4.15,4.7) {Effects};
-  \fill[muted!55,rounded corners=1pt] (6.1,4.64) rectangle (8.9,4.76);
-  \fill[accent,rounded corners=1pt] (6.1,4.64) rectangle (8.1,4.76);
-  \fill[mist!90] (8.1,4.7) circle (.14);
-  \node[anchor=west,font=\fontsize{6.6}{7.8}\selectfont,text=mist] at (4.15,3.6) {Haptics};
-  \fill[sage,rounded corners=5pt] (10.3,3.35) rectangle (11.9,3.85);
-  \fill[mist] (11.55,3.6) circle (.14);
-  \node[font=\fontsize{4.6}{5.2}\selectfont,text=ink] at (10.8,3.6) {ON};
-  \node[anchor=west,font=\fontsize{6.6}{7.8}\selectfont,text=mist] at (4.15,2.5) {Reduced flash};
-  \fill[muted!55,rounded corners=5pt] (10.3,2.25) rectangle (11.9,2.75);
-  \fill[mist!70] (10.65,2.5) circle (.14);
-  \node[font=\fontsize{4.6}{5.2}\selectfont,text=mist!70] at (11.3,2.5) {OFF};
-  \draw[mist!22,line width=.4pt] (4.1,1.95)--(11.9,1.95);
-  \node[uibtn,minimum width=2.6cm,minimum height=1.0cm] at (8,1.2) {\uilinkink{ui-s4-pause}{Done}};
-\end{tikzpicture}
-\end{center}
-\captionof{figure}[S4 settings]{S4 settings: Music controls enemy cue audibility; silent play has no equivalent threat signal. Haptics reinforce accepted actions only. Changes save immediately; Done returns to the caller. \hyperlink{ui-s4-savefail}{\textcolor{muted}{\underline{Save failure}}}.}
-\label{fig:ui-s4-settings}
-\end{minipage}
-
-\clearpage
-\begin{minipage}{\linewidth}
-\hypertarget{ui-s4-savefail}{}%
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
-  \uicanvas
-  \bedroomart{none}{door}
-  \uiveil{.82}
-  \uisafearea
-  \fill[ink!88!black,rounded corners=4pt] (3.2,0.4) rectangle (12.8,7.4);
-  \draw[mist!18,line width=.5pt,rounded corners=4pt] (3.2,0.4) rectangle (12.8,7.4);
-  \node[font=\fontsize{9}{10.5}\selectfont\bfseries,text=mist!30] at (8,7.0) {SETTINGS};
-  \foreach \y in {5.6,4.9,4.1,3.2}{%
-    \fill[muted!45,opacity=.28,rounded corners=1pt] (4.1,\y-0.09) rectangle (11.9,\y+0.09);%
-  }
-  \fill[ink!72!black,opacity=.98,rounded corners=4pt] (4.4,2.3) rectangle (11.6,6.45);
-  \draw[accent,line width=.8pt,rounded corners=4pt] (4.4,2.3) rectangle (11.6,6.45);
-  \fill[accent,rounded corners=2pt] (4.4,6.15) rectangle (11.6,6.45);
-  \node[font=\fontsize{10}{12}\selectfont\bfseries,text=mist,text width=5.6cm,align=center] at (8,5.65) {Could not save settings};
-  \node[font=\fontsize{6.3}{7.5}\selectfont,text=mist!85,text width=5.4cm,align=center] at (8,4.75) {Changes apply now, but they will reset on the next launch.};
-  \node[uibtn,minimum width=2.5cm,minimum height=1.0cm] at (6.1,3.4) {\uilinkink{ui-s4-settings}{Retry}};
-  \node[uibtnghost,minimum width=2.5cm,minimum height=1.0cm] at (9.9,3.4) {\uilink{ui-s4-pause}{Continue}};
-\end{tikzpicture}
-\end{center}
-\captionof{figure}{S4 save failure: Retry attempts persistence again; Continue keeps session-only values and returns to the caller (Pause illustrated).}
-\label{fig:ui-s4-savefail}
-\end{minipage}\par\medskip
-
-\begin{minipage}{\linewidth}
-\hypertarget{ui-s5-victory}{}%
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
-  \uicanvas
-  \bedroomart{none}{door}
-  \uiveil{.66}
-  \fill[accent,opacity=.05] (8,5.0) circle (2.8);%
-  \uisafearea
-  \node[font=\fontsize{20}{22}\selectfont\bfseries,text=mist] at (8,6.5) {NIGHT COMPLETE!};
-  \draw[accent,line width=1.2pt] (4.9,6.0)--(11.1,6.0);
-  \node[font=\fontsize{9.5}{11.5}\selectfont,text=accent] at (8,5.5) {Night survived.};
-  \fill[ink!82!black,opacity=.94,rounded corners=3pt] (5.9,3.5) rectangle (10.1,4.75);
-  \draw[mist!30,line width=.45pt,rounded corners=3pt] (5.9,3.5) rectangle (10.1,4.75);
-  \node[anchor=west,font=\fontsize{5.4}{6.4}\selectfont,text=mist] at (6.25,4.45) {PANDA};
-  \node[anchor=east,font=\fontsize{5.4}{6.4}\selectfont,text=accent] at (9.75,4.45) {0/60};
-  \fill[muted!55,rounded corners=1pt] (6.25,4.05) rectangle (9.75,4.2);
-  \node[font=\fontsize{5.2}{6.2}\selectfont,text=mist!65] at (8,3.0) {The room is quiet again.};
-  \node[uibtn,minimum width=3.0cm,minimum height=1.0cm] at (6.3,2.0) {\uilinkink{ui-s3-stowed}{Play again}};
-  \node[uibtnghost,minimum width=2.2cm,minimum height=1.0cm] at (9.7,2.0) {\uilink{ui-s1-menu}{Menu}};
-\end{tikzpicture}
-\end{center}
-\captionof{figure}{S5 victory: example Night 1 HP 0/60; Night 2 instead shows 100 passed obstacles, Night 3 50 safe rows. Replay resets the selected minigame; Menu returns to S1. Enemy safety and loss evaluation precede a simultaneous objective win.}
-\label{fig:ui-s5-victory}
-\end{minipage}
-
-\clearpage
-\begin{minipage}{\linewidth}
-\hypertarget{ui-s6-jumpscare}{}%
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
-  \uicanvas
-  \fill[ink!95!black] (0,0) rectangle (16,9);%
-  \begin{scope}
-    \clip (0,0) rectangle (16,9);
-    \foreach \a in {0,30,...,330}{%
-      \draw[accent,opacity=.06,line width=18pt] (8,4.9) -- ++(\a:4);%
-    }
-  \end{scope}
-  \fill[ink] (1.8,0) .. controls (3.2,1.75) and (5.2,2.35) .. (8,2.35)
-    .. controls (10.8,2.35) and (12.8,1.75) .. (14.2,0) -- cycle;%
-  \fill[mist!92!white] (8,4.9) circle (3.0);%
-  \fill[ink] (5.55,7.15) circle (1.05);%
-  \fill[ink] (10.45,7.15) circle (1.05);%
-  \fill[muted!40] (5.55,7.15) circle (.42);%
-  \fill[muted!40] (10.45,7.15) circle (.42);%
-  \fill[ink] (6.55,5.6) ellipse [x radius=.62,y radius=.82];%
-  \fill[ink] (9.45,5.6) ellipse [x radius=.62,y radius=.82];%
-  \fill[accent] (6.6,5.55) circle (.14);%
-  \fill[accent] (9.4,5.55) circle (.14);%
-  \fill[ink!70!black] (6.6,5.55) circle (.06);%
-  \fill[ink!70!black] (9.4,5.55) circle (.06);%
-  \fill[ink] (8,4.85) -- (7.84,4.58) -- (8.16,4.58) -- cycle;%
-  \fill[ink] (8,4.35) ellipse [x radius=.55,y radius=.32];%
-  \fill[mist!90] (7.72,4.2) -- (7.84,4.42) -- (7.96,4.2) -- cycle;%
-  \fill[mist!90] (8.04,4.2) -- (8.16,4.42) -- (8.28,4.2) -- cycle;%
-  \draw[mist,opacity=.32,line width=2.5pt] (8,4.9) circle (3.12);%
-  \draw[accent,line width=4pt,opacity=.45] (0.05,0.05) rectangle (15.95,8.95);%
-\end{tikzpicture}
-\end{center}
-\captionof{figure}[S6 jumpscare transition]{S6 jumpscare: input ignored; scream and 1.5 s heavy vibration (if enabled and supported); defeat follows after 2 s. \hyperlink{ui-s6-defeat}{\textcolor{muted}{\underline{Defeat view}}}.}
-\label{fig:ui-s6-jumpscare}
-\end{minipage}\par\medskip
-
-\begin{minipage}{\linewidth}
-\hypertarget{ui-s6-defeat}{}%
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,scale=.86]
-  \uicanvas
-  \bedroomart{none}{inspect}
-  \uiveil{.8}
-  \uisafearea
-  \fill[ink!84!black,opacity=.96,rounded corners=4pt] (4.6,1.4) rectangle (11.4,7.1);
-  \draw[mist!35,line width=.5pt,rounded corners=4pt] (4.6,1.4) rectangle (11.4,7.1);
-  \node[font=\fontsize{19}{21}\selectfont\bfseries,text=mist] at (8,6.35) {CAUGHT AWAKE!};
-  \draw[accent,line width=1.2pt] (5.4,5.85)--(10.6,5.85);
-  \node[font=\fontsize{8.5}{10}\selectfont,text=mist!88] at (8,5.35) {Mother found you.};
-  \node[font=\fontsize{6.0}{7.0}\selectfont,text=mist!65] at (8,4.7) {The night ends here; no progress is kept.};
-  \node[uibtn,minimum width=3.0cm,minimum height=1.0cm] at (6.4,3.2) {\uilinkink{ui-s3-stowed}{Retry}};
-  \node[uibtnghost,minimum width=2.4cm,minimum height=1.0cm] at (9.9,3.2) {\uilink{ui-s1-menu}{Menu}};
-\end{tikzpicture}
-\end{center}
-\captionof{figure}{S6 defeat names Mother, Father, Shadow or Obstacle with a short cause. Retry resets the selected night with phone stowed; Lane Runner returns to centre, score 0 and its first row with a new run ID. Menu returns to S1.}
-\label{fig:ui-s6-defeat}
-\end{minipage}
-
-\clearpage
 \subsection{Secondary states and recovery}
 These states distinguish local failures, session-only settings and platform limitations.
 
@@ -616,9 +92,9 @@ The app can detect its own zero music setting, not every device-level mute; requ
 
 \subsection{Visual and interaction specification}
 \begin{itemize}
-\item \textbf{Layout and safe area.} The reference is 1920 by 1080 landscape, with Canvas Scaler match 0.5. HUD and help use \texttt{Screen.safeArea}; gestures use the full display. The dashed inset guides layout, not gestures. Acceptance covers 16:9 and 20:9, both landscape orientations and display cutouts.
+\item \textbf{Layout and safe area.} The reference is 1920 by 1080 landscape, with Canvas Scaler match 0.5. HUD and help use \texttt{Screen.safeArea}; gestures use the full display. Safe-area padding guides layout, not gestures. Acceptance covers 16:9 and 20:9, both landscape orientations and display cutouts.
 \item \textbf{Touch targets.} Controls target at least 48 dp. Only the phone accepts hits, grounded jumps or lane taps. Left/right and Flashlight capture their contacts; 2+ fingers cancel single-contact actions. Runner taps require press/release under 48 dp movement, move one adjacent lane, ignore outward edge taps and never queue.
-\item \textbf{Legibility.} Essential text targets 4.5:1 contrast. Text size, cutout clearance and finger occlusion need device measurement under AT-10. Gameplay threat cues are music-only; other UI uses words/shapes as well as colour.
+\item \textbf{Legibility.} Essential text targets 4.5:1 contrast. Text size, cutout clearance and finger occlusion need device measurement under AT-10. Gameplay threat cues are music-only; other UI uses words/shapes as well as grayscale contrast.
 \item \textbf{Feedback and suspension.} C7 schedules Mother all nights, Father nights 2/3 and Shadow night 3. Music lead-in permits play; hidden/closed-eye states freeze minigame simulation, not enemy music or threat clocks. Inspection, fake leave/recheck and defence also freeze the minigame. Pause/audio-focus loss freezes music and game together, including preparation.
 \item \textbf{Accessibility boundary.} Sound and continuous 2+ contact holds are required; Father continues through his return. No safe/checking overlays or equivalent muted-play cues exist. Reduced flash affects non-threat effects only; no single-finger alternative is specified.
 \end{itemize}
@@ -626,8 +102,8 @@ The app can detect its own zero music setting, not every device-level mute; requ
 
 
 
-\input{sections/06-design-evaluation}
-
 \input{sections/06-campaign-ui}
+
+\input{sections/06-design-evaluation}
 
 \input{sections/06-review-refinements}

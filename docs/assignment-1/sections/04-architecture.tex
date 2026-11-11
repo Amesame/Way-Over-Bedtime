@@ -18,14 +18,21 @@ C8 & LeaderboardClient / Data & Owns guest requests, submission status, board ca
 \end{longtable}
 
 \subsection{Technology decisions}
-\begin{tabularx}{\textwidth}{L{40mm}Y}
-\toprule Choice & Rationale / tradeoff\\\midrule
-Unity, URP 2D & Supports 2D scenes, animation, sound and Android/iOS builds in one project.\\
-Enhanced Touch & Tracks each finger's contact, movement and release separately.\\
-Plain C\# core and state machine & Keeps game rules independent of scene objects for separate testing.\\
-\texttt{ScriptableObject} configuration & Fixes each night's minigame, objective, board and threat timings for a run.\\
-Versioned JSON & Stores the few settings needed offline; a backup protects the last valid file. A separate HTTPS backend serves the leaderboard; progress stays local.\\\bottomrule
+The choices fit a small 2D game with optional online scores. The alternatives below are reasonable options; the table explains why we chose this design.
+\begin{table}[H]
+\caption{Technology choices, alternatives and costs}
+\begin{tabularx}{\textwidth}{L{32mm}L{30mm}Y}
+\toprule Choice & Alternative & Why this choice / cost\\\midrule
+Unity, URP 2D & Native Android or Flutter & Built-in 2D scenes, animation and audio. The app is larger and still needs mobile profiling.\\
+Enhanced Touch & One generic tap handler & Tracks each finger separately for swipes and two-finger holds. Cancellation and UI contact ownership need careful tests.\\
+Plain C\# state machine & Rules inside scene scripts & Keeps timing and outcomes testable without a scene. Requires explicit commands between components.\\
+\texttt{ScriptableObject} profiles & Hard-coded values & Groups each night's fixed rules in one asset. Changes must carry a new rules/profile version.\\
+Local JSON + backup & SQLite on the phone & Enough for a small settings/progress/history file. No complex queries or unfinished-night recovery.\\
+FastAPI + PostgreSQL & Managed backend service & Direct control over validation and one-record-per-run constraints. The team must host and maintain the API/database.\\\bottomrule
 \end{tabularx}
+\end{table}
+Progress stays offline. A guest identity avoids email/password setup, but a lost guest token cannot recover the old identity. Music-only danger cues preserve the selected experience, but sound is required; they do not provide an accessible silent mode.
+
 
 \subsection{Night state model}
 \input{diagrams/states}

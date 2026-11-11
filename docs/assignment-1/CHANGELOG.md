@@ -1,6 +1,14 @@
 # Changelog — Way Over Bedtime specification
 
-Entries describe changes to the report and its LaTeX source. The game has not been migrated or measured; no entry claims an executed test or a measured result.
+Entries record design and report revisions. Current implementation progress and recorded checks are tracked in the [development plan](../development-plan.md).
+
+## Pixel UI and presentation update — 9 November 2026
+
+- Kept design 1.1 / standard-v4 rules, interview evidence and the AI declaration unchanged.
+- Used black/white pixel characters, grayscale panels, readable monospace text and square controls in the browser, report mockups and slide illustrations.
+- Added reproducible screen captures and sprite grid source. Kept reviewer simulation controls outside the game UI; fixed the cached offline board to show its saved entries.
+- Added a concrete player situation, technology alternatives/costs and a one-minute prototype route.
+- Added one UI slide (23 total), keeping the five-part presentation structure, logo, page numbers and Vietnamese notes. Screenshot plates replace the earlier coloured vector mockups.
 
 ## Visual update — 6 November 2026
 
@@ -152,7 +160,7 @@ Rebuild of the mobile adaptation after the project switched from the platformer 
 - Quality requirements reworked into measurable targets with verification methods and named coverage gaps (iOS hardware unavailable).
 - Traceability matrix rebuilt: every FR maps to origin, use case, screens, components and test; every NFR maps to components and verification.
 - Roadmap and risk table replace the previous week-by-week task list; early milestones now produce partial evidence only for named subcases.
-- README, `SOURCES.md` and `docs/implementation-plan.md` rewritten for the new product and build state.
+- README, `SOURCES.md` and `docs/development-plan.md` rewritten for the new product and build state.
 
 ### Removed
 

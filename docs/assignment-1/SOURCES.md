@@ -24,3 +24,7 @@ The logo is included unchanged, preserving its proportions and colors, on a whit
 Version 0.9 uses A4 with 11 pt Times-style body text, 1.08 leading, 24/22 mm side margins and 27/24 mm top/bottom margins. Heading hierarchy, compact table padding and section-level contents support scanning. Original-size mockups are paired where they fit; the document does not compress whole pages into unreadable thumbnails.
 
 Eight TikZ diagrams cover architecture, use cases, state, data, navigation and three sequences. Linked vector mockups show S1–S6 and secondary states; all are authored illustrations, not screenshots of an implemented mobile application. The institutional format is a presentation choice, not a claim of course-mandated typography.
+
+## Pixel mockup assets — 9 November 2026
+
+The current mockups replace the earlier coloured vector plates with captures from the local browser design model. `assets/pixel-sprites.json` contains the authored black/white grid patterns for Panda, Mother, Father and Shadow; `prototype/index.html` embeds the same grids for offline use. `prototype/capture_mockups.py` exports `assets/mockups/*.png`. These are design illustrations, not a deployed Unity game. No third-party character images or decorative pixel-font files are included. The unchanged HCMUT logo keeps its official colours.

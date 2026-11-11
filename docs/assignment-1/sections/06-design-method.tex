@@ -16,7 +16,7 @@ The course distinguishes wireframes (structure), mockups (appearance) and protot
 
 \textbf{Information hierarchy and navigation.} Choose Night is primary; Tutorial and Settings are secondary. The phone shows health, passed obstacles or safe rows. Pause stays separate from minigame actions. Records and Leaderboard are optional; guest setup appears only for submission. Tutorial explains required sound, gestures, objectives and enemy responses. Results explain the cause before Replay or Menu.
 
-\textbf{Fidelity and review boundary.} Vector plates show appearance; PDF links show routes. The browser adds authored WebAudio motifs and reviewer-driven states, not a threat scheduler, Unity gameplay, physical gestures, persistence or a usability study. Timing and grip comfort need a touch-capable implementation.
+\textbf{Fidelity and review boundary.} The grayscale pixel mockups show appearance; the PDF index links to each view. The browser adds authored WebAudio motifs and reviewer-driven states, not a threat scheduler, Unity gameplay, physical gestures, persistence or a usability study. Timing and grip comfort need a touch-capable implementation.
 
 \subsection{Shared visual rules and component states}
 These proposed tokens guide implementation; the PDF scale is not a physical size. Use density-aware logical UI units and check targets on devices. Swipe and tap distance use 48 logical units (dp), converted from physical coordinates; controls use the same scale. Review grip comfort at both display densities and in both landscape orientations before changing this value.
@@ -24,12 +24,12 @@ These proposed tokens guide implementation; the PDF scale is not a physical size
 \caption{Design tokens for implementation handoff}
 \begin{tabularx}{\textwidth}{L{35mm}Y}
 \toprule Token & Intended specification\\\midrule
-Colour roles & Navy \texttt{\#17263D} background; mist \texttt{\#EEF3F8} text; gold \texttt{\#E9B85B} primary actions; sage \texttt{\#A9D3BF} non-threat control feedback. Pair colour with words/icons.\\
-Type & Proposed logical sizes: heading 28, action 20, body 18, helper 16; one sans-serif family. Mockup labels are scaled document illustrations, not final device font measurements.\\
+Colour roles & Black \texttt{\#111111} background, white \texttt{\#F5F5F5} text, gray panels and outlines. White-filled primary actions and outlined secondary actions. Use words and shape, not colour alone.\\
+Type & Proposed logical sizes: heading 28, action 20, body 18, helper 16; clear monospace body text with pixel-style headings. Keep long instructions readable; avoid tiny decorative pixel text. Mockup scale is not a final device measurement.\\
 Spacing & Base unit 8; panel padding 24; related-control gap 16; minimum safe-inset margin 16 beyond OS cutouts. Expand for text rather than truncate essential instructions.\\
 Controls & Minimum hit area 48 by 48 logical units; primary buttons at least 56 high with 24 horizontal padding. Settings rows at least 56 high; visible slider values and labels.\\
 Readability & Text contrast at least 4.5:1; verify essential text pairs. Threat music is deliberately audio-only; sound is required. Other UI must not depend on colour or vibration alone.\\
-Asset handoff & Retain source art and author/licence records; use scalable icons where possible and resolution-appropriate game sprites. Keep HUD, scenery and text separate for safe-area scaling.\\\bottomrule
+Asset handoff & Panda, Mother, Father and Shadow use black/white grid sprites. Keep square borders and crisp pixels; use nearest-neighbour scaling. Store the sprite grid source, HUD and scenery separately.\\\bottomrule
 \end{tabularx}
 \end{table}
 
@@ -37,12 +37,17 @@ Asset handoff & Retain source art and author/licence records; use scalable icons
 \caption{Shared control states and feedback}
 \begin{tabularx}{\textwidth}{L{28mm}YY}
 \toprule State & Appearance and copy & Behavior\\\midrule
-Default & Gold primary action; outlined secondary action. & Explicit verb: Start Night, Resume, Retry or Menu.\\
-Pressed & Darker fill/outline and immediate small visual change. & One activation on valid release; vibration is optional reinforcement.\\
+Default & White-filled primary action; white outline for secondary action. & Explicit verb: Start Night, Resume, Retry or Menu.\\
+Pressed & Invert the fill/text or shift the square button by a few pixels. & One activation on valid release; vibration is optional reinforcement.\\
 Disabled & Muted fill, readable label and reason where relevant. & Unsupported haptics cannot be switched on; no action is emitted.\\
 Loading & Short ``Loading bedroom\ldots'' status. & Block repeat Start; local failure replaces it with Retry/Menu.\\
 Error & Plain-language cause and next action, not a raw exception. & Retry failed loading/saving; retain valid preferences.\\
 No saved data & Default settings; a new night begins normally. & Records shows ``No completed nights yet''; Leaderboard offers Play or Retry when empty/offline.\\\bottomrule
 \end{tabularx}
 \end{table}
-Animations follow state without delaying rules. Fight hits, Jump crossings and Runner lane shifts share the same layout. Music alone signals threats, including behind closed eyes or a hidden phone. Reduced flash affects non-threat effects only. Sprite/font exports and engine clips remain implementation work.
+Animations follow state without delaying rules. Fight hits, Jump crossings and Runner lane shifts share the same layout. Music alone signals threats, including behind closed eyes or a hidden phone. Reduced flash affects non-threat effects only. The sprite grid source is in \texttt{assets/pixel-sprites.json}; final engine imports and clips remain implementation work.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{assets/mockups/characters.png}
+\caption{Proposed black-and-white pixel characters. These labels belong to the art sheet, not gameplay warnings. The presentation and report keep a light reading background; the game UI uses this dark grayscale style.}
+\end{figure}

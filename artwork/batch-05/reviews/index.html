@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Way Over Bedtime · Phòng ngủ và chuyển động</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{color-scheme:dark;background:#151413;color:#efe5d4;font:16px/1.5 system-ui,sans-serif}
+body{margin:0}main{max-width:1380px;margin:auto;padding:28px 32px 40px}
+h1{font-size:clamp(28px,4vw,46px);line-height:1.12;margin:0 0 12px;letter-spacing:-.035em}
+h2{font-size:23px;margin:28px 0 12px}p{color:#bfb4a4;margin:8px 0}
+a{color:#ecd2ac}button,select{font:inherit;background:#29231d;color:#efe5d4;border:1px solid #6d5d47;border-radius:4px;min-height:42px;padding:8px 12px}
+button{cursor:pointer}label{display:flex;gap:7px;align-items:center}input[type=checkbox]{width:18px;height:18px}
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:20px 0 14px}.controls .text{display:grid;gap:4px;font-size:13px}
+.stage{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:16/9;background:#151413}
+.full{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.sprite{position:absolute;overflow:hidden;pointer-events:none}.sprite img{position:absolute;max-width:none}
+.pair{position:absolute;inset:0;pointer-events:none}.frame-a,.frame-b{transition:none}.frame-b{opacity:0}.pair[data-frame=B]>.frame-a{opacity:0}.pair[data-frame=B]>.frame-b{opacity:1}
+.game{position:relative;aspect-ratio:970/428;overflow:hidden;background:#e7d9c0;isolation:isolate}
+.game .hud{position:absolute;left:4%;top:5%;color:#30271f;font-size:clamp(8px,1.2vw,15px);font-weight:800;background:#f4e9d3dc;border:1px solid #8f7a5f;border-radius:3px;padding:2px 8px}
+.phone-game{position:absolute;left:26.953125%;top:60.277778%;width:37.96875%;height:29.722222%;z-index:5}
+.phone{position:absolute;left:16.015625%;top:44.444444%;width:60.9375%;height:60.9375%;object-fit:contain;z-index:6;pointer-events:none}
+.new-layer{z-index:1}.blanket{z-index:4}.glow{z-index:7;mix-blend-mode:screen}
+.game .sprite{z-index:2}.game>.full{z-index:0}.game .guides{z-index:1}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card,figure{background:#24201b;border:1px solid #554a3c;margin:0;min-width:0}
+.card{padding:13px}.card h3{font-size:16px;margin:0 0 10px;min-height:46px}.card p,.card a{font-size:13px}.thumb{height:200px;background:#6e6962;background-image:conic-gradient(#5e5953 25%,transparent 0 50%,#5e5953 0 75%,transparent 0);background-size:24px 24px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:contain}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.board figcaption{padding:10px 13px;color:#d0c2ac;font-size:14px}
+.note{font-size:14px;margin:12px 0 0}.compare{display:none}.capture main{max-width:none;padding:0;margin:0}.capture .outside,.capture .gallery,.capture .compare{display:none}.capture #hero{width:1280px}
+[data-view=compare] .review,[data-view=compare] .gallery{display:none}[data-view=compare] .compare{display:block}
+[data-view=sheet] .review,[data-view=sheet] .compare{display:none}
+@media(max-width:850px){main{padding:20px 16px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:1fr}}
+</style>
+<main>
+<header class="outside"><h1>Phòng ngủ và chuyển động</h1><p>Tám lớp bổ sung cho Way Over Bedtime. Đổi khung A/B để xem tóc, vải và bước chạy.</p></header>
+<section class="review">
+ <div class="controls outside">
+  <label class="text">Điện thoại <select id="game"><option value="fight">Fight Panda</option><option value="jump">Jumping Panda</option><option value="lane">Lane Runner</option></select></label>
+  <label class="text">Nhân vật trong phòng <select id="enemy"><option value="none">Ẩn</option><option value="mother">Mother</option><option value="father">Father</option></select></label>
+  <label><input type="checkbox" id="details" checked> Lớp phòng mới</label>
+  <label><input type="checkbox" id="phone" checked> Hiện điện thoại</label>
+  <label class="text">Khung <select id="frame"><option>A</option><option>B</option></select></label>
+  <label><input type="checkbox" id="play"> Chạy thử A/B</label>
+  <label>Ánh điện thoại <input type="range" id="glow" min="0" max="100" value="65"></label>
+ </div>
+ <div id="hero"></div>
+ <p class="note outside">Preview dùng hai pose để kiểm tra độ lệch khi chuyển hình. Các clip SpriteRenderer đã có trong gói Unity.</p>
+</section>
+<section class="compare"><h2>Ghép thử trong cùng căn phòng</h2><div class="board" id="board"></div></section>
+<section class="gallery"><h2>Tám asset mới</h2><div class="cards" id="cards"></div></section>
+<p class="note outside"><a href="../../README.md">Nguồn và hướng dẫn</a> · <a href="../manifest.json">Thông số và điểm đặt</a> · <a href="../../../dist/WayOverBedtime-Artwork.unitypackage">Gói Unity</a></p>
+</main>
+<script src="catalog.js"></script>
+<script src="preview.js"></script>
+</html>
