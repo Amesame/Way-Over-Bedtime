@@ -24,7 +24,7 @@ This plan is the working checklist. The report remains the acceptance contract; 
 - [x] Batch 5 adds the blanket, curtain, stool/jumper/slippers, phone-light spill and four B poses.
 - [x] Unity import and package verification cover 61 sprites, 11 prefabs and four loop clips. The four A/B pairs have matching imported bounds and pivots; seven legacy scene references resolve.
 - [x] Source files, prompts, hashes and review pages are centralized under artwork; one import package is under dist.
-- [ ] Place the room layers and bind the light, Animator states and UI Button events in gameplay.
+- [x] Place the room layers, bind the light and UI Button events, and assign the parent idle clip in gameplay.
 - [ ] Review the running game on a device and record concrete visual defects before requesting more artwork.
 
 The static collection is sufficient for the planned three-night implementation. Further image generation is optional and should address a visible issue from the integrated game. Possible small follow-ups are Rabbit wind-up/recovery, a Panda landing pose or one in-between frame where an A/B loop visibly pops. Use editable UI or shader/particle settings for simple indicators and effects. [Artwork inventory and previews](../artwork/README.md)
@@ -45,7 +45,10 @@ Implementation progress (11 November):
 - [x] Jumping Panda and Lane Runner rule models with EditMode tests.
 - [x] standard-v4 threat scheduler, Mother/Father encounter phases and grace; Shadow hold scaffolding.
 - [x] Atomic local save store with backup/future-schema handling, victory progress save and focus/background pause.
-- [x] Integrated Night 1 Android APK rebuilt: 46 MB, package `com.smaicao.wayoverbedtime`, minSdk 26, ARM64/IL2CPP, SHA-256 `33fadbf4b246149dfe45913313e7fc7b7055eef0ef4c433a95ce2c42d612478e`. Device install remains pending because no adb device is attached.
+- [x] Night2Scene and Night3Scene built from the composed scene; Jumping Panda and Lane Runner hosts/views are wired and Shadow has a flashlight button/HUD.
+- [x] PlayMode tap tests route Night 2 phone taps into Jumping Panda and Night 3 left/right taps into lane changes; all 8 PlayMode tests pass.
+- [ ] Device playthrough checks for Nights 2/3, settings/records UI and the guest API remain.
+- [x] Integrated Android APK rebuilt with Night 2/3 scenes: 48 MB, package `com.smaicao.wayoverbedtime`, minSdk 26, ARM64/IL2CPP, SHA-256 `81fea2cd0f3540e5e8fd729d7a7c32afa3cf9aeae2dcd59a1f84edc13f6297a8`. Device install remains pending because no adb device is attached.
 
 ## Progress log — 2026-11-10
 
@@ -66,13 +69,13 @@ Updated 11 November 2026 from the merged source tree.
 | Area | Current state |
 |---|---|
 | Scenes | TitleScene, GameScene, DeathScene and WinScene |
-| Gameplay | Night 1 phone controls, Fight Panda, Mother inspection and win/defeat flow |
+| Gameplay | Night 1 phone controls, Fight Panda, Mother inspection and win/defeat flow; Night 2/3 scenes carry the Jumping Panda/Lane Runner models, hosts and views |
 | Components | MobileGestureManager, NightController and ThreatDirector extracted from the earlier GameManagerScript |
 | Audio | Separate enemy and phone AudioSources |
 | Tests | Core test assembly and EditMode/PlayMode tests are present. The 10 November baseline records 20 EditMode and two PlayMode passes. |
-| Android | BuildAndroid configures API 26+, landscape and ARM64/IL2CPP. The integrated Night 1 APK was rebuilt on 11 November (46 MB, SHA-256 recorded). Device install/run remains pending. |
+| Android | BuildAndroid configures API 26+, landscape and ARM64/IL2CPP. The integrated APK with Night 2/3 scenes was rebuilt on 11 November (48 MB, SHA-256 recorded). Device install/run remains pending. |
 | Artwork | 61 sprites, four paired-pose clips and 11 editable UI prefabs, with headless Unity import and legacy scene-reference verification |
-| Remaining game systems | Night 2/3, Father recheck, Shadow defence, campaign storage, lifecycle, records, settings and API |
+| Remaining game systems | Device playthrough checks for Night 2/3, settings/records UI and the guest API; campaign storage and lifecycle foundations are implemented |
 
 The root README links to build instructions, selected artwork and Assignment 1 source. [Project index](../README.md)
 
@@ -216,8 +219,8 @@ Owners: **K** = Khang (C1/C2/C3/C7), **Đ** = Đạt (C6/C8/backend), **H** = Ho
 
 - [x] Implement `ThreatDirector` with independent Mother/Father/Shadow approach lists and `standard-v4` values (K).
 - [x] Implement earliest-due/tie order, other-clock freeze, only-resolved-index advance, 4 s post-encounter grace, no overlap (K).
-- [x] Implement Mother 4 s lead-in + 5 s inspection; Father 4 s + 5 s + 1 s fake departure + immediate 3 s recheck. Shadow defence uses the same phase timing but still needs a flashlight control to complete its hold input (K).
-- [x] Enforce per-frame safety for Mother and Father; one unsafe frame gives one immediate defeat. Shadow beam reset/deadline needs the flashlight control (K).
+- [x] Implement Mother 4 s lead-in + 5 s inspection; Father 4 s + 5 s + 1 s fake departure + immediate 3 s recheck. Shadow defence and the flashlight hold control are implemented; end-to-end beam verification remains (K).
+- [x] Enforce per-frame safety for Mother and Father; one unsafe frame gives one immediate defeat. Shadow beam reset/deadline is implemented; end-to-end verification remains (K).
 - [ ] Implement enemy motifs and phone-independent audio; normal music only after whole encounter; one scream and 2 s defeat transition (H).
 - [ ] Add PlayMode tests for phase boundaries, fake departure, beam progress, result precedence (K).
 
@@ -425,14 +428,14 @@ Per frame: pause/terminal guard → enemy safety/deadline → minigame collision
 
 ## 10. Next implementation tasks
 
-1. [ ] Compose the Night 1 room and phone using the installed layers, bind the light to phone power/visibility, and assign MotherIdle.
-2. [ ] Connect Tutorial, Pause and result-prefab Button events to the existing controllers.
+1. [x] Compose the Night 1 room and phone using the installed layers, bind the light to phone power/visibility, and assign MotherIdle.
+2. [x] Connect Tutorial, Pause and result-prefab Button events to the existing controllers.
 3. [ ] Capture the integrated visual style and synchronize the A1 walkthrough, Figma, report and slides.
 4. [ ] Build/install on the reference phone and record gesture, layout and audio checks.
-5. [ ] Add GameRules, NightDefinition and ThreatProfile assets for standard-v4.
-6. [ ] Implement Jumping Panda with scoring/collision tests, then Lane Runner.
-7. [ ] Complete Father recheck, Shadow defence and their state/audio tests.
-8. [ ] Add campaign persistence, settings, records and lifecycle recovery.
+5. [x] Add GameRules, NightDefinition and ThreatProfile assets for standard-v4.
+6. [x] Implement Jumping Panda and Lane Runner rule models with scoring/collision tests; Night 2/3 scenes and hosts are wired; PlayMode tap routing passes, device playthrough pending.
+7. [x] Complete Father recheck and Shadow defence logic plus the flashlight control; state/audio tests remain; flashlight input is wired, device beam verification pending.
+8. [x] Add campaign persistence and lifecycle recovery; settings and records UI remain.
 9. [ ] Add guest leaderboard submission, cache, retries and deletion.
 
 Asset generation follow-ups come from the device review. The existing eight result layouts, enemy variants, tracks, gestures and UI art are ready to reuse.

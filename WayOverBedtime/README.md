@@ -50,11 +50,11 @@ mkdir -p TestResults
 
 ## Open in the editor
 
-Open `WayOverBedtime` from Unity Hub. The current build scenes are `TitleScene`, `GameScene`, `DeathScene` and `WinScene`.
+Open `WayOverBedtime` from Unity Hub. The current build scenes are `TitleScene`, `GameScene`, `Night2Scene`, `Night3Scene`, `DeathScene` and `WinScene`.
 
 ## Current scope
 
-Night 1 (Fight Panda + Mother check) is implemented as a prototype. Night 2, Night 3, Father's fake departure/recheck, Shadow/flashlight, progress, records, settings and the leaderboard/API are tracked in [the development plan](../docs/development-plan.md).
+Night 1 (Fight Panda + Mother check) is composed and playable in the editor. Night 2 and Night 3 scenes carry the Jumping Panda and Lane Runner rule hosts; Father recheck and the Shadow flashlight hold are implemented; PlayMode tests verify Night 2/3 tap routing, while device playthrough remains. Progress saves and lifecycle pause are present; Records/Settings UI and the guest API remain.
 
 ## Artwork
 
