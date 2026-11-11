@@ -50,6 +50,12 @@ public static class Night1UiBuilder
             canvas.AddComponent<GameUiBinder>();
         }
 
+        GameObject manager = GameObject.Find("GameManager");
+        if (manager != null && manager.GetComponent<LifecycleGuard>() == null)
+        {
+            manager.AddComponent<LifecycleGuard>();
+        }
+
         GameObject oldTutorialText = GameObject.Find("TutorialText (TMP)");
         if (oldTutorialText != null)
         {

@@ -1920,6 +1920,7 @@ GameObject:
   - component: {fileID: 857201204}
   - component: {fileID: 857201206}
   - component: {fileID: 857201207}
+  - component: {fileID: 857201208}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1939,6 +1940,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0043a87775141ee9f70f23ac774176f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  nightId: 1
   jumpScare: {fileID: 330653830}
   mainGame: {fileID: 977175741}
   tutorialUI: {fileID: 769238666}
@@ -1982,11 +1984,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d675d9e6381041d088d6df1bc0727e66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minParentCheckInterval: 15
-  maxParentCheckInterval: 30
+  nightId: 1
   leadInSeconds: 4
   inspectionSeconds: 5
-  postEncounterGraceSeconds: 4
+  fakeDepartureSeconds: 1
+  recheckSeconds: 3
+  shadowDefenceSeconds: 6
+  shadowHoldSeconds: 2
+--- !u!114 &857201208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 857201203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e584055b120bdbdf863e28aaf9ff0f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::LifecycleGuard
 --- !u!1 &963472503
 GameObject:
   m_ObjectHideFlags: 0

@@ -57,8 +57,23 @@ public sealed class GameUiBinder : MonoBehaviour
     {
         if (pausePanel == null) pausePanel = FindDeep("PausePanel");
         bool show = pausePanel != null && !pausePanel.activeSelf;
-        if (pausePanel != null) pausePanel.SetActive(show);
-        NightController.Instance?.SetPaused(show);
+        if (show)
+        {
+            ShowPause();
+        }
+        else
+        {
+            Resume();
+        }
+    }
+
+    public bool IsPauseVisible => pausePanel != null && pausePanel.activeSelf;
+
+    public void ShowPause()
+    {
+        if (pausePanel == null) pausePanel = FindDeep("PausePanel");
+        if (pausePanel != null) pausePanel.SetActive(true);
+        NightController.Instance?.SetPaused(true);
     }
 
     public void Resume()
