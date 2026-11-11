@@ -47,7 +47,8 @@ Implementation progress (11 November):
 - [x] Atomic local save store with backup/future-schema handling, victory progress save and focus/background pause.
 - [x] Night2Scene and Night3Scene built from the composed scene; Jumping Panda and Lane Runner hosts/views are wired and Shadow has a flashlight button/HUD.
 - [x] PlayMode tap tests route Night 2 phone taps into Jumping Panda and Night 3 left/right taps into lane changes; all 8 PlayMode tests pass.
-- [ ] Device playthrough checks for Nights 2/3, settings/records UI and the guest API remain.
+- [x] Title Settings and Records overlays load and save music/effects preferences through LocalStore; 53 EditMode and 9 PlayMode tests pass.
+- [ ] Device playthrough checks for Nights 2/3 and the guest API remain.
 - [x] Integrated Android APK rebuilt with Night 2/3 scenes: 48 MB, package `com.smaicao.wayoverbedtime`, minSdk 26, ARM64/IL2CPP, SHA-256 `81fea2cd0f3540e5e8fd729d7a7c32afa3cf9aeae2dcd59a1f84edc13f6297a8`. Device install remains pending because no adb device is attached.
 
 ## Progress log — 2026-11-10
@@ -68,14 +69,14 @@ Updated 11 November 2026 from the merged source tree.
 
 | Area | Current state |
 |---|---|
-| Scenes | TitleScene, GameScene, DeathScene and WinScene |
+| Scenes | TitleScene, GameScene, Night2Scene, Night3Scene, DeathScene and WinScene |
 | Gameplay | Night 1 phone controls, Fight Panda, Mother inspection and win/defeat flow; Night 2/3 scenes carry the Jumping Panda/Lane Runner models, hosts and views |
 | Components | MobileGestureManager, NightController and ThreatDirector extracted from the earlier GameManagerScript |
 | Audio | Separate enemy and phone AudioSources |
-| Tests | Core test assembly and EditMode/PlayMode tests are present. The 10 November baseline records 20 EditMode and two PlayMode passes. |
+| Tests | 53 EditMode and 9 PlayMode tests pass after the Night 2/3, input-routing, settings and records additions. |
 | Android | BuildAndroid configures API 26+, landscape and ARM64/IL2CPP. The integrated APK with Night 2/3 scenes was rebuilt on 11 November (48 MB, SHA-256 recorded). Device install/run remains pending. |
 | Artwork | 61 sprites, four paired-pose clips and 11 editable UI prefabs, with headless Unity import and legacy scene-reference verification |
-| Remaining game systems | Device playthrough checks for Night 2/3, settings/records UI and the guest API; campaign storage and lifecycle foundations are implemented |
+| Remaining game systems | Device playthrough checks for Night 2/3 and the guest API; campaign storage, lifecycle, settings and local records are implemented |
 
 The root README links to build instructions, selected artwork and Assignment 1 source. [Project index](../README.md)
 
@@ -229,13 +230,13 @@ Owners: **K** = Khang (C1/C2/C3/C7), **Đ** = Đạt (C6/C8/backend), **H** = Ho
 ### Week 4 — campaign, save, UI and online
 
 - [x] Implement `LocalStore`: preferences and progress JSON, `.tmp` + `.bak`, atomic replace, schema version, future-schema preservation (Đ).
-- [x] Implement progress storage: unlocks, best times per night/version, badges and latest 20 results; victory saves them atomically. Pending submission queue and Records UI remain (Đ).
-- [ ] Implement Settings (music/effects/haptics/reduced flash/reduced vibration) and required-sound notice (H).
-- [ ] Implement Records, Leaderboard, guest setup, Pending/Sent/Rejected/delete states (H/Đ).
+- [x] Implement progress storage: unlocks, best times per night/version, badges and latest 20 results; victory saves them atomically; the Records overlay renders them (Đ). Pending submission queue remains.
+- [x] Implement a Settings overlay with persisted music/effects volumes and immediate audio application; haptics/reduced flash/vibration and the required-sound notice remain (H).
+- [x] Implement the local Records overlay; Leaderboard, guest setup and Pending/Sent/Rejected/delete states remain (H/Đ).
 - [x] Implement `LifecycleGuard`: background/lock/focus loss pauses the run, audio and board; returning requires the Resume action. The 3 s preparation and cue-position restore remain (H).
 - [ ] Implement FastAPI + PostgreSQL service: guests, runs, leaderboards, delete; Docker Compose; HTTPS staging (Đ).
 - [ ] Implement `LeaderboardClient`: 5 s timeout, idempotent runId, offline cache, explicit submit, deletion retry (Đ).
-- [ ] Add EditMode tests for save atomicity/corruption and API validation; PlayMode lifecycle tests (Đ/K).
+- [x] Add EditMode tests for save atomicity/corruption and records formatting, plus PlayMode lifecycle/menu/input tests (Đ/K). API validation tests remain.
 
 **Exit:** AT-07/08/13/14/15 subset passes; offline play + online submission demo.
 

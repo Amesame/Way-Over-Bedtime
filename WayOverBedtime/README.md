@@ -54,7 +54,7 @@ Open `WayOverBedtime` from Unity Hub. The current build scenes are `TitleScene`,
 
 ## Current scope
 
-Night 1 (Fight Panda + Mother check) is composed and playable in the editor. Night 2 and Night 3 scenes carry the Jumping Panda and Lane Runner rule hosts; Father recheck and the Shadow flashlight hold are implemented; PlayMode tests verify Night 2/3 tap routing, while device playthrough remains. Progress saves and lifecycle pause are present; Records/Settings UI and the guest API remain.
+Night 1 (Fight Panda + Mother check) is composed and playable in the editor. Night 2 and Night 3 scenes carry the Jumping Panda and Lane Runner rule hosts; Father recheck and the Shadow flashlight hold are implemented; PlayMode tests verify Night 2/3 tap routing; device playthrough remains. Progress saves, lifecycle pause, and title Settings/Records overlays are present; the guest API remains.
 
 ## Artwork
 
