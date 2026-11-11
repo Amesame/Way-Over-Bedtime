@@ -46,7 +46,8 @@ Implementation progress (11 November):
 - [x] standard-v4 threat scheduler, Mother/Father encounter phases and grace; Shadow hold scaffolding.
 - [x] Atomic local save store with backup/future-schema handling, victory progress save and focus/background pause.
 - [x] Night2Scene and Night3Scene built from the composed scene; Jumping Panda and Lane Runner hosts/views are wired and Shadow has a flashlight button/HUD.
-- [x] PlayMode tap tests route Night 1 taps into Fight Panda, Night 2 into Jumping Panda and Night 3 into lane changes; hidden-phone/eyes/cooldown and host-freeze cases pass; all 12 PlayMode tests pass.
+- [x] PlayMode tap tests route Night 1 taps into Fight Panda, Night 2 into Jumping Panda and Night 3 into lane changes; hidden-phone/eyes/cooldown and host-freeze cases pass.
+- [x] PlayMode Father fake-departure/recheck and Shadow flashlight-beam tests pass; all 14 PlayMode tests pass.
 - [x] Fixed `HandleTap` screen-to-world depth so taps are tested against the phone plane instead of the camera near plane.
 - [x] Title Settings and Records overlays load and save music/effects preferences through LocalStore; Choose Night lists Cleared/Available/Locked and loads the selected scene; required-sound notice added.
 - [ ] Device playthrough checks for Nights 2/3 and the guest API remain.
@@ -74,7 +75,7 @@ Updated 11 November 2026 from the merged source tree.
 | Gameplay | Night 1 phone controls, Fight Panda, Mother inspection and win/defeat flow; Night 2/3 scenes carry the Jumping Panda/Lane Runner models, hosts and views |
 | Components | MobileGestureManager, NightController and ThreatDirector extracted from the earlier GameManagerScript |
 | Audio | Separate enemy and phone AudioSources |
-| Tests | 53 EditMode and 12 PlayMode tests pass after the Night 1 input, Night 2/3 freeze, Choose Night, settings and records additions. |
+| Tests | 53 EditMode and 14 PlayMode tests pass after the Night 1 input, Night 2/3 freeze, threat-phase/beam, Choose Night, settings and records additions. |
 | Android | BuildAndroid configures API 26+, landscape and ARM64/IL2CPP. The integrated APK with Night 2/3 scenes was rebuilt on 11 November (48 MB, SHA-256 recorded). Device install/run remains pending. |
 | Artwork | 61 sprites, four paired-pose clips and 11 editable UI prefabs, with headless Unity import and legacy scene-reference verification |
 | Remaining game systems | Device playthrough checks for Night 2/3 and the guest API; campaign storage, lifecycle, settings and local records are implemented |
@@ -221,10 +222,10 @@ Owners: **K** = Khang (C1/C2/C3/C7), **Đ** = Đạt (C6/C8/backend), **H** = Ho
 
 - [x] Implement `ThreatDirector` with independent Mother/Father/Shadow approach lists and `standard-v4` values (K).
 - [x] Implement earliest-due/tie order, other-clock freeze, only-resolved-index advance, 4 s post-encounter grace, no overlap (K).
-- [x] Implement Mother 4 s lead-in + 5 s inspection; Father 4 s + 5 s + 1 s fake departure + immediate 3 s recheck. Shadow defence and the flashlight hold control are implemented; end-to-end beam verification remains (K).
+- [x] Implement Mother 4 s lead-in + 5 s inspection; Father 4 s + 5 s + 1 s fake departure + immediate 3 s recheck. Shadow defence and the flashlight hold control are implemented; PlayMode phase/beam tests pass, device verification remains (K).
 - [x] Enforce per-frame safety for Mother and Father; one unsafe frame gives one immediate defeat. Shadow beam reset/deadline is implemented; end-to-end verification remains (K).
 - [ ] Implement enemy motifs and phone-independent audio; normal music only after whole encounter; one scream and 2 s defeat transition (H).
-- [ ] Add PlayMode tests for phase boundaries, fake departure, beam progress, result precedence (K).
+- [x] Add PlayMode tests for Father fake departure/recheck and Shadow beam survival; phase/result precedence remain covered by scheduler and result unit tests (K).
 
 **Exit:** AT-05/06/11/12 subset passes; Father motif continues through recheck.
 
@@ -436,7 +437,7 @@ Per frame: pause/terminal guard → enemy safety/deadline → minigame collision
 4. [ ] Build/install on the reference phone and record gesture, layout and audio checks.
 5. [x] Add GameRules, NightDefinition and ThreatProfile assets for standard-v4.
 6. [x] Implement Jumping Panda and Lane Runner rule models with scoring/collision tests; Night 2/3 scenes and hosts are wired; PlayMode tap routing passes, device playthrough pending.
-7. [x] Complete Father recheck and Shadow defence logic plus the flashlight control; state/audio tests remain; flashlight input is wired, device beam verification pending.
+7. [x] Complete Father recheck and Shadow defence logic plus the flashlight control; PlayMode state/beam tests pass; flashlight input is wired, device verification pending.
 8. [x] Add campaign persistence and lifecycle recovery, Settings/Records overlays and the Choose Night panel; guest submission remains.
 9. [ ] Add guest leaderboard submission, cache, retries and deletion.
 

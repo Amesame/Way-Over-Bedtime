@@ -31,6 +31,9 @@ public class MetaMenuTests
         menu.ShowSettings();
         Assert.IsTrue(menu.SettingsVisible);
         Assert.IsTrue(menu.EffectsVolume >= 0f && menu.EffectsVolume <= 1f);
+        Text settingsNote = Find(menu.transform, "SettingsNote")?.GetComponent<Text>();
+        Assert.IsNotNull(settingsNote);
+        StringAssert.Contains("Sound is required", settingsNote.text);
 
         menu.ShowRecords();
         Assert.IsTrue(menu.RecordsVisible);
