@@ -37,6 +37,15 @@ The static collection is sufficient for the planned three-night implementation. 
 - [x] Verified the offline artwork previews, independent slow/fast A/B playback and 38 browser screen-model assertions.
 - [x] Rebuilt the current Assignment 1 report after the path cleanup. Its visual synchronization with the selected artwork remains in the current priorities.
 
+Implementation progress (11 November):
+
+- [x] Composed the Night 1 room in `GameScene` from the installed base, curtain, props, blanket and light layers; assigned MotherIdle to the parent Idle state.
+- [x] Phone light is gated by the visible/lit phone; room, phone, pause and tutorial captures are under `artwork/reviews/night1-unity-*.png`.
+- [x] Instanced and bound the Pause, Tutorial and result artwork prefabs; added the HUD pause action.
+- [x] Jumping Panda and Lane Runner rule models with EditMode tests.
+- [x] standard-v4 threat scheduler, Mother/Father encounter phases and grace; Shadow hold scaffolding.
+- [x] Atomic local save store with backup/future-schema handling, victory progress save and focus/background pause.
+
 ## Progress log — 2026-11-10
 
 - [x] C1 `MobileGestureManager`, C3 `NightController`, C7 `ThreatDirector` extracted from `GameManagerScript`; scene rewired.
@@ -193,10 +202,10 @@ Owners: **K** = Khang (C1/C2/C3/C7), **Đ** = Đạt (C6/C8/backend), **H** = Ho
 
 ### Week 2 — Night 2 + input completion
 
-- [ ] Implement `JumpingPanda`: auto-run, obstacle every 2 s (first at 2 s), jump 0.8 s, grounded-only, no queue, hitbox collision, 100 points (K).
-- [ ] Implement `LaneRunner` model: 3 lanes, centre start, row every 3 s, blocked lane L/C/R cycle, 50 points, edge taps ignored (K).
+- [x] Implement `JumpingPanda`: auto-run, obstacle every 2 s (first at 2 s), jump 0.8 s, grounded-only, no queue, hitbox collision, 100 points. Rule model and EditMode tests are present; scene wiring remains (K).
+- [x] Implement `LaneRunner` model: 3 lanes, centre start, row every 3 s, blocked lane L/C/R cycle, 50 points, edge taps ignored. Rule model and EditMode tests are present; scene wiring remains (K).
 - [ ] Complete C1: lane buttons/flashlight consume contacts; two-finger cancel; no swipe-to-tap (K).
-- [ ] Wire the Tutorial prefab and build the runtime Choose Night flow, using the existing night-state artwork (H).
+- [x] Wire the Tutorial prefab and Night 1 HUD pause; the result prefabs are instanced and bound. The runtime Choose Night flow is still pending (H).
 - [ ] Add PlayMode tests for jump timing, lane edges, collision/scoring, hidden-phone freeze (K).
 - [ ] Profile both minigames on the reference device; remove per-frame allocations (H/All).
 
@@ -204,10 +213,10 @@ Owners: **K** = Khang (C1/C2/C3/C7), **Đ** = Đạt (C6/C8/backend), **H** = Ho
 
 ### Week 3 — threats, audio and one result
 
-- [ ] Implement `ThreatDirector` with independent Mother/Father/Shadow approach lists and `standard-v4` values (K).
-- [ ] Implement earliest-due/tie order, other-clock freeze, only-resolved-index advance, 4 s post-encounter grace, no overlap (K).
-- [ ] Implement Mother 4 s lead-in + 5 s inspection; Father 4 s + 5 s + 1 s fake departure + immediate 3 s recheck; Shadow 4 s + 6 s defence + 2 s continuous beam (K).
-- [ ] Enforce per-frame safety; one unsafe frame = one immediate defeat; beam reset on release/exit/second finger; exact-deadline success (K).
+- [x] Implement `ThreatDirector` with independent Mother/Father/Shadow approach lists and `standard-v4` values (K).
+- [x] Implement earliest-due/tie order, other-clock freeze, only-resolved-index advance, 4 s post-encounter grace, no overlap (K).
+- [x] Implement Mother 4 s lead-in + 5 s inspection; Father 4 s + 5 s + 1 s fake departure + immediate 3 s recheck. Shadow defence uses the same phase timing but still needs a flashlight control to complete its hold input (K).
+- [x] Enforce per-frame safety for Mother and Father; one unsafe frame gives one immediate defeat. Shadow beam reset/deadline needs the flashlight control (K).
 - [ ] Implement enemy motifs and phone-independent audio; normal music only after whole encounter; one scream and 2 s defeat transition (H).
 - [ ] Add PlayMode tests for phase boundaries, fake departure, beam progress, result precedence (K).
 
@@ -215,11 +224,11 @@ Owners: **K** = Khang (C1/C2/C3/C7), **Đ** = Đạt (C6/C8/backend), **H** = Ho
 
 ### Week 4 — campaign, save, UI and online
 
-- [ ] Implement `LocalStore`: preferences and progress JSON, `.tmp` + `.bak`, atomic replace, schema version, future-schema preservation (Đ).
-- [ ] Implement progress: unlocks, best times per night/version, badges, latest 20 results, pending queue (Đ).
+- [x] Implement `LocalStore`: preferences and progress JSON, `.tmp` + `.bak`, atomic replace, schema version, future-schema preservation (Đ).
+- [x] Implement progress storage: unlocks, best times per night/version, badges and latest 20 results; victory saves them atomically. Pending submission queue and Records UI remain (Đ).
 - [ ] Implement Settings (music/effects/haptics/reduced flash/reduced vibration) and required-sound notice (H).
 - [ ] Implement Records, Leaderboard, guest setup, Pending/Sent/Rejected/delete states (H/Đ).
-- [ ] Implement `LifecycleGuard`: background/lock/audio focus → pause, 3 s frozen preparation, restored cue position, fresh contacts (H).
+- [x] Implement `LifecycleGuard`: background/lock/focus loss pauses the run, audio and board; returning requires the Resume action. The 3 s preparation and cue-position restore remain (H).
 - [ ] Implement FastAPI + PostgreSQL service: guests, runs, leaderboards, delete; Docker Compose; HTTPS staging (Đ).
 - [ ] Implement `LeaderboardClient`: 5 s timeout, idempotent runId, offline cache, explicit submit, deletion retry (Đ).
 - [ ] Add EditMode tests for save atomicity/corruption and API validation; PlayMode lifecycle tests (Đ/K).
