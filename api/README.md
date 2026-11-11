@@ -10,7 +10,8 @@ Live at `https://wayoverbedtime-api.sliderboo.io.vn`. PostgreSQL is not
 published to the host; only the API joins `caddy_default`. The public smoke
 test passed guest registration, Night 1/2/3 submissions, idempotent retry,
 409 conflicts, validation errors, best-per-guest boards, deletion and the
-24-hour receipt retry on 11 November 2026.
+24-hour receipt retry on 11 November 2026. A separate registration-limit check
+returned 201 five times, then 429 on the sixth request; test data was removed.
 
 ## Routes
 
@@ -85,6 +86,6 @@ deletion and deletion-receipt retry. It is intentionally rate-limit aware.
 - Deletion receipts store only the token hash, deletion ID and expiry; no nickname
   or score.
 - Authorization headers and request bodies are not logged by the application.
-- The API trusts the nearest `X-Forwarded-For` hop and `X-Forwarded-Proto` only
-  because Caddy is the public entry point; do not publish port 8000 directly.
+- The API uses the `X-Real-IP` header set by Caddy, with the nearest
+  `X-Forwarded-For` hop as a fallback; do not publish port 8000 directly.
 - Metadata validation cannot prove honest gameplay; it is not anti-cheat.
