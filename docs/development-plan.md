@@ -52,7 +52,8 @@ Implementation progress (11 November):
 - [x] Title Settings and Records overlays load and save music/effects preferences through LocalStore; Choose Night lists Cleared/Available/Locked and loads the selected scene; required-sound notice added.
 - [x] Settings also opens from gameplay, freezes the run/audio and resumes it on Back; a PlayMode test covers pause/resume.
 - [x] Night 3 lane-edge taps are rejected in PlayMode without leaving the current lane.
-- [ ] Device playthrough checks for Nights 2/3 and the guest API remain.
+- [x] Deployed the FastAPI + PostgreSQL guest/run/leaderboard/deletion service at `https://wayoverbedtime-api.sliderboo.io.vn` behind Caddy HTTPS; public smoke tests cover valid/invalid submissions, idempotency, best-per-guest boards, deletion and receipt retry.
+- [ ] Device playthrough checks for Nights 2/3 and the Unity guest submission UI remain.
 - [x] Integrated Android APK rebuilt with Night 2/3, Choose Night and settings: 48 MB, package `com.smaicao.wayoverbedtime`, minSdk 26, ARM64/IL2CPP, SHA-256 `2c63cd4b987fc8a4fb3883a7644302b79fce9e94d8c65c2f7d2bcaa2c2a3d932`. Device install remains pending because no adb device is attached.
 
 ## Progress log — 2026-11-10
@@ -77,10 +78,11 @@ Updated 11 November 2026 from the merged source tree.
 | Gameplay | Night 1 phone controls, Fight Panda, Mother inspection and win/defeat flow; Night 2/3 scenes carry the Jumping Panda/Lane Runner models, hosts and views |
 | Components | MobileGestureManager, NightController and ThreatDirector extracted from the earlier GameManagerScript |
 | Audio | Separate enemy and phone AudioSources |
-| Tests | 53 EditMode and 15 PlayMode tests pass after the Night 1 input, Night 2/3 freeze, threat-phase/beam, Choose Night, title/pause settings and records additions. |
+| Tests | 53 EditMode and 15 PlayMode tests pass after the Night 1 input, Night 2/3 freeze, threat-phase/beam, Choose Night, title/pause settings and records additions. The deployed API smoke test passes. |
 | Android | BuildAndroid configures API 26+, landscape and ARM64/IL2CPP. The integrated APK with Night 2/3, Choose Night and settings was rebuilt on 11 November (48 MB, SHA-256 recorded). Device install/run remains pending. |
+| API | FastAPI/PostgreSQL deployed behind Caddy at `https://wayoverbedtime-api.sliderboo.io.vn`; PostgreSQL is internal-only; guest/run/leaderboard/deletion smoke test passes. |
 | Artwork | 61 sprites, four paired-pose clips and 11 editable UI prefabs, with headless Unity import and legacy scene-reference verification |
-| Remaining game systems | Device playthrough checks for Night 2/3 and the guest API; campaign storage, lifecycle, settings and local records are implemented |
+| Remaining game systems | Device playthrough checks for Night 2/3 and the Unity guest submission UI; the backend API is deployed and smoke-tested; campaign storage, lifecycle, settings and local records are implemented |
 
 The root README links to build instructions, selected artwork and Assignment 1 source. [Project index](../README.md)
 
@@ -238,8 +240,8 @@ Owners: **K** = Khang (C1/C2/C3/C7), **Đ** = Đạt (C6/C8/backend), **H** = Ho
 - [x] Implement a Settings overlay on the title and pause screens with persisted music/effects volumes, immediate audio application, gameplay pause/resume and the required-sound notice; haptics and reduced flash/vibration remain (H).
 - [x] Implement the local Records overlay; Leaderboard, guest setup and Pending/Sent/Rejected/delete states remain (H/Đ).
 - [x] Implement `LifecycleGuard`: background/lock/focus loss pauses the run, audio and board; returning requires the Resume action. The 3 s preparation and cue-position restore remain (H).
-- [ ] Implement FastAPI + PostgreSQL service: guests, runs, leaderboards, delete; Docker Compose; HTTPS staging (Đ).
-- [ ] Implement `LeaderboardClient`: 5 s timeout, idempotent runId, offline cache, explicit submit, deletion retry (Đ).
+- [x] Implement FastAPI + PostgreSQL service: guests, runs, leaderboards, delete; Docker Compose; HTTPS staging is live at `wayoverbedtime-api.sliderboo.io.vn` with a passed smoke test (Đ).
+- [ ] Implement the Unity `LeaderboardClient` and submission UI: 5 s timeout, idempotent runId, offline cache, explicit submit, deletion retry (Đ).
 - [x] Add EditMode tests for save atomicity/corruption and records formatting, plus PlayMode lifecycle/menu/input tests (Đ/K). API validation tests remain.
 
 **Exit:** AT-07/08/13/14/15 subset passes; offline play + online submission demo.
@@ -365,6 +367,8 @@ Per frame: pause/terminal guard → enemy safety/deadline → minigame collision
 
 ### 6.2 Backend (FastAPI + PostgreSQL)
 
+**Deployment (11 November 2026):** live at `https://wayoverbedtime-api.sliderboo.io.vn` behind the existing Caddy instance. PostgreSQL is a private Compose service with a persistent volume and no published port; the API container joins `caddy_default`. `.env` secrets stay on the VPS. The public smoke script in `api/smoke_test.py` passed registration, Night 1/2/3 submissions, idempotent retry, 409 conflicts, validation errors, best-per-guest boards, deletion and the receipt retry.
+
 | Route | Contract |
 |---|---|
 | `POST /v1/guests` | nickname 3–16 ASCII letters/digits/underscore → 201 guestId/nickname/bearerToken |
@@ -441,7 +445,8 @@ Per frame: pause/terminal guard → enemy safety/deadline → minigame collision
 6. [x] Implement Jumping Panda and Lane Runner rule models with scoring/collision tests; Night 2/3 scenes and hosts are wired; PlayMode tap routing passes, device playthrough pending.
 7. [x] Complete Father recheck and Shadow defence logic plus the flashlight control; PlayMode state/beam tests pass; flashlight input is wired, device verification pending.
 8. [x] Add campaign persistence and lifecycle recovery, Settings/Records overlays and the Choose Night panel; guest submission remains.
-9. [ ] Add guest leaderboard submission, cache, retries and deletion.
+9. [x] Deploy the guest leaderboard FastAPI/PostgreSQL backend with HTTPS, PostgreSQL persistence and end-to-end smoke coverage.
+10. [ ] Add the Unity guest leaderboard client/UI, offline cache, explicit submit and deletion retry.
 
 Asset generation follow-ups come from the device review. The existing eight result layouts, enemy variants, tracks, gestures and UI art are ready to reuse.
 

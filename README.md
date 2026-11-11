@@ -8,7 +8,7 @@ Mobile horror game project for CO3043. Each night combines a phone minigame with
 | 2 | Jumping Panda, 100 obstacles | Mother and Father |
 | 3 | Panda Lane Runner, 50 rows | Mother, Father and Shadow |
 
-The Unity project currently implements the Night 1 prototype. The merged baseline includes Android build tooling and EditMode/PlayMode tests. The artwork collection contains 61 sprites, four paired-pose animation clips and 11 editable UI prefabs. Device acceptance and the remaining nights are tracked in the development plan.
+The Unity project contains the Night 1–3 scenes, minigame rules, local progress, title/pause settings and local Records. The merged baseline includes Android IL2CPP build tooling and 53 EditMode/15 PlayMode tests. The guest leaderboard FastAPI/PostgreSQL service is deployed at `https://wayoverbedtime-api.sliderboo.io.vn`; the Unity submission UI/client and device acceptance remain tracked in the development plan.
 
 ## Project files
 
@@ -17,6 +17,7 @@ The Unity project currently implements the Night 1 prototype. The merged baselin
 | [WayOverBedtime](WayOverBedtime/README.md) | Unity project, build commands and tests |
 | [Gameplay specification](docs/mobile_game_spec.md) | Current rules and acceptance baseline |
 | [Development plan](docs/development-plan.md) | Implementation status and remaining work |
+| [API](api/README.md) | FastAPI/PostgreSQL guest, run, leaderboard and deletion service; deployment and smoke test |
 | [Artwork](artwork/README.md) | Selected sources, original drawings, prompts and previews |
 | [Assignment 1](docs/assignment-1/README.md) | Report source/PDF, presentation, browser walkthrough and Figma records |
 | [Course rubric](docs/mobile_development_grading_rubric.md) | Assignment grading criteria |
@@ -24,4 +25,4 @@ The Unity project currently implements the Night 1 prototype. The merged baselin
 
 Import the complete artwork collection through **Assets → Import Package → Custom Package**. The installed version lives in `WayOverBedtime/Assets/Artwork`. [Unity artwork package](dist/WayOverBedtime-Artwork.unitypackage)
 
-Build the report with `./docs/assignment-1/build.sh`. Rebuild the presentation with `python docs/assignment-1/presentation/generate_slides.py --pdf`. Unity build and test commands are in the project README.
+Build the report with `./docs/assignment-1/build.sh`. Rebuild the presentation with `python docs/assignment-1/presentation/generate_slides.py --pdf`. Unity build and test commands are in the project README. The deployed API health endpoint is `https://wayoverbedtime-api.sliderboo.io.vn/health`.

@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: wayoverbedtime
+      POSTGRES_USER: wayoverbedtime
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wayoverbedtime -d wayoverbedtime"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - default
+
+  wayoverbedtime-api:
+    build: .
+    container_name: wayoverbedtime-api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://wayoverbedtime:${POSTGRES_PASSWORD}@db:5432/wayoverbedtime
+      TOKEN_HMAC_SECRET: ${TOKEN_HMAC_SECRET}
+      ENFORCE_HTTPS: ${ENFORCE_HTTPS:-1}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-*}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - default
+      - caddy
+    expose:
+      - "8000"
+
+networks:
+  caddy:
+    external: true
+    name: caddy_default
+
+volumes:
+  pgdata:
