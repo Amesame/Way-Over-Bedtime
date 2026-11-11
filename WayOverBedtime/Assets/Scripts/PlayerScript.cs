@@ -10,9 +10,17 @@ public class PlayerScript : MonoBehaviour
     private float eyesOpenValue = 1f;
     private bool isHoldingPhone = false;
     private bool isPhoneOn = false;
+    private bool flashlightHeld = false;
     private int pandaHealth = 60;
     private float attackCooldown = 1f;
     private bool canAttack = true;
+
+    public bool IsFlashlightHeld => flashlightHeld;
+
+    public void SetFlashlightHeld(bool held)
+    {
+        flashlightHeld = held;
+    }
     
     void Awake()
     {

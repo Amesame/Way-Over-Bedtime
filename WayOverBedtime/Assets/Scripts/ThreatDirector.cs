@@ -3,24 +3,28 @@ using UnityEngine;
 using WayOverBedtime.Core;
 
 /// <summary>
-/// C7: owns Mother/Father/Shadow clocks, safety evaluation and encounter phases.
-/// The baseline extraction implements the Mother encounter; Father and Shadow
-/// are added in the threat work package without moving logic back into C3.
+/// C7: standard-v4 threat clocks and Mother/Father/Shadow encounter phases.
+/// Clocks run only in Playing with no active threat; the scheduler owns the
+/// approach lists, tie order, index advance and 4 s post-encounter grace.
 /// </summary>
 public sealed class ThreatDirector : MonoBehaviour
 {
     public static ThreatDirector Instance { get; private set; }
 
-    [SerializeField] private float minParentCheckInterval = 15f;
-    [SerializeField] private float maxParentCheckInterval = 30f;
+    [SerializeField] private int nightId = 1;
     [SerializeField] private float leadInSeconds = 4f;
     [SerializeField] private float inspectionSeconds = 5f;
-    [SerializeField] private float postEncounterGraceSeconds = 4f;
+    [SerializeField] private float fakeDepartureSeconds = 1f;
+    [SerializeField] private float recheckSeconds = 3f;
+    [SerializeField] private float shadowDefenceSeconds = 6f;
+    [SerializeField] private float shadowHoldSeconds = 2f;
 
-    private Coroutine threatLoop;
+    private ThreatScheduler scheduler;
     private bool encounterActive;
+    private bool encounterSurvived;
 
     public bool IsEncounterActive => encounterActive;
+    public ThreatKind? ActiveThreat => scheduler?.ActiveThreat;
 
     private void Awake()
     {
@@ -35,73 +39,80 @@ public sealed class ThreatDirector : MonoBehaviour
 
     private void Start()
     {
-        threatLoop = StartCoroutine(ThreatLoop());
+        scheduler = new ThreatScheduler(Mathf.Clamp(nightId, 1, 3));
+    }
+
+    private void Update()
+    {
+        if (scheduler == null || encounterActive || NightController.Instance == null)
+        {
+            return;
+        }
+
+        NightController night = NightController.Instance;
+        if (night.IsTerminal || night.Phase != NightPhase.Playing)
+        {
+            return;
+        }
+
+        scheduler.Tick(Time.deltaTime);
+        ThreatKind? due = scheduler.PickDue();
+        if (due.HasValue)
+        {
+            StartEncounter(due.Value);
+        }
     }
 
     private void OnDestroy()
     {
-        if (threatLoop != null)
-        {
-            StopCoroutine(threatLoop);
-        }
-
         if (Instance == this)
         {
             Instance = null;
         }
     }
 
-    private IEnumerator ThreatLoop()
+    private void StartEncounter(ThreatKind kind)
     {
-        while (true)
+        encounterActive = true;
+        scheduler.BeginEncounter(kind);
+        StartCoroutine(RunEncounter(kind));
+    }
+
+    private IEnumerator RunEncounter(ThreatKind kind)
+    {
+        NightController night = NightController.Instance;
+        AudioManagerScript audio = AudioManagerScript.Instance;
+
+        night.SetPhase(NightPhase.MusicLeadIn);
+        if (audio != null)
         {
-            if (NightController.Instance == null)
-            {
-                yield return null;
-                continue;
-            }
-
-            if (NightController.Instance.IsTerminal)
-            {
-                yield break;
-            }
-
-            yield return new WaitForSeconds(Random.Range(minParentCheckInterval, maxParentCheckInterval));
-
-            if (NightController.Instance.IsTerminal)
-            {
-                yield break;
-            }
-
-            AudioManagerScript audio = AudioManagerScript.Instance;
-            if (audio != null)
-            {
-                audio.PlaySFX(audio.parentFootstepsClip);
-                audio.PlayEnemyMusic(audio.parentCheckClip);
-            }
-
-            NightController.Instance.SetPhase(NightPhase.MusicLeadIn);
-            yield return new WaitForSeconds(leadInSeconds);
-
-            if (NightController.Instance.IsTerminal)
-            {
-                if (audio != null)
-                {
-                    audio.StopEnemyMusic();
-                }
-
-                yield break;
-            }
-
-            yield return StartCoroutine(MotherEncounter());
-
-            if (NightController.Instance == null || NightController.Instance.IsTerminal)
-            {
-                yield break;
-            }
-
-            yield return new WaitForSeconds(postEncounterGraceSeconds);
+            audio.PlaySFX(audio.parentFootstepsClip);
+            audio.PlayEnemyMusic(audio.parentCheckClip);
         }
+
+        yield return new WaitForSeconds(leadInSeconds);
+
+        if (night.IsTerminal)
+        {
+            EndEncounter(false, kind);
+            yield break;
+        }
+
+        encounterSurvived = false;
+        switch (kind)
+        {
+            case ThreatKind.Mother:
+                yield return StartCoroutine(MotherEncounter());
+                break;
+            case ThreatKind.Father:
+                yield return StartCoroutine(FatherEncounter());
+                break;
+            case ThreatKind.Shadow:
+                yield return StartCoroutine(ShadowEncounter());
+                break;
+        }
+
+        EndEncounter(encounterSurvived, kind);
     }
 
     private IEnumerator MotherEncounter()
@@ -109,27 +120,72 @@ public sealed class ThreatDirector : MonoBehaviour
         NightController night = NightController.Instance;
         ParentScript parent = ParentScript.Instance;
 
-        encounterActive = true;
         night.SetPhase(NightPhase.Inspection);
         if (parent != null)
         {
             parent.SetChecking(true);
         }
 
-        float elapsed = 0f;
-        while (elapsed < inspectionSeconds)
+        yield return StartCoroutine(SafetyPhase(inspectionSeconds));
+        encounterSurvived = phaseSafe;
+    }
+
+    private IEnumerator FatherEncounter()
+    {
+        NightController night = NightController.Instance;
+        ParentScript parent = ParentScript.Instance;
+
+        if (parent != null)
         {
-            if (night == null || night.IsTerminal)
+            parent.SetChecking(true);
+        }
+
+        night.SetPhase(NightPhase.Inspection);
+        yield return StartCoroutine(SafetyPhase(inspectionSeconds));
+        if (!phaseSafe)
+        {
+            encounterSurvived = false;
+            yield break;
+        }
+
+        night.SetPhase(NightPhase.FakeDeparture);
+        yield return StartCoroutine(SafetyPhase(fakeDepartureSeconds));
+        if (!phaseSafe)
+        {
+            encounterSurvived = false;
+            yield break;
+        }
+
+        night.SetPhase(NightPhase.Recheck);
+        yield return StartCoroutine(SafetyPhase(recheckSeconds));
+        encounterSurvived = phaseSafe;
+    }
+
+    private IEnumerator ShadowEncounter()
+    {
+        NightController night = NightController.Instance;
+        night.SetPhase(NightPhase.Defence);
+
+        float elapsed = 0f;
+        float held = 0f;
+        while (elapsed < shadowDefenceSeconds)
+        {
+            if (night.IsTerminal)
             {
-                EndEncounter(false);
+                encounterSurvived = false;
                 yield break;
             }
 
             PlayerScript player = PlayerScript.Instance;
-            if (player == null || !IsSafe(player))
+            bool validFrame = player != null
+                && !player.IsPhoneOn()
+                && player.GetEyesOpenValue() > 0.1f
+                && player.IsFlashlightHeld;
+
+            held = validFrame ? held + Time.deltaTime : 0f;
+            if (held >= shadowHoldSeconds)
             {
-                EndEncounter(false);
-                night.ReportEnemyFailure(DefeatCause.Mother);
+                encounterSurvived = true;
                 yield break;
             }
 
@@ -137,9 +193,34 @@ public sealed class ThreatDirector : MonoBehaviour
             yield return null;
         }
 
-        EndEncounter(true);
-        night.SetPhase(NightPhase.Playing);
+        encounterSurvived = false;
     }
+
+    private IEnumerator SafetyPhase(float duration)
+    {
+        phaseSafe = true;
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            if (NightController.Instance == null || NightController.Instance.IsTerminal)
+            {
+                phaseSafe = false;
+                yield break;
+            }
+
+            PlayerScript player = PlayerScript.Instance;
+            if (player == null || !IsSafe(player))
+            {
+                phaseSafe = false;
+                yield break;
+            }
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+    }
+
+    private bool phaseSafe;
 
     private static bool IsSafe(PlayerScript player)
     {
@@ -148,9 +229,10 @@ public sealed class ThreatDirector : MonoBehaviour
             && !player.IsHoldingPhone();
     }
 
-    private void EndEncounter(bool survived)
+    private void EndEncounter(bool survived, ThreatKind kind)
     {
         encounterActive = false;
+        scheduler.EndEncounter(survived);
 
         if (ParentScript.Instance != null)
         {
@@ -165,6 +247,24 @@ public sealed class ThreatDirector : MonoBehaviour
             {
                 audio.PlaySFX(audio.parentLeaveClip);
             }
+        }
+
+        NightController night = NightController.Instance;
+        if (night == null || night.IsTerminal)
+        {
+            return;
+        }
+
+        if (survived)
+        {
+            night.SetPhase(NightPhase.Playing);
+        }
+        else
+        {
+            DefeatCause cause = kind == ThreatKind.Mother
+                ? DefeatCause.Mother
+                : kind == ThreatKind.Father ? DefeatCause.Father : DefeatCause.Shadow;
+            night.ReportEnemyFailure(cause);
         }
     }
 }
