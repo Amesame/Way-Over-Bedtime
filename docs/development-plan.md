@@ -78,7 +78,7 @@ Updated 11 November 2026 from the merged source tree.
 | Components | MobileGestureManager, NightController and ThreatDirector extracted from the earlier GameManagerScript |
 | Audio | Separate enemy and phone AudioSources |
 | Tests | 53 EditMode and 15 PlayMode tests pass after the Night 1 input, Night 2/3 freeze, threat-phase/beam, Choose Night, title/pause settings and records additions. |
-| Android | BuildAndroid configures API 26+, landscape and ARM64/IL2CPP. The integrated APK with Night 2/3 scenes was rebuilt on 11 November (48 MB, SHA-256 recorded). Device install/run remains pending. |
+| Android | BuildAndroid configures API 26+, landscape and ARM64/IL2CPP. The integrated APK with Night 2/3, Choose Night and settings was rebuilt on 11 November (48 MB, SHA-256 recorded). Device install/run remains pending. |
 | Artwork | 61 sprites, four paired-pose clips and 11 editable UI prefabs, with headless Unity import and legacy scene-reference verification |
 | Remaining game systems | Device playthrough checks for Night 2/3 and the guest API; campaign storage, lifecycle, settings and local records are implemented |
 
