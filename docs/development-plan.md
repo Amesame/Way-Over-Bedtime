@@ -49,7 +49,7 @@ Implementation progress (11 November):
 - [x] PlayMode tap tests route Night 2 phone taps into Jumping Panda and Night 3 left/right taps into lane changes; all 8 PlayMode tests pass.
 - [x] Title Settings and Records overlays load and save music/effects preferences through LocalStore; 53 EditMode and 9 PlayMode tests pass.
 - [ ] Device playthrough checks for Nights 2/3 and the guest API remain.
-- [x] Integrated Android APK rebuilt with Night 2/3 scenes: 48 MB, package `com.smaicao.wayoverbedtime`, minSdk 26, ARM64/IL2CPP, SHA-256 `81fea2cd0f3540e5e8fd729d7a7c32afa3cf9aeae2dcd59a1f84edc13f6297a8`. Device install remains pending because no adb device is attached.
+- [x] Integrated Android APK rebuilt with Night 2/3 scenes: 48 MB, package `com.smaicao.wayoverbedtime`, minSdk 26, ARM64/IL2CPP, SHA-256 `33cf81c433dc8bd7b5ec551572d576c97b69397075e84e6746aa736a6bc20249`. Device install remains pending because no adb device is attached.
 
 ## Progress log — 2026-11-10
 
