@@ -1,4 +1,5 @@
 using UnityEngine;
+using WayOverBedtime.Data;
 
 /// <summary>
 /// C4 audio boundary: the enemy soundtrack has its own source and continues
@@ -66,6 +67,31 @@ public class AudioManagerScript : MonoBehaviour
             ambientSource2.clip = ambienceClip2;
             ambientSource2.Play();
         }
+
+        ApplyPreferences();
+    }
+
+    public void ApplyPreferences()
+    {
+        LocalStore store = new LocalStore();
+        store.LoadPreferences(out PreferencesData preferences);
+        SetMusicVolume(preferences.musicVolume);
+        SetEffectsVolume(preferences.effectsVolume);
+    }
+
+    public void SetMusicVolume(float volume)
+    {
+        volume = Mathf.Clamp01(volume);
+        if (musicSource != null) musicSource.volume = volume;
+        if (ambientSource1 != null) ambientSource1.volume = volume;
+        if (ambientSource2 != null) ambientSource2.volume = volume;
+    }
+
+    public void SetEffectsVolume(float volume)
+    {
+        volume = Mathf.Clamp01(volume);
+        if (sfxSource != null) sfxSource.volume = volume;
+        if (phoneAudioSource != null) phoneAudioSource.volume = volume;
     }
 
     private void OnDestroy()
