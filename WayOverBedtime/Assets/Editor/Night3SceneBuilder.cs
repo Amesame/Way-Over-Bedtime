@@ -73,8 +73,10 @@ public static class Night3SceneBuilder
             return;
         }
 
-        SetActive("MainGame/Player/PlayerVisual/Screen/Game", false);
-        SetActive("MainGame/Player/PlayerVisual/Screen/HealthBar", false);
+        SetActive("MainGame/Player/PlayerVisual/Screen/Game", true);
+        SetActive("MainGame/Player/PlayerVisual/Screen/HealthBar", true);
+        DisableRenderer("MainGame/Player/PlayerVisual/Screen/Game");
+        DisableRenderer("MainGame/Player/PlayerVisual/Screen/HealthBar");
 
         Sprite track = LoadSprite(TrackSprite);
         Sprite guides = LoadSprite(GuidesSprite);
@@ -208,6 +210,19 @@ public static class Night3SceneBuilder
         if (target != null)
         {
             target.SetActive(active);
+        }
+    }
+
+    private static void DisableRenderer(string path)
+    {
+        GameObject target = GameObject.Find(path);
+        if (target != null)
+        {
+            SpriteRenderer renderer = target.GetComponent<SpriteRenderer>();
+            if (renderer != null)
+            {
+                renderer.enabled = false;
+            }
         }
     }
 

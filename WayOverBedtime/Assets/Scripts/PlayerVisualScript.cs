@@ -51,16 +51,45 @@ public class PlayerVisualScript : MonoBehaviour
         gameUI.sprite = rabbitStabPandaSprite;
     }
 
-    public Bounds PhoneScreenBounds => gameUI != null ? gameUI.bounds : new Bounds();
+    public Bounds PhoneScreenBounds
+    {
+        get
+        {
+            if (gameUI != null)
+            {
+                Bounds gameBounds = gameUI.bounds;
+                if (gameBounds.size.sqrMagnitude > 0.0001f)
+                {
+                    return gameBounds;
+                }
+            }
+
+            if (phoneVisual != null)
+            {
+                SpriteRenderer renderer = phoneVisual.GetComponentInChildren<SpriteRenderer>();
+                if (renderer != null)
+                {
+                    return renderer.bounds;
+                }
+            }
+
+            return new Bounds();
+        }
+    }
 
     public bool IsPointOnPhoneScreen(Vector2 worldPosition, float padding = 0.2f)
     {
-        if (!isPhoneOn || phoneVisual == null || !phoneVisual.activeInHierarchy || gameUI == null)
+        if (!isPhoneOn || phoneVisual == null || !phoneVisual.activeInHierarchy)
         {
             return false;
         }
 
-        Bounds bounds = gameUI.bounds;
+        Bounds bounds = PhoneScreenBounds;
+        if (bounds.size.sqrMagnitude <= 0.0001f)
+        {
+            return false;
+        }
+
         return (worldPosition.x >= bounds.min.x - padding && worldPosition.x <= bounds.max.x + padding &&
                 worldPosition.y >= bounds.min.y - padding && worldPosition.y <= bounds.max.y + padding);
     }
