@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6d2c25d58f5a59e095d6c986139b886, type: 3}
+  m_Name: GameRules_standard-v4
+  m_EditorClassIdentifier: WayOverBedtime.Game::WayOverBedtime.Config.GameRules
+  rulesVersion: standard-v4
+  profileId: standard-v4
+  postEncounterGraceSeconds: 4
+  nights:
+  - {fileID: 11400000, guid: c2ebb30602e26df7e8460ca1ba7a4ce5, type: 2}
+  - {fileID: 11400000, guid: 81694bc80a39f72ec94ac9c06bb07882, type: 2}
+  - {fileID: 11400000, guid: 63ab857ad48be7bf9b05f0d422d61d42, type: 2}

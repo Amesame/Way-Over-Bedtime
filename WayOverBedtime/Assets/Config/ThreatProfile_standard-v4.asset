@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69b305ce136e8bfd3b104233ec845008, type: 3}
+  m_Name: ThreatProfile_standard-v4
+  m_EditorClassIdentifier: WayOverBedtime.Game::WayOverBedtime.Config.ThreatProfile
+  profileId: standard-v4
+  motherLeadIn: 4
+  motherInspection: 5
+  fatherLeadIn: 4
+  fatherInspection: 5
+  fatherFakeDeparture: 1
+  fatherRecheck: 3
+  shadowLeadIn: 4
+  shadowDefence: 6
+  shadowHold: 2
+  postEncounterGrace: 4
+  motherApproach:
+  - 12
+  - 10
+  - 15
+  - 11
+  fatherApproach:
+  - 20
+  - 24
+  - 18
+  - 22
+  shadowApproach:
+  - 14
+  - 12
+  - 18
+  - 16
