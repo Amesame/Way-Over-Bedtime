@@ -8,7 +8,7 @@ Mobile horror game project for CO3043. Each night combines a phone minigame with
 | 2 | Jumping Panda, 100 obstacles | Mother and Father |
 | 3 | Panda Lane Runner, 50 rows | Mother, Father and Shadow |
 
-The Unity project contains the Night 1–3 scenes, minigame rules, local progress, title/pause settings and local Records. The merged baseline includes Android IL2CPP build tooling and 53 EditMode/15 PlayMode tests. The guest leaderboard FastAPI/PostgreSQL service is deployed at `https://wayoverbedtime-api.sliderboo.io.vn`; the Unity submission UI/client and device acceptance remain tracked in the development plan.
+The Unity project contains the Night 1–3 scenes, minigame rules, local progress, title/pause settings and local Records. The merged baseline includes Android IL2CPP build tooling and 53 EditMode/15 PlayMode tests. The guest leaderboard FastAPI/PostgreSQL service is deployed at `https://wayoverbedtime-api.sliderboo.io.vn`; the Unity guest/leaderboard/submit/delete UI is implemented; device acceptance and Android Keystore token storage remain tracked in the development plan.
 
 ## Project files
 

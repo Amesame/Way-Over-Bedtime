@@ -47,14 +47,16 @@ Implementation progress (11 November):
 - [x] Atomic local save store with backup/future-schema handling, victory progress save and focus/background pause.
 - [x] Night2Scene and Night3Scene built from the composed scene; Jumping Panda and Lane Runner hosts/views are wired and Shadow has a flashlight button/HUD.
 - [x] PlayMode tap tests route Night 1 taps into Fight Panda, Night 2 into Jumping Panda and Night 3 into lane changes; hidden-phone/eyes/cooldown and host-freeze cases pass.
-- [x] PlayMode Father fake-departure/recheck and Shadow flashlight-beam tests pass; all 15 PlayMode tests pass.
+- [x] PlayMode Father fake-departure/recheck and Shadow flashlight-beam tests pass; the expanded client/UI suite reaches 20 PlayMode tests.
 - [x] Fixed `HandleTap` screen-to-world depth so taps are tested against the phone plane instead of the camera near plane.
 - [x] Title Settings and Records overlays load and save music/effects preferences through LocalStore; Choose Night lists Cleared/Available/Locked and loads the selected scene; required-sound notice added.
 - [x] Settings also opens from gameplay, freezes the run/audio and resumes it on Back; a PlayMode test covers pause/resume.
 - [x] Night 3 lane-edge taps are rejected in PlayMode without leaving the current lane.
 - [x] Deployed the FastAPI + PostgreSQL guest/run/leaderboard/deletion service at `https://wayoverbedtime-api.sliderboo.io.vn` behind Caddy HTTPS; public smoke tests cover valid/invalid submissions, idempotency, best-per-guest boards, deletion and receipt retry.
-- [ ] Device playthrough checks for Nights 2/3 and the Unity guest submission UI remain.
-- [x] Integrated Android APK rebuilt with Night 2/3, Choose Night and settings: 48 MB, package `com.smaicao.wayoverbedtime`, minSdk 26, ARM64/IL2CPP, SHA-256 `2c63cd4b987fc8a4fb3883a7644302b79fce9e94d8c65c2f7d2bcaa2c2a3d932`. Device install remains pending because no adb device is attached.
+- [x] Added the Unity `LeaderboardClient`, runtime title panel (guest/nickname, Night board, submit last victory, cached offline board, delete confirmation/retry), stable runId and victory payload with enemy counters; live register/submit/board/delete test passed in Unity.
+- [x] Added 5 client unit/PlayMode tests, panel coverage and a LocalStore round-trip for last victory/pending submissions/board cache; 54 EditMode and 20 PlayMode tests pass.
+- [ ] Device playthrough checks for Nights 2/3 remain; the Unity guest submission UI is implemented and live-tested against the deployed API.
+- [x] Integrated Android APK rebuilt with Night 2/3, Choose Night, settings and the leaderboard client/UI: 48 MB, package `com.smaicao.wayoverbedtime`, minSdk 26, ARM64/IL2CPP, SHA-256 `f1cad19fb9ba44e9dd58e576965735ecdd401ef20604bd5c78cd28bf35849063`. Device install remains pending because no adb device is attached.
 
 ## Progress log — 2026-11-10
 
@@ -78,11 +80,11 @@ Updated 11 November 2026 from the merged source tree.
 | Gameplay | Night 1 phone controls, Fight Panda, Mother inspection and win/defeat flow; Night 2/3 scenes carry the Jumping Panda/Lane Runner models, hosts and views |
 | Components | MobileGestureManager, NightController and ThreatDirector extracted from the earlier GameManagerScript |
 | Audio | Separate enemy and phone AudioSources |
-| Tests | 53 EditMode and 15 PlayMode tests pass after the Night 1 input, Night 2/3 freeze, threat-phase/beam, Choose Night, title/pause settings and records additions. The deployed API smoke test passes. |
+| Tests | 54 EditMode and 20 PlayMode tests pass, including the leaderboard client and title panel; a live Unity HTTPS register/submit/board/delete smoke test and the deployed API smoke test pass. |
 | Android | BuildAndroid configures API 26+, landscape and ARM64/IL2CPP. The integrated APK with Night 2/3, Choose Night and settings was rebuilt on 11 November (48 MB, SHA-256 recorded). Device install/run remains pending. |
 | API | FastAPI/PostgreSQL deployed behind Caddy at `https://wayoverbedtime-api.sliderboo.io.vn`; PostgreSQL is internal-only; guest/run/leaderboard/deletion smoke test passes. |
 | Artwork | 61 sprites, four paired-pose clips and 11 editable UI prefabs, with headless Unity import and legacy scene-reference verification |
-| Remaining game systems | Device playthrough checks for Night 2/3 and the Unity guest submission UI; the backend API is deployed and smoke-tested; campaign storage, lifecycle, settings and local records are implemented |
+| Remaining game systems | Device playthrough checks for Night 2/3 and Android Keystore token storage; the backend API and the Unity guest/leaderboard/submit/delete UI are implemented and live-tested |
 
 The root README links to build instructions, selected artwork and Assignment 1 source. [Project index](../README.md)
 
@@ -241,7 +243,7 @@ Owners: **K** = Khang (C1/C2/C3/C7), **Đ** = Đạt (C6/C8/backend), **H** = Ho
 - [x] Implement the local Records overlay; Leaderboard, guest setup and Pending/Sent/Rejected/delete states remain (H/Đ).
 - [x] Implement `LifecycleGuard`: background/lock/focus loss pauses the run, audio and board; returning requires the Resume action. The 3 s preparation and cue-position restore remain (H).
 - [x] Implement FastAPI + PostgreSQL service: guests, runs, leaderboards, delete; Docker Compose; HTTPS staging is live at `wayoverbedtime-api.sliderboo.io.vn` with a passed smoke test (Đ).
-- [ ] Implement the Unity `LeaderboardClient` and submission UI: 5 s timeout, idempotent runId, offline cache, explicit submit, deletion retry (Đ).
+- [x] Implement the Unity `LeaderboardClient`/`UnityApiTransport` (5 s timeout), the title Leaderboard panel (guest setup, board, submit, delete, cached board) and the stable runId/pending/cache fields. Android Keystore token storage remains a documented gap (Đ).
 - [x] Add EditMode tests for save atomicity/corruption and records formatting, plus PlayMode lifecycle/menu/input tests (Đ/K). API validation tests remain.
 
 **Exit:** AT-07/08/13/14/15 subset passes; offline play + online submission demo.

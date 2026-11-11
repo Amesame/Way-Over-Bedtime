@@ -45,6 +45,15 @@ public class MetaMenuTests
         menu.HidePanels();
         Assert.IsFalse(menu.SettingsVisible);
         Assert.IsFalse(menu.RecordsVisible);
+
+        menu.ShowLeaderboard();
+        Assert.IsTrue(menu.LeaderboardVisible);
+        Assert.IsNotNull(Find(menu.transform, "NicknameInput"));
+        Assert.IsNotNull(Find(menu.transform, "RegisterButton"));
+        Assert.IsNotNull(Find(menu.transform, "RefreshButton"));
+        Assert.IsNotNull(Find(menu.transform, "SubmitButton"));
+        Assert.IsNotNull(Find(menu.transform, "DeleteButton"));
+        menu.HidePanels();
     }
 
     [UnityTest]

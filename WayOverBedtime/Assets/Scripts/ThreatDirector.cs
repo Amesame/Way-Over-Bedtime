@@ -25,6 +25,9 @@ public sealed class ThreatDirector : MonoBehaviour
 
     public bool IsEncounterActive => encounterActive;
     public ThreatKind? ActiveThreat => scheduler?.ActiveThreat;
+    public int MotherSurvivals { get; private set; }
+    public int FatherSurvivals { get; private set; }
+    public int ShadowDefences { get; private set; }
 
     private void Awake()
     {
@@ -40,6 +43,9 @@ public sealed class ThreatDirector : MonoBehaviour
     private void Start()
     {
         scheduler = new ThreatScheduler(Mathf.Clamp(nightId, 1, 3));
+        MotherSurvivals = 0;
+        FatherSurvivals = 0;
+        ShadowDefences = 0;
     }
 
     private void Update()
@@ -233,6 +239,22 @@ public sealed class ThreatDirector : MonoBehaviour
     {
         encounterActive = false;
         scheduler.EndEncounter(survived);
+
+        if (survived)
+        {
+            switch (kind)
+            {
+                case ThreatKind.Mother:
+                    MotherSurvivals++;
+                    break;
+                case ThreatKind.Father:
+                    FatherSurvivals++;
+                    break;
+                case ThreatKind.Shadow:
+                    ShadowDefences++;
+                    break;
+            }
+        }
 
         if (ParentScript.Instance != null)
         {

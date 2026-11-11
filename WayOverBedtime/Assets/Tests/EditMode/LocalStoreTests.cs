@@ -127,6 +127,52 @@ public class LocalStoreTests
     }
 
     [Test]
+    public void ProgressPayloadQueueAndBoardCacheRoundTrip()
+    {
+        ProgressData saved = new ProgressData
+        {
+            lastVictory = new RunSubmission
+            {
+                runId = "run-queue-1",
+                nightId = 3,
+                elapsedMs = 234000,
+                minigameId = "LaneRunner",
+                objectiveProgress = 50,
+                motherSurvivals = 2,
+                fatherSurvivals = 1,
+                shadowDefences = 1
+            },
+            pendingSubmissions = new[]
+            {
+                new PendingSubmission
+                {
+                    submission = new RunSubmission { runId = "run-queue-1", nightId = 3 },
+                    status = PendingSubmission.Pending,
+                    updatedAtUtc = "2026-11-11T00:00:00Z"
+                }
+            },
+            leaderboardCache = new LeaderboardCache
+            {
+                nightId = 3,
+                rulesVersion = "standard-v4",
+                fetchedAtUtc = "2026-11-11T00:00:00Z",
+                entries = new[]
+                {
+                    new LeaderboardEntry { rank = 1, nickname = "MoonRabbit", elapsedMs = 234000, runId = "run-queue-1" }
+                }
+            }
+        };
+
+        Assert.AreEqual(SaveStatus.Saved, store.SaveProgress(saved));
+        Assert.AreEqual(LoadStatus.Loaded, store.LoadProgress(out ProgressData loaded));
+
+        Assert.AreEqual("run-queue-1", loaded.lastVictory.runId);
+        Assert.AreEqual(50, loaded.lastVictory.objectiveProgress);
+        Assert.AreEqual(PendingSubmission.Pending, loaded.pendingSubmissions[0].status);
+        Assert.AreEqual("MoonRabbit", loaded.leaderboardCache.entries[0].nickname);
+    }
+
+    [Test]
     public void SuccessfulSaveLeavesNoTemporaryFile()
     {
         Assert.AreEqual(SaveStatus.Saved, store.SavePreferences(new PreferencesData()));

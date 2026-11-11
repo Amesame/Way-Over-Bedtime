@@ -46,6 +46,9 @@ namespace WayOverBedtime.Data
         public string[] badgeIds = Array.Empty<string>();
         public RunRecord[] recentResults = Array.Empty<RunRecord>();
         public string[] pendingSubmissionRunIds = Array.Empty<string>();
+        public RunSubmission lastVictory;
+        public PendingSubmission[] pendingSubmissions = Array.Empty<PendingSubmission>();
+        public LeaderboardCache leaderboardCache;
     }
 
     public enum LoadStatus

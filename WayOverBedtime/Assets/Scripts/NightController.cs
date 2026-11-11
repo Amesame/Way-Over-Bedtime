@@ -22,6 +22,7 @@ public sealed class NightController : MonoBehaviour
 
     private readonly RunClock clock = new RunClock();
     private bool resultCommitted;
+    private string runId;
 
     public NightPhase Phase { get; private set; } = NightPhase.Playing;
     public MinigameId Minigame => minigame;
@@ -56,6 +57,7 @@ public sealed class NightController : MonoBehaviour
         Phase = NightPhase.Playing;
         clock.Reset();
         resultCommitted = false;
+        runId = Guid.NewGuid().ToString();
     }
 
     private void OnDestroy()
@@ -272,10 +274,25 @@ public sealed class NightController : MonoBehaviour
             }
             progress.badgeIds = badges.ToArray();
 
+            ThreatDirector threat = ThreatDirector.Instance;
+            int objective = minigame == MinigameId.FightPanda ? 60
+                : minigame == MinigameId.JumpingPanda ? 100 : 50;
+            progress.lastVictory = new RunSubmission
+            {
+                runId = runId,
+                nightId = night,
+                elapsedMs = elapsedMs,
+                minigameId = minigame.ToString(),
+                objectiveProgress = objective,
+                motherSurvivals = threat != null ? threat.MotherSurvivals : 0,
+                fatherSurvivals = threat != null ? threat.FatherSurvivals : 0,
+                shadowDefences = threat != null ? threat.ShadowDefences : 0
+            };
+
             List<RunRecord> results = new List<RunRecord>(progress.recentResults ?? Array.Empty<RunRecord>());
             results.Insert(0, new RunRecord
             {
-                runId = Guid.NewGuid().ToString(),
+                runId = runId,
                 nightId = night,
                 rulesVersion = "standard-v4",
                 outcome = "Victory",
