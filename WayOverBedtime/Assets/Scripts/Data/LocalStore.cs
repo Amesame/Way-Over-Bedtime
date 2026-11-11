@@ -1,0 +1,255 @@
+using System;
+using System.IO;
+using UnityEngine;
+
+namespace WayOverBedtime.Data
+{
+    [Serializable]
+    public sealed class PreferencesData
+    {
+        public int schemaVersion = LocalStore.SchemaVersion;
+        public float musicVolume = 1f;
+        public float effectsVolume = 1f;
+        public bool hapticsEnabled = true;
+        public bool reducedFlash;
+        public bool reducedVibration;
+        public bool tutorialSeen;
+    }
+
+    [Serializable]
+    public sealed class NightBest
+    {
+        public int nightId;
+        public string rulesVersion;
+        public long elapsedMs;
+    }
+
+    [Serializable]
+    public sealed class RunRecord
+    {
+        public string runId;
+        public int nightId;
+        public string rulesVersion;
+        public string outcome;
+        public string failureCause;
+        public long elapsedActiveMs;
+        public string endedAtUtc;
+    }
+
+    [Serializable]
+    public sealed class ProgressData
+    {
+        public int schemaVersion = LocalStore.SchemaVersion;
+        public int[] completedNightIds = Array.Empty<int>();
+        public int unlockedNight = 1;
+        public NightBest[] bestTimes = Array.Empty<NightBest>();
+        public string[] badgeIds = Array.Empty<string>();
+        public RunRecord[] recentResults = Array.Empty<RunRecord>();
+        public string[] pendingSubmissionRunIds = Array.Empty<string>();
+    }
+
+    public enum LoadStatus
+    {
+        Loaded,
+        RecoveredBackup,
+        Defaults,
+        FutureSchema
+    }
+
+    public enum SaveStatus
+    {
+        Saved,
+        FutureSchemaPreserved,
+        Failed
+    }
+
+    /// <summary>
+    /// C6: versioned JSON files with a temporary file and last-valid backup.
+    /// A primary that cannot be read falls back to the backup, then defaults.
+    /// A future schema is never overwritten.
+    /// </summary>
+    public sealed class LocalStore
+    {
+        public const int SchemaVersion = 1;
+
+        private readonly string root;
+
+        public string LastError { get; private set; }
+
+        public LocalStore(string rootDirectory = null)
+        {
+            root = string.IsNullOrEmpty(rootDirectory)
+                ? Application.persistentDataPath
+                : rootDirectory;
+            Directory.CreateDirectory(root);
+        }
+
+        public string PreferencesPath => Path.Combine(root, "preferences.json");
+        public string ProgressPath => Path.Combine(root, "progress.json");
+
+        public LoadStatus LoadPreferences(out PreferencesData data)
+        {
+            return Load(PreferencesPath, out data);
+        }
+
+        public LoadStatus LoadProgress(out ProgressData data)
+        {
+            return Load(ProgressPath, out data);
+        }
+
+        public SaveStatus SavePreferences(PreferencesData data)
+        {
+            return Save(PreferencesPath, data);
+        }
+
+        public SaveStatus SaveProgress(ProgressData data)
+        {
+            return Save(ProgressPath, data);
+        }
+
+        private LoadStatus Load<T>(string primaryPath, out T data) where T : class, new()
+        {
+            LastError = null;
+            string backupPath = BackupPath(primaryPath);
+
+            if (TryRead(primaryPath, out data, out bool future))
+            {
+                return future ? LoadStatus.FutureSchema : LoadStatus.Loaded;
+            }
+
+            if (TryRead(backupPath, out data, out future))
+            {
+                return future ? LoadStatus.FutureSchema : LoadStatus.RecoveredBackup;
+            }
+
+            data = new T();
+            return LoadStatus.Defaults;
+        }
+
+        private SaveStatus Save<T>(string primaryPath, T data) where T : class, new()
+        {
+            LastError = null;
+            string backupPath = BackupPath(primaryPath);
+            string tempPath = TempPath(primaryPath);
+
+            if (TryRead(primaryPath, out T _, out bool future) && future)
+            {
+                return SaveStatus.FutureSchemaPreserved;
+            }
+
+            try
+            {
+                string json = JsonUtility.ToJson(data, true);
+                File.WriteAllText(tempPath, json);
+
+                if (!TryValidate(tempPath))
+                {
+                    throw new InvalidDataException("Temporary save file did not validate.");
+                }
+
+                if (File.Exists(primaryPath))
+                {
+                    File.Replace(tempPath, primaryPath, backupPath);
+                }
+                else
+                {
+                    File.Move(tempPath, primaryPath);
+                }
+
+                return SaveStatus.Saved;
+            }
+            catch (Exception exception)
+            {
+                LastError = exception.Message;
+                TryDelete(tempPath);
+                return SaveStatus.Failed;
+            }
+        }
+
+        private bool TryRead<T>(string path, out T data, out bool future) where T : class, new()
+        {
+            data = null;
+            future = false;
+            if (!File.Exists(path))
+            {
+                return false;
+            }
+
+            try
+            {
+                string json = File.ReadAllText(path);
+                T parsed = JsonUtility.FromJson<T>(json);
+                if (parsed == null)
+                {
+                    return false;
+                }
+
+                int version = GetSchemaVersion(parsed);
+                if (version > SchemaVersion)
+                {
+                    future = true;
+                    data = new T();
+                    return true;
+                }
+
+                if (version < 1)
+                {
+                    return false;
+                }
+
+                data = parsed;
+                return true;
+            }
+            catch (Exception exception)
+            {
+                LastError = exception.Message;
+                return false;
+            }
+        }
+
+        private static int GetSchemaVersion(object value)
+        {
+            switch (value)
+            {
+                case PreferencesData preferences:
+                    return preferences.schemaVersion;
+                case ProgressData progress:
+                    return progress.schemaVersion;
+                default:
+                    return 0;
+            }
+        }
+
+        private static bool TryValidate(string path)
+        {
+            try
+            {
+                string json = File.ReadAllText(path);
+                return !string.IsNullOrWhiteSpace(json)
+                    && (JsonUtility.FromJson<PreferencesData>(json) != null
+                        || JsonUtility.FromJson<ProgressData>(json) != null);
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private static string BackupPath(string path) => path + ".bak";
+        private static string TempPath(string path) => path + ".tmp";
+        private static void TryDelete(string path)
+        {
+            try
+            {
+                if (File.Exists(path))
+                {
+                    File.Delete(path);
+                }
+            }
+            catch
+            {
+                // Best effort cleanup; the original error is already recorded.
+            }
+        }
+    }
+}

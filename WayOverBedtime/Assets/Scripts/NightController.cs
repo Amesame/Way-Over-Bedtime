@@ -1,7 +1,10 @@
+using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using WayOverBedtime.Core;
+using WayOverBedtime.Data;
 
 /// <summary>
 /// C3: owns the run phase, active elapsed time and the single committed result.
@@ -11,6 +14,7 @@ public sealed class NightController : MonoBehaviour
 {
     public static NightController Instance { get; private set; }
 
+    [SerializeField] private int nightId = 1;
     [SerializeField] private GameObject jumpScare;
     [SerializeField] private GameObject mainGame;
     [SerializeField] private GameObject tutorialUI;
@@ -179,6 +183,86 @@ public sealed class NightController : MonoBehaviour
         }
     }
 
+    private void SaveVictoryProgress()
+    {
+        try
+        {
+            LocalStore store = new LocalStore();
+            LoadStatus load = store.LoadProgress(out ProgressData progress);
+            if (load == LoadStatus.FutureSchema)
+            {
+                Debug.LogWarning("Progress was not saved because the file uses a newer schema.");
+                return;
+            }
+
+            int night = Mathf.Clamp(nightId, 1, 3);
+            List<int> completed = new List<int>(progress.completedNightIds ?? Array.Empty<int>());
+            if (!completed.Contains(night))
+            {
+                completed.Add(night);
+            }
+            completed.Sort();
+            progress.completedNightIds = completed.ToArray();
+            progress.unlockedNight = Mathf.Clamp(Mathf.Max(progress.unlockedNight, night + 1), 1, 3);
+
+            long elapsedMs = (long)Math.Round(ActiveElapsed * 1000f);
+            List<NightBest> bestTimes = new List<NightBest>(progress.bestTimes ?? Array.Empty<NightBest>());
+            NightBest existing = bestTimes.Find(best => best.nightId == night && best.rulesVersion == "standard-v4");
+            if (existing == null)
+            {
+                bestTimes.Add(new NightBest
+                {
+                    nightId = night,
+                    rulesVersion = "standard-v4",
+                    elapsedMs = elapsedMs
+                });
+            }
+            else if (elapsedMs < existing.elapsedMs)
+            {
+                existing.elapsedMs = elapsedMs;
+            }
+            progress.bestTimes = bestTimes.ToArray();
+
+            List<string> badges = new List<string>(progress.badgeIds ?? Array.Empty<string>());
+            if (night == 1 && !badges.Contains("First Night"))
+            {
+                badges.Add("First Night");
+            }
+            if (completed.Count >= 3 && !badges.Contains("Wide Awake"))
+            {
+                badges.Add("Wide Awake");
+            }
+            progress.badgeIds = badges.ToArray();
+
+            List<RunRecord> results = new List<RunRecord>(progress.recentResults ?? Array.Empty<RunRecord>());
+            results.Insert(0, new RunRecord
+            {
+                runId = Guid.NewGuid().ToString(),
+                nightId = night,
+                rulesVersion = "standard-v4",
+                outcome = "Victory",
+                failureCause = "None",
+                elapsedActiveMs = elapsedMs,
+                endedAtUtc = DateTime.UtcNow.ToString("o")
+            });
+            if (results.Count > 20)
+            {
+                results.RemoveRange(20, results.Count - 20);
+            }
+            progress.recentResults = results.ToArray();
+
+            SaveStatus save = store.SaveProgress(progress);
+            if (save != SaveStatus.Saved)
+            {
+                Debug.LogWarning($"Progress save failed: {store.LastError}");
+            }
+        }
+        catch (Exception exception)
+        {
+            Debug.LogWarning($"Progress save failed: {exception.Message}");
+        }
+    }
+
     private void CommitVictory()
     {
         if (resultCommitted)
@@ -189,6 +273,7 @@ public sealed class NightController : MonoBehaviour
         resultCommitted = true;
         Phase = NightPhase.Victory;
         Time.timeScale = 1f;
+        SaveVictoryProgress();
         SceneManager.LoadScene("WinScene");
     }
 
