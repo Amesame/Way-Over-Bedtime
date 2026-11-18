@@ -1,9 +1,12 @@
 using System.Collections;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using WayOverBedtime.Core;
+using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 public class FightPandaInputTests
 {
@@ -65,5 +68,223 @@ public class FightPandaInputTests
         night.SetPaused(false);
         Assert.AreEqual(NightPhase.Playing, night.Phase);
         Assert.AreEqual(1f, Time.timeScale);
+    }
+
+    [UnityTest]
+    public IEnumerator SwipeDownFromPhoneScreen_PutsPhoneAwayWithoutClosingEyes()
+    {
+        SceneManager.LoadScene("GameScene");
+        yield return null;
+        yield return null;
+
+        PlayerScript player = PlayerScript.Instance;
+        MobileGestureManager gestures = Object.FindFirstObjectByType<MobileGestureManager>();
+        Assert.IsNotNull(player);
+        Assert.IsNotNull(gestures);
+
+        player.SetEyesOpenValue(1f);
+        player.PullPhoneOut();
+        yield return null;
+        yield return null;
+
+        Assert.IsTrue(player.IsHoldingPhone(), "Phone should be held");
+        Assert.IsTrue(player.IsPhoneOn(), "Phone should be on");
+
+        Bounds phoneBounds = player.PlayerVisual.PhoneScreenBounds;
+        Vector3 screenCenter = Camera.main.WorldToScreenPoint(phoneBounds.center);
+
+        // Tap on phone to attack
+        gestures.Dispatch(screenCenter, screenCenter, 0.1f);
+        yield return null;
+
+        // Swipe down starting from the phone screen where the user just attacked
+        float pixelsPerDp = Screen.dpi > 0f ? Screen.dpi / 160f : Mathf.Max(1f, Screen.height / 1080f);
+        float swipeTravel = 100f * pixelsPerDp;
+        Vector2 start = new Vector2(screenCenter.x, screenCenter.y);
+        Vector2 end = new Vector2(screenCenter.x, screenCenter.y - swipeTravel);
+
+        gestures.Dispatch(start, end, 0.2f);
+        yield return null;
+
+        Assert.IsFalse(player.IsHoldingPhone(), "Phone should be put away after swiping down from phone screen");
+        Assert.IsFalse(player.IsPhoneOn(), "Phone power should be off after swiping down");
+        Assert.Greater(player.GetEyesOpenValue(), 0.9f, "Eyes must remain open after swiping down to hide phone");
+    }
+
+    [UnityTest]
+    public IEnumerator RapidAttacks_ThenSwipeDown_PutsPhoneAwayWithoutClosingEyes()
+    {
+        SceneManager.LoadScene("GameScene");
+        yield return null;
+        yield return null;
+
+        PlayerScript player = PlayerScript.Instance;
+        MobileGestureManager gestures = Object.FindFirstObjectByType<MobileGestureManager>();
+        Assert.IsNotNull(player);
+        Assert.IsNotNull(gestures);
+
+        player.SetEyesOpenValue(1f);
+        player.PullPhoneOut();
+        yield return null;
+        yield return null;
+
+        Bounds phoneBounds = player.PlayerVisual.PhoneScreenBounds;
+        Vector3 screenCenter = Camera.main.WorldToScreenPoint(phoneBounds.center);
+
+        // Multiple rapid taps on the phone screen
+        for (int i = 0; i < 3; i++)
+        {
+            gestures.Dispatch(screenCenter, screenCenter, 0.05f);
+            yield return null;
+        }
+
+        // Verify eyes never closed during rapid attacks
+        Assert.Greater(player.GetEyesOpenValue(), 0.9f, "Eyes must not close during rapid attacks");
+        Assert.IsTrue(player.IsHoldingPhone(), "Phone still held during attacks");
+
+        // Now swipe down immediately from the phone screen
+        float pixelsPerDp = Screen.dpi > 0f ? Screen.dpi / 160f : Mathf.Max(1f, Screen.height / 1080f);
+        float swipeTravel = 80f * pixelsPerDp;
+        Vector2 start = new Vector2(screenCenter.x, screenCenter.y);
+        Vector2 end = new Vector2(screenCenter.x, screenCenter.y - swipeTravel);
+
+        gestures.Dispatch(start, end, 0.15f);
+        yield return null;
+
+        // Verify phone is put away and eyes stayed open
+        Assert.IsFalse(player.IsHoldingPhone(), "Phone must be put away by swipe down");
+        Assert.IsFalse(player.IsPhoneOn(), "Phone must be off");
+        Assert.Greater(player.GetEyesOpenValue(), 0.9f, "Eyes must remain open after swiping down");
+    }
+
+    [UnityTest]
+    public IEnumerator StuckDuplicateTouchId_DoesNotToggleEyesAndAllowsAttackTaps()
+    {
+        Touchscreen virtualScreen = InputSystem.AddDevice<Touchscreen>("TestTouchscreen");
+        try
+        {
+            SceneManager.LoadScene("GameScene");
+            yield return null;
+            yield return null;
+
+            PlayerScript player = PlayerScript.Instance;
+            Assert.IsNotNull(player);
+
+            player.SetEyesOpenValue(1f);
+            player.PullPhoneOut();
+            yield return null;
+            yield return null;
+
+            Vector2 phoneCenter = Camera.main.WorldToScreenPoint(player.PlayerVisual.PhoneScreenBounds.center);
+            int initialHealth = player.ReturnPandaHealth();
+
+            // Reproduce the Unity Device Simulator bug: Began(id=1), missed Ended, Began(id=1), Ended(id=1)
+            InputSystem.QueueStateEvent(virtualScreen, new TouchState
+            {
+                touchId = 1,
+                phase = TouchPhase.Began,
+                position = new Vector2(100f, 100f)
+            });
+            yield return null;
+
+            InputSystem.QueueStateEvent(virtualScreen, new TouchState
+            {
+                touchId = 1,
+                phase = TouchPhase.Began,
+                position = new Vector2(120f, 120f)
+            });
+            yield return null;
+
+            InputSystem.QueueStateEvent(virtualScreen, new TouchState
+            {
+                touchId = 1,
+                phase = TouchPhase.Ended,
+                position = new Vector2(120f, 120f)
+            });
+            yield return null;
+            yield return null;
+
+            // Now perform a normal ~100ms click on the phone screen to attack Panda
+            InputSystem.QueueStateEvent(virtualScreen, new TouchState
+            {
+                touchId = 1,
+                phase = TouchPhase.Began,
+                position = phoneCenter
+            });
+            yield return new WaitForSecondsRealtime(0.1f);
+
+            // Eyes must NOT close during a single-finger click even after the duplicate-ID glitch
+            Assert.Greater(player.GetEyesOpenValue(), 0.9f, "Single click must not close eyes after stuck duplicate touchId");
+
+            InputSystem.QueueStateEvent(virtualScreen, new TouchState
+            {
+                touchId = 1,
+                phase = TouchPhase.Ended,
+                position = phoneCenter
+            });
+            yield return null;
+
+            Assert.Greater(player.GetEyesOpenValue(), 0.9f, "Eyes must stay open after releasing attack tap");
+            Assert.AreEqual(initialHealth - 1, player.ReturnPandaHealth(), "Attack tap on phone screen must deal damage");
+        }
+        finally
+        {
+            InputSystem.RemoveDevice(virtualScreen);
+        }
+    }
+
+    [UnityTest]
+    public IEnumerator TwoDistinctFingersHeld_ClosesAndOpensEyes()
+    {
+        Touchscreen virtualScreen = InputSystem.AddDevice<Touchscreen>("TestMultiTouchscreen");
+        try
+        {
+            SceneManager.LoadScene("GameScene");
+            yield return null;
+            yield return null;
+
+            PlayerScript player = PlayerScript.Instance;
+            Assert.IsNotNull(player);
+            Assert.Greater(player.GetEyesOpenValue(), 0.9f, "Eyes start open");
+
+            // Place two genuinely distinct fingers (touchId 1 and touchId 2)
+            InputSystem.QueueStateEvent(virtualScreen, new TouchState
+            {
+                touchId = 1,
+                phase = TouchPhase.Began,
+                position = new Vector2(300f, 300f)
+            });
+            InputSystem.QueueStateEvent(virtualScreen, new TouchState
+            {
+                touchId = 2,
+                phase = TouchPhase.Began,
+                position = new Vector2(500f, 300f)
+            });
+            yield return new WaitForSecondsRealtime(0.12f);
+
+            Assert.LessOrEqual(player.GetEyesOpenValue(), 0.1f, "Holding two distinct fingers must close eyes");
+
+            // Release both fingers
+            InputSystem.QueueStateEvent(virtualScreen, new TouchState
+            {
+                touchId = 1,
+                phase = TouchPhase.Ended,
+                position = new Vector2(300f, 300f)
+            });
+            InputSystem.QueueStateEvent(virtualScreen, new TouchState
+            {
+                touchId = 2,
+                phase = TouchPhase.Ended,
+                position = new Vector2(500f, 300f)
+            });
+            yield return null;
+            yield return null;
+
+            Assert.Greater(player.GetEyesOpenValue(), 0.9f, "Releasing fingers must open eyes");
+        }
+        finally
+        {
+            InputSystem.RemoveDevice(virtualScreen);
+        }
     }
 }

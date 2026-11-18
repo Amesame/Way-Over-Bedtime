@@ -86,6 +86,138 @@ public class ThreatDirectorTests
         Assert.AreEqual(NightPhase.Playing, night.Phase);
     }
 
+    [UnityTest]
+    public IEnumerator MotherEncounter_DoesNotLoopDoorOpenClipOnEnemySource()
+    {
+        SceneManager.LoadScene("GameScene");
+        yield return null;
+        yield return null;
+
+        NightController night = NightController.Instance;
+        ThreatDirector threat = ThreatDirector.Instance;
+        PlayerScript player = PlayerScript.Instance;
+        AudioManagerScript audio = AudioManagerScript.Instance;
+        Assert.IsNotNull(night);
+        Assert.IsNotNull(threat);
+        Assert.IsNotNull(player);
+        Assert.IsNotNull(audio);
+        Assert.IsNotNull(audio.parentCheckClip);
+        Assert.IsNotNull(audio.EnemySource);
+
+        player.SetEyesOpenValue(0f);
+        player.PutPhoneAway();
+        SetField(threat, "leadInSeconds", 0.05f);
+        SetField(threat, "inspectionSeconds", 0.1f);
+
+        StartEncounter(threat, ThreatKind.Mother);
+
+        bool sawInspection = false;
+        float deadline = Time.realtimeSinceStartup + 2f;
+        while (Time.realtimeSinceStartup < deadline && threat.IsEncounterActive)
+        {
+            if (night.Phase == NightPhase.Inspection)
+            {
+                sawInspection = true;
+                Assert.AreSame(
+                    audio.parentBreatheClip,
+                    audio.EnemySource.clip,
+                    "Parent growling clip should play on EnemySource during Inspection.");
+                Assert.IsTrue(
+                    audio.EnemySource.isPlaying,
+                    "EnemySource should be playing parent growling clip during Inspection.");
+            }
+
+            Assert.AreNotSame(
+                audio.parentCheckClip,
+                audio.EnemySource.clip,
+                "Door open SFX must be played as a one-shot effect, not looped on EnemySource.");
+            yield return null;
+        }
+
+        Assert.IsTrue(sawInspection, "Expected Mother encounter to enter Inspection phase.");
+        Assert.IsFalse(threat.IsEncounterActive);
+        Assert.IsFalse(night.IsTerminal);
+        Assert.AreEqual(NightPhase.Playing, night.Phase);
+        Assert.IsFalse(audio.EnemySource.isPlaying, "EnemySource should stop when encounter ends.");
+    }
+
+    [UnityTest]
+    public IEnumerator MotherEncounter_CyclesDoorOpenBeforeInspectionAndClosesAfter()
+    {
+        SceneManager.LoadScene("GameScene");
+        yield return null;
+        yield return null;
+
+        NightController night = NightController.Instance;
+        ThreatDirector threat = ThreatDirector.Instance;
+        PlayerScript player = PlayerScript.Instance;
+        ParentVisualScript visual = Object.FindFirstObjectByType<ParentVisualScript>();
+        Assert.IsNotNull(night);
+        Assert.IsNotNull(threat);
+        Assert.IsNotNull(player);
+        Assert.IsNotNull(visual);
+
+        player.SetEyesOpenValue(0f);
+        player.PutPhoneAway();
+        SetField(threat, "leadInSeconds", 0.35f);
+        SetField(threat, "doorOpenLeadSeconds", 0.25f);
+        SetField(threat, "inspectionSeconds", 0.1f);
+        SetVisualField(visual, "doorStepDuration", 0.08f);
+
+        Assert.AreEqual(ParentVisualScript.DoorState.Closed, visual.CurrentDoorState);
+
+        StartEncounter(threat, ThreatKind.Mother);
+
+        bool sawAjarDuringLeadIn = false;
+        bool sawOpenDuringLeadIn = false;
+        bool sawAjarClosing = false;
+        bool encounterFinished = false;
+        float deadline = Time.realtimeSinceStartup + 3f;
+        while (Time.realtimeSinceStartup < deadline)
+        {
+            if (night.Phase == NightPhase.MusicLeadIn)
+            {
+                if (visual.CurrentDoorState == ParentVisualScript.DoorState.Ajar)
+                {
+                    sawAjarDuringLeadIn = true;
+                }
+                else if (visual.CurrentDoorState == ParentVisualScript.DoorState.Open)
+                {
+                    sawOpenDuringLeadIn = true;
+                }
+            }
+
+            if (!threat.IsEncounterActive)
+            {
+                encounterFinished = true;
+                if (visual.CurrentDoorState == ParentVisualScript.DoorState.Ajar)
+                {
+                    sawAjarClosing = true;
+                }
+                else if (visual.CurrentDoorState == ParentVisualScript.DoorState.Closed && sawAjarClosing)
+                {
+                    break;
+                }
+            }
+
+            yield return null;
+        }
+
+        Assert.IsTrue(sawAjarDuringLeadIn, "Door should swing to Ajar during lead-in before Inspection.");
+        Assert.IsTrue(sawOpenDuringLeadIn, "Door should finish opening to Open during lead-in before Inspection.");
+        Assert.IsTrue(encounterFinished, "Mother encounter should finish cleanly.");
+        Assert.IsTrue(sawAjarClosing, "Door should swing through Ajar while closing after encounter.");
+        Assert.AreEqual(ParentVisualScript.DoorState.Closed, visual.CurrentDoorState);
+        Assert.AreEqual(visual.DoorClosedSprite, visual.DoorRenderer.sprite);
+    }
+
+    private static void SetVisualField(ParentVisualScript visual, string name, float value)
+    {
+        FieldInfo field = typeof(ParentVisualScript).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic);
+        Assert.IsNotNull(field, "Missing field " + name);
+        field.SetValue(visual, value);
+    }
+
     private static void StartEncounter(ThreatDirector director, ThreatKind kind)
     {
         MethodInfo method = typeof(ThreatDirector).GetMethod("StartEncounter", BindingFlags.Instance | BindingFlags.NonPublic);

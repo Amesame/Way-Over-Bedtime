@@ -21,7 +21,9 @@ public static class Night1RoomBuilder
     private const string PropsSprite = "Assets/Artwork/Bedroom/bedside-props-v01.png";
     private const string BlanketSprite = "Assets/Artwork/Bedroom/blanket-foreground-v01.png";
     private const string GlowSprite = "Assets/Artwork/Overlays/phone-light-spill-v01.png";
-    private const string DoorSprite = "Assets/Artwork/Bedroom/door-ajar-v03.png";
+    private const string DoorClosedSprite = "Assets/Artwork/Bedroom/door-closed-v02.png";
+    private const string DoorAjarSprite = "Assets/Artwork/Bedroom/door-ajar-v03.png";
+    private const string DoorOpenSprite = "Assets/Artwork/Bedroom/door-open-v01.png";
     private const string MotherIdleClip = "Assets/Artwork/Animations/MotherIdle.anim";
     private const string ParentController = "Assets/Animations/Parent/ParentAnimationController.controller";
 
@@ -52,8 +54,8 @@ public static class Night1RoomBuilder
         CreateSprite(root.transform, "BedsideProps",
             PropsSprite, 339f, 536f, 108f,
             new Vector4(113f, 296f, 1129f, 1016f), -80);
-        CreateSprite(root.transform, "Door",
-            DoorSprite, 1107f, 536f, 374f, Vector4.zero, 0);
+        GameObject door = CreateSprite(root.transform, "Door",
+            DoorClosedSprite, 1107f, 536f, 374f, Vector4.zero, 0);
 
         GameObject blanket = CreateFullCanvas(root.transform, "Blanket", BlanketSprite, 50);
         GameObject glow = CreateFullCanvas(root.transform, "PhoneLight", GlowSprite, 70);
@@ -63,7 +65,7 @@ public static class Night1RoomBuilder
             glow.GetComponent<SpriteRenderer>().enabled = false;
         }
 
-        PlaceMother(root.transform);
+        PlaceMother(root.transform, door);
         DisablePlaceholder("MainGame/Background");
         SetRendererOrder("MainGame/PlayerVisual/Screen/GameBg", 60);
         SetRendererOrder("MainGame/PlayerVisual/Screen/Game", 61);
@@ -72,8 +74,8 @@ public static class Night1RoomBuilder
         SetRendererOrder("MainGame/PlayerVisual", 55);
         DisablePlaceholder("Jumpscare/Parent");
         DisablePlaceholder("Jumpscare/Background (1)");
-        DisablePlaceholder("DoorBackground");
-        DisablePlaceholder("Door");
+        DisablePlaceholder("Night1Room/ParentVisual/DoorBackground");
+        DisablePlaceholder("Night1Room/ParentVisual/Door");
         AssignMotherIdle();
 
         Camera mainCamera = Camera.main;
@@ -159,7 +161,7 @@ public static class Night1RoomBuilder
         return layer;
     }
 
-    private static void PlaceMother(Transform parent)
+    private static void PlaceMother(Transform parent, GameObject door)
     {
         GameObject mother = GameObject.Find("ParentVisual");
         if (mother == null)
@@ -183,7 +185,23 @@ public static class Night1RoomBuilder
             PxToX(1100f),
             PxToY(536f) + visibleHeightWorld * 0.5f,
             0f);
-        renderer.sortingOrder = 10;
+        renderer.sortingLayerName = "Default";
+        renderer.sortingOrder = -10;
+
+        ParentVisualScript visual = mother.GetComponent<ParentVisualScript>();
+        if (visual != null)
+        {
+            SerializedObject serialized = new SerializedObject(visual);
+            serialized.FindProperty("doorRenderer").objectReferenceValue =
+                door != null ? door.GetComponent<SpriteRenderer>() : null;
+            serialized.FindProperty("doorClosedSprite").objectReferenceValue =
+                AssetDatabase.LoadAssetAtPath<Sprite>(DoorClosedSprite);
+            serialized.FindProperty("doorAjarSprite").objectReferenceValue =
+                AssetDatabase.LoadAssetAtPath<Sprite>(DoorAjarSprite);
+            serialized.FindProperty("doorOpenSprite").objectReferenceValue =
+                AssetDatabase.LoadAssetAtPath<Sprite>(DoorOpenSprite);
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+        }
 
         Transform redFace = mother.transform.Find("RedFace");
         if (redFace != null)
@@ -237,15 +255,17 @@ public static class Night1RoomBuilder
         {
             foreach (ChildAnimatorState state in layer.stateMachine.states)
             {
-                if (state.state.name == "Idle")
+                if (state.state.name == "Idle"
+                    || state.state.name == "CheckAnimation"
+                    || state.state.name == "UncheckAnimation")
                 {
                     state.state.motion = clip;
-                    EditorUtility.SetDirty(controller);
-                    AssetDatabase.SaveAssets();
-                    Debug.Log("Night1RoomBuilder: MotherIdle assigned to Idle state.");
-                    return;
                 }
             }
         }
+
+        EditorUtility.SetDirty(controller);
+        AssetDatabase.SaveAssets();
+        Debug.Log("Night1RoomBuilder: MotherIdle assigned to parent states.");
     }
 }

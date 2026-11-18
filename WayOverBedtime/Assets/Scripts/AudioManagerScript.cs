@@ -52,6 +52,12 @@ public class AudioManagerScript : MonoBehaviour
             musicSource.playOnAwake = false;
             musicSource.loop = true;
         }
+
+        if (sfxSource != null)
+        {
+            sfxSource.playOnAwake = false;
+            sfxSource.loop = false;
+        }
     }
 
     private void Start()

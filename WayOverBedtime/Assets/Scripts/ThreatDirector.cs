@@ -13,6 +13,7 @@ public sealed class ThreatDirector : MonoBehaviour
 
     [SerializeField] private int nightId = 1;
     [SerializeField] private float leadInSeconds = 4f;
+    [SerializeField] private float doorOpenLeadSeconds = 1.2f;
     [SerializeField] private float inspectionSeconds = 5f;
     [SerializeField] private float fakeDepartureSeconds = 1f;
     [SerializeField] private float recheckSeconds = 3f;
@@ -93,10 +94,44 @@ public sealed class ThreatDirector : MonoBehaviour
         if (audio != null)
         {
             audio.PlaySFX(audio.parentFootstepsClip);
-            audio.PlayEnemyMusic(audio.parentCheckClip);
         }
 
-        yield return new WaitForSeconds(leadInSeconds);
+        bool isDoorThreat = kind == ThreatKind.Mother || kind == ThreatKind.Father;
+        if (isDoorThreat)
+        {
+            float openLead = Mathf.Clamp(doorOpenLeadSeconds, 0f, leadInSeconds);
+            float waitBeforeDoor = Mathf.Max(0f, leadInSeconds - openLead);
+            if (waitBeforeDoor > 0f)
+            {
+                yield return new WaitForSeconds(waitBeforeDoor);
+            }
+
+            if (night.IsTerminal)
+            {
+                EndEncounter(false, kind);
+                yield break;
+            }
+
+            if (ParentScript.Instance != null)
+            {
+                ParentScript.Instance.SetChecking(true);
+            }
+
+            if (audio != null)
+            {
+                audio.PlaySFX(audio.parentCheckClip);
+                audio.PlayEnemyMusic(audio.parentBreatheClip);
+            }
+
+            if (openLead > 0f)
+            {
+                yield return new WaitForSeconds(openLead);
+            }
+        }
+        else
+        {
+            yield return new WaitForSeconds(leadInSeconds);
+        }
 
         if (night.IsTerminal)
         {
@@ -125,11 +160,18 @@ public sealed class ThreatDirector : MonoBehaviour
     {
         NightController night = NightController.Instance;
         ParentScript parent = ParentScript.Instance;
+        AudioManagerScript audio = AudioManagerScript.Instance;
 
         night.SetPhase(NightPhase.Inspection);
         if (parent != null)
         {
             parent.SetChecking(true);
+        }
+
+        if (audio != null && (audio.EnemySource == null || !audio.EnemySource.isPlaying))
+        {
+            audio.PlaySFX(audio.parentCheckClip);
+            audio.PlayEnemyMusic(audio.parentBreatheClip);
         }
 
         yield return StartCoroutine(SafetyPhase(inspectionSeconds));
@@ -140,10 +182,17 @@ public sealed class ThreatDirector : MonoBehaviour
     {
         NightController night = NightController.Instance;
         ParentScript parent = ParentScript.Instance;
+        AudioManagerScript audio = AudioManagerScript.Instance;
 
         if (parent != null)
         {
             parent.SetChecking(true);
+        }
+
+        if (audio != null && (audio.EnemySource == null || !audio.EnemySource.isPlaying))
+        {
+            audio.PlaySFX(audio.parentCheckClip);
+            audio.PlayEnemyMusic(audio.parentBreatheClip);
         }
 
         night.SetPhase(NightPhase.Inspection);
@@ -155,6 +204,17 @@ public sealed class ThreatDirector : MonoBehaviour
         }
 
         night.SetPhase(NightPhase.FakeDeparture);
+        if (parent != null)
+        {
+            parent.SetChecking(false);
+        }
+
+        if (audio != null)
+        {
+            audio.StopEnemyMusic();
+            audio.PlaySFX(audio.parentLeaveClip);
+        }
+
         yield return StartCoroutine(SafetyPhase(fakeDepartureSeconds));
         if (!phaseSafe)
         {
@@ -163,6 +223,17 @@ public sealed class ThreatDirector : MonoBehaviour
         }
 
         night.SetPhase(NightPhase.Recheck);
+        if (parent != null)
+        {
+            parent.SetChecking(true);
+        }
+
+        if (audio != null)
+        {
+            audio.PlaySFX(audio.parentCheckClip);
+            audio.PlayEnemyMusic(audio.parentBreatheClip);
+        }
+
         yield return StartCoroutine(SafetyPhase(recheckSeconds));
         encounterSurvived = phaseSafe;
     }
@@ -265,7 +336,7 @@ public sealed class ThreatDirector : MonoBehaviour
         if (audio != null)
         {
             audio.StopEnemyMusic();
-            if (survived)
+            if (survived && kind != ThreatKind.Shadow)
             {
                 audio.PlaySFX(audio.parentLeaveClip);
             }
