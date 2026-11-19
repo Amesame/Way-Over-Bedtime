@@ -1,14 +1,19 @@
 using System.Collections;
+using PrimeTween;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
 public sealed class UiMotion : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler, IPointerEnterHandler, ISelectHandler, IDeselectHandler
 {
+    [SerializeField] private RectTransform paperArtwork;
+    private Tween paperTween;
+    private Vector3 paperRestScale;
     private Coroutine motion;
     private TMPro.TMP_Text caption;
     private Color idleColor;
     private void OnEnable()
     {
+        if (paperArtwork != null) paperRestScale = paperArtwork.localScale;
         if(GetComponent<UnityEngine.UI.Selectable>()==null) return;
         caption=GetComponentInChildren<TMPro.TMP_Text>();
         if(caption!=null) idleColor=caption.color;
@@ -23,9 +28,37 @@ public sealed class UiMotion : MonoBehaviour, IPointerDownHandler, IPointerUpHan
         motion.Replace(motion.Fade());
     }
     private void Replace(IEnumerator next) { if (motion != null) StopCoroutine(motion); motion = StartCoroutine(next); }
-    public void OnPointerDown(PointerEventData data) { if(GetComponent<UnityEngine.UI.Selectable>()==null) return; Replace(Scale(.97f, .07f)); }
-    public void OnPointerUp(PointerEventData data) { if(GetComponent<UnityEngine.UI.Selectable>()==null) return; Replace(Scale(1, .11f)); }
-    public void OnPointerExit(PointerEventData data) { if(caption!=null) caption.color=idleColor; if(GetComponent<UnityEngine.UI.Selectable>()==null) return; Replace(Scale(1, .11f)); }
+    public void OnPointerDown(PointerEventData data) => SetPressed(true);
+    public void OnPointerUp(PointerEventData data) => SetPressed(false);
+    public void OnPointerExit(PointerEventData data)
+    {
+        if (caption != null) caption.color = idleColor;
+        SetPressed(false);
+    }
+
+    private void SetPressed(bool pressed)
+    {
+        var control = GetComponent<UnityEngine.UI.Selectable>();
+        if (control == null || (pressed && !control.IsInteractable())) return;
+        if (paperArtwork == null)
+        {
+            Replace(Scale(pressed ? .97f : 1, pressed ? .07f : .11f));
+            return;
+        }
+
+        if (paperTween.isAlive) paperTween.Stop();
+        if (UiRoot.ReducedMotion)
+        {
+            paperArtwork.localScale = paperRestScale;
+            return;
+        }
+
+        var theme = UiTheme.Current;
+        if (theme == null) return;
+        paperTween = Tween.Scale(paperArtwork, paperRestScale * (pressed ? theme.pressedScale : 1),
+            pressed ? theme.pressSeconds : theme.releaseSeconds,
+            pressed ? theme.pressEase : theme.releaseEase, useUnscaledTime: true);
+    }
     private IEnumerator Scale(float target, float duration)
     {
         Vector3 start = transform.localScale;
@@ -41,5 +74,11 @@ public sealed class UiMotion : MonoBehaviour, IPointerDownHandler, IPointerUpHan
         for (float t = 0; t < duration; t += Time.unscaledDeltaTime) { group.alpha = t / duration; yield return null; }
         group.alpha = 1;
     }
-    private void OnDisable() { if (motion != null) StopCoroutine(motion); transform.localScale = Vector3.one; }
+    private void OnDisable()
+    {
+        if (motion != null) StopCoroutine(motion);
+        if (paperTween.isAlive) paperTween.Stop();
+        if (paperArtwork != null) paperArtwork.localScale = paperRestScale;
+        else transform.localScale = Vector3.one;
+    }
 }

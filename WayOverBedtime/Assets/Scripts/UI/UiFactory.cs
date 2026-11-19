@@ -41,8 +41,13 @@ public static class UiFactory
     public static TMP_Text Text(Transform parent, string name, string value, float size = 28, bool heading = false)
     {
         var rect = Rect(parent, name); var text = rect.gameObject.AddComponent<TextMeshProUGUI>();
-        var theme = UiTheme.Current;
-        if (theme != null) text.font = heading ? theme.headingFont : theme.bodyFont;
+        var theme = parent != null && parent.GetComponentInParent<PaperPage>(true) != null
+            ? UiTheme.Production : UiTheme.Current;
+        if (theme != null)
+        {
+            text.font = heading ? theme.headingFont : theme.bodyFont;
+            if (text.font != null) text.fontSharedMaterial = text.font.material;
+        }
         text.text = value; text.fontSize = size; text.color = theme != null ? theme.paper : Color.white;
         text.raycastTarget = false; text.enableAutoSizing = false; text.richText = false;
         text.textWrappingMode = TextWrappingModes.Normal; text.overflowMode = TextOverflowModes.Overflow;
@@ -51,7 +56,8 @@ public static class UiFactory
     }
     public static Button Button(Transform parent, string name, string value, bool primary = false)
     {
-        var theme = UiTheme.Current;
+        var theme = parent != null && parent.GetComponentInParent<PaperPage>(true) != null
+            ? UiTheme.Production : UiTheme.Current;
         var image = Fill(parent, name, theme != null ? (primary ? new Color(.94f,.88f,.77f,.12f) : new Color(0,0,0,.04f)) : Color.gray);
         image.raycastTarget = true;
         var button = image.gameObject.AddComponent<Button>(); button.targetGraphic = image;
@@ -59,8 +65,15 @@ public static class UiFactory
         colors.highlightedColor = new Color(1,.94f,.82f); colors.pressedColor = new Color(.8f,.7f,.55f);
         colors.disabledColor = new Color(.5f,.5f,.5f); button.colors = colors;
         var text = Text(image.transform,"Label",value);
-        if (theme != null && theme.semiboldFont != null) text.font=theme.semiboldFont;
-        text.color = theme != null ? theme.paper : Color.white;
+        if (theme == UiTheme.Production && theme.primaryPaper != null)
+        {
+            image.sprite = primary ? theme.primaryPaper : theme.secondaryPaper;
+            image.color = Color.white;
+            text.font = theme.headingFont;
+            text.fontSharedMaterial = text.font.material;
+        }
+        else if (theme != null && theme.semiboldFont != null) text.font=theme.semiboldFont;
+        text.color = theme != null ? (primary && theme.primaryPaper != null ? theme.ink : theme.paper) : Color.white;
         text.alignment = TextAlignmentOptions.Center;
         Stretch(text.rectTransform); text.rectTransform.offsetMin = new Vector2(16,4); text.rectTransform.offsetMax = new Vector2(-16,-4);
         Layout(image.gameObject,64,-1,0);

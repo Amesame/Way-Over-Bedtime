@@ -11,6 +11,7 @@ public sealed class RunResultPresenter : MonoBehaviour
     public Button replay, choose, retrySave, help, submit;
     public NightBriefingPresenter guidance;
     public GameObject[] variants;
+    public GameObject dawnArtwork;
     private RunUiSummary run;
     private void Start()
     {
@@ -26,6 +27,7 @@ public sealed class RunResultPresenter : MonoBehaviour
     private void Render()
     {
         bool valid = run != null;
+        if (dawnArtwork != null) dawnArtwork.SetActive(valid && run.victory);
         composition.SetActive(valid); emptyState.SetActive(!valid);
         view.title.text = valid ? (run.victory ? "Night cleared" : Explanation(run)) : "No recent run";
         view.kicker.text=valid ? "NIGHT " + run.night.ToString("00") : "";

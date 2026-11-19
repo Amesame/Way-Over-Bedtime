@@ -22,4 +22,5 @@ public sealed class MetaMenuView : MonoBehaviour
     public Button register, refresh, submit, deleteGuest;
     public Button[] nightTabs;
     public Image[] nightSelection;
+    public GameObject emptyHistoryArtwork, emptyRankArtwork, emptySubmissionArtwork;
 }

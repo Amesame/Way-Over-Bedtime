@@ -1,0 +1,5 @@
+# Expansion checkpoint captures
+
+The PNGs are native Unity Game View frames from the saved expansion pass, captured at 1280×720 with 100% text, a standard safe area, and reduced motion for settling. See [frame metadata](frames.txt). The final reference capture run produced no entries in the layout audit. These are development evidence. Results used injected local run summaries. Records and leaderboard examples used isolated local data. No live account was changed.
+
+The final composition pass moved the Result title and night number away from each other, made the left paper note more prominent, and enlarged the cause portraits. Review those captures at full size when resuming, especially Mother, Father, Shadow and both obstacle variants. Check the dawn screenshots alongside them. The native capture helper can be copied into an isolated project for reproduction, with output directed via `WOB_REVIEW_OUTPUT`. During Phase A, capture the current screen only with normal motion. The archived helper records the breadth of this checkpoint and should be reserved for a later batch.

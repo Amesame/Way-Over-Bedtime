@@ -149,7 +149,16 @@ public static class UiRedesignBuilder
         if(back!=null) page.back=UiFactory.Button(page.content,"Back",back);
     }
     private static GameObject Save(GameObject root,string path)
-    { UiScreenComposer.Compose(root); var prefab=PrefabUtility.SaveAsPrefabAsset(root,path); UnityEngine.Object.DestroyImmediate(root); return prefab; }
+    {
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        if (prefab == null || prefab.GetComponentInChildren<PaperPage>(true) == null)
+        {
+            UiScreenComposer.Compose(root);
+            prefab = PrefabUtility.SaveAsPrefabAsset(root,path);
+        }
+        UnityEngine.Object.DestroyImmediate(root);
+        return prefab;
+    }
     private static void SavePage(string name,string title,string description,string primary,string secondary,string back,bool modal)
     { var page=Page(null,name,title,description,modal); Actions(page,primary,secondary,back); Save(page.gameObject,Ui+name+".prefab"); }
     private static void BuildHelp()
@@ -197,6 +206,9 @@ public static class UiRedesignBuilder
     }
     private static void BuildMeta(bool gameplay)
     {
+        string path = Ui + (gameplay ? "GameplayMetaViews" : "MetaViews") + ".prefab";
+        var existing = AssetDatabase.LoadAssetAtPath<MetaMenuView>(path);
+        if (existing != null && UnderTheCoversSlice.IsAuthored(existing.settings)) return;
         var root=UiFactory.Rect(null,gameplay ? "GameplayMetaViews" : "MetaViews"); UiFactory.Stretch(root);
         var view=root.gameObject.AddComponent<MetaMenuView>();
         view.settings=Page(root,"SettingsPanel","Settings","Sound is required: threat cues are music-only. Silent play has no equivalent warning.");

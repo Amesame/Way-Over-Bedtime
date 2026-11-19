@@ -12,6 +12,7 @@ public sealed class UiAdaptivePage : MonoBehaviour
     public GridLayoutGroup footer;
     public UiContentWidth width;
     public float normalMaximum=1120;
+    public bool useTextScaleOnly;
     private bool? previous;
     private Vector2 normalCell;
     private int normalColumns;
@@ -22,7 +23,7 @@ public sealed class UiAdaptivePage : MonoBehaviour
         {
             var canvas=GetComponentInParent<Canvas>();
             float scale=canvas!=null ? canvas.rootCanvas.scaleFactor : 1;
-            return UiRoot.TextScale>1.24f || 48*UiRoot.PixelsPerDp/Mathf.Max(.01f,scale)>70;
+            return UiRoot.TextScale>1.24f || (!useTextScaleOnly && 48*UiRoot.PixelsPerDp/Mathf.Max(.01f,scale)>70);
         }
     }
     private void OnEnable() { previous=null; Refresh(); }

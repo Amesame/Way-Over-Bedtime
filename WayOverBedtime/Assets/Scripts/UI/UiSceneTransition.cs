@@ -1,4 +1,5 @@
 using System.Collections;
+using PrimeTween;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -24,18 +25,37 @@ public sealed class UiSceneTransition : MonoBehaviour
     }
     private IEnumerator Change(string scene)
     {
-        var cover = new GameObject("Fade", typeof(RectTransform), typeof(Image));
+        var cover = new GameObject("Charcoal Curtain", typeof(RectTransform), typeof(Image), typeof(CanvasGroup));
         cover.transform.SetParent(transform, false);
         UiFactory.Stretch(cover.GetComponent<RectTransform>());
-        var graphic = cover.GetComponent<Image>();
-        float duration = UiRoot.ReducedMotion ? .08f : .18f;
-        for (float t = 0; t < duration; t += Time.unscaledDeltaTime) { graphic.color = new Color(.07f,.067f,.059f,t/duration); yield return null; }
-        graphic.color = new Color(.07f,.067f,.059f,1);
+        var backing = cover.GetComponent<Image>();
+        var group = cover.GetComponent<CanvasGroup>();
+        group.alpha = 0;
+        var theme = UiTheme.Production;
+        backing.color = theme.night;
+        if (theme.transitionBackdrop != null)
+        {
+            var plate = UiFactory.Fill(cover.transform, "Moonlit room", new Color(1,1,1,.82f));
+            plate.sprite = theme.transitionBackdrop;
+            plate.raycastTarget = false;
+            var fit = plate.gameObject.AddComponent<AspectRatioFitter>();
+            fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+            fit.aspectRatio = theme.transitionBackdrop.rect.width / theme.transitionBackdrop.rect.height;
+        }
+        if (!UiRoot.ReducedMotion)
+        {
+            var fade = Tween.Alpha(group, 1, .18f, Ease.OutCubic, useUnscaledTime: true);
+            while (fade.isAlive) yield return null;
+        }
+        group.alpha = 1;
         Time.timeScale = 1;
         yield return SceneManager.LoadSceneAsync(scene);
         UiInputGate.CancelContacts();
-        duration = UiRoot.ReducedMotion ? .08f : .22f;
-        for (float t = 0; t < duration; t += Time.unscaledDeltaTime) { graphic.color = new Color(.07f,.067f,.059f,1-t/duration); yield return null; }
+        if (!UiRoot.ReducedMotion)
+        {
+            var fade = Tween.Alpha(group, 0, .22f, Ease.InOutSine, useUnscaledTime: true);
+            while (fade.isAlive) yield return null;
+        }
         Destroy(cover);
         IsLoading = false;
     }

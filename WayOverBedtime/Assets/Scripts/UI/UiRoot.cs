@@ -10,6 +10,7 @@ public sealed class UiRoot : MonoBehaviour
     public static float TextScale { get; private set; } = 1;
     public static bool ReducedMotion { get; private set; }
     public static bool ReducedFlash { get; private set; }
+    public static float InterfaceEffectsVolume { get; private set; }
     public static int Revision { get; private set; }
     private Rect lastSafe;
     private Vector2 lastSize;
@@ -33,6 +34,7 @@ public sealed class UiRoot : MonoBehaviour
         TextScale = Mathf.Clamp(preferences.textScale <= 0 ? 1 : preferences.textScale, 1, 2);
         ReducedMotion = preferences.reducedMotion;
         ReducedFlash = preferences.reducedFlash;
+        InterfaceEffectsVolume = Mathf.Clamp01(preferences.effectsVolume);
         Revision++;
     }
     private void Awake()

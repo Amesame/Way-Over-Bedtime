@@ -61,7 +61,7 @@ public sealed class MetaMenuController : MonoBehaviour
                 "This deletes your remote guest identity and its leaderboard entries. Local campaign progress and records stay on this device.","Delete guest",DeleteGuest));
             for (int i=0;i<3;i++) { int night=i+1; view.nightTabs[i].onClick.AddListener(() => { boardNight=night; RenderBoard(); }); }
         }
-        view.settings.back.onClick.AddListener(HidePanels);
+        view.settings.back.onClick.AddListener(CloseSettings);
         view.music.onValueChanged.AddListener(value => { preferences.musicVolume=value; SavePreferences(); });
         view.effects.onValueChanged.AddListener(value => { preferences.effectsVolume=value; SavePreferences(); });
         view.textScale.onValueChanged.AddListener(value => { preferences.textScale=1+value; SavePreferences(); });
@@ -81,10 +81,18 @@ public sealed class MetaMenuController : MonoBehaviour
     }
     private void Open(UiPageView page)
     {
+        if (page == view.settings && page.gameObject.activeSelf) return;
+        bool fromHome = page == view.settings && view.home != null && view.home.gameObject.activeSelf;
         HideAll();
-        if(view.home!=null) view.home.Hide();
+        if (view.home != null && !fromHome) view.home.Hide();
         if (Gameplay && !NightController.Instance.IsPaused) FindFirstObjectByType<GameUiBinder>()?.ShowPause();
         page.Show();
+        if (fromHome)
+        {
+            var incoming = page.GetComponent<PaperPage>();
+            if (incoming != null) incoming.RevealOver(view.home.GetComponent<PaperPage>());
+            else view.home.Hide();
+        }
         page.status.text = "";
         string storageMessage=StorageMessage();
         if(!string.IsNullOrEmpty(storageMessage)) UiDialog.Notice(transform,"Saved progress",storageMessage);
@@ -104,6 +112,7 @@ public sealed class MetaMenuController : MonoBehaviour
             view.chapterStatus[i].text=cleared ? "✓ Cleared" : night<=unlocked ? "Available" : "Complete Night " + i;
             var best=Array.Find(progress.bestTimes ?? Array.Empty<NightBest>(),item=>item.nightId==night && item.rulesVersion=="standard-v4");
             view.chapterBests[i].text=best==null ? "No personal best yet" : "Best " + RecordsSummary.FormatTime(best.elapsedMs);
+            view.chapterActions[i].GetComponentInParent<PaperChapter>()?.Present(night <= unlocked);
         }
     }
     private void LoadNight(int night)
@@ -112,6 +121,14 @@ public sealed class MetaMenuController : MonoBehaviour
         UiSceneTransition.Load(UiSessionContext.SceneForNight(night));
     }
     public void ShowSettings() { Open(view.settings); SyncPreferences(); }
+    private void CloseSettings()
+    {
+        var page = view.settings.GetComponent<PaperPage>();
+        if (page != null && view.home != null)
+            page.CloseOver(view.home.GetComponent<PaperPage>(), HidePanels);
+        else if (page != null) page.Close(HidePanels);
+        else HidePanels();
+    }
     private void SyncPreferences()
     {
         view.music.SetValueWithoutNotify(preferences.musicVolume); view.effects.SetValueWithoutNotify(preferences.effectsVolume);
@@ -121,6 +138,8 @@ public sealed class MetaMenuController : MonoBehaviour
         view.textScaleValue.text= Mathf.RoundToInt(preferences.textScale*100) + "%";
         view.reducedMotionLabel.text=(preferences.reducedMotion ? "On" : "Off");
         view.reducedFlashLabel.text=(preferences.reducedFlash ? "On" : "Off");
+        view.reducedMotion.GetComponent<PaperControl>()?.SetSelected(preferences.reducedMotion);
+        view.reducedFlash.GetComponent<PaperControl>()?.SetSelected(preferences.reducedFlash);
     }
     private void SavePreferences()
     {
@@ -138,6 +157,8 @@ public sealed class MetaMenuController : MonoBehaviour
     private void RenderRecords()
     {
         UiFactory.Clear(view.recordRows);
+        if (view.emptyHistoryArtwork != null)
+            view.emptyHistoryArtwork.SetActive(progress.recentResults == null || progress.recentResults.Length == 0);
         for (int night=1;night<=3;night++)
         {
             var best=Array.Find(progress.bestTimes ?? Array.Empty<NightBest>(),item=>item.nightId==night && item.rulesVersion=="standard-v4");
@@ -176,6 +197,10 @@ public sealed class MetaMenuController : MonoBehaviour
         }
         UiFactory.Clear(view.boardRows); UiFactory.Clear(view.pendingRows);
         var cache=progress.leaderboardCache;
+        if (view.emptyRankArtwork != null)
+            view.emptyRankArtwork.SetActive(cache == null || cache.nightId != boardNight || cache.entries == null || cache.entries.Length == 0);
+        if (view.emptySubmissionArtwork != null)
+            view.emptySubmissionArtwork.SetActive(progress.pendingSubmissions == null || progress.pendingSubmissions.Length == 0);
         if (cache==null || cache.nightId!=boardNight) UiFactory.Text(view.boardRows,"Empty","No times yet\nRefresh to find tonight’s fastest players");
         else
         {
