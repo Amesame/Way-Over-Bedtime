@@ -34,7 +34,7 @@ public class UiInteractionTests
         var binder=Object.FindFirstObjectByType<GameUiBinder>(); binder.ShowPause();
         Assert.IsTrue(UiInputGate.BlocksCommands);
         var gestures=Object.FindFirstObjectByType<MobileGestureManager>();
-        typeof(MobileGestureManager).GetMethod("Dispatch",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(gestures,
+        typeof(MobileGestureManager).GetMethod("Dispatch",BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic).Invoke(gestures,
             new object[]{new Vector2(300,100),new Vector2(300,500),.2f});
         Assert.IsFalse(player.IsPhoneOn());
         Object.FindFirstObjectByType<MetaMenuController>().ShowSettings();

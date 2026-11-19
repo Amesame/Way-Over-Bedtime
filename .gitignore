@@ -27,3 +27,6 @@ __pycache__/
 
 # Rebuild the source archive when preparing a submission.
 /dist/assignment-1-source.zip
+
+# Local Unity crash dumps are machine diagnostics, not project assets.
+**/mono_crash.*
