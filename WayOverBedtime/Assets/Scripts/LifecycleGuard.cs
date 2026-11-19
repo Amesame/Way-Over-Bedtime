@@ -6,8 +6,14 @@ using UnityEngine;
 /// </summary>
 public sealed class LifecycleGuard : MonoBehaviour
 {
+#if UNITY_EDITOR
+    public static bool IgnoreEditorCallbacks;
+#endif
     private void OnApplicationFocus(bool hasFocus)
     {
+#if UNITY_EDITOR
+        if (IgnoreEditorCallbacks) return;
+#endif
         if (!hasFocus)
         {
             PauseForLifecycle();
@@ -16,6 +22,9 @@ public sealed class LifecycleGuard : MonoBehaviour
 
     private void OnApplicationPause(bool paused)
     {
+#if UNITY_EDITOR
+        if (IgnoreEditorCallbacks) return;
+#endif
         if (paused)
         {
             PauseForLifecycle();
@@ -25,7 +34,7 @@ public sealed class LifecycleGuard : MonoBehaviour
     public void PauseForLifecycle()
     {
         NightController night = NightController.Instance;
-        if (night == null || night.IsTerminal || night.IsPaused)
+        if (night == null || night.IsTerminal || night.Phase == WayOverBedtime.Core.NightPhase.Menu || night.Phase == WayOverBedtime.Core.NightPhase.Paused)
         {
             return;
         }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.EnhancedTouch;
 using WayOverBedtime.Core;
@@ -24,6 +25,15 @@ public sealed class MobileGestureManager : MonoBehaviour
     private float mouseStartTime;
 
     private bool eyesClosed;
+    private int contactGeneration;
+    private readonly HashSet<int> freshFingers = new HashSet<int>();
+    private bool keyboardFresh = true;
+    public void CancelContacts()
+    {
+        CancelTracking(); CancelMouseTracking(); freshFingers.Clear();
+        keyboardFresh = false;
+        PlayerScript.Instance?.SetFlashlightHeld(false);
+    }
 
     private void OnEnable()
     {
@@ -37,25 +47,38 @@ public sealed class MobileGestureManager : MonoBehaviour
 
     private void Update()
     {
+        if (contactGeneration != UiInputGate.ContactGeneration)
+        { contactGeneration = UiInputGate.ContactGeneration; CancelContacts(); }
+        foreach (var touch in Touch.activeTouches)
+            if (touch.phase == TouchPhase.Began)
+            { freshFingers.Add(touch.finger.index); UiInputGate.BeginContact(touch.finger.index, touch.screenPosition); }
         UpdateEyes();
+        if (UiInputGate.BlocksCommands) { CancelTracking(); CancelMouseTracking(); return; }
         UpdateTouches();
         UpdateEditorFallback();
     }
 
     private void UpdateEyes()
     {
-        bool shouldClose = Touch.activeTouches.Count >= 2;
+        int fresh = 0;
+        foreach (var touch in Touch.activeTouches)
+            if (freshFingers.Contains(touch.finger.index) && touch.phase != TouchPhase.Ended && touch.phase != TouchPhase.Canceled) fresh++;
+        bool shouldClose = fresh >= 2;
 
-        if (!shouldClose && Keyboard.current != null)
+        if (!keyboardFresh && (Keyboard.current == null || (!Keyboard.current.spaceKey.isPressed && !Keyboard.current.shiftKey.isPressed))
+            && (Mouse.current == null || !Mouse.current.rightButton.isPressed)) keyboardFresh = true;
+        if (!shouldClose && keyboardFresh && Keyboard.current != null)
         {
             shouldClose = Keyboard.current.spaceKey.isPressed || Keyboard.current.shiftKey.isPressed;
         }
 
-        if (!shouldClose && Mouse.current != null)
+        if (!shouldClose && keyboardFresh && Mouse.current != null)
         {
             shouldClose = Mouse.current.rightButton.isPressed;
         }
 
+        if (!UiInputGate.AllowsHolds) return;
+        if (shouldClose) PlayerScript.Instance?.SetFlashlightHeld(false);
         if (shouldClose == eyesClosed)
         {
             return;
@@ -114,7 +137,7 @@ public sealed class MobileGestureManager : MonoBehaviour
 
         if (touch.phase == TouchPhase.Began)
         {
-            tracking = true;
+            tracking = !UiInputGate.IsOwned(touch.finger.index);
             secondFingerSeen = false;
             trackedFingerIndex = touch.finger.index;
             touchStartPosition = touch.screenPosition;
@@ -173,7 +196,7 @@ public sealed class MobileGestureManager : MonoBehaviour
 
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
-            trackingMouse = true;
+            trackingMouse = !UiInputGate.BeginContact(-1, Mouse.current.position.ReadValue());
             mouseStartPosition = Mouse.current.position.ReadValue();
             mouseStartTime = Time.unscaledTime;
         }
@@ -189,6 +212,7 @@ public sealed class MobileGestureManager : MonoBehaviour
 
     private void Dispatch(Vector2 start, Vector2 end, float durationSeconds)
     {
+        if (UiInputGate.BlocksCommands) return;
         float pixelsPerDp = Screen.dpi > 0f
             ? Screen.dpi / 160f
             : Mathf.Max(1f, Screen.height / 1080f);

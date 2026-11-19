@@ -30,6 +30,7 @@ public static class Night3SceneBuilder
         ConfigureNight();
         ConfigureLaneView();
         ConfigureFlashlight();
+        UiRedesignBuilder.MigrateCurrentScene();
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveOpenScenes();
         AddToBuildSettings();

@@ -7,7 +7,7 @@ public class ButtonScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
@@ -15,9 +15,9 @@ public class ButtonScript : MonoBehaviour
     {
 
     }
-    
+
     public void OnButtonPress(string sceneName)
     {
-        SceneManager.LoadScene(sceneName);
+        UiSceneTransition.Load(sceneName);
     }
 }

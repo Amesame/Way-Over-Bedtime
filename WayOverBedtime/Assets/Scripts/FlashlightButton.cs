@@ -6,7 +6,7 @@ public sealed class FlashlightButton : MonoBehaviour, IPointerDownHandler, IPoin
 {
     public void OnPointerDown(PointerEventData eventData)
     {
-        PlayerScript.Instance?.SetFlashlightHeld(true);
+        if (UiInputGate.AllowsHolds) PlayerScript.Instance?.SetFlashlightHeld(true);
     }
 
     public void OnPointerUp(PointerEventData eventData)

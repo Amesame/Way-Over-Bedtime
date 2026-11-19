@@ -1,0 +1,2 @@
+Nov 19 09:15:02 fedora kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=tuned-ppd.service,mems_allowed=0,global_oom,task_memcg=/user.slice/user-1000.slice/user@1000.service/app.slice/app-unity\x2dhub-11556.scope,task=Unity,pid=12904,uid=1000
+Nov 19 09:15:02 fedora kernel: Out of memory: Killed process 12904 (Unity) total-vm:22343112kB, anon-rss:2726256kB, file-rss:664kB, shmem-rss:548kB, UID:1000 pgtables:11900kB oom_score_adj:200

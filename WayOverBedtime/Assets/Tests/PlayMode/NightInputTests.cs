@@ -72,10 +72,16 @@ public class NightInputTests
         SceneManager.LoadScene(sceneName);
         yield return null;
         yield return null;
+        Object.FindFirstObjectByType<NightBriefingPresenter>().CloseHelp();
+        var guidance = Object.FindFirstObjectByType<NightBriefingPresenter>();
+        guidance.briefing.primary.onClick.Invoke();
+        while (NightController.Instance.Phase == WayOverBedtime.Core.NightPhase.Preparation) yield return null;
 
         PlayerScript.Instance.SetEyesOpenValue(1f);
         PlayerScript.Instance.PullPhoneOut();
-        yield return null;
-        yield return null;
+        yield return new WaitForSeconds(.3f); // tap visible glass after the 240 ms reveal
+        Assert.AreEqual(NightPhase.Playing, NightController.Instance.Phase);
+        Assert.IsFalse(UiInputGate.HasModal);
+        Assert.IsTrue(PlayerScript.Instance.PlayerVisual.IsPointOnPhoneScreen(PlayerScript.Instance.PlayerVisual.PhoneScreenBounds.center));
     }
 }

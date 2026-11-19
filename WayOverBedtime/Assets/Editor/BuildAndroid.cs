@@ -20,6 +20,22 @@ public static class BuildAndroid
         BuildPlayer(Il2CppOutputPath);
     }
 
+    /// <summary>Memory-bounded verification build for automated UI acceptance.</summary>
+    public static void VerifyUiRedesign()
+    {
+        string previous = PlayerSettings.GetAdditionalIl2CppArgs();
+        try
+        {
+            PlayerSettings.SetAdditionalIl2CppArgs(previous + " --jobs=2 --bee-jobs=2");
+            Build();
+        }
+        finally
+        {
+            PlayerSettings.SetAdditionalIl2CppArgs(previous);
+            AssetDatabase.SaveAssets();
+        }
+    }
+
     private static void ConfigurePlayer()
     {
         PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, BundleId);

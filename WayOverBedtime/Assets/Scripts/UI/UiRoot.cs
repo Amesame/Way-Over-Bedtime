@@ -1,0 +1,67 @@
+using UnityEngine;
+using UnityEngine.UI;
+using WayOverBedtime.Data;
+
+/// <summary>One scaler per scene; controls fit the safe area, art remains full bleed.</summary>
+[RequireComponent(typeof(Canvas), typeof(CanvasScaler))]
+public sealed class UiRoot : MonoBehaviour
+{
+    public RectTransform safeArea;
+    public static float TextScale { get; private set; } = 1;
+    public static bool ReducedMotion { get; private set; }
+    public static bool ReducedFlash { get; private set; }
+    public static int Revision { get; private set; }
+    private Rect lastSafe;
+    private Vector2 lastSize;
+    private float lastKeyboard;
+#if UNITY_EDITOR
+    public static float EditorDpiOverride;
+#endif
+    public static float PixelsPerDp
+    {
+        get
+        {
+            float dpi=Screen.dpi;
+#if UNITY_EDITOR
+            if(EditorDpiOverride>0) dpi=EditorDpiOverride;
+#endif
+            return dpi>0 ? dpi/160f : 1;
+        }
+    }
+    public static void Apply(PreferencesData preferences)
+    {
+        TextScale = Mathf.Clamp(preferences.textScale <= 0 ? 1 : preferences.textScale, 1, 2);
+        ReducedMotion = preferences.reducedMotion;
+        ReducedFlash = preferences.reducedFlash;
+        Revision++;
+    }
+    private void Awake()
+    {
+        var scaler = GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1280, 720);
+        scaler.matchWidthOrHeight = .5f;
+        new LocalStore().LoadPreferences(out var preferences);
+        Apply(preferences);
+        Refresh();
+    }
+    private void Update()
+    {
+        float keyboard = TouchScreenKeyboard.visible ? TouchScreenKeyboard.area.height : 0;
+        if (lastSafe != Screen.safeArea || lastSize != new Vector2(Screen.width, Screen.height) || keyboard != lastKeyboard)
+            Refresh();
+    }
+    public void Refresh()
+    {
+        lastSafe = Screen.safeArea;
+        lastSize = new Vector2(Screen.width, Screen.height);
+        lastKeyboard = TouchScreenKeyboard.visible ? TouchScreenKeyboard.area.height : 0;
+        if (safeArea == null || Screen.width == 0 || Screen.height == 0) return;
+        Rect area = lastSafe;
+        if (lastKeyboard > 0) area.yMin = Mathf.Max(area.yMin, lastKeyboard);
+        safeArea.anchorMin = new Vector2(area.xMin / Screen.width, area.yMin / Screen.height);
+        safeArea.anchorMax = new Vector2(area.xMax / Screen.width, area.yMax / Screen.height);
+        safeArea.offsetMin = safeArea.offsetMax = Vector2.zero;
+        Revision++;
+    }
+}

@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-18",
+  "baselineCommit": "10e28470bcbfb007187c0189fc5a11f5c6ae01d6",
+  "unity": "6000.3.8f1",
+  "baseline": {
+    "editMode": {
+      "passed": 55,
+      "total": 55
+    },
+    "playMode": {
+      "passed": 20,
+      "total": 20
+    }
+  },
+  "automated": {
+    "editMode": {
+      "passed": 65,
+      "total": 65,
+      "status": "Pass"
+    },
+    "playMode": {
+      "passed": 27,
+      "total": 27,
+      "status": "Pass"
+    },
+    "sceneAndArtworkVerification": {
+      "scenes": 6,
+      "status": "Pass",
+      "checks": [
+        "one scaler per scene",
+        "1280x720 / match 0.5",
+        "no missing scripts",
+        "no broken serialized references",
+        "original artwork sprite IDs",
+        "no duplicate phone-light binding",
+        "phone mask sorting range",
+        "four distinct music motifs"
+      ]
+    },
+    "focusedFinalThreatChecks": {
+      "status": "Pass",
+      "passed": 3,
+      "total": 3
+    },
+    "focusedFinalPhoneChecks": {
+      "status": "Pass",
+      "passed": 6,
+      "total": 6
+    },
+    "regenerationCheck": {
+      "status": "Pass",
+      "method": "UiSceneVerifier.VerifyRegeneration",
+      "exitCode": 0,
+      "note": "Rebuilding the room also rebinds the shared UI; no duplicate canvases or old phone presentation restored"
+    }
+  },
+  "androidBuild": {
+    "status": "Pass",
+    "target": "Android",
+    "backend": "IL2CPP",
+    "architecture": "ARM64",
+    "minimumApi": 26,
+    "firstAttempt": "Editor process exited during native compilation; native subprocesses ended with signal 143; no new APK",
+    "path": "WayOverBedtime/Builds/Android/WayOverBedtime.apk",
+    "bytes": 52066362,
+    "sha256": "3e71ad089d80d6a45f2eaca8af3f99a6b61993082d3eb19396639c33a59321fa",
+    "verificationMethod": "BuildAndroid.VerifyUiRedesign",
+    "nativeJobs": 2,
+    "exitCode": 0,
+    "verifiedAbis": [
+      "arm64-v8a"
+    ],
+    "libil2cppPresent": true,
+    "targetApi": 36
+  },
+  "captures": {
+    "status": "Pass",
+    "count": 114,
+    "directory": "captures",
+    "kind": "Editor runtime camera renders plus one named saved-scene baseline",
+    "hardwareEvidence": false,
+    "countdownPreview": "captures/preparation-countdown-1280x720.png"
+  },
+  "deviceAcceptance": {
+    "status": "Blocked",
+    "reason": "ADB reports no connected Android devices",
+    "requiredDevice": "Xiaomi 14T Pro",
+    "unverified": [
+      "API-26 runtime",
+      "10-minute frame timing",
+      "touch-to-visible p95",
+      "cold launch",
+      "peak memory",
+      "steady-state allocations",
+      "overdraw",
+      "music recognition and phone-speaker mix",
+      "native keyboard",
+      "TalkBack",
+      "physical dp sizing",
+      "orientation and grip/cutouts"
+    ]
+  },
+  "presentationFollowup": "Preparation now uses a separate heading, large numeral and short helper with no dot separator"
+}

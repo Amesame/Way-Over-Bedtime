@@ -29,7 +29,9 @@ public static class Night1RoomBuilder
     private static float PxToY(float pixels) => (0.5f - pixels / CanvasHeight) * ViewHeight;
 
     [MenuItem("Tools/Way Over Bedtime/Build Night 1 room")]
-    public static void Build()
+    public static void Build() => BuildRoom(true);
+
+    public static void BuildRoom(bool updateUi)
     {
         Scene scene = SceneManager.GetActiveScene();
         if (!scene.IsValid())
@@ -59,17 +61,17 @@ public static class Night1RoomBuilder
         GameObject glow = CreateFullCanvas(root.transform, "PhoneLight", GlowSprite, 70);
         if (glow != null)
         {
-            glow.AddComponent<PhoneLightBinding>();
+            if (glow.GetComponent<PhoneLightBinding>() == null) glow.AddComponent<PhoneLightBinding>();
             glow.GetComponent<SpriteRenderer>().enabled = false;
         }
 
         PlaceMother(root.transform);
         DisablePlaceholder("MainGame/Background");
-        SetRendererOrder("MainGame/PlayerVisual/Screen/GameBg", 60);
-        SetRendererOrder("MainGame/PlayerVisual/Screen/Game", 61);
-        SetRendererOrder("MainGame/PlayerVisual/ScreenOff", 60);
-        SetRendererOrder("MainGame/PlayerVisual/HealthBar", 62);
-        SetRendererOrder("MainGame/PlayerVisual", 55);
+        SetRendererOrder("MainGame/Player/PlayerVisual/Screen/GameBg", 60);
+        SetRendererOrder("MainGame/Player/PlayerVisual/Screen/Game", 61);
+        SetRendererOrder("MainGame/Player/PlayerVisual/ScreenOff", 60);
+        SetRendererOrder("MainGame/Player/PlayerVisual/Screen/HealthBar", 62);
+        SetRendererOrder("MainGame/Player/PlayerVisual", 55);
         DisablePlaceholder("Jumpscare/Parent");
         DisablePlaceholder("Jumpscare/Background (1)");
         DisablePlaceholder("DoorBackground");
@@ -83,6 +85,7 @@ public static class Night1RoomBuilder
             mainCamera.backgroundColor = new Color(0.067f, 0.067f, 0.067f, 1f);
         }
 
+        if (updateUi) UiRedesignBuilder.MigrateCurrentScene();
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveOpenScenes();
         Debug.Log($"Night1RoomBuilder: built {RoomRootName}");

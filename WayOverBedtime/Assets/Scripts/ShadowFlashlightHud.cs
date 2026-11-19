@@ -1,7 +1,7 @@
 using UnityEngine;
 using WayOverBedtime.Core;
 
-/// <summary>Shows the flashlight control only while Shadow is approaching or defending.</summary>
+/// <summary>Persistent Night 3 control; never announces Shadow arrival.</summary>
 public sealed class ShadowFlashlightHud : MonoBehaviour
 {
     [SerializeField] private GameObject flashlightButton;
@@ -9,12 +9,8 @@ public sealed class ShadowFlashlightHud : MonoBehaviour
     private void Update()
     {
         NightController night = NightController.Instance;
-        ThreatDirector threats = ThreatDirector.Instance;
-        bool show = night != null
-            && !night.IsTerminal
-            && (night.Phase == NightPhase.MusicLeadIn || night.Phase == NightPhase.Defence)
-            && threats != null
-            && threats.ActiveThreat == ThreatKind.Shadow;
+        bool show = night != null && night.NightId == 3 && !night.IsTerminal
+            && night.Phase != NightPhase.Menu && night.Phase != NightPhase.Paused;
 
         if (flashlightButton != null && flashlightButton.activeSelf != show)
         {

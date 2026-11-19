@@ -38,9 +38,12 @@ public static class VerifyArtwork
         }
 
         string package = Environment.GetEnvironmentVariable("WOB_ARTWORK_PACKAGE");
-        AssetDatabase.ExportPackage(root, package, ExportPackageOptions.Recurse);
-        if (!File.Exists(package))
-            throw new Exception("Unity package export is missing.");
+        if (!string.IsNullOrEmpty(package))
+        {
+            AssetDatabase.ExportPackage(root, package, ExportPackageOptions.Recurse);
+            if (!File.Exists(package)) throw new Exception("Unity package export is missing.");
+        }
+        UiSceneVerifier.Verify();
         Debug.Log($"Artwork verification passed: {images.Length} sprites, {references.Length} scene references. Package: {package}");
     }
 }

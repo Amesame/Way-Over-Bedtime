@@ -28,6 +28,7 @@ public sealed class ThreatDirector : MonoBehaviour
     public int MotherSurvivals { get; private set; }
     public int FatherSurvivals { get; private set; }
     public int ShadowDefences { get; private set; }
+    public float FlashlightProgress { get; private set; }
 
     private void Awake()
     {
@@ -93,10 +94,11 @@ public sealed class ThreatDirector : MonoBehaviour
         if (audio != null)
         {
             audio.PlaySFX(audio.parentFootstepsClip);
-            audio.PlayEnemyMusic(audio.parentCheckClip);
+            audio.PlayEnemyMusic(audio.MusicFor(kind));
         }
 
         yield return new WaitForSeconds(leadInSeconds);
+        while (night.IsPaused && !night.IsTerminal) yield return null;
 
         if (night.IsTerminal)
         {
@@ -118,6 +120,7 @@ public sealed class ThreatDirector : MonoBehaviour
                 break;
         }
 
+        while (night.IsPaused && !night.IsTerminal) yield return null;
         EndEncounter(encounterSurvived, kind);
     }
 
@@ -133,6 +136,7 @@ public sealed class ThreatDirector : MonoBehaviour
         }
 
         yield return StartCoroutine(SafetyPhase(inspectionSeconds));
+        while (night.IsPaused && !night.IsTerminal) yield return null;
         encounterSurvived = phaseSafe;
     }
 
@@ -148,6 +152,7 @@ public sealed class ThreatDirector : MonoBehaviour
 
         night.SetPhase(NightPhase.Inspection);
         yield return StartCoroutine(SafetyPhase(inspectionSeconds));
+        while (night.IsPaused && !night.IsTerminal) yield return null;
         if (!phaseSafe)
         {
             encounterSurvived = false;
@@ -156,6 +161,7 @@ public sealed class ThreatDirector : MonoBehaviour
 
         night.SetPhase(NightPhase.FakeDeparture);
         yield return StartCoroutine(SafetyPhase(fakeDepartureSeconds));
+        while (night.IsPaused && !night.IsTerminal) yield return null;
         if (!phaseSafe)
         {
             encounterSurvived = false;
@@ -174,7 +180,7 @@ public sealed class ThreatDirector : MonoBehaviour
 
         float elapsed = 0f;
         float held = 0f;
-        while (elapsed < shadowDefenceSeconds)
+        while (elapsed < shadowDefenceSeconds || night.IsPaused)
         {
             if (night.IsTerminal)
             {
@@ -182,6 +188,7 @@ public sealed class ThreatDirector : MonoBehaviour
                 yield break;
             }
 
+            if (night.IsPaused || night.Phase == NightPhase.Menu) { yield return null; continue; }
             PlayerScript player = PlayerScript.Instance;
             bool validFrame = player != null
                 && !player.IsPhoneOn()
@@ -189,6 +196,7 @@ public sealed class ThreatDirector : MonoBehaviour
                 && player.IsFlashlightHeld;
 
             held = validFrame ? held + Time.deltaTime : 0f;
+            FlashlightProgress = Mathf.Clamp01(held / shadowHoldSeconds);
             if (held >= shadowHoldSeconds)
             {
                 encounterSurvived = true;
@@ -206,7 +214,7 @@ public sealed class ThreatDirector : MonoBehaviour
     {
         phaseSafe = true;
         float elapsed = 0f;
-        while (elapsed < duration)
+        while (elapsed < duration || (NightController.Instance != null && NightController.Instance.IsPaused))
         {
             if (NightController.Instance == null || NightController.Instance.IsTerminal)
             {
@@ -214,6 +222,7 @@ public sealed class ThreatDirector : MonoBehaviour
                 yield break;
             }
 
+            if (NightController.Instance.IsPaused || NightController.Instance.Phase == NightPhase.Menu) { yield return null; continue; }
             PlayerScript player = PlayerScript.Instance;
             if (player == null || !IsSafe(player))
             {
@@ -238,6 +247,7 @@ public sealed class ThreatDirector : MonoBehaviour
     private void EndEncounter(bool survived, ThreatKind kind)
     {
         encounterActive = false;
+        FlashlightProgress = 0;
         scheduler.EndEncounter(survived);
 
         if (survived)

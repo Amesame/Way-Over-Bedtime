@@ -1,4 +1,6 @@
 using UnityEngine;
+using System.Collections.Generic;
+using WayOverBedtime.Core;
 using WayOverBedtime.Data;
 
 /// <summary>
@@ -29,6 +31,12 @@ public class AudioManagerScript : MonoBehaviour
     public AudioClip jumpScareClip;
 
     private AudioSource phoneAudioSource;
+    public AudioClip normalMusic;
+    public AudioClip motherMusic;
+    public AudioClip fatherMusic;
+    public AudioClip shadowMusic;
+    private readonly List<AudioSource> pausedSources = new List<AudioSource>();
+    public AudioClip MusicFor(ThreatKind kind) => kind == ThreatKind.Mother ? motherMusic : kind == ThreatKind.Father ? fatherMusic : shadowMusic;
 
     public AudioSource EnemySource => musicSource;
     public AudioSource PhoneSource => phoneAudioSource;
@@ -69,6 +77,8 @@ public class AudioManagerScript : MonoBehaviour
         }
 
         ApplyPreferences();
+        if (normalMusic != null) PlayEnemyMusic(normalMusic);
+        if (NightController.Instance != null) PauseSessionAudio();
     }
 
     public void ApplyPreferences()
@@ -121,6 +131,7 @@ public class AudioManagerScript : MonoBehaviour
         if (musicSource != null)
         {
             musicSource.Stop();
+            if (NightController.Instance != null && !NightController.Instance.IsTerminal && normalMusic != null) PlayEnemyMusic(normalMusic);
         }
     }
 
@@ -180,18 +191,15 @@ public class AudioManagerScript : MonoBehaviour
 
     public void PauseSessionAudio()
     {
-        PauseEnemyMusic();
-        PausePhoneAudio();
-        if (ambientSource1 != null) ambientSource1.Pause();
-        if (ambientSource2 != null) ambientSource2.Pause();
+        foreach (var source in new[] { ambientSource1, ambientSource2, musicSource, sfxSource, phoneAudioSource })
+            if (source != null && source.isPlaying && !pausedSources.Contains(source)) { pausedSources.Add(source); source.Pause(); }
     }
 
     public void ResumeSessionAudio()
     {
-        ResumeEnemyMusic();
-        ResumePhoneAudio();
-        if (ambientSource1 != null) ambientSource1.UnPause();
-        if (ambientSource2 != null) ambientSource2.UnPause();
+        foreach (var source in pausedSources)
+            if (source != null && (source != phoneAudioSource || (PlayerScript.Instance != null && PlayerScript.Instance.IsPhoneOn()))) source.UnPause();
+        pausedSources.Clear();
     }
 
     // --- One-shot effects and defeat ---------------------------------------

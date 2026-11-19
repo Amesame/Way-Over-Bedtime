@@ -59,7 +59,7 @@ public sealed class LaneRunnerHost : MonoBehaviour
             Model.Tick(Time.deltaTime);
         }
 
-        UpdateView();
+        UpdateView(acceptsSimulation);
         if (Model.Lost && !night.IsTerminal)
         {
             night.ReportMinigameCollision();
@@ -71,11 +71,12 @@ public sealed class LaneRunnerHost : MonoBehaviour
         return Model != null && Model.TryMove(direction);
     }
 
-    private void UpdateView()
+    private void UpdateView(bool advancing)
     {
         if (panda != null)
         {
-            panda.transform.localPosition = LanePosition(Model.CurrentLane);
+            panda.transform.localPosition = Vector3.MoveTowards(panda.transform.localPosition, LanePosition(Model.CurrentLane),
+                advancing ? Time.deltaTime * Mathf.Abs(lanePositions[1].x-lanePositions[0].x) / .12f : 0);
             panda.sprite = Mathf.FloorToInt(Model.SimulationTime / 0.21f) % 2 == 0 ? pandaFrameA : pandaFrameB;
         }
 

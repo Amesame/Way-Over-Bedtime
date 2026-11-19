@@ -1,0 +1,29 @@
+using System;
+using WayOverBedtime.Core;
+using WayOverBedtime.Data;
+
+[Serializable]
+public sealed class RunUiSummary
+{
+    public string runId;
+    public int night;
+    public MinigameId minigame;
+    public bool victory;
+    public DefeatCause defeatCause;
+    public long elapsedMs;
+    public int objectiveProgress;
+    public string[] awardedBadges = Array.Empty<string>();
+    public int unlockedNight;
+    public bool submissionEligible;
+    public SaveStatus saveOutcome;
+    public string saveError;
+    public string endedAtUtc;
+    public RunSubmission submission;
+}
+
+public static class UiSessionContext
+{
+    public static RunUiSummary Result;
+    public static string TitleDestination;
+    public static string SceneForNight(int night) => night == 2 ? "Night2Scene" : night == 3 ? "Night3Scene" : "GameScene";
+}

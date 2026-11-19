@@ -1,0 +1,1 @@
+Four 4-second, mono 22050 Hz PCM loops exported directly from musicBuffer() in docs/assignment-1/prototype/index.html. All original motif note timings, envelopes, harmonics, amplitudes and Shadow frequency rise preserved. Shared by Help and gameplay. Phone-speaker mix acceptance requires hardware.

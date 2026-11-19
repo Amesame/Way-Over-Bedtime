@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "completedNightIds": [1, 2],
+  "unlockedNight": 3,
+  "bestTimes": [{"nightId": 1, "rulesVersion": "standard-v4", "elapsedMs": 78000}, {"nightId": 2, "rulesVersion": "standard-v4", "elapsedMs": 246000}],
+  "badgeIds": ["First Night"],
+  "recentResults": [{"runId": "fixture-victory", "nightId": 2, "rulesVersion": "standard-v4", "outcome": "Victory", "failureCause": "None", "elapsedActiveMs": 246000, "endedAtUtc": "2026-11-18T00:00:00Z"}],
+  "pendingSubmissions": [{"submission": {"runId": "fixture-pending", "nightId": 1, "rulesVersion": "standard-v4", "profileId": "standard-v4", "mode": "Standard", "outcome": "Victory", "elapsedMs": 78000, "minigameId": "FightPanda", "objectiveProgress": 60}, "status": "Pending", "updatedAtUtc": "2026-11-18T00:00:00Z"}]
+}

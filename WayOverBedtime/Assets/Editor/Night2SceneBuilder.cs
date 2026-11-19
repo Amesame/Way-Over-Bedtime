@@ -30,6 +30,7 @@ public static class Night2SceneBuilder
         Scene scene = EditorSceneManager.OpenScene(TargetScene, OpenSceneMode.Single);
         ConfigureNight();
         ConfigureJumpView();
+        UiRedesignBuilder.MigrateCurrentScene();
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveOpenScenes();
         AddToBuildSettings();

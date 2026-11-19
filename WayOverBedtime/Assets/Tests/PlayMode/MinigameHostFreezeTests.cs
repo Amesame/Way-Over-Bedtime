@@ -12,6 +12,10 @@ public class MinigameHostFreezeTests
         SceneManager.LoadScene("Night2Scene");
         yield return null;
         yield return null;
+        Object.FindFirstObjectByType<NightBriefingPresenter>().CloseHelp();
+        var guidance = Object.FindFirstObjectByType<NightBriefingPresenter>();
+        guidance.briefing.primary.onClick.Invoke();
+        while (NightController.Instance.Phase == WayOverBedtime.Core.NightPhase.Preparation) yield return null;
 
         PlayerScript player = PlayerScript.Instance;
         JumpingPandaHost host = JumpingPandaHost.Instance;
@@ -40,6 +44,10 @@ public class MinigameHostFreezeTests
         SceneManager.LoadScene("Night3Scene");
         yield return null;
         yield return null;
+        Object.FindFirstObjectByType<NightBriefingPresenter>().CloseHelp();
+        var guidance = Object.FindFirstObjectByType<NightBriefingPresenter>();
+        guidance.briefing.primary.onClick.Invoke();
+        while (NightController.Instance.Phase == WayOverBedtime.Core.NightPhase.Preparation) yield return null;
 
         PlayerScript player = PlayerScript.Instance;
         LaneRunnerHost host = LaneRunnerHost.Instance;

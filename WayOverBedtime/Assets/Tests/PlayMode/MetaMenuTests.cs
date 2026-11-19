@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
+using TMPro;
 
 public class MetaMenuTests
 {
@@ -31,16 +32,17 @@ public class MetaMenuTests
         menu.ShowSettings();
         Assert.IsTrue(menu.SettingsVisible);
         Assert.IsTrue(menu.EffectsVolume >= 0f && menu.EffectsVolume <= 1f);
-        Text settingsNote = Find(menu.transform, "SettingsNote")?.GetComponent<Text>();
+        TMP_Text settingsNote = Find(menu.transform, "SettingsNote")?.GetComponent<TMP_Text>();
         Assert.IsNotNull(settingsNote);
         StringAssert.Contains("Sound is required", settingsNote.text);
 
         menu.ShowRecords();
         Assert.IsTrue(menu.RecordsVisible);
         Assert.IsFalse(menu.SettingsVisible);
-        Text records = Find(menu.transform, "RecordsText")?.GetComponent<Text>();
-        Assert.IsNotNull(records);
-        StringAssert.Contains("NIGHTS CLEARED", records.text);
+        Assert.AreEqual(3,menu.view.campaignEntries.Length);
+        StringAssert.Contains("NIGHT 01",menu.view.campaignEntries[0].text);
+        menu.view.records.GetComponentInChildren<UiSectionTabs>(true).Select(2);
+        Assert.IsTrue(menu.view.achievements.gameObject.activeInHierarchy);
 
         menu.HidePanels();
         Assert.IsFalse(menu.SettingsVisible);
@@ -67,7 +69,10 @@ public class MetaMenuTests
         MetaMenuController menu = Object.FindFirstObjectByType<MetaMenuController>();
         Assert.IsNotNull(night);
         Assert.IsNotNull(menu);
-        Assert.IsNotNull(Find(menu.transform, "GameplaySettingsButton"));
+        Assert.IsNull(Find(menu.transform, "GameplaySettingsButton"));
+        var guidance = Object.FindFirstObjectByType<NightBriefingPresenter>();
+        guidance.CloseHelp(); guidance.briefing.primary.onClick.Invoke();
+        while (NightController.Instance.Phase == WayOverBedtime.Core.NightPhase.Preparation) yield return null;
 
         menu.ShowSettings();
         Assert.IsTrue(menu.SettingsVisible);
@@ -76,8 +81,9 @@ public class MetaMenuTests
 
         menu.HidePanels();
         Assert.IsFalse(menu.SettingsVisible);
-        Assert.IsFalse(night.IsPaused);
-        Assert.AreEqual(1f, Time.timeScale);
+        Assert.IsTrue(night.IsPaused);
+        Assert.IsTrue(Object.FindFirstObjectByType<GameUiBinder>().IsPauseVisible);
+        Assert.AreEqual(0f, Time.timeScale);
     }
 
     private static Transform Find(Transform root, string name)

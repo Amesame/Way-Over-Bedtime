@@ -1,0 +1,127 @@
+{
+  "date": "2026-11-19",
+  "unity": "6000.3.8f1",
+  "sourceFingerprint": "024e99cfbccc8e0c0b5a968d13cdac390f0c06858503e9de16c9d7957aac4b6b",
+  "editorImplementation": "Major screens validated; separate terminal-transition capture and device acceptance remain open",
+  "tests": {
+    "EditMode": {
+      "passed": 65,
+      "total": 65,
+      "job": "081c3eac735f4d76b9cc1dbb6820e84f"
+    },
+    "PlayMode": {
+      "passed": 30,
+      "total": 30,
+      "job": "d787d68c08d840efb67729a90ed1662c"
+    },
+    "finalFocusedModalAndResultChecks": {
+      "passed": 4,
+      "total": 4,
+      "job": "bd480f55b34543e58c81dd79238a8f01"
+    }
+  },
+  "sceneVerification": {
+    "scenes": 6,
+    "status": "Pass",
+    "checks": [
+      "one CanvasScaler",
+      "no missing scripts or serialized references",
+      "original sprite references",
+      "phone artwork unlit",
+      "phone mask sorting range",
+      "no duplicate light binding",
+      "four music motifs"
+    ]
+  },
+  "layout": {
+    "100": {
+      "passed": 180,
+      "total": 180,
+      "status": "Pass",
+      "textScale": 1.0,
+      "dpiOverride": 0.0
+    },
+    "150": {
+      "passed": 180,
+      "total": 180,
+      "status": "Pass",
+      "textScale": 1.5,
+      "dpiOverride": 0.0
+    },
+    "200": {
+      "passed": 180,
+      "total": 180,
+      "status": "Pass",
+      "textScale": 2.0,
+      "dpiOverride": 0.0
+    },
+    "dpi480": {
+      "passed": 36,
+      "total": 36,
+      "status": "Pass",
+      "textScale": 1.0,
+      "dpiOverride": 480.0
+    }
+  },
+  "cutouts": {
+    "status": "Pass",
+    "checks": 30,
+    "resolution": "1560x720",
+    "insets": "simulated 5% left and right"
+  },
+  "targetedRetests": {
+    "checks": 19,
+    "status": "Pass",
+    "notes": "Four transient Game View size mismatches retested at requested resolutions; fifteen updated empty-result views retested. Initial mismatches retained in report rows."
+  },
+  "runtimeCaptures": {
+    "status": "Inspected",
+    "hardwareEvidence": false,
+    "directory": "../captures",
+    "overviewSheets": [
+      "gallery-1.jpg",
+      "gallery-2.jpg",
+      "gallery-3.jpg"
+    ],
+    "gameplayLighting": "Phone sprites share the unlit material; Night 2/3 paper detail retained. Flashlight HUD moved above phone glass with an opaque dark backing.",
+    "defeatSequence": "Shared overlay composition inspected in source; live two-second terminal transition was not separately captured in the final pass."
+  },
+  "androidBuild": {
+    "status": "Pass",
+    "path": "WayOverBedtime/Builds/Android/WayOverBedtime.apk",
+    "backend": "IL2CPP",
+    "abi": "arm64-v8a",
+    "minimumApi": 26,
+    "targetApi": 36,
+    "bytes": 52120722,
+    "sha256": "4b7da1ecb597e96d64f9b4ec74a560628fdbcd9c752dd9870a1658b84b9b40c5",
+    "nativeJobs": 2,
+    "verificationMethod": "BuildAndroid.VerifyUiRedesign",
+    "mode": "batchmode, nographics, two import workers",
+    "exitCode": 0,
+    "editorAttempt": "Kernel OOM killed GUI editor during conversion; no APK was produced by that attempt. A fresh bounded batch build succeeded."
+  },
+  "hardwareAcceptance": {
+    "status": "Blocked",
+    "reason": "ADB reports no connected devices",
+    "unverified": [
+      "physical touch sizing and grip",
+      "native keyboard",
+      "TalkBack",
+      "real rotation and cutouts",
+      "high-density enlarged text",
+      "speaker cue recognition",
+      "API-26 runtime",
+      "frame timing and touch latency",
+      "launch time, memory, allocation and overdraw"
+    ]
+  },
+  "savePreservation": {
+    "status": "Restored and verified",
+    "notes": "One manual material preview accidentally recorded a defeat. Comparing parsed JSON proved the only difference was that debug run. The original progress file was restored byte-for-byte from its valid backup. All automated suites and subsequent previews used isolated stores."
+  },
+  "editorRestart": {
+    "status": "Opened; MCP did not reconnect",
+    "note": "After the GUI build OOM, a fresh bounded batch build passed. The GUI editor was reopened, but no Unity MCP session returned; a separate final terminal-overlay capture could not be completed. Temporary connection-recovery sources were removed."
+  }
+}

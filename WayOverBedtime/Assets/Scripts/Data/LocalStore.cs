@@ -14,6 +14,8 @@ namespace WayOverBedtime.Data
         public bool reducedFlash;
         public bool reducedVibration;
         public bool tutorialSeen;
+        public float textScale = 1f;
+        public bool reducedMotion;
     }
 
     [Serializable]
@@ -74,6 +76,10 @@ namespace WayOverBedtime.Data
     public sealed class LocalStore
     {
         public const int SchemaVersion = 1;
+#if UNITY_EDITOR
+        // Editor tests and capture tooling use isolated storage without touching player files.
+        public static string EditorRootOverride;
+#endif
 
         private readonly string root;
 
@@ -81,9 +87,10 @@ namespace WayOverBedtime.Data
 
         public LocalStore(string rootDirectory = null)
         {
-            root = string.IsNullOrEmpty(rootDirectory)
-                ? Application.persistentDataPath
-                : rootDirectory;
+#if UNITY_EDITOR
+            if (string.IsNullOrEmpty(rootDirectory) && !string.IsNullOrEmpty(EditorRootOverride)) rootDirectory = EditorRootOverride;
+#endif
+            root = string.IsNullOrEmpty(rootDirectory) ? Application.persistentDataPath : rootDirectory;
             Directory.CreateDirectory(root);
         }
 
@@ -92,12 +99,17 @@ namespace WayOverBedtime.Data
 
         public LoadStatus LoadPreferences(out PreferencesData data)
         {
-            return Load(PreferencesPath, out data);
+            LoadStatus status = Load(PreferencesPath, out data);
+            data.textScale = Mathf.Clamp(data.textScale <= 0 || float.IsNaN(data.textScale) ? 1 : data.textScale, 1, 2);
+            return status;
         }
 
         public LoadStatus LoadProgress(out ProgressData data)
         {
-            return Load(ProgressPath, out data);
+            LoadStatus status = Load(ProgressPath, out data);
+            // Unity JSON can materialize a null nested object as an empty object.
+            if (data.lastVictory != null && string.IsNullOrEmpty(data.lastVictory.runId)) data.lastVictory = null;
+            return status;
         }
 
         public SaveStatus SavePreferences(PreferencesData data)
@@ -135,10 +147,9 @@ namespace WayOverBedtime.Data
             string backupPath = BackupPath(primaryPath);
             string tempPath = TempPath(primaryPath);
 
-            if (TryRead(primaryPath, out T _, out bool future) && future)
-            {
-                return SaveStatus.FutureSchemaPreserved;
-            }
+            bool primaryIsFuture = TryRead(primaryPath, out T _, out bool future) && future;
+            bool backupIsFuture = TryRead(backupPath, out T _, out bool backupFuture) && backupFuture;
+            if (primaryIsFuture || backupIsFuture) return SaveStatus.FutureSchemaPreserved;
 
             try
             {

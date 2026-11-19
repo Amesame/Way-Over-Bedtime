@@ -23,8 +23,14 @@ public sealed class NightController : MonoBehaviour
     private readonly RunClock clock = new RunClock();
     private bool resultCommitted;
     private string runId;
+    private NightPhase phaseBeforePause = NightPhase.Playing;
+    private Coroutine preparation;
+    public int NightId => Mathf.Clamp(nightId, 1, 3);
+    public int PreparationCount { get; private set; }
+    public bool IsResumingRun { get; private set; }
+    public event Action<NightPhase> PhaseChanged;
 
-    public NightPhase Phase { get; private set; } = NightPhase.Playing;
+    public NightPhase Phase { get; private set; } = NightPhase.Menu;
     public MinigameId Minigame => minigame;
     public float ActiveElapsed => clock.ActiveElapsed;
     public bool IsTerminal => resultCommitted || Phase == NightPhase.Victory || Phase == NightPhase.Defeat;
@@ -54,7 +60,8 @@ public sealed class NightController : MonoBehaviour
             jumpScare.SetActive(false);
         }
 
-        Phase = NightPhase.Playing;
+        Phase = NightPhase.Menu;
+        Time.timeScale = 0;
         clock.Reset();
         resultCommitted = false;
         runId = Guid.NewGuid().ToString();
@@ -64,52 +71,85 @@ public sealed class NightController : MonoBehaviour
     {
         if (Instance == this)
         {
+            Time.timeScale = 1;
             Instance = null;
         }
     }
 
     private void Update()
     {
-        if (IsTerminal)
+        if (IsTerminal || Phase == NightPhase.Menu || IsPaused)
         {
             return;
         }
 
         clock.Tick(Time.deltaTime, CountsActiveTime(Phase));
-        EvaluateOutcome(false, DefeatCause.None, false);
+    }
+
+    private void LateUpdate()
+    {
+        // Threat coroutines and minigame hosts report failures before objective polling.
+        if (!IsTerminal && !IsPaused && Phase != NightPhase.Menu) EvaluateOutcome(false, DefeatCause.None, false);
     }
 
     public void SetPhase(NightPhase phase)
     {
-        if (IsTerminal)
-        {
-            return;
-        }
-
+        if (IsTerminal || IsPaused) return;
         Phase = phase;
+        PhaseChanged?.Invoke(phase);
+    }
+
+    public void StartNight()
+    {
+        if (Phase != NightPhase.Menu || IsTerminal) return;
+        phaseBeforePause = NightPhase.Playing;
+        IsResumingRun = false;
+        AudioManagerScript.Instance?.PauseSessionAudio();
+        BeginPreparation();
     }
 
     public void SetPaused(bool paused)
     {
-        if (IsTerminal)
+        if (IsTerminal || Phase == NightPhase.Menu) return;
+        if (paused)
         {
-            return;
+            if (Phase == NightPhase.Paused) return;
+            IsResumingRun = true;
+            if (Phase != NightPhase.Preparation) phaseBeforePause = Phase;
+            if (preparation != null) { StopCoroutine(preparation); preparation = null; }
+            Phase = NightPhase.Paused;
+            Time.timeScale = 0;
+            AudioManagerScript.Instance?.PauseSessionAudio();
+            UiInputGate.CancelContacts();
+            PlayerScript.Instance?.SetFlashlightHeld(false);
+            PhaseChanged?.Invoke(Phase);
         }
+        else if (Phase == NightPhase.Paused) BeginPreparation();
+    }
 
-        Phase = paused ? NightPhase.Paused : NightPhase.Playing;
-        Time.timeScale = paused ? 0f : 1f;
+    private void BeginPreparation()
+    {
+        if (preparation != null) return;
+        Phase = NightPhase.Preparation;
+        Time.timeScale = 0;
+        PhaseChanged?.Invoke(Phase);
+        preparation = StartCoroutine(Prepare());
+    }
 
-        if (AudioManagerScript.Instance != null)
+    private IEnumerator Prepare()
+    {
+        float deadline = Time.realtimeSinceStartup + 3f;
+        while (Time.realtimeSinceStartup < deadline)
         {
-            if (paused)
-            {
-                AudioManagerScript.Instance.PauseSessionAudio();
-            }
-            else
-            {
-                AudioManagerScript.Instance.ResumeSessionAudio();
-            }
+            PreparationCount = Mathf.CeilToInt(deadline - Time.realtimeSinceStartup);
+            yield return null;
         }
+        PreparationCount = 0;
+        Phase = phaseBeforePause;
+        Time.timeScale = 1;
+        preparation = null;
+        AudioManagerScript.Instance?.ResumeSessionAudio();
+        PhaseChanged?.Invoke(Phase);
     }
 
     public void ReportEnemyFailure(DefeatCause cause)
@@ -124,7 +164,7 @@ public sealed class NightController : MonoBehaviour
 
     public bool HandleTap(Vector2 screenPosition)
     {
-        if (!CanAcceptMinigameTap)
+        if (!CanAcceptMinigameTap || UiInputGate.HasModal)
         {
             return false;
         }
@@ -162,12 +202,13 @@ public sealed class NightController : MonoBehaviour
                 return false;
             }
 
-            Bounds bounds = player.PlayerVisual.PhoneScreenBounds;
-            return host.TryMove(worldPoint.x < bounds.center.x ? -1 : 1);
+            player.PlayerVisual.Surface.TryNormalize(worldPoint, out Vector2 normalized);
+            return host.TryMove(normalized.x < .5f ? -1 : 1);
         }
 
+        bool ready = player.AttackReady;
         player.Attack();
-        return true;
+        return ready;
     }
 
     private static bool CountsActiveTime(NightPhase phase)
@@ -223,99 +264,28 @@ public sealed class NightController : MonoBehaviour
         }
     }
 
-    private void SaveVictoryProgress()
+    private void CaptureResult(bool victory, DefeatCause cause)
     {
-        try
+        ThreatDirector threat = ThreatDirector.Instance;
+        int progress = minigame == MinigameId.FightPanda ? 60 - (PlayerScript.Instance?.ReturnPandaHealth() ?? 60)
+            : minigame == MinigameId.JumpingPanda ? (JumpingPandaHost.Instance?.Model.Score ?? 0)
+            : (LaneRunnerHost.Instance?.Model.Score ?? 0);
+        var summary = new RunUiSummary
         {
-            LocalStore store = new LocalStore();
-            LoadStatus load = store.LoadProgress(out ProgressData progress);
-            if (load == LoadStatus.FutureSchema)
+            runId = runId, night = NightId, minigame = minigame, victory = victory, defeatCause = cause,
+            elapsedMs = (long)Math.Round(ActiveElapsed * 1000), objectiveProgress = progress,
+            endedAtUtc = DateTime.UtcNow.ToString("o"), submissionEligible = victory,
+            submission = victory ? new RunSubmission
             {
-                Debug.LogWarning("Progress was not saved because the file uses a newer schema.");
-                return;
-            }
-
-            int night = Mathf.Clamp(nightId, 1, 3);
-            List<int> completed = new List<int>(progress.completedNightIds ?? Array.Empty<int>());
-            if (!completed.Contains(night))
-            {
-                completed.Add(night);
-            }
-            completed.Sort();
-            progress.completedNightIds = completed.ToArray();
-            progress.unlockedNight = Mathf.Clamp(Mathf.Max(progress.unlockedNight, night + 1), 1, 3);
-
-            long elapsedMs = (long)Math.Round(ActiveElapsed * 1000f);
-            List<NightBest> bestTimes = new List<NightBest>(progress.bestTimes ?? Array.Empty<NightBest>());
-            NightBest existing = bestTimes.Find(best => best.nightId == night && best.rulesVersion == "standard-v4");
-            if (existing == null)
-            {
-                bestTimes.Add(new NightBest
-                {
-                    nightId = night,
-                    rulesVersion = "standard-v4",
-                    elapsedMs = elapsedMs
-                });
-            }
-            else if (elapsedMs < existing.elapsedMs)
-            {
-                existing.elapsedMs = elapsedMs;
-            }
-            progress.bestTimes = bestTimes.ToArray();
-
-            List<string> badges = new List<string>(progress.badgeIds ?? Array.Empty<string>());
-            if (night == 1 && !badges.Contains("First Night"))
-            {
-                badges.Add("First Night");
-            }
-            if (completed.Count >= 3 && !badges.Contains("Wide Awake"))
-            {
-                badges.Add("Wide Awake");
-            }
-            progress.badgeIds = badges.ToArray();
-
-            ThreatDirector threat = ThreatDirector.Instance;
-            int objective = minigame == MinigameId.FightPanda ? 60
-                : minigame == MinigameId.JumpingPanda ? 100 : 50;
-            progress.lastVictory = new RunSubmission
-            {
-                runId = runId,
-                nightId = night,
-                elapsedMs = elapsedMs,
-                minigameId = minigame.ToString(),
-                objectiveProgress = objective,
+                runId = runId, nightId = NightId, minigameId = minigame.ToString(),
+                elapsedMs = (long)Math.Round(ActiveElapsed * 1000), objectiveProgress = progress,
                 motherSurvivals = threat != null ? threat.MotherSurvivals : 0,
                 fatherSurvivals = threat != null ? threat.FatherSurvivals : 0,
                 shadowDefences = threat != null ? threat.ShadowDefences : 0
-            };
-
-            List<RunRecord> results = new List<RunRecord>(progress.recentResults ?? Array.Empty<RunRecord>());
-            results.Insert(0, new RunRecord
-            {
-                runId = runId,
-                nightId = night,
-                rulesVersion = "standard-v4",
-                outcome = "Victory",
-                failureCause = "None",
-                elapsedActiveMs = elapsedMs,
-                endedAtUtc = DateTime.UtcNow.ToString("o")
-            });
-            if (results.Count > 20)
-            {
-                results.RemoveRange(20, results.Count - 20);
-            }
-            progress.recentResults = results.ToArray();
-
-            SaveStatus save = store.SaveProgress(progress);
-            if (save != SaveStatus.Saved)
-            {
-                Debug.LogWarning($"Progress save failed: {store.LastError}");
-            }
-        }
-        catch (Exception exception)
-        {
-            Debug.LogWarning($"Progress save failed: {exception.Message}");
-        }
+            } : null
+        };
+        UiSessionContext.Result = summary;
+        RunResultStore.Save(summary);
     }
 
     private void CommitVictory()
@@ -328,8 +298,8 @@ public sealed class NightController : MonoBehaviour
         resultCommitted = true;
         Phase = NightPhase.Victory;
         Time.timeScale = 1f;
-        SaveVictoryProgress();
-        SceneManager.LoadScene("WinScene");
+        CaptureResult(true, DefeatCause.None);
+        UiSceneTransition.Load("WinScene");
     }
 
     private void CommitDefeat(DefeatCause cause)
@@ -342,6 +312,8 @@ public sealed class NightController : MonoBehaviour
         resultCommitted = true;
         Phase = NightPhase.Defeat;
         Time.timeScale = 1f;
+        CaptureResult(false, cause);
+        UiInputGate.CancelContacts();
         StartCoroutine(DefeatSequence(cause));
     }
 
@@ -354,13 +326,11 @@ public sealed class NightController : MonoBehaviour
 
         if (jumpScare != null)
         {
-            jumpScare.SetActive(true);
+            jumpScare.SetActive(false);
         }
 
-        if (tutorialUI != null)
-        {
-            tutorialUI.SetActive(false);
-        }
+        FindFirstObjectByType<DefeatPresentation>()?.Show(cause, NightId);
+        if (tutorialUI != null) tutorialUI.SetActive(false);
 
         if (AudioManagerScript.Instance != null)
         {
@@ -369,6 +339,6 @@ public sealed class NightController : MonoBehaviour
 
         yield return new WaitForSeconds(2f);
         Debug.Log($"Night ended: {cause}");
-        SceneManager.LoadScene("DeathScene");
+        UiSceneTransition.Load("DeathScene");
     }
 }

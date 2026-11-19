@@ -3,7 +3,14 @@ using UnityEngine;
 public class PlayerVisualScript : MonoBehaviour
 {
     private Animator animator;
+    [SerializeField] private PhoneScreenSurface phoneSurface;
+    public PhoneScreenSurface Surface => phoneSurface;
     private bool isPhoneOn = false;
+    public Vector3 revealedPosition = new Vector3(-.0264f,-1.47f,-2);
+    public Vector3 hiddenPosition = new Vector3(-.0264f,-12,-2);
+    private bool targetHolding;
+    private float movementTime;
+    private Vector3 moveStart;
     private const float PANDA_HEALTH_UI_WIDTH = 2.0f;
     [SerializeField] private GameObject phoneVisual;
     [SerializeField] private GameObject phoneOffVisual;
@@ -17,18 +24,31 @@ public class PlayerVisualScript : MonoBehaviour
     void Start()
     {
         animator = GetComponent<Animator>();
+        if (animator != null) animator.enabled = false;
+        transform.localPosition = hiddenPosition;
+        moveStart = hiddenPosition; movementTime = .18f;
+        transform.localRotation = Quaternion.identity;
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (!Mathf.Approximately(Time.timeScale,0))
+        {
+            float duration = targetHolding ? .24f : .18f;
+            movementTime = Mathf.Min(duration, movementTime+Time.deltaTime);
+            transform.localPosition = UiRoot.ReducedMotion ? (targetHolding ? revealedPosition : hiddenPosition)
+                : Vector3.Lerp(moveStart,targetHolding ? revealedPosition : hiddenPosition,Mathf.SmoothStep(0,1,movementTime/duration));
+        }
         phoneVisual.SetActive(isPhoneOn);
         phoneOffVisual.SetActive(!isPhoneOn);
     }
 
     public void SetPhone(bool isHoldingPhone)
     {
-        animator.SetBool("IsHoldingPhone", isHoldingPhone);
+        if (targetHolding == isHoldingPhone) return;
+        targetHolding = isHoldingPhone;
+        moveStart = transform.localPosition; movementTime = 0;
     }
 
     public void SetPhonePower(bool isPhoneOn)
@@ -38,6 +58,7 @@ public class PlayerVisualScript : MonoBehaviour
 
     public void SetPandaHealth(float healthPercent)
     {
+        if (pandaHealthUI == null) return;
         pandaHealthUI.transform.localScale = new Vector3(healthPercent * PANDA_HEALTH_UI_WIDTH, pandaHealthUI.transform.localScale.y, pandaHealthUI.transform.localScale.z);
     }
 
@@ -45,52 +66,17 @@ public class PlayerVisualScript : MonoBehaviour
     {
         gameUI.sprite = rabbitAndPandaSprite;
     }
-    
+
     public void SetGameUIToStabbed()
     {
         gameUI.sprite = rabbitStabPandaSprite;
     }
 
-    public Bounds PhoneScreenBounds
+    public Bounds PhoneScreenBounds => phoneSurface != null ? phoneSurface.WorldBounds : new Bounds();
+
+    public bool IsPointOnPhoneScreen(Vector2 worldPosition, float padding = 0)
     {
-        get
-        {
-            if (gameUI != null)
-            {
-                Bounds gameBounds = gameUI.bounds;
-                if (gameBounds.size.sqrMagnitude > 0.0001f)
-                {
-                    return gameBounds;
-                }
-            }
-
-            if (phoneVisual != null)
-            {
-                SpriteRenderer renderer = phoneVisual.GetComponentInChildren<SpriteRenderer>();
-                if (renderer != null)
-                {
-                    return renderer.bounds;
-                }
-            }
-
-            return new Bounds();
-        }
-    }
-
-    public bool IsPointOnPhoneScreen(Vector2 worldPosition, float padding = 0.2f)
-    {
-        if (!isPhoneOn || phoneVisual == null || !phoneVisual.activeInHierarchy)
-        {
-            return false;
-        }
-
-        Bounds bounds = PhoneScreenBounds;
-        if (bounds.size.sqrMagnitude <= 0.0001f)
-        {
-            return false;
-        }
-
-        return (worldPosition.x >= bounds.min.x - padding && worldPosition.x <= bounds.max.x + padding &&
-                worldPosition.y >= bounds.min.y - padding && worldPosition.y <= bounds.max.y + padding);
+        return isPhoneOn && phoneVisual != null && phoneVisual.activeInHierarchy
+            && phoneSurface != null && phoneSurface.TryNormalize(worldPosition, out _);
     }
 }

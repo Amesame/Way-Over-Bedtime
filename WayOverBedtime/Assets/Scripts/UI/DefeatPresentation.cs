@@ -1,0 +1,18 @@
+using UnityEngine;
+using WayOverBedtime.Core;
+
+/// <summary>One two-second presentation for every failure, with no extra terminal action.</summary>
+public sealed class DefeatPresentation : MonoBehaviour
+{
+    public GameObject overlay;
+    public GameObject[] variants;
+    public TMPro.TMP_Text heading;
+    public void Show(DefeatCause cause,int night)
+    {
+        int index=cause==DefeatCause.Mother ? 0 : cause==DefeatCause.Father ? 1 : cause==DefeatCause.Shadow ? 2 : night==2 ? 3 : 4;
+        for(int i=0;i<variants.Length;i++) variants[i].SetActive(i==index);
+        heading.text=cause==DefeatCause.Obstacle ? "Hit an obstacle" : "Caught by " + cause;
+        overlay.SetActive(true); overlay.transform.SetAsLastSibling();
+        UiMotion.Reveal(overlay);
+    }
+}

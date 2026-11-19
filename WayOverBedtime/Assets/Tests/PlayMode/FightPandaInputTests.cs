@@ -13,6 +13,10 @@ public class FightPandaInputTests
         SceneManager.LoadScene("GameScene");
         yield return null;
         yield return null;
+        Object.FindFirstObjectByType<NightBriefingPresenter>().CloseHelp();
+        var guidance = Object.FindFirstObjectByType<NightBriefingPresenter>();
+        guidance.briefing.primary.onClick.Invoke();
+        while (NightController.Instance.Phase == WayOverBedtime.Core.NightPhase.Preparation) yield return null;
 
         NightController night = NightController.Instance;
         PlayerScript player = PlayerScript.Instance;
@@ -63,7 +67,9 @@ public class FightPandaInputTests
         Assert.IsTrue(night.IsPaused);
         Assert.IsFalse(night.HandleTap(screen));
         night.SetPaused(false);
+        Assert.AreEqual(NightPhase.Preparation, night.Phase);
+        Assert.AreEqual(0f, Time.timeScale);
+        while (NightController.Instance.Phase == WayOverBedtime.Core.NightPhase.Preparation) yield return null;
         Assert.AreEqual(NightPhase.Playing, night.Phase);
-        Assert.AreEqual(1f, Time.timeScale);
     }
 }

@@ -58,10 +58,6 @@ public static class RecordsSummary
             int shown = 0;
             foreach (RunRecord run in progress.recentResults)
             {
-                if (shown >= 5)
-                {
-                    break;
-                }
 
                 text.Append("Night ");
                 text.Append(run.nightId);

@@ -1,22 +1,15 @@
 using UnityEngine;
-
-/// <summary>Shows the phone-light layer only while the player holds a lit phone.</summary>
+[DisallowMultipleComponent]
 public sealed class PhoneLightBinding : MonoBehaviour
 {
     private SpriteRenderer target;
-
-    private void Awake()
-    {
-        target = GetComponent<SpriteRenderer>();
-    }
-
+    private void Awake() { target=GetComponent<SpriteRenderer>(); }
     private void Update()
     {
-        PlayerScript player = PlayerScript.Instance;
-        bool lit = player != null && player.IsPhoneOn() && player.IsHoldingPhone();
-        if (target != null && target.enabled != lit)
-        {
-            target.enabled = lit;
-        }
+        if (target==null) return;
+        var player=PlayerScript.Instance;
+        float goal=player!=null && player.IsPhoneOn() && player.IsHoldingPhone() ? 1 : 0;
+        var color=target.color; color.a=Mathf.MoveTowards(color.a,goal,Time.deltaTime/ .18f);
+        target.color=color; target.enabled=color.a>0;
     }
 }

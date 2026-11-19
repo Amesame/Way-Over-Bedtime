@@ -40,6 +40,13 @@ public class Night3SceneTests
             }
         }
         Assert.IsNotNull(flashlight);
-        Assert.IsFalse(flashlight.gameObject.activeSelf);
+        Assert.IsFalse(flashlight.gameObject.activeSelf); // briefing
+        var guidance = Object.FindFirstObjectByType<NightBriefingPresenter>();
+        guidance.CloseHelp(); guidance.briefing.primary.onClick.Invoke();
+        while (NightController.Instance.Phase == WayOverBedtime.Core.NightPhase.Preparation) yield return null;
+        Assert.IsTrue(flashlight.gameObject.activeSelf);
+        night.SetPhase(WayOverBedtime.Core.NightPhase.MusicLeadIn);
+        yield return null;
+        Assert.IsTrue(flashlight.gameObject.activeSelf); // no arrival signal
     }
 }

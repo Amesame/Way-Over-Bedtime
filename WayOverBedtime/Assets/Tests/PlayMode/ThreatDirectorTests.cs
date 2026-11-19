@@ -15,6 +15,10 @@ public class ThreatDirectorTests
         SceneManager.LoadScene("Night2Scene");
         yield return null;
         yield return null;
+        Object.FindFirstObjectByType<NightBriefingPresenter>().CloseHelp();
+        var guidance = Object.FindFirstObjectByType<NightBriefingPresenter>();
+        guidance.briefing.primary.onClick.Invoke();
+        while (NightController.Instance.Phase == WayOverBedtime.Core.NightPhase.Preparation) yield return null;
 
         NightController night = NightController.Instance;
         ThreatDirector threat = ThreatDirector.Instance;
@@ -58,6 +62,10 @@ public class ThreatDirectorTests
         SceneManager.LoadScene("Night3Scene");
         yield return null;
         yield return null;
+        Object.FindFirstObjectByType<NightBriefingPresenter>().CloseHelp();
+        var guidance = Object.FindFirstObjectByType<NightBriefingPresenter>();
+        guidance.briefing.primary.onClick.Invoke();
+        while (NightController.Instance.Phase == WayOverBedtime.Core.NightPhase.Preparation) yield return null;
 
         NightController night = NightController.Instance;
         ThreatDirector threat = ThreatDirector.Instance;

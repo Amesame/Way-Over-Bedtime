@@ -1,111 +1,49 @@
-using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using WayOverBedtime.Core;
 
-/// <summary>
-/// Binds the instanced artwork UI prefabs to the Night 1 flow.
-/// Buttons are found by name under the Canvas, including inactive prefabs.
-/// </summary>
+/// <summary>Coordinates authored gameplay views without hierarchy-name discovery.</summary>
 public sealed class GameUiBinder : MonoBehaviour
 {
-    private GameObject pausePanel;
-    private GameObject tutorialPanel;
-
+    public UiPageView pause;
+    public Button pauseAction, settingsAction, helpAction, retryAction;
+    public NightBriefingPresenter guidance;
+    public UiPreparationView preparation;
+    public GameObject eyesOcclusion;
+    public bool IsPauseVisible => pause != null && pause.gameObject.activeSelf;
     private void Start()
     {
-        pausePanel = FindDeep("PausePanel");
-        tutorialPanel = FindDeep("TutorialPanel");
-
-        if (pausePanel != null) pausePanel.SetActive(false);
-        if (tutorialPanel != null) tutorialPanel.SetActive(false);
-
-        Bind("PauseHud", TogglePause);
-        Bind("Resume", Resume);
-        Bind("Retry", Retry);
-        Bind("NightSelect", NightSelect);
-        Bind("Continue", CloseTutorial);
-        Bind("PrimaryAction", PrimaryResult);
-        Bind("SecondaryAction", SecondaryResult);
+        pause.Hide();
+        pauseAction.onClick.AddListener(TogglePause);
+        pause.primary.onClick.AddListener(Resume);
+        retryAction.onClick.AddListener(() => ConfirmLeave(Retry));
+        pause.back.onClick.AddListener(() => ConfirmLeave(NightSelect));
+        settingsAction.onClick.AddListener(() => { pause.Hide(); FindFirstObjectByType<MetaMenuController>()?.ShowSettings(); });
+        helpAction.onClick.AddListener(() => { pause.Hide(); guidance.ShowHelp(() => pause.Show()); });
     }
-
-    private void Bind(string buttonName, UnityEngine.Events.UnityAction action)
+    private void Update()
     {
-        foreach (Button button in GetComponentsInChildren<Button>(true))
-        {
-            if (button.name == buttonName)
-            {
-                button.onClick.AddListener(action);
-            }
-        }
+        var night = NightController.Instance;
+        bool preparing = night != null && night.Phase == NightPhase.Preparation;
+        preparation.gameObject.SetActive(preparing);
+        if (preparing) preparation.Present(night.PreparationCount,night.IsResumingRun);
+        bool playing = night != null && night.Phase != NightPhase.Menu && !night.IsTerminal;
+        pauseAction.gameObject.SetActive(playing && !UiInputGate.HasModal);
+        eyesOcclusion.SetActive(playing && PlayerScript.Instance != null && PlayerScript.Instance.GetEyesOpenValue() <= .1f);
     }
-
-    private GameObject FindDeep(string name)
-    {
-        foreach (Transform child in GetComponentsInChildren<Transform>(true))
-        {
-            if (child.name == name)
-            {
-                return child.gameObject;
-            }
-        }
-
-        return null;
-    }
-
-    public void TogglePause()
-    {
-        if (pausePanel == null) pausePanel = FindDeep("PausePanel");
-        bool show = pausePanel != null && !pausePanel.activeSelf;
-        if (show)
-        {
-            ShowPause();
-        }
-        else
-        {
-            Resume();
-        }
-    }
-
-    public bool IsPauseVisible => pausePanel != null && pausePanel.activeSelf;
-
+    public void TogglePause() { if (IsPauseVisible) Resume(); else ShowPause(); }
     public void ShowPause()
     {
-        if (pausePanel == null) pausePanel = FindDeep("PausePanel");
-        if (pausePanel != null) pausePanel.SetActive(true);
-        NightController.Instance?.SetPaused(true);
+        if (NightController.Instance == null || NightController.Instance.Phase == NightPhase.Menu || NightController.Instance.IsTerminal) return;
+        NightController.Instance.SetPaused(true); guidance.StopExamples(); pause.Show();
     }
-
-    public void Resume()
-    {
-        if (pausePanel != null) pausePanel.SetActive(false);
-        NightController.Instance?.SetPaused(false);
-    }
-
-    public void CloseTutorial()
-    {
-        if (tutorialPanel != null) tutorialPanel.SetActive(false);
-    }
-
-    public void Retry()
-    {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene("GameScene");
-    }
-
-    public void NightSelect()
-    {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene("TitleScene");
-    }
-
-    public void PrimaryResult()
-    {
-        Retry();
-    }
-
-    public void SecondaryResult()
-    {
-        NightSelect();
-    }
+    public void Resume() { guidance.StopExamples(); pause.Hide(); NightController.Instance?.SetPaused(false); }
+    public void CloseTutorial() => guidance.CloseHelp();
+    public void Retry() => UiSceneTransition.Load(UiSessionContext.SceneForNight(NightController.Instance != null ? NightController.Instance.NightId : UiSessionContext.Result?.night ?? 1));
+    public void NightSelect() { UiSessionContext.TitleDestination = "ChooseNight"; UiSceneTransition.Load("TitleScene"); }
+    public void PrimaryResult() => FindFirstObjectByType<RunResultPresenter>()?.Primary();
+    public void SecondaryResult() => FindFirstObjectByType<RunResultPresenter>()?.Replay();
+    private void ConfirmLeave(UnityEngine.Events.UnityAction action) => UiDialog.Confirm(pause.transform.parent,
+        "End this night?", "This unfinished run will be discarded. Saved campaign progress stays on this device.", "End night", action);
 }

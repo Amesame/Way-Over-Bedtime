@@ -16,12 +16,16 @@ public class PlayerScript : MonoBehaviour
     private bool canAttack = true;
 
     public bool IsFlashlightHeld => flashlightHeld;
+    public bool AttackReady => canAttack;
+    public event System.Action AcceptedAttack;
+
+    private void OnDestroy() { if (Instance == this) Instance = null; }
 
     public void SetFlashlightHeld(bool held)
     {
         flashlightHeld = held;
     }
-    
+
     void Awake()
     {
         if (Instance != null && Instance != this)
@@ -37,7 +41,7 @@ public class PlayerScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
@@ -124,7 +128,7 @@ public class PlayerScript : MonoBehaviour
 
     public void Attack()
     {
-        if (isHoldingPhone && isPhoneOn && canAttack)
+        if (isHoldingPhone && isPhoneOn && canAttack && (NightController.Instance == null || NightController.Instance.CanAcceptMinigameTap))
         {
             pandaHealth -= 1;
             //AudioManagerScript.Instance.PlaySFX(AudioManagerScript.Instance.jumpScareClip);
@@ -134,7 +138,7 @@ public class PlayerScript : MonoBehaviour
             canAttack = false;
             Invoke("ResetAttackCooldown", attackCooldown);
 
-            Debug.Log("Attacked panda! Health now: " + pandaHealth);
+            AcceptedAttack?.Invoke();
         }
     }
 

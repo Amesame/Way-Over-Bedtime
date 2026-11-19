@@ -1,981 +1,317 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
+using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using WayOverBedtime.Data;
 
-/// <summary>
-/// S4/S8: a small, code-built Settings and Records overlay for the title screen.
-/// Volumes are applied to the audio manager and persisted through LocalStore.
-/// </summary>
+/// <summary>Meta flow coordinator. Views are authored prefabs; API contracts remain in the data layer.</summary>
 public sealed class MetaMenuController : MonoBehaviour
 {
+    public MetaMenuView view;
+    public NightBriefingPresenter guidance;
     private LocalStore store;
     private PreferencesData preferences;
     private ProgressData progress;
-    private GameObject chooseNightPanel;
-    private GameObject settingsPanel;
-    private GameObject recordsPanel;
-    private GameObject leaderboardPanel;
-    private Text recordsText;
-    private InputField nicknameInput;
-    private Text guestText;
-    private Text leaderboardText;
-    private Text leaderboardStatusText;
-    private Button registerButton;
-    private Button refreshButton;
-    private Button submitButton;
-    private Button deleteButton;
-    private readonly Button[] boardNightButtons = new Button[3];
-    private int boardNight = 1;
-    private bool deleteArmed;
-    private bool busy;
     private LeaderboardClient leaderboardClient;
     private GuestSessionData guestSession;
-    private Slider musicSlider;
-    private Slider effectsSlider;
-    private readonly Button[] nightButtons = new Button[3];
-    private NightController gameNight;
-    private bool gameplayMode;
-    private bool pausedBySettings;
-
-    public bool ChooseNightVisible => chooseNightPanel != null && chooseNightPanel.activeSelf;
-    public bool SettingsVisible => settingsPanel != null && settingsPanel.activeSelf;
-    public bool RecordsVisible => recordsPanel != null && recordsPanel.activeSelf;
-    public bool LeaderboardVisible => leaderboardPanel != null && leaderboardPanel.activeSelf;
-    public float MusicVolume => preferences != null ? preferences.musicVolume : 1f;
-    public float EffectsVolume => preferences != null ? preferences.effectsVolume : 1f;
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-    private static void Install()
-    {
-        SceneManager.sceneLoaded -= HandleSceneLoaded;
-        SceneManager.sceneLoaded += HandleSceneLoaded;
-    }
-
-    private static void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        if (scene.name != "TitleScene"
-            && scene.name != "GameScene"
-            && scene.name != "Night2Scene"
-            && scene.name != "Night3Scene")
-        {
-            return;
-        }
-
-        if (UnityEngine.Object.FindFirstObjectByType<MetaMenuController>() != null)
-        {
-            return;
-        }
-
-        Canvas canvas = UnityEngine.Object.FindFirstObjectByType<Canvas>();
-        if (canvas != null)
-        {
-            canvas.gameObject.AddComponent<MetaMenuController>();
-        }
-    }
-
+    private LoadStatus progressLoad, preferencesLoad;
+    private bool busy;
+    private UiPageView boardFeedback;
+    private int boardNight = 1;
+    private RunSubmission selectedSubmission;
+    public bool ChooseNightVisible => view.chooseNight.gameObject.activeSelf;
+    public bool SettingsVisible => view.settings.gameObject.activeSelf;
+    public bool RecordsVisible => view.records.gameObject.activeSelf;
+    public bool LeaderboardVisible => view.leaderboard.gameObject.activeSelf;
+    public float MusicVolume => preferences.musicVolume;
+    public float EffectsVolume => preferences.effectsVolume;
+    private bool Gameplay => NightController.Instance != null;
     private void Start()
     {
-        gameplayMode = SceneManager.GetActiveScene().name != "TitleScene";
-        gameNight = gameplayMode ? NightController.Instance : null;
-        leaderboardClient = new LeaderboardClient();
-        guestSession = GuestSession.Load();
-        store = new LocalStore();
-        store.LoadPreferences(out preferences);
-        store.LoadProgress(out progress);
-        if (gameplayMode)
+        store = new LocalStore(); preferencesLoad = store.LoadPreferences(out preferences); ReloadProgress();
+        leaderboardClient = new LeaderboardClient(); guestSession = GuestSession.Load();
+        Bind(); HideAll();
+        if (!Gameplay)
         {
-            BuildGameplayUi();
+            view.home.Show();
+            int night = Mathf.Clamp(progress.unlockedNight,1,3);
+            bool complete = Array.IndexOf(progress.completedNightIds ?? Array.Empty<int>(),3) >= 0;
+            view.play.GetComponentInChildren<TMP_Text>().text = (complete ? "Replay Night " : "Play Night ") + night;
+            view.play.onClick.AddListener(() => LoadNight(night));
+            string destination = UiSessionContext.TitleDestination; UiSessionContext.TitleDestination = null;
+            if (destination == "ChooseNight") ShowChooseNight();
+            if (destination == "Leaderboard") { selectedSubmission = UiSessionContext.Result?.submission; ShowLeaderboard(); }
         }
-        else
-        {
-            BuildUi();
-        }
-
-        ApplyAudio();
+        UiRoot.Apply(preferences); ApplyAudio();
     }
-
-    public void ShowChooseNight()
+    private void Bind()
     {
-        HidePanels();
-        if (store != null)
+        if (view.home != null)
         {
-            store.LoadProgress(out progress);
+            view.choose.onClick.AddListener(ShowChooseNight); view.settingsAction.onClick.AddListener(ShowSettings);
+            view.recordsAction.onClick.AddListener(ShowRecords); view.leaderboardAction.onClick.AddListener(ShowLeaderboard);
+            view.helpAction.onClick.AddListener(() => { view.home.Hide(); guidance.ShowHelp(()=>view.home.Show()); });
+            for (int i=0;i<3;i++) { int night=i+1; view.chapterActions[i].onClick.AddListener(() => LoadNight(night)); }
+            view.chooseNight.back.onClick.AddListener(HidePanels); view.records.back.onClick.AddListener(HidePanels);
+            view.leaderboard.back.onClick.AddListener(HidePanels);
+            view.register.onClick.AddListener(Register); view.refresh.onClick.AddListener(RefreshBoard);
+            view.submit.onClick.AddListener(() => Submit(selectedSubmission ?? progress.lastVictory));
+            view.deleteGuest.onClick.AddListener(() => UiDialog.Confirm(transform,"Delete online guest?",
+                "This deletes your remote guest identity and its leaderboard entries. Local campaign progress and records stay on this device.","Delete guest",DeleteGuest));
+            for (int i=0;i<3;i++) { int night=i+1; view.nightTabs[i].onClick.AddListener(() => { boardNight=night; RenderBoard(); }); }
         }
-
-        RefreshChooseNight();
-        if (chooseNightPanel != null)
-        {
-            chooseNightPanel.SetActive(true);
-        }
+        view.settings.back.onClick.AddListener(HidePanels);
+        view.music.onValueChanged.AddListener(value => { preferences.musicVolume=value; SavePreferences(); });
+        view.effects.onValueChanged.AddListener(value => { preferences.effectsVolume=value; SavePreferences(); });
+        view.textScale.onValueChanged.AddListener(value => { preferences.textScale=1+value; SavePreferences(); });
+        view.reducedMotion.onClick.AddListener(() => { preferences.reducedMotion=!preferences.reducedMotion; SavePreferences(); });
+        view.reducedFlash.onClick.AddListener(() => { preferences.reducedFlash=!preferences.reducedFlash; SavePreferences(); });
     }
-
-    public void ShowSettings()
+    private void ReloadProgress() { progressLoad = store.LoadProgress(out progress); }
+    private void HideAll()
     {
-        HidePanels();
-        if (gameplayMode && gameNight != null && !gameNight.IsPaused)
-        {
-            gameNight.SetPaused(true);
-            pausedBySettings = true;
-        }
-
-        SyncSliders();
-        if (settingsPanel != null)
-        {
-            settingsPanel.SetActive(true);
-        }
+        view.chooseNight?.Hide(); view.settings.Hide(); view.records?.Hide(); view.leaderboard?.Hide();
     }
-
-    public void ShowRecords()
-    {
-        HidePanels();
-        if (store != null)
-        {
-            store.LoadProgress(out progress);
-        }
-
-        if (recordsText != null)
-        {
-            recordsText.text = RecordsSummary.Build(progress ?? new ProgressData());
-        }
-
-        if (recordsPanel != null)
-        {
-            recordsPanel.SetActive(true);
-        }
-    }
-
-    public void ShowLeaderboard()
-    {
-        HidePanels();
-        if (store != null)
-        {
-            store.LoadProgress(out progress);
-        }
-
-        guestSession = GuestSession.Load();
-        deleteArmed = false;
-        RenderLeaderboard();
-        if (leaderboardPanel != null)
-        {
-            leaderboardPanel.SetActive(true);
-        }
-    }
-
     public void HidePanels()
     {
-        if (chooseNightPanel != null) chooseNightPanel.SetActive(false);
-        if (settingsPanel != null) settingsPanel.SetActive(false);
-        if (recordsPanel != null) recordsPanel.SetActive(false);
-        if (leaderboardPanel != null) leaderboardPanel.SetActive(false);
-        deleteArmed = false;
-
-        if (pausedBySettings && gameNight != null)
-        {
-            pausedBySettings = false;
-            gameNight.SetPaused(false);
-        }
+        HideAll();
+        if (Gameplay) FindFirstObjectByType<GameUiBinder>()?.ShowPause();
+        else view.home.Show();
     }
-
-    private void BuildGameplayUi()
+    private void Open(UiPageView page)
     {
-        Canvas canvas = GetComponent<Canvas>();
-        if (canvas == null)
-        {
-            canvas = UnityEngine.Object.FindFirstObjectByType<Canvas>();
-        }
-
-        if (canvas == null)
-        {
-            return;
-        }
-
-        Transform root = canvas.transform;
-        Button settingsButton = CreateButton(root, "GameplaySettingsButton", "Settings",
-            new Vector2(1f, 1f), new Vector2(-80f, -46f), new Vector2(130f, 40f));
-        settingsButton.onClick.AddListener(ShowSettings);
-
-        settingsPanel = CreatePanel(root, "SettingsPanel");
-        BuildSettings(settingsPanel.transform);
-        settingsPanel.SetActive(false);
+        HideAll();
+        if(view.home!=null) view.home.Hide();
+        if (Gameplay && !NightController.Instance.IsPaused) FindFirstObjectByType<GameUiBinder>()?.ShowPause();
+        page.Show();
+        page.status.text = "";
+        string storageMessage=StorageMessage();
+        if(!string.IsNullOrEmpty(storageMessage)) UiDialog.Notice(transform,"Saved progress",storageMessage);
     }
-
-    private void BuildUi()
+    private string StorageMessage() => progressLoad == LoadStatus.FutureSchema ? "Newer save preserved. Open it with the latest game version."
+        : progressLoad == LoadStatus.RecoveredBackup ? "Recovered your saved progress." : "";
+    public void ShowChooseNight()
     {
-        Canvas canvas = GetComponent<Canvas>();
-        if (canvas == null)
+        ReloadProgress(); Open(view.chooseNight);
+        int unlocked = Mathf.Clamp(progress.unlockedNight,1,3);
+        for (int i=0;i<3;i++)
         {
-            canvas = UnityEngine.Object.FindFirstObjectByType<Canvas>();
-        }
-
-        if (canvas == null)
-        {
-            return;
-        }
-
-        Transform root = canvas.transform;
-
-        Button chooseNightButton = CreateButton(root, "ChooseNightButton", "Choose Night",
-            new Vector2(0.5f, 0f), new Vector2(0f, 92f), new Vector2(200f, 42f));
-        chooseNightButton.onClick.AddListener(ShowChooseNight);
-
-        Button settingsButton = CreateButton(root, "SettingsButton", "Settings",
-            new Vector2(0.5f, 0f), new Vector2(-100f, 42f), new Vector2(160f, 42f));
-        settingsButton.onClick.AddListener(ShowSettings);
-
-        Button recordsButton = CreateButton(root, "RecordsButton", "Records",
-            new Vector2(0.5f, 0f), new Vector2(100f, 42f), new Vector2(160f, 42f));
-        recordsButton.onClick.AddListener(ShowRecords);
-
-        Button leaderboardButton = CreateButton(root, "LeaderboardButton", "Leaderboard",
-            new Vector2(0.5f, 0f), new Vector2(0f, 142f), new Vector2(200f, 42f));
-        leaderboardButton.onClick.AddListener(ShowLeaderboard);
-
-        chooseNightPanel = CreatePanel(root, "ChooseNightPanel");
-        BuildChooseNight(chooseNightPanel.transform);
-        chooseNightPanel.SetActive(false);
-
-        settingsPanel = CreatePanel(root, "SettingsPanel");
-        BuildSettings(settingsPanel.transform);
-        settingsPanel.SetActive(false);
-
-        recordsPanel = CreatePanel(root, "RecordsPanel");
-        BuildRecords(recordsPanel.transform);
-        recordsPanel.SetActive(false);
-
-        leaderboardPanel = CreatePanel(root, "LeaderboardPanel");
-        BuildLeaderboard(leaderboardPanel.transform);
-        leaderboardPanel.SetActive(false);
-    }
-
-
-    private void BuildLeaderboard(Transform panel)
-    {
-        RectTransform card = CreateCard(panel, new Vector2(780f, 600f));
-        CreateText(card, "Title", "LEADERBOARD", new Vector2(0f, 260f), new Vector2(700f, 40f), 30,
-            TextAnchor.MiddleCenter, Color.white);
-
-        for (int i = 0; i < 3; i++)
-        {
-            int night = i + 1;
-            Button button = CreateButton(card, "BoardNight" + night + "Button", "Night " + night,
-                new Vector2(0.5f, 0.5f), new Vector2(-150f + i * 150f, 205f), new Vector2(120f, 34f));
-            button.onClick.AddListener(() => SelectBoardNight(night));
-            boardNightButtons[i] = button;
-        }
-
-        nicknameInput = CreateInputField(card, "NicknameInput", new Vector2(-80f, 148f),
-            new Vector2(380f, 42f), "Nickname (3-16)");
-        registerButton = CreateButton(card, "RegisterButton", "Register", new Vector2(0.5f, 0.5f),
-            new Vector2(250f, 148f), new Vector2(150f, 42f));
-        registerButton.onClick.AddListener(OnRegisterClicked);
-
-        guestText = CreateText(card, "GuestText", "No guest registered.", new Vector2(0f, 102f),
-            new Vector2(700f, 30f), 18, TextAnchor.MiddleCenter, new Color(0.85f, 0.9f, 0.95f));
-
-        leaderboardText = CreateText(card, "LeaderboardText", "Press Refresh to load the board.",
-            new Vector2(0f, -35f), new Vector2(700f, 210f), 16, TextAnchor.UpperLeft,
-            new Color(0.88f, 0.91f, 0.94f));
-
-        leaderboardStatusText = CreateText(card, "LeaderboardStatus", "", new Vector2(0f, -160f),
-            new Vector2(720f, 36f), 16, TextAnchor.MiddleCenter, new Color(0.72f, 0.78f, 0.84f));
-
-        refreshButton = CreateButton(card, "RefreshButton", "Refresh", new Vector2(0.5f, 0.5f),
-            new Vector2(-270f, -235f), new Vector2(150f, 42f));
-        refreshButton.onClick.AddListener(OnRefreshClicked);
-        submitButton = CreateButton(card, "SubmitButton", "Submit", new Vector2(0.5f, 0.5f),
-            new Vector2(-90f, -235f), new Vector2(150f, 42f));
-        submitButton.onClick.AddListener(OnSubmitClicked);
-        deleteButton = CreateButton(card, "DeleteButton", "Delete guest", new Vector2(0.5f, 0.5f),
-            new Vector2(90f, -235f), new Vector2(150f, 42f));
-        deleteButton.onClick.AddListener(OnDeleteClicked);
-        Button back = CreateButton(card, "LeaderboardBack", "Back", new Vector2(0.5f, 0.5f),
-            new Vector2(270f, -235f), new Vector2(150f, 42f));
-        back.onClick.AddListener(HidePanels);
-    }
-
-    private void SelectBoardNight(int night)
-    {
-        boardNight = Mathf.Clamp(night, 1, 3);
-        RenderLeaderboard();
-    }
-
-    private void RenderLeaderboard()
-    {
-        bool registered = guestSession != null && guestSession.IsRegistered;
-        if (nicknameInput != null) nicknameInput.gameObject.SetActive(!registered);
-        if (registerButton != null) registerButton.gameObject.SetActive(!registered);
-        if (guestText != null)
-        {
-            guestText.text = registered
-                ? "Guest: " + guestSession.nickname
-                : "No guest registered. Choose a nickname.";
-        }
-
-        if (deleteButton != null)
-        {
-            Text label = deleteButton.GetComponentInChildren<Text>();
-            if (label != null)
-            {
-                label.text = deleteArmed ? "Confirm delete" : "Delete guest";
-            }
-        }
-
-        UpdateButtons();
-        RenderBoard();
-    }
-
-    private void UpdateButtons()
-    {
-        bool registered = guestSession != null && guestSession.IsRegistered;
-        RunSubmission lastVictory = progress != null ? progress.lastVictory : null;
-        string pendingStatus = lastVictory != null ? FindPendingStatus(lastVictory.runId) : null;
-        bool canSubmit = registered
-            && lastVictory != null
-            && pendingStatus != PendingSubmission.Sent;
-
-        if (registerButton != null) registerButton.interactable = !busy;
-        if (refreshButton != null) refreshButton.interactable = !busy;
-        if (submitButton != null) submitButton.interactable = !busy && canSubmit;
-        if (deleteButton != null) deleteButton.interactable = !busy && registered;
-    }
-
-    private void RenderBoard()
-    {
-        if (leaderboardText == null)
-        {
-            return;
-        }
-
-        LeaderboardCache cache = progress != null ? progress.leaderboardCache : null;
-        if (cache == null || cache.nightId != boardNight)
-        {
-            leaderboardText.text = "No saved board for Night " + boardNight + ". Press Refresh.";
-            return;
-        }
-
-        StringBuilder builder = new StringBuilder(512);
-        builder.Append("Night ").Append(boardNight).Append(" - cached ").Append(FormatUtc(cache.fetchedAtUtc)).AppendLine();
-        LeaderboardEntry[] entries = cache.entries ?? Array.Empty<LeaderboardEntry>();
-        if (entries.Length == 0)
-        {
-            builder.AppendLine("No entries yet.");
-        }
-        else
-        {
-            for (int i = 0; i < 10 && i < entries.Length; i++)
-            {
-                builder.Append(FormatBoardEntry(entries[i]).PadRight(34));
-                int right = i + 10;
-                if (right < entries.Length)
-                {
-                    builder.Append(FormatBoardEntry(entries[right]));
-                }
-
-                builder.AppendLine();
-            }
-        }
-
-        leaderboardText.text = builder.ToString();
-    }
-
-
-    private static string FormatBoardEntry(LeaderboardEntry entry)
-    {
-        return entry.rank + ". " + entry.nickname + "  " + RecordsSummary.FormatTime(entry.elapsedMs);
-    }
-
-    private void OnRegisterClicked()
-    {
-        if (busy || leaderboardClient == null)
-        {
-            return;
-        }
-
-        string nickname = nicknameInput != null ? nicknameInput.text.Trim() : string.Empty;
-        if (nickname.Length < 3 || nickname.Length > 16)
-        {
-            SetStatus("Use 3-16 ASCII letters, digits or underscores.");
-            return;
-        }
-
-        SetBusy(true);
-        SetStatus("Registering...");
-        StartCoroutine(leaderboardClient.RegisterGuest(nickname, result =>
-        {
-            SetBusy(false);
-            if (result.Success && result.Value != null && !string.IsNullOrEmpty(result.Value.bearerToken))
-            {
-                guestSession = new GuestSessionData
-                {
-                    guestId = result.Value.guestId,
-                    nickname = result.Value.nickname,
-                    bearerToken = result.Value.bearerToken
-                };
-                GuestSession.Save(guestSession);
-                SetStatus("Registered as " + guestSession.nickname + ".");
-            }
-            else
-            {
-                SetStatus("Registration failed: " + Describe(result));
-            }
-
-            RenderLeaderboard();
-        }));
-    }
-
-    private void OnRefreshClicked()
-    {
-        if (busy || leaderboardClient == null)
-        {
-            return;
-        }
-
-        SetBusy(true);
-        SetStatus("Loading Night " + boardNight + "...");
-        StartCoroutine(leaderboardClient.FetchLeaderboard(boardNight, "standard-v4", 20, result =>
-        {
-            SetBusy(false);
-            if (result.Success && result.Value != null)
-            {
-                progress.leaderboardCache = new LeaderboardCache
-                {
-                    nightId = result.Value.nightId,
-                    rulesVersion = result.Value.rulesVersion,
-                    fetchedAtUtc = result.Value.fetchedAtUtc,
-                    entries = result.Value.entries ?? Array.Empty<LeaderboardEntry>()
-                };
-                SaveProgress();
-                SetStatus("Board updated.");
-            }
-            else if (progress.leaderboardCache != null && progress.leaderboardCache.nightId == boardNight)
-            {
-                SetStatus("Offline board shown. " + Describe(result));
-            }
-            else
-            {
-                SetStatus("Board unavailable: " + Describe(result));
-            }
-
-            RenderLeaderboard();
-        }));
-    }
-
-    private void OnSubmitClicked()
-    {
-        if (busy || leaderboardClient == null || guestSession == null || !guestSession.IsRegistered)
-        {
-            SetStatus("Register a guest before submitting.");
-            return;
-        }
-
-        RunSubmission submission = progress != null ? progress.lastVictory : null;
-        if (submission == null)
-        {
-            SetStatus("Win a night before submitting.");
-            return;
-        }
-
-        PendingSubmission pending = FindPending(submission.runId);
-        if (pending != null && pending.status == PendingSubmission.Sent)
-        {
-            SetStatus("This run is already submitted.");
-            return;
-        }
-
-        if (pending == null)
-        {
-            pending = new PendingSubmission { submission = submission };
-            List<PendingSubmission> list = new List<PendingSubmission>(
-                progress.pendingSubmissions ?? Array.Empty<PendingSubmission>());
-            list.Add(pending);
-            progress.pendingSubmissions = list.ToArray();
-        }
-
-        pending.status = PendingSubmission.Pending;
-        pending.updatedAtUtc = UtcNow();
-        if (!SaveProgress())
-        {
-            SetStatus("Could not save the pending submission. Retry.");
-            return;
-        }
-
-        SetBusy(true);
-        SetStatus("Submitting...");
-        StartCoroutine(leaderboardClient.SubmitRun(submission, guestSession.bearerToken, result =>
-        {
-            SetBusy(false);
-            if (result.Success)
-            {
-                pending.status = PendingSubmission.Sent;
-                pending.rejectionCode = null;
-                SetStatus("Submitted.");
-            }
-            else if (result.StatusCode == 401)
-            {
-                SetStatus("Guest identity rejected. Delete and register again.");
-            }
-            else if (result.StatusCode == 400 || result.StatusCode == 409 || result.StatusCode == 422)
-            {
-                pending.status = PendingSubmission.Rejected;
-                pending.rejectionCode = result.ErrorCode;
-                SetStatus("Rejected: " + Describe(result));
-            }
-            else
-            {
-                pending.status = PendingSubmission.Pending;
-                SetStatus("Pending: " + Describe(result));
-            }
-
-            pending.updatedAtUtc = UtcNow();
-            SaveProgress();
-            RenderLeaderboard();
-        }));
-    }
-
-    private void OnDeleteClicked()
-    {
-        if (busy || leaderboardClient == null || guestSession == null || !guestSession.IsRegistered)
-        {
-            return;
-        }
-
-        if (!deleteArmed)
-        {
-            deleteArmed = true;
-            SetStatus("Press Delete again to confirm. Local progress stays.");
-            RenderLeaderboard();
-            return;
-        }
-
-        if (string.IsNullOrEmpty(guestSession.deletionId))
-        {
-            guestSession.deletionId = Guid.NewGuid().ToString();
-            GuestSession.Save(guestSession);
-        }
-
-        string deletionId = guestSession.deletionId;
-        SetBusy(true);
-        SetStatus("Deleting...");
-        StartCoroutine(leaderboardClient.DeleteGuest(deletionId, guestSession.bearerToken, result =>
-        {
-            SetBusy(false);
-            if (result.Success)
-            {
-                GuestSession.Clear();
-                guestSession = new GuestSessionData();
-                deleteArmed = false;
-                SetStatus("Guest deleted. Local progress stays on this device.");
-            }
-            else
-            {
-                SetStatus("Delete failed: " + Describe(result) + " Press Delete to retry.");
-            }
-
-            RenderLeaderboard();
-        }));
-    }
-
-    private bool SaveProgress()
-    {
-        if (store == null || progress == null)
-        {
-            return false;
-        }
-
-        return store.SaveProgress(progress) == SaveStatus.Saved;
-    }
-
-    private PendingSubmission FindPending(string runId)
-    {
-        if (progress == null || progress.pendingSubmissions == null || string.IsNullOrEmpty(runId))
-        {
-            return null;
-        }
-
-        foreach (PendingSubmission pending in progress.pendingSubmissions)
-        {
-            if (pending != null && pending.submission != null && pending.submission.runId == runId)
-            {
-                return pending;
-            }
-        }
-
-        return null;
-    }
-
-    private string FindPendingStatus(string runId)
-    {
-        PendingSubmission pending = FindPending(runId);
-        return pending != null ? pending.status : null;
-    }
-
-    private void SetBusy(bool value)
-    {
-        busy = value;
-        UpdateButtons();
-    }
-
-    private void SetStatus(string message)
-    {
-        if (leaderboardStatusText != null)
-        {
-            leaderboardStatusText.text = message;
+            int night=i+1; bool cleared=Array.IndexOf(progress.completedNightIds ?? Array.Empty<int>(),night)>=0;
+            view.chapterActions[i].interactable=night<=unlocked;
+            view.chapterActions[i].GetComponentInChildren<TMP_Text>().text = cleared ? "Replay Night " + night : night<=unlocked ? "Play Night " + night : "Locked";
+            view.chapterStatus[i].color=cleared ? UiTheme.Current.dawn : night<=unlocked ? UiTheme.Current.lamplight : UiTheme.Current.agedPaper;
+            view.chapterStatus[i].text=cleared ? "✓ Cleared" : night<=unlocked ? "Available" : "Complete Night " + i;
+            var best=Array.Find(progress.bestTimes ?? Array.Empty<NightBest>(),item=>item.nightId==night && item.rulesVersion=="standard-v4");
+            view.chapterBests[i].text=best==null ? "No personal best yet" : "Best " + RecordsSummary.FormatTime(best.elapsedMs);
         }
     }
-
-    private static string Describe<T>(ApiResult<T> result)
-    {
-        if (!string.IsNullOrEmpty(result.Message))
-        {
-            return result.Message;
-        }
-
-        return string.IsNullOrEmpty(result.ErrorCode) ? "HTTP " + result.StatusCode : result.ErrorCode;
-    }
-
-    private static string UtcNow()
-    {
-        return DateTime.UtcNow.ToString("o");
-    }
-
-    private static string FormatUtc(string value)
-    {
-        if (DateTime.TryParse(value, out DateTime parsed))
-        {
-            return parsed.ToLocalTime().ToString("g");
-        }
-
-        return string.IsNullOrEmpty(value) ? "unknown time" : value;
-    }
-
-    private void BuildChooseNight(Transform panel)
-    {
-        RectTransform card = CreateCard(panel, new Vector2(700f, 460f));
-        CreateText(card, "Title", "CHOOSE NIGHT", new Vector2(0f, 180f), new Vector2(600f, 40f), 30,
-            TextAnchor.MiddleCenter, Color.white);
-
-        string[] titles =
-        {
-            "Night 1 - Fight Panda",
-            "Night 2 - Jumping Panda",
-            "Night 3 - Lane Runner"
-        };
-
-        for (int i = 0; i < 3; i++)
-        {
-            int night = i + 1;
-            Button button = CreateButton(card, "Night" + night + "Button", titles[i],
-                new Vector2(0.5f, 0.5f), new Vector2(0f, 90f - i * 70f), new Vector2(560f, 56f));
-            button.onClick.AddListener(() => LoadNight(night));
-            nightButtons[i] = button;
-        }
-
-        Button back = CreateButton(card, "ChooseNightBack", "Back", new Vector2(0.5f, 0f),
-            new Vector2(0f, 54f), new Vector2(160f, 44f));
-        back.onClick.AddListener(HidePanels);
-    }
-
-    private void RefreshChooseNight()
-    {
-        int unlocked = progress != null ? Mathf.Clamp(progress.unlockedNight, 1, 3) : 1;
-        for (int i = 0; i < nightButtons.Length; i++)
-        {
-            Button button = nightButtons[i];
-            if (button == null)
-            {
-                continue;
-            }
-
-            int night = i + 1;
-            bool cleared = progress != null
-                && progress.completedNightIds != null
-                && System.Array.IndexOf(progress.completedNightIds, night) >= 0;
-            string status = cleared ? "Cleared" : unlocked >= night ? "Available" : "Locked";
-            button.interactable = unlocked >= night;
-            Text label = button.GetComponentInChildren<Text>();
-            if (label != null)
-            {
-                label.text = "Night " + night + " - " + status;
-            }
-        }
-    }
-
     private void LoadNight(int night)
     {
-        int unlocked = progress != null ? Mathf.Clamp(progress.unlockedNight, 1, 3) : 1;
-        if (night < 1 || night > 3 || night > unlocked)
-        {
-            return;
-        }
-
-        string[] scenes = { "GameScene", "Night2Scene", "Night3Scene" };
-        SceneManager.LoadScene(scenes[night - 1]);
+        ReloadProgress(); if (night<1 || night>Mathf.Clamp(progress.unlockedNight,1,3)) return;
+        UiSceneTransition.Load(UiSessionContext.SceneForNight(night));
     }
-
-    private void BuildSettings(Transform panel)
+    public void ShowSettings() { Open(view.settings); SyncPreferences(); }
+    private void SyncPreferences()
     {
-        RectTransform card = CreateCard(panel, new Vector2(700f, 460f));
-        CreateText(card, "Title", "SETTINGS", new Vector2(0f, 180f), new Vector2(600f, 40f), 30,
-            TextAnchor.MiddleCenter, Color.white);
-
-        CreateText(card, "MusicLabel", "Music volume", new Vector2(0f, 100f), new Vector2(600f, 30f), 20,
-            TextAnchor.MiddleLeft, new Color(0.85f, 0.9f, 0.95f));
-        musicSlider = CreateSlider(card, "MusicSlider", new Vector2(0f, 62f));
-        musicSlider.onValueChanged.AddListener(value =>
-        {
-            preferences.musicVolume = value;
-            SavePreferences();
-        });
-
-        CreateText(card, "EffectsLabel", "Effects volume", new Vector2(0f, 6f), new Vector2(600f, 30f), 20,
-            TextAnchor.MiddleLeft, new Color(0.85f, 0.9f, 0.95f));
-        effectsSlider = CreateSlider(card, "EffectsSlider", new Vector2(0f, -32f));
-        effectsSlider.onValueChanged.AddListener(value =>
-        {
-            preferences.effectsVolume = value;
-            SavePreferences();
-        });
-
-        CreateText(card, "SettingsNote",
-            "Preferences are stored on this device.\nSound is required: threat cues are music-only.",
-            new Vector2(0f, -100f), new Vector2(600f, 40f), 16,
-            TextAnchor.MiddleCenter, new Color(0.6f, 0.66f, 0.72f));
-
-        Button back = CreateButton(card, "SettingsBack", "Back", new Vector2(0.5f, 0f),
-            new Vector2(0f, 54f), new Vector2(160f, 44f));
-        back.onClick.AddListener(HidePanels);
+        view.music.SetValueWithoutNotify(preferences.musicVolume); view.effects.SetValueWithoutNotify(preferences.effectsVolume);
+        view.textScale.SetValueWithoutNotify(preferences.textScale-1);
+        view.musicValue.text= Mathf.RoundToInt(preferences.musicVolume*100) + "%";
+        view.effectsValue.text= Mathf.RoundToInt(preferences.effectsVolume*100) + "%";
+        view.textScaleValue.text= Mathf.RoundToInt(preferences.textScale*100) + "%";
+        view.reducedMotionLabel.text=(preferences.reducedMotion ? "On" : "Off");
+        view.reducedFlashLabel.text=(preferences.reducedFlash ? "On" : "Off");
     }
-
-    private void BuildRecords(Transform panel)
-    {
-        RectTransform card = CreateCard(panel, new Vector2(700f, 460f));
-        CreateText(card, "Title", "RECORDS", new Vector2(0f, 180f), new Vector2(600f, 40f), 30,
-            TextAnchor.MiddleCenter, Color.white);
-
-        recordsText = CreateText(card, "RecordsText", "No runs recorded yet.",
-            new Vector2(0f, 20f), new Vector2(620f, 320f), 18, TextAnchor.UpperLeft,
-            new Color(0.88f, 0.91f, 0.94f));
-
-        Button back = CreateButton(card, "RecordsBack", "Back", new Vector2(0.5f, 0f),
-            new Vector2(0f, 54f), new Vector2(160f, 44f));
-        back.onClick.AddListener(HidePanels);
-    }
-
-    private void SyncSliders()
-    {
-        if (musicSlider != null) musicSlider.SetValueWithoutNotify(preferences.musicVolume);
-        if (effectsSlider != null) effectsSlider.SetValueWithoutNotify(preferences.effectsVolume);
-    }
-
     private void SavePreferences()
     {
-        if (store != null)
-        {
-            store.SavePreferences(preferences);
-        }
-
-        ApplyAudio();
+        var saved=store.SavePreferences(preferences);
+        view.settings.status.text=saved==SaveStatus.Saved ? "" : saved==SaveStatus.FutureSchemaPreserved ? "Newer preferences preserved. These changes apply only until you leave." : "Preferences not saved. Adjust a setting to retry.";
+        UiRoot.Apply(preferences); ApplyAudio(); SyncPreferences();
+        if(saved!=SaveStatus.Saved) { UiDialog.Notice(transform,"Settings",view.settings.status.text); view.settings.status.text=""; }
     }
-
     private void ApplyAudio()
+    { AudioManagerScript.Instance?.SetMusicVolume(preferences.musicVolume); AudioManagerScript.Instance?.SetEffectsVolume(preferences.effectsVolume); }
+    public void ShowRecords()
     {
-        if (AudioManagerScript.Instance == null || preferences == null)
+        ReloadProgress(); Open(view.records); RenderRecords();
+    }
+    private void RenderRecords()
+    {
+        UiFactory.Clear(view.recordRows);
+        for (int night=1;night<=3;night++)
         {
-            return;
+            var best=Array.Find(progress.bestTimes ?? Array.Empty<NightBest>(),item=>item.nightId==night && item.rulesVersion=="standard-v4");
+            bool cleared=Array.IndexOf(progress.completedNightIds ?? Array.Empty<int>(),night)>=0;
+            view.campaignViews[night-1].Present(NightBriefingPresenter.Titles[night-1],cleared,night<=progress.unlockedNight,
+                best!=null ? RecordsSummary.FormatTime(best.elapsedMs) : null,night-1);
         }
-
-        AudioManagerScript.Instance.SetMusicVolume(preferences.musicVolume);
-        AudioManagerScript.Instance.SetEffectsVolume(preferences.effectsVolume);
+        view.achievements.text=progress.badgeIds==null || progress.badgeIds.Length==0
+            ? "Survive your first night to earn an achievement" : string.Join("   ",progress.badgeIds);
+        UiFactory.Text(view.recordRows,"RecentHeading","Recent results",32,true);
+        if (progress.recentResults==null || progress.recentResults.Length==0) UiFactory.Text(view.recordRows,"Empty","No runs recorded yet.");
+        foreach (var result in progress.recentResults ?? Array.Empty<RunRecord>())
+            UiFactory.Text(view.recordRows,"RunRecord","Night " + result.nightId + "\n" + result.outcome + "\n" + RecordsSummary.FormatTime(result.elapsedActiveMs)
+                + (result.failureCause!="None" ? "\n" + result.failureCause : ""),24);
     }
-
-    private static GameObject CreatePanel(Transform parent, string name)
+    public void ShowLeaderboard()
     {
-        GameObject panel = new GameObject(name, typeof(RectTransform), typeof(Image));
-        panel.transform.SetParent(parent, false);
-        RectTransform rect = panel.GetComponent<RectTransform>();
-        Stretch(rect);
-        Image image = panel.GetComponent<Image>();
-        image.color = new Color(0.01f, 0.02f, 0.04f, 0.92f);
-        image.raycastTarget = true;
-        return panel;
+        ReloadProgress(); guestSession=GuestSession.Load(); Open(view.leaderboard); RenderBoard();
     }
-
-    private static RectTransform CreateCard(Transform parent, Vector2 size)
+    private void RenderBoard()
     {
-        GameObject card = new GameObject("Card", typeof(RectTransform), typeof(Image));
-        card.transform.SetParent(parent, false);
-        RectTransform rect = card.GetComponent<RectTransform>();
-        rect.anchorMin = new Vector2(0.5f, 0.5f);
-        rect.anchorMax = new Vector2(0.5f, 0.5f);
-        rect.pivot = new Vector2(0.5f, 0.5f);
-        rect.sizeDelta = size;
-        Image image = card.GetComponent<Image>();
-        image.color = new Color(0.055f, 0.075f, 0.105f, 1f);
-        image.raycastTarget = true;
-        return rect;
+        bool registered=guestSession.IsRegistered;
+        view.nickname.gameObject.SetActive(!registered); view.register.gameObject.SetActive(!registered);
+        view.guest.text=registered ? "Guest " + guestSession.nickname + "\nSubmitted names and times are public" : "Names and times are public";
+        bool large=view.leaderboard.GetComponent<UiAdaptivePage>().Large;
+        view.guest.rectTransform.anchorMin=new Vector2(.12f,large ? (registered ? .4f : 0) : registered ? .55f : .26f);
+        view.guest.rectTransform.anchorMax=new Vector2(.88f,large ? (registered ? 1 : .37f) : registered ? .87f : .47f);
+        view.guest.rectTransform.offsetMin=view.guest.rectTransform.offsetMax=Vector2.zero;
+        view.deleteGuest.gameObject.SetActive(registered);
+        view.deleteGuest.interactable=registered && !busy; view.register.interactable=!busy; view.refresh.interactable=!busy;
+        view.submit.interactable=registered && !busy && (selectedSubmission ?? progress.lastVictory)!=null;
+        for (int i=0;i<3;i++)
+        {
+            view.nightTabs[i].interactable=!busy && i+1!=boardNight;
+            if(view.nightSelection!=null && i<view.nightSelection.Length) view.nightSelection[i].gameObject.SetActive(i+1==boardNight);
+        }
+        UiFactory.Clear(view.boardRows); UiFactory.Clear(view.pendingRows);
+        var cache=progress.leaderboardCache;
+        if (cache==null || cache.nightId!=boardNight) UiFactory.Text(view.boardRows,"Empty","No times yet\nRefresh to find tonight’s fastest players");
+        else
+        {
+            UiFactory.Text(view.boardRows,"Timestamp","Cached\n" + FormatUtc(cache.fetchedAtUtc),24);
+            var header=UiFactory.Row(view.boardRows,"BoardHeader");
+            Column(header,"Rank",.15f); Column(header,"Player",.55f); Column(header,"Time",.3f);
+            foreach (var entry in cache.entries ?? Array.Empty<LeaderboardEntry>())
+            {
+                var row=UiFactory.Row(view.boardRows,"LeaderboardRow");
+                Column(row,entry.rank.ToString(),.15f); Column(row,entry.nickname,.55f); Column(row,RecordsSummary.FormatTime(entry.elapsedMs),.3f);
+            }
+            if (cache.entries==null || cache.entries.Length==0) UiFactory.Text(view.boardRows,"Empty","No times yet\nBe the first to finish this night");
+        }
+        UiFactory.Text(view.pendingRows,"Heading","Your submissions",32,true);
+        var submissions=progress.pendingSubmissions ?? Array.Empty<PendingSubmission>();
+        if (submissions.Length==0) UiFactory.Text(view.pendingRows,"Empty","No submissions yet. Uploading is optional.",24);
+        foreach (var pending in submissions)
+        {
+            if (pending?.submission==null) continue;
+            UiFactory.Text(view.pendingRows,"Submission","Night " + pending.submission.nightId + "\n" + RecordsSummary.FormatTime(pending.submission.elapsedMs) + "\n" + pending.status
+                + (!string.IsNullOrEmpty(pending.rejectionCode) ? "\n" + "This result could not be accepted" : ""),24);
+            if (pending.status==PendingSubmission.Pending)
+            {
+                var action=UiFactory.Button(view.pendingRows,"RetrySubmission","Retry pending Night " + pending.submission.nightId);
+                action.interactable=registered && !busy; var captured=pending.submission; action.onClick.AddListener(()=>Submit(captured));
+            }
+        }
     }
-
-    private static Button CreateButton(Transform parent, string name, string label, Vector2 anchor,
-        Vector2 position, Vector2 size)
+    private static void Column(Transform parent,string value,float weight)
+    { var label=UiFactory.Text(parent,"Column",value,24); UiFactory.Layout(label.gameObject,-1,0,weight); }
+    private void SetStatus(string message)
     {
-        GameObject go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
-        go.transform.SetParent(parent, false);
-        RectTransform rect = go.GetComponent<RectTransform>();
-        rect.anchorMin = anchor;
-        rect.anchorMax = anchor;
-        rect.pivot = new Vector2(0.5f, 0.5f);
-        rect.anchoredPosition = position;
-        rect.sizeDelta = size;
-
-        Image image = go.GetComponent<Image>();
-        image.color = new Color(0.12f, 0.17f, 0.24f, 1f);
-
-        Button button = go.GetComponent<Button>();
-        button.targetGraphic = image;
-        ColorBlock colors = button.colors;
-        colors.highlightedColor = new Color(0.2f, 0.28f, 0.38f, 1f);
-        colors.pressedColor = new Color(0.08f, 0.12f, 0.18f, 1f);
-        button.colors = colors;
-
-        Text text = CreateText(rect, "Label", label, Vector2.zero, Vector2.zero, 20,
-            TextAnchor.MiddleCenter, Color.white);
-        RectTransform textRect = text.rectTransform;
-        Stretch(textRect);
-        text.raycastTarget = false;
-        return button;
+        view.leaderboard.status.text=message;
+        if(!view.leaderboard.gameObject.activeInHierarchy) return;
+        if(boardFeedback!=null && busy) boardFeedback.description.text=message;
+        else
+        {
+            if(boardFeedback!=null) Destroy(boardFeedback.gameObject);
+            boardFeedback=UiDialog.Notice(transform,busy ? "Connecting" : "Leaderboard",message,busy);
+        }
     }
-
-    private static Slider CreateSlider(Transform parent, string name, Vector2 position)
+    private void SetBusy(bool value)
     {
-        GameObject go = new GameObject(name, typeof(RectTransform), typeof(Slider));
-        go.transform.SetParent(parent, false);
-        RectTransform rect = go.GetComponent<RectTransform>();
-        rect.anchorMin = new Vector2(0.5f, 0.5f);
-        rect.anchorMax = new Vector2(0.5f, 0.5f);
-        rect.pivot = new Vector2(0.5f, 0.5f);
-        rect.anchoredPosition = position;
-        rect.sizeDelta = new Vector2(600f, 26f);
-
-        Image background = CreateImage(go.transform, "Background", new Color(0.16f, 0.2f, 0.26f, 1f));
-        Stretch(background.rectTransform);
-
-        GameObject fillArea = new GameObject("Fill Area", typeof(RectTransform));
-        fillArea.transform.SetParent(go.transform, false);
-        RectTransform fillAreaRect = fillArea.GetComponent<RectTransform>();
-        fillAreaRect.anchorMin = new Vector2(0f, 0.25f);
-        fillAreaRect.anchorMax = new Vector2(1f, 0.75f);
-        fillAreaRect.offsetMin = new Vector2(0f, 0f);
-        fillAreaRect.offsetMax = new Vector2(0f, 0f);
-
-        Image fill = CreateImage(fillArea.transform, "Fill", new Color(0.35f, 0.75f, 0.62f, 1f));
-        Stretch(fill.rectTransform);
-
-        GameObject handleArea = new GameObject("Handle Slide Area", typeof(RectTransform));
-        handleArea.transform.SetParent(go.transform, false);
-        RectTransform handleAreaRect = handleArea.GetComponent<RectTransform>();
-        handleAreaRect.anchorMin = Vector2.zero;
-        handleAreaRect.anchorMax = Vector2.one;
-        handleAreaRect.offsetMin = Vector2.zero;
-        handleAreaRect.offsetMax = Vector2.zero;
-
-        Image handle = CreateImage(handleArea.transform, "Handle", new Color(0.92f, 0.95f, 0.98f, 1f));
-        RectTransform handleRect = handle.rectTransform;
-        handleRect.sizeDelta = new Vector2(18f, 30f);
-
-        Slider slider = go.GetComponent<Slider>();
-        slider.fillRect = fill.rectTransform;
-        slider.handleRect = handleRect;
-        slider.targetGraphic = handle;
-        slider.direction = Slider.Direction.LeftToRight;
-        slider.minValue = 0f;
-        slider.maxValue = 1f;
-        slider.value = 1f;
-        return slider;
+        busy=value;
+        if(!busy && boardFeedback!=null) { Destroy(boardFeedback.gameObject); boardFeedback=null; }
+        RenderBoard();
     }
-
-
-    private static InputField CreateInputField(Transform parent, string name, Vector2 position,
-        Vector2 size, string placeholder)
+    private void Register()
     {
-        GameObject go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(InputField));
-        go.transform.SetParent(parent, false);
-        RectTransform rect = go.GetComponent<RectTransform>();
-        rect.anchorMin = new Vector2(0.5f, 0.5f);
-        rect.anchorMax = new Vector2(0.5f, 0.5f);
-        rect.pivot = new Vector2(0.5f, 0.5f);
-        rect.anchoredPosition = position;
-        rect.sizeDelta = size;
-
-        Image image = go.GetComponent<Image>();
-        image.color = new Color(0.1f, 0.13f, 0.18f, 1f);
-
-        InputField input = go.GetComponent<InputField>();
-        input.lineType = InputField.LineType.SingleLine;
-        input.characterLimit = 16;
-
-        Text text = CreateText(rect, "Text", "", Vector2.zero, Vector2.zero, 18,
-            TextAnchor.MiddleLeft, Color.white);
-        RectTransform textRect = text.rectTransform;
-        textRect.anchorMin = Vector2.zero;
-        textRect.anchorMax = Vector2.one;
-        textRect.offsetMin = new Vector2(12f, 6f);
-        textRect.offsetMax = new Vector2(-12f, -6f);
-
-        Text hint = CreateText(rect, "Placeholder", placeholder, Vector2.zero, Vector2.zero, 18,
-            TextAnchor.MiddleLeft, new Color(0.5f, 0.56f, 0.62f));
-        RectTransform hintRect = hint.rectTransform;
-        hintRect.anchorMin = Vector2.zero;
-        hintRect.anchorMax = Vector2.one;
-        hintRect.offsetMin = new Vector2(12f, 6f);
-        hintRect.offsetMax = new Vector2(-12f, -6f);
-
-        input.textComponent = text;
-        input.placeholder = hint;
-        return input;
+        if (busy) return;
+        string nickname=view.nickname.text.Trim();
+        if (!System.Text.RegularExpressions.Regex.IsMatch(nickname,@"^[A-Za-z0-9_]{3,16}$"))
+        { SetStatus("Use 3–16 letters, numbers or underscores."); return; }
+        SetBusy(true); SetStatus("Loading\nRegistering guest…");
+        StartCoroutine(leaderboardClient.RegisterGuest(nickname,result=>
+        {
+            SetBusy(false);
+            if (result.Success && result.Value!=null && !string.IsNullOrEmpty(result.Value.bearerToken))
+            {
+                guestSession=new GuestSessionData { guestId=result.Value.guestId, nickname=result.Value.nickname, bearerToken=result.Value.bearerToken };
+                GuestSession.Save(guestSession); SetStatus("Registered as " + guestSession.nickname + ".");
+            }
+            else SetStatus("Registration failed\n" + Describe(result) + " Try Register again.");
+            RenderBoard();
+        }));
     }
-
-    private static Image CreateImage(Transform parent, string name, Color color)
+    private void RefreshBoard()
     {
-        GameObject go = new GameObject(name, typeof(RectTransform), typeof(Image));
-        go.transform.SetParent(parent, false);
-        Image image = go.GetComponent<Image>();
-        image.color = color;
-        return image;
+        if (busy) return;
+        int requestedNight=boardNight;
+        SetBusy(true); SetStatus("Loading\nNight " + requestedNight + "…");
+        StartCoroutine(leaderboardClient.FetchLeaderboard(requestedNight,"standard-v4",20,result=>
+        {
+            SetBusy(false); ReloadProgress();
+            if (result.Success && result.Value!=null)
+            {
+                progress.leaderboardCache=new LeaderboardCache { nightId=result.Value.nightId,rulesVersion=result.Value.rulesVersion,fetchedAtUtc=result.Value.fetchedAtUtc,entries=result.Value.entries ?? Array.Empty<LeaderboardEntry>() };
+                SetStatus(store.SaveProgress(progress)==SaveStatus.Saved ? "Board updated." : "Board loaded. Cache not saved; Refresh to retry.");
+            }
+            else SetStatus((progress.leaderboardCache?.nightId==requestedNight ? "Cached Offline\n" : "Board unavailable\n") + Describe(result) + " Use Refresh to retry.");
+            RenderBoard();
+        }));
     }
-
-    private static Text CreateText(Transform parent, string name, string value, Vector2 position,
-        Vector2 size, int fontSize, TextAnchor alignment, Color color)
+    private PendingSubmission FindPending(string runId) => Array.Find(progress.pendingSubmissions ?? Array.Empty<PendingSubmission>(),item=>item?.submission?.runId==runId);
+    private void Submit(RunSubmission submission)
     {
-        GameObject go = new GameObject(name, typeof(RectTransform), typeof(Text));
-        go.transform.SetParent(parent, false);
-        RectTransform rect = go.GetComponent<RectTransform>();
-        rect.anchorMin = new Vector2(0.5f, 0.5f);
-        rect.anchorMax = new Vector2(0.5f, 0.5f);
-        rect.pivot = new Vector2(0.5f, 0.5f);
-        rect.anchoredPosition = position;
-        rect.sizeDelta = size;
-
-        Text text = go.GetComponent<Text>();
-        text.text = value;
-        text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        text.fontSize = fontSize;
-        text.alignment = alignment;
-        text.color = color;
-        text.raycastTarget = false;
-        text.horizontalOverflow = HorizontalWrapMode.Wrap;
-        text.verticalOverflow = VerticalWrapMode.Overflow;
-        return text;
+        if (busy || submission==null) return;
+        if (!guestSession.IsRegistered) { SetStatus("Register a guest before submitting."); return; }
+        ReloadProgress(); var pending=FindPending(submission.runId);
+        if (pending?.status==PendingSubmission.Sent) { SetStatus("Sent\nThis run is already submitted."); return; }
+        if (pending?.status==PendingSubmission.Rejected) { SetStatus("This result was not accepted"); return; }
+        if (pending==null)
+        {
+            pending=new PendingSubmission { submission=submission };
+            var list=new List<PendingSubmission>(progress.pendingSubmissions ?? Array.Empty<PendingSubmission>()); list.Add(pending); progress.pendingSubmissions=list.ToArray();
+        }
+        pending.status=PendingSubmission.Pending; pending.updatedAtUtc=UtcNow();
+        if (store.SaveProgress(progress)!=SaveStatus.Saved) { SetStatus("Pending not saved. Nothing uploaded. Use Submit to retry."); return; }
+        SetBusy(true); SetStatus("Pending\nSubmitting…");
+        StartCoroutine(leaderboardClient.SubmitRun(submission,guestSession.bearerToken,result=>
+        {
+            SetBusy(false); ReloadProgress();
+            var current=FindPending(submission.runId);
+            if (current==null) { SetStatus("Submission status could not be saved. Please retry."); RenderBoard(); return; }
+            if (result.Success) { current.status=PendingSubmission.Sent; current.rejectionCode=null; SetStatus("Sent\nLocal progress stays saved."); }
+            else if (result.StatusCode==401) { SetStatus("Unauthorized\nGuest identity rejected. Delete the guest and register again."); }
+            else if (result.StatusCode==400 || result.StatusCode==409 || result.StatusCode==422)
+            { current.status=PendingSubmission.Rejected; current.rejectionCode=result.ErrorCode; SetStatus("Rejected\n" + Describe(result)); }
+            else { current.status=PendingSubmission.Pending; SetStatus("Pending\n" + Describe(result) + " Retry this result below."); }
+            current.updatedAtUtc=UtcNow();
+            if (store.SaveProgress(progress)!=SaveStatus.Saved) SetStatus("Submission status not saved. Please retry.");
+            RenderBoard();
+        }));
     }
-
-    private static void Stretch(RectTransform rect)
+    private void DeleteGuest()
     {
-        rect.anchorMin = Vector2.zero;
-        rect.anchorMax = Vector2.one;
-        rect.offsetMin = Vector2.zero;
-        rect.offsetMax = Vector2.zero;
+        if (busy || !guestSession.IsRegistered) return;
+        if (string.IsNullOrEmpty(guestSession.deletionId)) { guestSession.deletionId=Guid.NewGuid().ToString(); GuestSession.Save(guestSession); }
+        SetBusy(true); SetStatus("Loading\nDeleting online guest…");
+        StartCoroutine(leaderboardClient.DeleteGuest(guestSession.deletionId,guestSession.bearerToken,result=>
+        {
+            SetBusy(false);
+            if (result.Success) { GuestSession.Clear(); guestSession=new GuestSessionData(); SetStatus("Guest deleted. Local campaign progress stays on this device."); }
+            else SetStatus("Delete failed\n" + Describe(result) + " Use Delete to try again.");
+            RenderBoard();
+        }));
     }
+    private static string Describe<T>(ApiResult<T> result)
+    {
+        if(result.StatusCode==0) return "Check your connection and try again.";
+        if(result.StatusCode==401) return "Your guest session has expired.";
+        if((result.ErrorCode ?? "").Contains("NICKNAME")) return "Try a different nickname.";
+        if(result.StatusCode==400 || result.StatusCode==409 || result.StatusCode==422) return "This request could not be accepted.";
+        return "Please try again shortly.";
+    }
+
+    private static string UtcNow() => DateTime.UtcNow.ToString("o");
+    private static string FormatUtc(string value) => DateTime.TryParse(value,out var date) ? date.ToLocalTime().ToString("g") : value ?? "unknown time";
 }

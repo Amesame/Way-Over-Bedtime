@@ -78,14 +78,14 @@ public sealed class JumpingPandaHost : MonoBehaviour
         if (panda != null)
         {
             panda.sprite = Model.IsJumping ? airborneSprite : groundedSprite;
-            panda.transform.localPosition = Model.IsJumping ? pandaAirPosition : pandaGroundPosition;
+            float t = Model.IsJumping ? Mathf.Clamp01(Model.JumpElapsed / JumpingPandaModel.JumpDuration) : 0;
+            panda.transform.localPosition = Vector3.Lerp(pandaGroundPosition, pandaAirPosition, 4 * t * (1 - t));
         }
 
         if (obstacle != null)
         {
             float interval = JumpingPandaModel.ObstacleInterval;
-            float intoCycle = Mathf.Repeat(Model.SimulationTime, interval);
-            float t = Mathf.Clamp01(intoCycle / interval);
+            float t = 1 - Mathf.Clamp01((Model.NextObstacleTime - Model.SimulationTime) / interval);
             obstacle.transform.localPosition = Vector3.Lerp(obstacleStartPosition, obstacleEndPosition, t);
         }
     }
