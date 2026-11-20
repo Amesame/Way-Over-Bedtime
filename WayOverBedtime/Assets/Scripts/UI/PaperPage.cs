@@ -11,6 +11,7 @@ public sealed class PaperPage : MonoBehaviour
     private PaperPage underlay;
     private int revision;
     private bool closing;
+    public CanvasGroup Content => content;
 
     private void OnEnable()
     {

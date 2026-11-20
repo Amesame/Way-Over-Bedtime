@@ -14,7 +14,7 @@ public sealed class UiDialogCover : MonoBehaviour
         foreach(var page in canvas.GetComponentsInChildren<UiPageView>())
         {
             if(page.gameObject==gameObject || transform.IsChildOf(page.transform)) continue;
-            var group=page.GetComponent<CanvasGroup>();
+            var group=page.GetComponent<PaperPage>()?.Content ?? page.GetComponent<CanvasGroup>();
             if(group==null) group=page.gameObject.AddComponent<CanvasGroup>();
             if(!states.TryGetValue(group,out var state))
             {

@@ -12,6 +12,8 @@ public sealed class RunResultPresenter : MonoBehaviour
     public NightBriefingPresenter guidance;
     public GameObject[] variants;
     public GameObject dawnArtwork;
+    public GameObject noteStats;
+    public TMP_Text noteGame, noteTime, noteObjective, noteProgress;
     private RunUiSummary run;
     private void Start()
     {
@@ -36,13 +38,22 @@ public sealed class RunResultPresenter : MonoBehaviour
         if(objective!=null)
         {
             int goal=valid ? (run.night==1 ? 60 : run.night==2 ? 100 : 50) : 0;
-            objective.text=valid ? Mathf.Clamp(run.objectiveProgress,0,goal)+" / "+goal+"\n"+(run.night==1 ? "hits" : run.night==2 ? "obstacles" : "rows") : "";
+            var progress = valid ? Mathf.Clamp(run.objectiveProgress,0,goal)+" / "+goal : "";
+            var units = valid ? (run.night==1 ? "Hits" : run.night==2 ? "Obstacles" : "Rows") : "";
+            objective.text=valid ? progress+"\n"+units.ToLowerInvariant() : "";
+            if (noteStats != null)
+            {
+                noteGame.text = valid ? NightBriefingPresenter.Games[run.night-1] : "Choose a night to begin.";
+                noteTime.text = valid ? RecordsSummary.FormatTime(run.elapsedMs) : "";
+                noteObjective.text = units;
+                noteProgress.text = progress;
+            }
         }
         bool saved = valid && run.saveOutcome == SaveStatus.Saved;
         view.status.text = !valid ? "" : saved ? "Progress saved" + (run.victory ? "\n" + (run.night < 3 ? "Night " + (run.night+1) + " available" : "Campaign complete") : "")
             + (run.awardedBadges.Length > 0 ? "\nEarned: " + string.Join(", ",run.awardedBadges) : "")
             : run.saveOutcome==SaveStatus.FutureSchemaPreserved ? "Newer save preserved\nUpdate the game to save this result" : "Progress not saved\nRetry before leaving";
-        view.status.color = saved ? UiTheme.Current.dawn : UiTheme.Current.error;
+        view.status.color = saved ? UiTheme.Production.dawn : UiTheme.Production.error;
         retrySave.gameObject.SetActive(valid && !saved);
         submit.gameObject.SetActive(saved && run.submissionEligible);
         replay.gameObject.SetActive(valid && run.victory);

@@ -10,6 +10,7 @@ public sealed class NightBriefingPresenter : MonoBehaviour
     public UiPageView help;
     public TMP_Text pageCounter;
     public Image helpArt;
+    public Image secondGesture;
     public Sprite[] gestureArt;
     public Button[] musicExamples;
     public AudioClip[] motifs;
@@ -46,7 +47,7 @@ public sealed class NightBriefingPresenter : MonoBehaviour
         briefing.kicker.text="NIGHT " + (night+1).ToString("00");
         briefing.description.text = Games[night] + "\n" + Objectives[night];
         briefing.GetComponent<NightBriefingView>().controls.text =
-            (night == 0 ? "Mother: hide your phone and hold two fingers until her music ends." : "Mother and Father: hide your phone and hold two fingers until their music ends. Keep holding through Father’s false departure and recheck.") +
+            (night == 0 ? "Mother: hide your phone and hold two fingers until her music ends." : "Mother and Father: hide the phone and hold two fingers until normal music returns. Keep holding through Father’s false departure and recheck.") +
             (night == 2 ? "\nShadow: hide your phone. Keep your eyes open. Hold Flashlight for two seconds." : "");
         briefing.status.text="Sound required";
         briefing.illustration.sprite = gameArt[night];
@@ -66,6 +67,7 @@ public sealed class NightBriefingPresenter : MonoBehaviour
         help.title.text = HelpTitles[page]; help.description.text = HelpCopy[page];
         pageCounter.text = (page+1) + " / 3";
         helpArt.sprite = gestureArt[page];
+        if (secondGesture != null) secondGesture.gameObject.SetActive(page == 0);
         for (int i=0;i<musicExamples.Length;i++) musicExamples[i].gameObject.SetActive(page==0 ? i==0 : page==1 ? i==1 || i==2 : i==3);
         help.primary.GetComponentInChildren<TMP_Text>().text = page == 2 ? "Finish" : "Next";
     }

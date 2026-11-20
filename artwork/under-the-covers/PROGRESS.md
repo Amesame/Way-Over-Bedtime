@@ -57,3 +57,26 @@ First open `expansion-review/defeat-1-Mother.png`, `defeat-2-Father.png`, `defea
 3. **Phase C — Final regression and delivery.** Run the full Edit Mode and Play Mode suites, investigate the duplicate-touch failure with an isolated baseline, profile on supported hardware when available, validate motion and audio, finish visual review, build the APK, and document external validation limits.
 
 Do not automatically resume after this checkpoint.
+
+## Paused checkpoint — Phase A production refinement
+
+Implementation is paused at the user's request. The previous saved checkpoint is on GitHub `main` at `b6f97f3f`. This checkpoint records the Phase A refinement described below. The user's `Assets/_Recovery` files remain outside the checkpoint. The earlier Phase A, B and C workflow above still applies.
+
+### Saved implementation
+
+- Night Selection uses expanded chapter illustrations, colder torn stock for locked chapters, a visible title hierarchy and illustrated Back navigation. Progression and chapter actions are still bound to existing data.
+- Records, History, Badges, Rankings and Submissions use a ruled, editable `PaperLedgerRow` prefab, custom list scrollbars and illustrated badge stamps. Local fixtures exercised empty and populated lists, pending and rejected uploads, and both guest states. Existing guest and submission requests are unchanged.
+- Help shows both phone swipe directions, uses distinct music example labels and retains the three instructional pages. Briefing copy and panels were adjusted after reviewing all three nights. The revised Night 3 briefing and Shadow Help copy fit at the reference size.
+- All three phone HUDs now use textured paper stock with their existing live counters. The existing Night 3 flashlight control and hold behavior were retained. The terminal views use the authored room and the relevant threat portrait or obstacle vignette. Scene navigation uses the serialized `SceneCurtain` prefab with unscaled PrimeTween fades. Modal covers now conceal a themed page's content while keeping its room visible.
+- ResultShell uses illuminated victory art, enlarged defeat portraits and an editable result ledger. Five new Panda illustrations depict the fight, jump and lane outcomes using existing game artwork. The exports and their reproducible Pillow scripts are saved in `Assets/Artwork/UnderTheCovers` and `sources/production`.
+- Unity authored and saved `MetaViews`, `Guidance`, `NightBriefing`, `ResultShell`, `PaperLedgerRow`, `SceneCurtain` and all three gameplay scenes. The scoped menu commands live in `Assets/Editor/UnderTheCoversExpansion.cs`. Runtime changes are in `MetaMenuController` and the related presenters and paper UI components under `Assets/Scripts/UI`. Home, Settings and the approved references were carried forward.
+
+### Evidence and remaining work
+
+- The [Phase A review](../../docs/ui-redesign/under-the-covers/phase-a-review/) preserves 45 native Unity 6000.3.8f1 Game View captures at 1280×720, text scale 100%, standard safe area and normal motion. The run entered all three nights and verified that the real Title-to-Night-1 action completed through the new scene curtain. The first iteration and its detected layout issues are archived alongside the updated frames.
+- The latest layout audit reports eight messages for two underlying geometry issues. Night Selection's heading needs a taller title region. The result heading and night number need more clearance on the three threat defeats and three victories. Phase A remains open.
+- Compilation and targeted Play Mode captures succeeded. The virtual-display Editor still logged the pre-existing Unity Search indexing exception. No comprehensive suites, physical Android validation, live leaderboard API calls, audio recording or new motion recording were performed. The previous 65/65 Edit Mode and 36/37 Play Mode baseline remains the only full regression result. The duplicate-touch attack failure is still open.
+
+### Resume here
+
+At 1280×720 and 100% text, adjust the normal Night Selection title bounds in `UnderTheCoversExpansion.Chapters`, then separate the night number from the result heading in `UnderTheCoversExpansion.Result`. Run only **Author chapter cards** and **Author run outcomes** for those changes. Recapture Night Selection and the six affected outcomes, inspect the full-size files against the archived references, and confirm the two layout findings are cleared. Then finish the remaining reference-resolution visual review and targeted menu/navigation smoke tests before Phase B. Resume only on the user's instruction.

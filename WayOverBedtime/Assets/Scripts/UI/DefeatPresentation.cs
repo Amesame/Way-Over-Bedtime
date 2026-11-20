@@ -12,7 +12,8 @@ public sealed class DefeatPresentation : MonoBehaviour
         int index=cause==DefeatCause.Mother ? 0 : cause==DefeatCause.Father ? 1 : cause==DefeatCause.Shadow ? 2 : night==2 ? 3 : 4;
         for(int i=0;i<variants.Length;i++) variants[i].SetActive(i==index);
         heading.text=cause==DefeatCause.Obstacle ? "Hit an obstacle" : "Caught by " + cause;
-        overlay.SetActive(true); overlay.transform.SetAsLastSibling();
-        UiMotion.Reveal(overlay);
+        overlay.transform.SetAsLastSibling();
+        if (overlay.TryGetComponent(out UiPageView page)) page.Show();
+        else overlay.SetActive(true);
     }
 }

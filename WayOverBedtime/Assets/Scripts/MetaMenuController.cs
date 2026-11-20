@@ -20,6 +20,7 @@ public sealed class MetaMenuController : MonoBehaviour
     private UiPageView boardFeedback;
     private int boardNight = 1;
     private RunSubmission selectedSubmission;
+    public static readonly string[] BadgeNames = { "First Night", "Wide Awake" };
     public bool ChooseNightVisible => view.chooseNight.gameObject.activeSelf;
     public bool SettingsVisible => view.settings.gameObject.activeSelf;
     public bool RecordsVisible => view.records.gameObject.activeSelf;
@@ -166,13 +167,33 @@ public sealed class MetaMenuController : MonoBehaviour
             view.campaignViews[night-1].Present(NightBriefingPresenter.Titles[night-1],cleared,night<=progress.unlockedNight,
                 best!=null ? RecordsSummary.FormatTime(best.elapsedMs) : null,night-1);
         }
-        view.achievements.text=progress.badgeIds==null || progress.badgeIds.Length==0
-            ? "Survive your first night to earn an achievement" : string.Join("   ",progress.badgeIds);
-        UiFactory.Text(view.recordRows,"RecentHeading","Recent results",32,true);
-        if (progress.recentResults==null || progress.recentResults.Length==0) UiFactory.Text(view.recordRows,"Empty","No runs recorded yet.");
-        foreach (var result in progress.recentResults ?? Array.Empty<RunRecord>())
-            UiFactory.Text(view.recordRows,"RunRecord","Night " + result.nightId + "\n" + result.outcome + "\n" + RecordsSummary.FormatTime(result.elapsedActiveMs)
-                + (result.failureCause!="None" ? "\n" + result.failureCause : ""),24);
+        var badges = progress.badgeIds ?? Array.Empty<string>();
+        if (view.badgeStates != null && view.badgeStates.Length == BadgeNames.Length)
+        {
+            string[] requirements = { "Survive Night 1", "Survive all three nights" };
+            int earnedCount = 0;
+            for (int i=0; i<BadgeNames.Length; i++)
+            {
+                bool earned = Array.IndexOf(badges,BadgeNames[i]) >= 0;
+                if (earned) earnedCount++;
+                view.badgeStates[i].text = earned ? "Earned" : requirements[i];
+                view.badgeStates[i].color = earned ? UiTheme.Production.dawn : UiTheme.Production.agedPaper;
+                view.badgeStamps[i].color = earned ? Color.white : new Color(.72f,.78f,.83f,.46f);
+            }
+            view.achievements.text = earnedCount + " / " + BadgeNames.Length + " earned";
+        }
+        else view.achievements.text=badges.Length==0 ? "Survive your first night to earn an achievement" : string.Join("   ",badges);
+
+        var results = progress.recentResults ?? Array.Empty<RunRecord>();
+        if (results.Length == 0) EmptyLedger(view.recordRows,"No runs recorded yet","Finished nights appear here.");
+        foreach (var result in results)
+        {
+            string detail = result.outcome == "Victory" ? "Night cleared" :
+                result.failureCause == "Obstacle" ? "Hit an obstacle" :
+                string.IsNullOrEmpty(result.failureCause) || result.failureCause == "None" ? result.outcome : "Caught by " + result.failureCause;
+            Ledger(view.recordRows,"Night " + result.nightId,detail,RecordsSummary.FormatTime(result.elapsedActiveMs),
+                result.outcome == "Victory" ? UiTheme.Production.dawn : UiTheme.Production.lamplight);
+        }
     }
     public void ShowLeaderboard()
     {
@@ -201,27 +222,28 @@ public sealed class MetaMenuController : MonoBehaviour
             view.emptyRankArtwork.SetActive(cache == null || cache.nightId != boardNight || cache.entries == null || cache.entries.Length == 0);
         if (view.emptySubmissionArtwork != null)
             view.emptySubmissionArtwork.SetActive(progress.pendingSubmissions == null || progress.pendingSubmissions.Length == 0);
-        if (cache==null || cache.nightId!=boardNight) UiFactory.Text(view.boardRows,"Empty","No times yet\nRefresh to find tonight’s fastest players");
+        if (cache==null || cache.nightId!=boardNight)
+            EmptyLedger(view.boardRows,"No times yet","Refresh to find tonight’s fastest players.");
+        else if (cache.entries==null || cache.entries.Length==0)
+            EmptyLedger(view.boardRows,"No times yet","Be the first to finish this night.");
         else
         {
-            UiFactory.Text(view.boardRows,"Timestamp","Cached\n" + FormatUtc(cache.fetchedAtUtc),24);
-            var header=UiFactory.Row(view.boardRows,"BoardHeader");
-            Column(header,"Rank",.15f); Column(header,"Player",.55f); Column(header,"Time",.3f);
-            foreach (var entry in cache.entries ?? Array.Empty<LeaderboardEntry>())
-            {
-                var row=UiFactory.Row(view.boardRows,"LeaderboardRow");
-                Column(row,entry.rank.ToString(),.15f); Column(row,entry.nickname,.55f); Column(row,RecordsSummary.FormatTime(entry.elapsedMs),.3f);
-            }
-            if (cache.entries==null || cache.entries.Length==0) UiFactory.Text(view.boardRows,"Empty","No times yet\nBe the first to finish this night");
+            var timestamp = UiFactory.Text(view.boardRows,"Timestamp","Updated " + FormatUtc(cache.fetchedAtUtc),22);
+            timestamp.alignment = TextAlignmentOptions.MidlineRight;
+            timestamp.color = UiTheme.Production.agedPaper;
+            Ledger(view.boardRows,"Rank","Player","Time",UiTheme.Production.lamplight,true);
+            foreach (var entry in cache.entries)
+                Ledger(view.boardRows,entry.rank.ToString(),entry.nickname,RecordsSummary.FormatTime(entry.elapsedMs),
+                    UiTheme.Production.paper,true);
         }
-        UiFactory.Text(view.pendingRows,"Heading","Your submissions",32,true);
         var submissions=progress.pendingSubmissions ?? Array.Empty<PendingSubmission>();
-        if (submissions.Length==0) UiFactory.Text(view.pendingRows,"Empty","No submissions yet. Uploading is optional.",24);
+        if (submissions.Length==0) EmptyLedger(view.pendingRows,"No submissions yet","Uploading a finished time is optional.");
         foreach (var pending in submissions)
         {
             if (pending?.submission==null) continue;
-            UiFactory.Text(view.pendingRows,"Submission","Night " + pending.submission.nightId + "\n" + RecordsSummary.FormatTime(pending.submission.elapsedMs) + "\n" + pending.status
-                + (!string.IsNullOrEmpty(pending.rejectionCode) ? "\n" + "This result could not be accepted" : ""),24);
+            bool rejected = !string.IsNullOrEmpty(pending.rejectionCode);
+            Ledger(view.pendingRows,"Night " + pending.submission.nightId,rejected ? "Result could not be accepted" : pending.status,
+                RecordsSummary.FormatTime(pending.submission.elapsedMs), rejected ? UiTheme.Production.error : UiTheme.Production.lamplight);
             if (pending.status==PendingSubmission.Pending)
             {
                 var action=UiFactory.Button(view.pendingRows,"RetrySubmission","Retry pending Night " + pending.submission.nightId);
@@ -229,8 +251,21 @@ public sealed class MetaMenuController : MonoBehaviour
             }
         }
     }
-    private static void Column(Transform parent,string value,float weight)
-    { var label=UiFactory.Text(parent,"Column",value,24); UiFactory.Layout(label.gameObject,-1,0,weight); }
+    private static void EmptyLedger(RectTransform parent, string title, string detail)
+    {
+        var heading = UiFactory.Text(parent,"EmptyHeading",title,38,true);
+        heading.color = UiTheme.Production.lamplight;
+        UiFactory.Text(parent,"EmptyDetail",detail,26);
+    }
+    private void Ledger(RectTransform parent, string title, string detail, string value, Color accent, bool ranking = false)
+    {
+        if (view.ledgerRow != null)
+        {
+            Instantiate(view.ledgerRow,parent,false).Present(title,detail,value,ranking,accent);
+            return;
+        }
+        UiFactory.Text(parent,"Entry",title + "    " + detail + "    " + value,24);
+    }
     private void SetStatus(string message)
     {
         view.leaderboard.status.text=message;
