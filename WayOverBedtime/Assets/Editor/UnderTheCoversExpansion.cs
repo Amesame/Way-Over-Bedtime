@@ -117,6 +117,7 @@ public static class UnderTheCoversExpansion
         }
         if (!string.IsNullOrEmpty(scene)) EditorSceneManager.OpenScene(scene);
         AuthorPlayPresentation();
+        AuthorResponsive();
         AssetDatabase.SaveAssets();
     }
 
@@ -134,6 +135,7 @@ public static class UnderTheCoversExpansion
         page.title.text = "Choose a night";
         var layout = page.GetComponent<UiAdaptivePage>();
         layout.normalOnly = layout.normalOnly.Where(item => item != page.description.gameObject).ToArray();
+        Normal(page,page.title.rectTransform,new Rect(0,0,1,.72f));
         UnderTheCoversSlice.SetType(page.title,true,65,TextAlignmentOptions.Center,37);
         var back = page.back;
         var backArt = back.transform.Find("ActionSlip").GetComponent<Image>();
@@ -245,6 +247,7 @@ public static class UnderTheCoversExpansion
             UiFactory.Layout(middle.gameObject,-1,0,.6f);
             var lastColumn = UiFactory.Layout(last.gameObject,-1,0,.21f);
             var rule = Layer(root,"PencilRuling","TabRule",new Rect(.015f,.94f,.97f,.05f),0);
+            UiFactory.Layout(rule.gameObject).ignoreLayout = true;
             rule.color = new Color(.82f,.71f,.58f,.40f);
             root.gameObject.AddComponent<PaperLedgerRow>().Configure(first,middle,last,firstColumn,lastColumn);
             return PrefabUtility.SaveAsPrefabAsset(root.gameObject,LedgerPrefab).GetComponent<PaperLedgerRow>();
@@ -254,7 +257,13 @@ public static class UnderTheCoversExpansion
 
     private static void ConfigureLedgerLayout(GameObject root)
     {
-        UiFactory.Layout(root,48);
+        UiFactory.Layout(root).minHeight = 48;
+        var stack = root.GetComponent<VerticalLayoutGroup>() ?? root.AddComponent<VerticalLayoutGroup>();
+        stack.childControlWidth = stack.childControlHeight = stack.childForceExpandWidth = true;
+        stack.childForceExpandHeight = false;
+        stack.padding = new RectOffset(0, 0, 4, 4);
+        var ruling = root.transform.Find("PencilRuling");
+        if (ruling != null) UiFactory.Layout(ruling.gameObject).ignoreLayout = true;
         var layout = root.GetComponentInChildren<HorizontalLayoutGroup>();
         layout.childAlignment = TextAnchor.MiddleLeft;
         layout.childForceExpandHeight = true;
@@ -506,14 +515,20 @@ public static class UnderTheCoversExpansion
         }
 
         // The scoreboard already owns the strings. Reposition the plate and artwork around those bindings.
-        UnderTheCoversSlice.Box((RectTransform)page.transform.Find("RunNote"),new Rect(.055f,.080f,.48f,.670f));
+        var note = (RectTransform)page.transform.Find("RunNote");
+        UnderTheCoversSlice.Box(note,new Rect(.055f,.080f,.48f,.670f));
         var rule = (RectTransform)page.transform.Find("HandRuledHeader");
-        UnderTheCoversSlice.Box(rule,new Rect(.10f,.235f,.18f,.010f));
+        if (rule.GetSiblingIndex() < note.GetSiblingIndex()) rule.SetSiblingIndex(note.GetSiblingIndex());
+        UnderTheCoversSlice.Box(rule,new Rect(.14f,.183f,.16f,.010f));
+        var layout = page.GetComponent<UiAdaptivePage>();
+        if (!layout.normalOnly.Contains(rule.gameObject))
+            layout.normalOnly = layout.normalOnly.Append(rule.gameObject).ToArray();
         UnderTheCoversSlice.SetType(page.title,true,61,TextAlignmentOptions.MidlineLeft,36);
         UnderTheCoversSlice.SetType(page.kicker,false,25,TextAlignmentOptions.MidlineLeft,20);
         page.kicker.color = UiTheme.Production.lamplight;
-        Normal(page,page.title.rectTransform,new Rect(.06f,.38f,.69f,.55f));
-        Normal(page,page.kicker.rectTransform,new Rect(.065f,.08f,.45f,.33f));
+        Normal(page,(RectTransform)page.title.transform.parent,new Rect(0,0,1,.26f));
+        Normal(page,page.kicker.rectTransform,new Rect(.09f,.27f,.45f,.20f));
+        Normal(page,page.title.rectTransform,new Rect(.08f,.56f,.67f,.42f));
         Normal(page,page.description.rectTransform,new Rect(.105f,.16f,.61f,.37f));
         Normal(page,result.objective.rectTransform,new Rect(.71f,.16f,.29f,.37f));
         Normal(page,page.status.rectTransform,new Rect(.105f,.68f,.86f,.31f));
@@ -570,6 +585,248 @@ public static class UnderTheCoversExpansion
             UnderTheCoversSlice.SetType(label,display,size,right ? TextAlignmentOptions.MidlineRight : TextAlignmentOptions.MidlineLeft,size);
             return label;
         }
+    }
+
+    [MenuItem("Tools/Way Over Bedtime/Under the Covers/Author responsive layouts")]
+    public static void AuthorResponsive()
+    {
+        if (EditorApplication.isPlaying) throw new InvalidOperationException("Exit Play Mode before authoring.");
+        Edit(LedgerPrefab, ConfigureLedgerLayout);
+        Edit(Runtime+"MetaViews.prefab", root =>
+        {
+            var views = root.GetComponent<MetaMenuView>();
+            SettingsTargets(views);
+            var home=views.home;
+            var utilities=new[] { views.recordsAction,views.leaderboardAction,views.settingsAction,views.helpAction };
+            for(int i=0;i<utilities.Length;i++)
+                Large(home,utilities[i],.065f+i%2*.464f,.148f-(i/2)*.144f,.42f,.135f);
+            Large(home,Descendant(home,"SoundRequirement"),.17f,.284f,.48f,.11f);
+            Large(home,Descendant(home,"AudioRequired"),.106f,.306f,.047f,.066f);
+            Large(home,views.choose,.092f,.415f,.44f,.12f);
+            var chapter = views.chooseNight;
+            var chapterLayout=chapter.GetComponent<UiAdaptivePage>();
+            foreach (var card in Descendant(chapter, "Chapters").Cast<Transform>())
+            {
+                var vignette=Descendant(card,"MinigameArt");
+                chapterLayout.normalOnly=chapterLayout.normalOnly.Where(item=>item!=vignette.gameObject).ToArray();
+                Large(chapter,vignette,.025f,.40f,.20f,.54f);
+                Large(chapter,Descendant(card,"Night"),.23f,.72f,.74f,.28f);
+                Large(chapter,Descendant(card,"ChapterTitle"),.23f,.36f,.74f,.36f);
+                Large(chapter, Descendant(card,"State"), .01f,0,.55f,.36f);
+                Large(chapter, Descendant(card,"Best"), .57f,0,.42f,.36f);
+            }
+            foreach (var page in new[] {views.records, views.leaderboard})
+            {
+                Normal(page,page.title.rectTransform,new Rect(0,0,1,.64f));
+                Large(page,Descendant(page,"Header"),0,.84f,1,.16f);
+                Large(page,Descendant(page,"Body"),0,.15f,1,.68f);
+            }
+            foreach (var entry in views.campaignViews)
+            {
+                Large(views.records,Descendant(entry,"NightNumber"),0,.54f,.39f,.45f);
+                Large(views.records,entry.chapterTitle,.40f,.54f,.60f,.45f);
+                Large(views.records,entry.state,.06f,0,.37f,.48f);
+                Large(views.records,entry.best,.45f,0,.55f,.48f);
+            }
+            var records = views.records;
+            Large(records,views.achievements,0,.76f,1,.24f);
+            for (int i=0; i<views.badgeStates.Length; i++)
+            {
+                var card = views.badgeStates[i].transform.parent;
+                Large(records,card,i*.5f,0,.5f,.76f);
+                Large(records,views.badgeStamps[i],.01f,.62f,.19f,.34f);
+                Large(records,Descendant(card,"BadgeTitle"),.20f,.60f,.79f,.40f);
+                Large(records,views.badgeStates[i],.015f,0,.97f,.60f);
+            }
+            var board = views.leaderboard;
+            Normal(board,views.guest.rectTransform,new Rect(.06f,0,.88f,.44f));
+            Normal(board,(RectTransform)views.nickname.transform,new Rect(.12f,.46f,.76f,.24f));
+            Normal(board,(RectTransform)views.register.transform,new Rect(.12f,.72f,.76f,.24f));
+            Large(board,Descendant(board,"AccountPage"),0,0,1,.76f);
+            Large(board,views.guest,.025f,.41f,.95f,.58f);
+            Large(board,views.nickname,.01f,.02f,.49f,.35f);
+            Large(board,views.register,.51f,.02f,.48f,.35f);
+            Large(board,views.deleteGuest,.15f,.02f,.70f,.35f);
+        });
+        Edit(Runtime+"GameplayMetaViews.prefab",root=>SettingsTargets(root.GetComponent<MetaMenuView>()));
+        Edit(Runtime+"Guidance.prefab",root =>
+        {
+            var page = root.GetComponent<NightBriefingPresenter>().help;
+            Normal(page,page.title.rectTransform,new Rect(0,0,1,.65f));
+            Large(page,Descendant(page,"InstructionRegion"),.05f,0,.9f,1);
+            Large(page,Descendant(page,"Header"),0,.82f,1,.18f);
+            Large(page,Descendant(page,"Body"),0,.31f,1,.50f);
+        });
+        Edit(Runtime+"NightBriefing.prefab",root =>
+        {
+            var page=root.GetComponent<UiPageView>();
+            Large(page,page.kicker,0,.03f,.29f,.94f);
+            Large(page,page.title,.3f,.03f,.70f,.94f);
+            Normal(page,(RectTransform)Descendant(page,"BriefingColumns"),new Rect(.07f,0,.86f,.80f));
+            page.illustration.GetComponent<LayoutElement>().preferredHeight=154;
+            var reader=page.GetComponentInChildren<UiReadingPages>(true);
+            reader.sources=new[]{page.description,page.GetComponent<NightBriefingView>().controls,page.status};
+        });
+        Edit(Runtime+"ResultShell.prefab",root =>
+        {
+            var result=root.GetComponent<RunResultPresenter>();
+            var page=result.view;
+            Normal(page,page.kicker.rectTransform,new Rect(.09f,.27f,.45f,.20f));
+            Large(page,Descendant(page,"RunNote"),.025f,.23f,.95f,.76f);
+            Large(page,Descendant(page,"Header"),.04f,.78f,.92f,.20f);
+            Large(page,page.kicker,0,0,.26f,1);
+            Large(page,page.title,.33f,0,.67f,1);
+            Large(page,Descendant(page,"Body"),.06f,.29f,.88f,.48f);
+            var adaptive=page.GetComponent<UiAdaptivePage>();
+            var encounter=Descendant(page,"Artwork");
+            adaptive.normalOnly=adaptive.normalOnly.Where(item=>item!=encounter.gameObject).ToArray();
+            Large(page,encounter,.755f,.03f,.23f,.94f);
+            Large(page,Descendant(page,"Summary"),0,0,.73f,1);
+            if (result.enlargedSummary == null)
+            {
+                var scroll=UiFactory.Scroll(page.description.transform.parent,"EnlargedResult",out var content);
+                result.enlargedSummary=UiFactory.Text(content,"RunDetails","",26);
+                UnderTheCoversSlice.SetType(result.enlargedSummary,false,26,TextAlignmentOptions.TopLeft,24);
+                scroll.gameObject.SetActive(false);
+                adaptive.largeOnly=adaptive.largeOnly.Where(item=>item!=page.description.gameObject && item!=result.objective.gameObject)
+                    .Append(scroll.gameObject).ToArray();
+                adaptive.normalOnly=adaptive.normalOnly.Append(page.status.gameObject).ToArray();
+                page.description.gameObject.SetActive(false);
+                result.objective.gameObject.SetActive(false);
+            }
+        });
+        AuthorReadingSurfaces();
+        string originalScene = EditorSceneManager.GetActiveScene().path;
+        foreach (string scene in new[]{"GameScene","Night2Scene","Night3Scene"})
+        {
+            var current=EditorSceneManager.OpenScene("Assets/Scenes/"+scene+".unity");
+            var binder=UnityEngine.Object.FindFirstObjectByType<GameUiBinder>(FindObjectsInactive.Include);
+            var viewport=UnityEngine.Object.FindFirstObjectByType<GameplayViewport>();
+            var canvas=UnityEngine.Object.FindFirstObjectByType<UiRoot>();
+            var matte=canvas.transform.Find("ViewportBorders") as RectTransform;
+            if (matte == null) matte=UiFactory.Rect(canvas.transform,"ViewportBorders");
+            UiFactory.Stretch(matte);
+            matte.SetAsFirstSibling();
+            var texture=Sprite("TerminalBedroom").texture;
+            RawImage Border(string name)
+            {
+                var child=matte.Find(name) as RectTransform;
+                if (child==null) child=UiFactory.Rect(matte,name);
+                var image=child.GetComponent<RawImage>() ?? child.gameObject.AddComponent<RawImage>();
+                image.texture=texture;
+                image.color=new Color(.29f,.32f,.38f,1);
+                image.raycastTarget=false;
+                image.enabled=false;
+                return image;
+            }
+            viewport.leftBorder=Border("Left"); viewport.rightBorder=Border("Right");
+            viewport.bottomBorder=Border("Bottom"); viewport.topBorder=Border("Top");
+            FitHud(binder.pauseAction);
+            var flashlight=UnityEngine.Object.FindFirstObjectByType<FlashlightButton>(FindObjectsInactive.Include);
+            if (flashlight != null) FitHud(flashlight.GetComponent<Button>());
+            EditorSceneManager.SaveScene(current);
+        }
+        if (!string.IsNullOrEmpty(originalScene)) EditorSceneManager.OpenScene(originalScene);
+        AssetDatabase.SaveAssets();
+    }
+
+    [MenuItem("Tools/Way Over Bedtime/Under the Covers/Author enlarged reading surfaces")]
+    public static void AuthorReadingSurfaces()
+    {
+        Edit(Runtime+"MetaViews.prefab", root =>
+        {
+            var view = root.GetComponent<MetaMenuView>();
+            ExtendFolio(view.records, "NotebookFolio");
+            ExtendFolio(view.leaderboard, "LeaderboardLedger");
+            var pager = view.chooseNight.GetComponentInChildren<UiEntryPager>(true);
+            if (pager.transform.Find("PageNumberStock") == null)
+            {
+                var stock = Layer(pager.transform, "PageNumberStock", "HomeNightsSlip", new Rect(.39f,.13f,.22f,.74f), 0);
+                pager.page.largeOnly = pager.page.largeOnly.Append(stock.gameObject).ToArray();
+                stock.gameObject.SetActive(false);
+            }
+            ((TMP_Text)view.nickname.placeholder).alignment = TextAlignmentOptions.MidlineLeft;
+            var page = view.leaderboard;
+            var adaptive = page.GetComponent<UiAdaptivePage>();
+            adaptive.keyboardField = view.nickname.gameObject;
+            adaptive.hideWithKeyboard = new[]{"Header","SectionTabs","Actions","HandRuledHeader"}
+                .Select(name => Descendant(page,name).gameObject).ToArray();
+            Keyboard(Descendant(page,"Body"), new Vector4(.02f,.05f,.96f,.90f));
+            Keyboard(Descendant(page,"AccountPage"), new Vector4(.02f,.04f,.96f,.92f));
+            Keyboard(view.guest, new Vector4(.03f,.54f,.94f,.40f));
+            Keyboard(view.nickname, new Vector4(.025f,.06f,.56f,.43f));
+            Keyboard(view.register, new Vector4(.61f,.06f,.37f,.43f));
+            void Keyboard(Component target, Vector4 bounds)
+            {
+                int index = Array.FindIndex(adaptive.regions, rule => rule.rect == target.transform);
+                adaptive.regions[index].movesForKeyboard = true;
+                adaptive.regions[index].keyboard = bounds;
+            }
+        });
+        Edit(Runtime+"Guidance.prefab", root => ExtendFolio(root.GetComponent<NightBriefingPresenter>().help, "GestureFolio"));
+        Edit(Runtime+"NightBriefing.prefab", root =>
+        {
+            var page = root.GetComponent<UiPageView>();
+            ExtendFolio(page, "BriefingFolio");
+            var reader = page.GetComponentInChildren<UiReadingPages>(true);
+            UnderTheCoversSlice.Box(reader.display.rectTransform, new Rect(.04f,0,.92f,.75f));
+        });
+        Edit(Runtime+"ResultShell.prefab", root =>
+        {
+            var page = root.GetComponent<RunResultPresenter>().view;
+            var header = page.kicker.transform.parent;
+            var presenter = root.GetComponent<RunResultPresenter>();
+            var existing = header.Find("NightSlip");
+            if (existing != null)
+            {
+                presenter.nightSlip = existing.GetComponent<Image>();
+                return;
+            }
+            var slip = Layer(header, "NightSlip", "HomeNightsSlip", new Rect(-.02f,.12f,.31f,.76f), 0);
+            presenter.nightSlip = slip;
+            slip.gameObject.SetActive(false);
+            var adaptive = page.GetComponent<UiAdaptivePage>();
+            adaptive.largeOnly = adaptive.largeOnly.Append(slip.gameObject).ToArray();
+        });
+        foreach (var path in new[]{Runtime+"Confirmation.prefab", Artwork+"Prefabs/Pause.prefab"})
+            Edit(path, root => ExtendFolio(root.GetComponent<UiPageView>(), "ModalPaper"));
+        AssetDatabase.SaveAssets();
+    }
+
+    private static void ExtendFolio(UiPageView page, string stock)
+    {
+        Large(page, Descendant(page,stock), .004f,.08f,.992f,.95f);
+    }
+
+    private static void SettingsTargets(MetaMenuView view)
+    {
+        var slider=(RectTransform)view.textScale.transform;
+        // Leave a full touch target between the display rail and its first checkbox.
+        Normal(view.settings,slider,new Rect(.307f,.425f,.478f,.092f));
+    }
+
+    private static void FitHud(Button button)
+    {
+        button.GetComponent<UiTouchTarget>().fitStandaloneCaption=true;
+        var rect=(RectTransform)button.transform;
+        rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,96);
+    }
+
+    // Adaptive regions use bottom-left anchors. Preserve the normal composition for new rules.
+    private static void Large(UiPageView page, Component item, float x, float y, float w, float h)
+    {
+        var rect=(RectTransform)item.transform;
+        var adaptive=page.GetComponent<UiAdaptivePage>();
+        var expanded=new Vector4(x,y,w,h);
+        if (adaptive.regions.Any(rule=>rule.rect==rect))
+        {
+            for (int i=0; i<adaptive.regions.Length; i++)
+                if (adaptive.regions[i].rect==rect) adaptive.regions[i].large=expanded;
+            return;
+        }
+        var span=rect.anchorMax-rect.anchorMin;
+        adaptive.regions=adaptive.regions.Append(new UiAdaptivePage.Region { rect=rect,
+            normal=new Vector4(rect.anchorMin.x,rect.anchorMin.y,span.x,span.y), large=expanded }).ToArray();
     }
 
     private static void Normal(UiPageView page, RectTransform target, Rect bounds)

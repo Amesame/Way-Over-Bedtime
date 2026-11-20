@@ -1,0 +1,8 @@
+Final assets compared byte-for-byte across the workspace, the scoped native review and regression checkout (author), and the Android build checkout (regression).
+Scripts: 73 files. SHA-256 cdbca9af7a587c24a55b0de75b7e1c929d0e010593dd63f1e197639df29be387
+Scenes: 6 files. SHA-256 6ae60010f696b5b88415b9b4f23283913f869ff9e295cb6a409db0f1fa539352
+Prefabs: 29 files. SHA-256 cd98063343eed193e863e7031ea1f21e68619693c404a1217edf99445121014d
+Tests: 26 files. SHA-256 8a082608464f0f028c1d047b3a882299083e5f2c91f07d13e942abd4f797298e
+Digests concatenate sorted asset-relative UTF-8 path, NUL, and raw SHA-256 of each file.
+The broad matrix checkout (project) matched the same files except for the enlarged chapter counter backing in MetaViews.prefab. The scoped final review on author exercises all 30 configurations for both chapter states and the three night briefings.
+The regression checkout used a dedicated Editor company name to seed a registered desktop control identity. The Android checkout used SMAICAO and com.smaicao.wayoverbedtime.

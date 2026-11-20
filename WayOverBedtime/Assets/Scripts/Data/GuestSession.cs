@@ -26,9 +26,24 @@ namespace WayOverBedtime.Data
         private const string PlainPrefix = "plain:";
         private const string AndroidStoreClass = "com.smaicao.wayoverbedtime.KeystoreTokenStore";
 
+#if UNITY_EDITOR
+        // Keep guest fixtures alongside the isolated campaign in tests and Game View captures.
+        private static string FixturePath => string.IsNullOrEmpty(LocalStore.EditorRootOverride)
+            ? null : System.IO.Path.Combine(LocalStore.EditorRootOverride, "guest-session.json");
+#endif
+
         public static GuestSessionData Load()
         {
+#if UNITY_EDITOR
+            if (FixturePath is string path)
+                return Parse(System.IO.File.Exists(path) ? System.IO.File.ReadAllText(path) : null);
+#endif
             string stored = PlayerPrefs.GetString(Key, string.Empty);
+            return Parse(stored);
+        }
+
+        private static GuestSessionData Parse(string stored)
+        {
             if (string.IsNullOrEmpty(stored))
             {
                 return new GuestSessionData();
@@ -53,12 +68,27 @@ namespace WayOverBedtime.Data
         public static void Save(GuestSessionData data)
         {
             string json = JsonUtility.ToJson(data ?? new GuestSessionData());
+#if UNITY_EDITOR
+            if (FixturePath is string path)
+            {
+                System.IO.Directory.CreateDirectory(LocalStore.EditorRootOverride);
+                System.IO.File.WriteAllText(path, Encode(json));
+                return;
+            }
+#endif
             PlayerPrefs.SetString(Key, Encode(json));
             PlayerPrefs.Save();
         }
 
         public static void Clear()
         {
+#if UNITY_EDITOR
+            if (FixturePath is string path)
+            {
+                if (System.IO.File.Exists(path)) System.IO.File.Delete(path);
+                return;
+            }
+#endif
             PlayerPrefs.DeleteKey(Key);
             PlayerPrefs.Save();
         }

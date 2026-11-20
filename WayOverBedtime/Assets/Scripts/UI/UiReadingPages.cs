@@ -21,9 +21,11 @@ public sealed class UiReadingPages : MonoBehaviour
         if(lastSources==null) lastSources=new string[sources.Length];
         bool changed=false;
         for(int i=0;i<sources.Length;i++) if(lastSources[i]!=sources[i].text) { lastSources[i]=sources[i].text; changed=true; }
-        if(!changed && content!=null && size==display.rectTransform.rect.size && Mathf.Approximately(font,display.fontSize)) return;
+        var margins = display.margin;
+        var readingArea = display.rectTransform.rect.size - new Vector2(margins.x + margins.z, margins.y + margins.w);
+        if(!changed && content!=null && size==readingArea && Mathf.Approximately(font,display.fontSize)) return;
         string value=string.Join("\n\n",lastSources);
-        content=value; size=display.rectTransform.rect.size; font=display.fontSize; pages.Clear();
+        content=value; size=readingArea; font=display.fontSize; pages.Clear();
         string current="";
         foreach(string word in value.Split(' '))
         {

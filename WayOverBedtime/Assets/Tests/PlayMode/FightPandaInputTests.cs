@@ -187,10 +187,13 @@ public class FightPandaInputTests
 
             player.SetEyesOpenValue(1f);
             player.PullPhoneOut();
-            yield return null;
-            yield return null;
-
-            Vector2 phoneCenter = Camera.main.WorldToScreenPoint(player.PlayerVisual.PhoneScreenBounds.center);
+            var visual = player.PlayerVisual;
+            float deadline = Time.realtimeSinceStartup + 2f;
+            while (visual.transform.localPosition != visual.revealedPosition && Time.realtimeSinceStartup < deadline)
+                yield return null;
+            Assert.IsTrue(visual.transform.localPosition == visual.revealedPosition, "Phone reveal must finish");
+            Vector2 phoneCenter = Camera.main.WorldToScreenPoint(visual.PhoneScreenBounds.center);
+            Assert.IsTrue(new Rect(0, 0, Screen.width, Screen.height).Contains(phoneCenter), "Tap must be on screen");
             int initialHealth = player.ReturnPandaHealth();
 
             // Reproduce the Unity Device Simulator bug: Began(id=1), missed Ended, Began(id=1), Ended(id=1)

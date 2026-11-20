@@ -6,13 +6,14 @@ using WayOverBedtime.Data;
 public sealed class RunResultPresenter : MonoBehaviour
 {
     public UiPageView view;
-    public TMP_Text objective;
+    public TMP_Text objective, enlargedSummary;
     public GameObject composition,emptyState;
     public Button replay, choose, retrySave, help, submit;
     public NightBriefingPresenter guidance;
     public GameObject[] variants;
     public GameObject dawnArtwork;
     public GameObject noteStats;
+    public Image nightSlip;
     public TMP_Text noteGame, noteTime, noteObjective, noteProgress;
     private RunUiSummary run;
     private void Start()
@@ -29,6 +30,7 @@ public sealed class RunResultPresenter : MonoBehaviour
     private void Render()
     {
         bool valid = run != null;
+        if (nightSlip != null) nightSlip.enabled = valid;
         if (dawnArtwork != null) dawnArtwork.SetActive(valid && run.victory);
         composition.SetActive(valid); emptyState.SetActive(!valid);
         view.title.text = valid ? (run.victory ? "Night cleared" : Explanation(run)) : "No recent run";
@@ -54,6 +56,11 @@ public sealed class RunResultPresenter : MonoBehaviour
             + (run.awardedBadges.Length > 0 ? "\nEarned: " + string.Join(", ",run.awardedBadges) : "")
             : run.saveOutcome==SaveStatus.FutureSchemaPreserved ? "Newer save preserved\nUpdate the game to save this result" : "Progress not saved\nRetry before leaving";
         view.status.color = saved ? UiTheme.Production.dawn : UiTheme.Production.error;
+        if (enlargedSummary != null)
+        {
+            enlargedSummary.text = valid ? noteGame.text + "   " + noteTime.text + "\n" +
+                noteObjective.text + "   " + noteProgress.text + "\n" + view.status.text : "";
+        }
         retrySave.gameObject.SetActive(valid && !saved);
         submit.gameObject.SetActive(saved && run.submissionEligible);
         replay.gameObject.SetActive(valid && run.victory);

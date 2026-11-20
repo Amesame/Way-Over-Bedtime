@@ -28,7 +28,8 @@ public static class UiLayoutAudit
         Canvas.ForceUpdateCanvases(); var errors=new List<string>();
         foreach(var canvas in Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None).Where(x=>x.isRootCanvas && x.renderMode!=RenderMode.WorldSpace))
         {
-            var screen=((RectTransform)canvas.transform).rect;
+            var root=canvas.GetComponent<UiRoot>();
+            var screen=root != null && root.safeArea != null ? Bounds(root.safeArea,canvas.transform) : ((RectTransform)canvas.transform).rect;
             // An active full-screen page or modal owns interaction. Covered pages are intentional overlays.
             var top=canvas.GetComponentsInChildren<UiPageView>().OrderBy(x=>x.GetComponent<Image>().depth).LastOrDefault();
             var controls=canvas.GetComponentsInChildren<Selectable>().Where(x=>x.gameObject.activeInHierarchy && x.GetComponentInParent<ScrollRect>()==null && (top==null || x.transform.IsChildOf(top.transform))).ToArray();
@@ -48,7 +49,7 @@ public static class UiLayoutAudit
                 float overlapY=Mathf.Min(a.yMax,b.yMax)-Mathf.Max(a.yMin,b.yMin);
                 if(overlapX>3 && overlapY>3) errors.Add("Controls overlap: "+controls[i].name+" / "+controls[j].name);
             }
-            var texts=canvas.GetComponentsInChildren<TMP_Text>().Where(x=>x.gameObject.activeInHierarchy && !string.IsNullOrEmpty(x.text) && x.GetComponentInParent<ScrollRect>()==null && (top==null || x.transform.IsChildOf(top.transform))).ToArray();
+            var texts=canvas.GetComponentsInChildren<TMP_Text>().Where(x=>x.isActiveAndEnabled && !string.IsNullOrEmpty(x.text) && x.GetComponentInParent<ScrollRect>()==null && (top==null || x.transform.IsChildOf(top.transform))).ToArray();
             foreach(var text in texts)
             {
                 if(string.IsNullOrEmpty(text.text) || text.GetComponentInParent<ScrollRect>()!=null) continue;

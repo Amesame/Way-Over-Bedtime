@@ -17,13 +17,19 @@ public static class UnderTheCoversFonts
         PrepareFont("AtkinsonHyperlegibleNext-SemiBold", characters + ExtendedPunctuation);
         var display = PrepareFont("BedroomPencil-Regular",
             " ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,:;!?-–—/'’\"“”()&+…_%");
-        display.fallbackFontAssetTable ??= new System.Collections.Generic.List<TMP_FontAsset>();
-        if (!display.fallbackFontAssetTable.Contains(regular))
-        {
-            display.fallbackFontAssetTable.Add(regular);
-            EditorUtility.SetDirty(display);
-        }
+        AddFallback(display, regular);
+        // The chapter completion checkmark is in the existing Source Sans atlas.
+        AddFallback(regular, AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(Folder + "SourceSans3-Regular SDF.asset"));
         AssetDatabase.SaveAssets();
+    }
+
+    private static void AddFallback(TMP_FontAsset font, TMP_FontAsset fallback)
+    {
+        if (fallback == null) throw new InvalidOperationException($"Missing fallback for {font.name}");
+        font.fallbackFontAssetTable ??= new System.Collections.Generic.List<TMP_FontAsset>();
+        if (font.fallbackFontAssetTable.Contains(fallback)) return;
+        font.fallbackFontAssetTable.Add(fallback);
+        EditorUtility.SetDirty(font);
     }
 
     private static TMP_FontAsset PrepareFont(string name, string characters)

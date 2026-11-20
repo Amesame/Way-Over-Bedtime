@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Failed(Child)" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-20 06:44:47Z" end-time="2026-11-20 06:44:48Z" duration="1.0621885">
+  <test-suite type="TestSuite" id="1059" name="WayOverBedtime" fullname="WayOverBedtime" runstate="Runnable" testcasecount="39" result="Failed" site="Child" start-time="2026-11-20 06:44:47Z" end-time="2026-11-20 06:44:48Z" duration="1.062189" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1057" name="WayOverBedtime.Tests.PlayMode.dll" fullname="UiTestStorage" classname="UiTestStorage" runstate="Runnable" testcasecount="39" result="Failed" site="Child" start-time="2026-11-20 06:44:47Z" end-time="2026-11-20 06:44:48Z" duration="1.056272" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="131537" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1052" name="UiResponsiveTests" fullname="UiResponsiveTests" classname="UiResponsiveTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-11-20 06:44:47Z" end-time="2026-11-20 06:44:48Z" duration="1.050699" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1054" name="GuestDiagnosticRegistered" fullname="UiResponsiveTests.GuestDiagnosticRegistered" methodname="GuestDiagnosticRegistered" classname="UiResponsiveTests" runstate="Runnable" seed="518054360" result="Failed" start-time="2026-11-20 06:44:47Z" end-time="2026-11-20 06:44:48Z" duration="0.657771" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+            <stack-trace><![CDATA[at UiResponsiveTests+<GuestValidationIsVisibleFromTheGuestTab>d__3.MoveNext () [0x0024c] in /home/sliderboo/.cache/wob-production/author/Assets/Tests/PlayMode/UiResponsiveTests.cs:52
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@353f8d76a670/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[Guest diagnostic registered=True active path=NicknameInput=False > AccountPage=True > Body=True > ScreenFrame=True > LeaderboardPanel=True > MetaViews=True > SafeArea=True > Canvas=True
+]]></output>
+        </test-case>
+        <test-case id="1055" name="GuestDiagnosticUnregistered" fullname="UiResponsiveTests.GuestDiagnosticUnregistered" methodname="GuestDiagnosticUnregistered" classname="UiResponsiveTests" runstate="Runnable" seed="1084381109" result="Passed" start-time="2026-11-20 06:44:48Z" end-time="2026-11-20 06:44:48Z" duration="0.386278" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Guest diagnostic registered=False active path=NicknameInput=True > AccountPage=True > Body=True > ScreenFrame=True > LeaderboardPanel=True > MetaViews=True > SafeArea=True > Canvas=True
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: /home/sliderboo/.config/unity3d/WobGuestDiagnostics/WayOverBedtime/TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

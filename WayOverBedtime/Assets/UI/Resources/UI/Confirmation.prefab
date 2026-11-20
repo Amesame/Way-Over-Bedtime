@@ -130,21 +130,40 @@ MonoBehaviour:
   - rect: {fileID: 6004580735074187967}
     normal: {x: 0.5, y: 0.13, z: 0, w: 0.74}
     large: {x: 0.5, y: 0.01, z: 0, w: 0.98}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 3092969794368419373}
     normal: {x: 0, y: 0.83, z: 1, w: 0.17000002}
     large: {x: 0, y: 0.76, z: 1, w: 0.24}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 6880763007608050275}
     normal: {x: 0, y: 0.19, z: 1, w: 0.62}
     large: {x: 0, y: 0.15, z: 1, w: 0.6}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 4602574128699563546}
     normal: {x: 0, y: 0, z: 1, w: 0.16}
     large: {x: 0, y: 0, z: 1, w: 0.14}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 5278306149692728954}
     normal: {x: 0, y: 0.45, z: 1, w: 0.55}
     large: {x: 0, y: 0.1, z: 1, w: 0.9}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 7910537670385920232}
     normal: {x: 0.06, y: 0.3, z: 0.88, w: 0.65}
     large: {x: 0.05, y: 0.05, z: 0.9, w: 0.95}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 4879364751412493632}
+    normal: {x: 0.16, y: 0.14999998, z: 0.68000007, w: 0.73}
+    large: {x: 0.004, y: 0.08, z: 0.992, w: 0.95}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  keyboardField: {fileID: 0}
+  hideWithKeyboard: []
   largeOnly: []
   normalOnly: []
   footer: {fileID: 2363034470552298038}
@@ -161,7 +180,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a40315884a4c470496afc6ed284baccf, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::PaperPage
   content: {fileID: 1596306730185336216}
   light: {fileID: 0}
@@ -221,7 +240,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -400,6 +419,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiTouchTarget
   baseHeight: 64
+  fitStandaloneCaption: 0
 --- !u!114 &8014669799777804774
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1200,6 +1220,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiTouchTarget
   baseHeight: 64
+  fitStandaloneCaption: 0
 --- !u!114 &1584539129565294675
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1428,7 +1449,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1552,7 +1573,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1628,7 +1649,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1715,7 +1736,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

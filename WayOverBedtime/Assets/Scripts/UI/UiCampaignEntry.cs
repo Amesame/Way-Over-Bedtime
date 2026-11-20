@@ -14,6 +14,6 @@ public sealed class UiCampaignEntry : MonoBehaviour
         state.color=cleared ? UiTheme.Current.dawn : available ? UiTheme.Current.lamplight : UiTheme.Current.agedPaper;
         stateIcon.sprite=cleared ? clearedIcon : available ? availableIcon : lockedIcon;
         stateIcon.color=state.color;
-        best.text=bestTime==null ? "No best time yet" : "Best " + bestTime;
+        best.text=bestTime==null ? "No best yet" : "Best " + bestTime;
     }
 }

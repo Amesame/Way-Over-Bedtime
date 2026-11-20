@@ -8,7 +8,7 @@ public sealed class UiKeyboardFocus : MonoBehaviour
     private readonly Vector3[] corners=new Vector3[4];
     private void LateUpdate()
     {
-        float height=TouchScreenKeyboard.visible ? TouchScreenKeyboard.area.height : 0;
+        float height=UiRoot.KeyboardHeight;
         if(height>0 && height!=previousHeight && GetComponent<TMP_InputField>().isFocused)
         {
             Canvas.ForceUpdateCanvases();

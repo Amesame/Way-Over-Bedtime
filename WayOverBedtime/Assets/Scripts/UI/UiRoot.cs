@@ -17,7 +17,29 @@ public sealed class UiRoot : MonoBehaviour
     private float lastKeyboard;
 #if UNITY_EDITOR
     public static float EditorDpiOverride;
+    public static Rect? EditorSafeAreaOverride;
+    public static float? EditorKeyboardHeight;
 #endif
+    public static Rect ScreenSafeArea
+    {
+        get
+        {
+#if UNITY_EDITOR
+            if (EditorSafeAreaOverride.HasValue) return EditorSafeAreaOverride.Value;
+#endif
+            return Screen.safeArea;
+        }
+    }
+    public static float KeyboardHeight
+    {
+        get
+        {
+#if UNITY_EDITOR
+            if (EditorKeyboardHeight.HasValue) return EditorKeyboardHeight.Value;
+#endif
+            return TouchScreenKeyboard.visible ? TouchScreenKeyboard.area.height : 0;
+        }
+    }
     public static float PixelsPerDp
     {
         get
@@ -49,15 +71,15 @@ public sealed class UiRoot : MonoBehaviour
     }
     private void Update()
     {
-        float keyboard = TouchScreenKeyboard.visible ? TouchScreenKeyboard.area.height : 0;
-        if (lastSafe != Screen.safeArea || lastSize != new Vector2(Screen.width, Screen.height) || keyboard != lastKeyboard)
+        float keyboard = KeyboardHeight;
+        if (lastSafe != ScreenSafeArea || lastSize != new Vector2(Screen.width, Screen.height) || keyboard != lastKeyboard)
             Refresh();
     }
     public void Refresh()
     {
-        lastSafe = Screen.safeArea;
+        lastSafe = ScreenSafeArea;
         lastSize = new Vector2(Screen.width, Screen.height);
-        lastKeyboard = TouchScreenKeyboard.visible ? TouchScreenKeyboard.area.height : 0;
+        lastKeyboard = KeyboardHeight;
         if (safeArea == null || Screen.width == 0 || Screen.height == 0) return;
         Rect area = lastSafe;
         if (lastKeyboard > 0) area.yMin = Mathf.Max(area.yMin, lastKeyboard);

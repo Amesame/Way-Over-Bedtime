@@ -10,6 +10,11 @@ using WayOverBedtime.Data;
 
 public static class PhaseAReferencePreview
 {
+    // Optional observers let the delivery review reuse the same scenes and isolated data.
+    public static Func<string,Awaitable> Inspect;
+    public static bool MenusOnly;
+    public static Func<Awaitable> InspectMenus, InspectResults;
+    public static Func<string,Awaitable> ObserveOpening;
     static string Output = (Environment.GetEnvironmentVariable("WOB_REVIEW_OUTPUT") ?? Path.Combine(Path.GetTempPath(),"wob-phase-a-review")) + Path.DirectorySeparatorChar;
     public static void Run()
     {
@@ -38,13 +43,13 @@ public static class PhaseAReferencePreview
     private static async void Changed(PlayModeStateChange state)
     {
         if (state!=PlayModeStateChange.EnteredPlayMode) return;
-        const string guestKey = "wayoverbedtime.guest.session.v1";
-        var originalGuest = PlayerPrefs.GetString(guestKey, null);
         int exitCode = 0;
         try
         {
             GuestSession.Clear();
             await Settled();
+            if (InspectMenus != null) await InspectMenus();
+            if (MenusOnly) return;
             await Journals();
             await Play();
             foreach (var result in new[] {(1,DefeatCause.Mother),(2,DefeatCause.Father),(3,DefeatCause.Shadow),
@@ -54,18 +59,22 @@ public static class PhaseAReferencePreview
                 UiSessionContext.Result=new RunUiSummary { night=result.Item1, victory=victory,defeatCause=result.Item2,
                     elapsedMs=victory?228000:16200,objectiveProgress=victory?(result.Item1==1?60:result.Item1==2?100:50):18,saveOutcome=SaveStatus.Saved };
                 SceneManager.LoadScene(victory?"WinScene":"DeathScene");
+                if (ObserveOpening != null)
+                {
+                    await Awaitable.NextFrameAsync();
+                    await ObserveOpening(victory ? "win-opening" : "defeat-opening");
+                }
                 await Settled();
                 await Frame((victory?"win-":"defeat-")+result.Item1+"-"+result.Item2);
             }
+            if (InspectResults != null) await InspectResults();
         }
         catch (Exception ex) { Debug.LogException(ex); exitCode = 1; }
         finally
         {
-            if (originalGuest == null) PlayerPrefs.DeleteKey(guestKey);
-            else PlayerPrefs.SetString(guestKey, originalGuest);
-            PlayerPrefs.Save();
+            GuestSession.Clear();
+            EditorApplication.Exit(exitCode);
         }
-        EditorApplication.Exit(exitCode);
     }
 
     static async Awaitable Journals()
@@ -73,7 +82,12 @@ public static class PhaseAReferencePreview
         var menu=UnityEngine.Object.FindFirstObjectByType<MetaMenuController>();
         var records=menu.view.records.GetComponentInChildren<UiSectionTabs>(true);
         var board=menu.view.leaderboard.GetComponentInChildren<UiSectionTabs>(true);
-        await Frame("night-selection",menu.ShowChooseNight);
+        await Frame("night-selection",menu.view.choose.onClick.Invoke);
+        if (!menu.ChooseNightVisible || menu.view.chapterActions[1].interactable)
+            throw new InvalidOperationException("Nights must open chapter selection with Night 2 locked on a fresh save.");
+        menu.view.chooseNight.back.onClick.Invoke();
+        if (!menu.view.home.gameObject.activeInHierarchy)
+            throw new InvalidOperationException("Back from chapter selection must return to Home.");
         await Frame("history-empty",()=>{menu.ShowRecords(); records.Select(1);});
         await Frame("badges-locked",()=>records.Select(2));
         await Frame("rankings-empty",menu.ShowLeaderboard);
@@ -108,6 +122,9 @@ public static class PhaseAReferencePreview
                 new LeaderboardEntry{rank=3,nickname="MoonRake",elapsedMs=144000}}}
         };
         store.SaveProgress(progress);
+        await Frame("night-selection-progress",menu.ShowChooseNight);
+        if (!menu.view.chapterActions[2].interactable)
+            throw new InvalidOperationException("The saved campaign must make Night 3 available.");
         GuestSession.Save(new GuestSessionData{nickname="QuietRoom",bearerToken="local-preview",deletionId="local-preview"});
         await Frame("campaign-populated",()=>{menu.ShowRecords(); records.Select(0);});
         await Frame("history-populated",()=>records.Select(1));
@@ -186,12 +203,14 @@ public static class PhaseAReferencePreview
     static async Awaitable Frame(string name, Action show = null)
     {
         show?.Invoke();
+        if (ObserveOpening != null && show != null) await ObserveOpening(name);
         await Settled();
         await Capture(name);
     }
 
     static async Awaitable Capture(string name)
     {
+        if (Inspect != null) { await Inspect(name); return; }
         await Awaitable.EndOfFrameAsync();
         var image=ScreenCapture.CaptureScreenshotAsTexture();
         File.WriteAllBytes(Output+name+".png",image.EncodeToPNG());

@@ -35,7 +35,7 @@ public sealed class ResultNavigationTests
         SceneManager.LoadScene("WinScene"); yield return null; yield return null;
         var result=Object.FindFirstObjectByType<RunResultPresenter>(); result.Primary();
         yield return new WaitForSecondsRealtime(.2f);
-        var group=result.GetComponent<CanvasGroup>(); Assert.IsNotNull(group);
+        var group=result.view.GetComponent<PaperPage>().Content; Assert.IsNotNull(group);
         Assert.AreEqual(0,group.alpha); Assert.IsFalse(group.blocksRaycasts); Assert.IsFalse(group.interactable);
         var dialogs=Object.FindObjectsByType<UiPageView>(FindObjectsSortMode.None);
         var dialog=System.Array.Find(dialogs,x=>x.name.StartsWith("Confirmation")); Assert.IsNotNull(dialog);

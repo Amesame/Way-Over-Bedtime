@@ -110,9 +110,9 @@ public sealed class MetaMenuController : MonoBehaviour
             view.chapterActions[i].interactable=night<=unlocked;
             view.chapterActions[i].GetComponentInChildren<TMP_Text>().text = cleared ? "Replay Night " + night : night<=unlocked ? "Play Night " + night : "Locked";
             view.chapterStatus[i].color=cleared ? UiTheme.Current.dawn : night<=unlocked ? UiTheme.Current.lamplight : UiTheme.Current.agedPaper;
-            view.chapterStatus[i].text=cleared ? "✓ Cleared" : night<=unlocked ? "Available" : "Complete Night " + i;
+            view.chapterStatus[i].text=cleared ? "✓ Cleared" : night<=unlocked ? "Available" : "Clear Night " + i;
             var best=Array.Find(progress.bestTimes ?? Array.Empty<NightBest>(),item=>item.nightId==night && item.rulesVersion=="standard-v4");
-            view.chapterBests[i].text=best==null ? "No personal best yet" : "Best " + RecordsSummary.FormatTime(best.elapsedMs);
+            view.chapterBests[i].text=best==null ? "No best yet" : "Best " + RecordsSummary.FormatTime(best.elapsedMs);
             view.chapterActions[i].GetComponentInParent<PaperChapter>()?.Present(night <= unlocked);
         }
     }
@@ -203,11 +203,7 @@ public sealed class MetaMenuController : MonoBehaviour
     {
         bool registered=guestSession.IsRegistered;
         view.nickname.gameObject.SetActive(!registered); view.register.gameObject.SetActive(!registered);
-        view.guest.text=registered ? "Guest " + guestSession.nickname + "\nSubmitted names and times are public" : "Names and times are public";
-        bool large=view.leaderboard.GetComponent<UiAdaptivePage>().Large;
-        view.guest.rectTransform.anchorMin=new Vector2(.12f,large ? (registered ? .4f : 0) : registered ? .55f : .26f);
-        view.guest.rectTransform.anchorMax=new Vector2(.88f,large ? (registered ? 1 : .37f) : registered ? .87f : .47f);
-        view.guest.rectTransform.offsetMin=view.guest.rectTransform.offsetMax=Vector2.zero;
+        view.guest.text=registered ? "Guest " + guestSession.nickname + "\nNames and times are public" : "Names and times are public";
         view.deleteGuest.gameObject.SetActive(registered);
         view.deleteGuest.interactable=registered && !busy; view.register.interactable=!busy; view.refresh.interactable=!busy;
         view.submit.interactable=registered && !busy && (selectedSubmission ?? progress.lastVictory)!=null;
@@ -287,6 +283,7 @@ public sealed class MetaMenuController : MonoBehaviour
     {
         if (busy) return;
         string nickname=view.nickname.text.Trim();
+        view.nickname.DeactivateInputField();
         if (!System.Text.RegularExpressions.Regex.IsMatch(nickname,@"^[A-Za-z0-9_]{3,16}$"))
         { SetStatus("Use 3–16 letters, numbers or underscores."); return; }
         SetBusy(true); SetStatus("Loading\nRegistering guest…");

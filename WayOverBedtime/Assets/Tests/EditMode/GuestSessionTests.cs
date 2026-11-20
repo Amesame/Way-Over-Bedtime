@@ -3,12 +3,25 @@ using WayOverBedtime.Data;
 
 public class GuestSessionTests
 {
+#if UNITY_EDITOR
+    private string previousRoot;
+    private string fixtureRoot;
+
     [SetUp]
-    [TearDown]
-    public void ClearSession()
+    public void UseIsolatedGuest()
     {
-        GuestSession.Clear();
+        previousRoot = LocalStore.EditorRootOverride;
+        fixtureRoot = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "wob-guest-" + System.Guid.NewGuid());
+        LocalStore.EditorRootOverride = fixtureRoot;
     }
+
+    [TearDown]
+    public void RestoreStore()
+    {
+        LocalStore.EditorRootOverride = previousRoot;
+        if (System.IO.Directory.Exists(fixtureRoot)) System.IO.Directory.Delete(fixtureRoot, true);
+    }
+#endif
 
     [Test]
     public void SaveLoadAndClearRoundTrip()
