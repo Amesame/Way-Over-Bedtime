@@ -17,10 +17,12 @@ public sealed class GameUiBinder : MonoBehaviour
         pause.Hide();
         pauseAction.onClick.AddListener(TogglePause);
         pause.primary.onClick.AddListener(Resume);
-        retryAction.onClick.AddListener(() => ConfirmLeave(Retry));
-        pause.back.onClick.AddListener(() => ConfirmLeave(NightSelect));
+        retryAction.onClick.AddListener(() => UiDialog.Confirm(pause.transform.parent,
+            "Restart this night?", "Start this night again from the beginning. Your saved campaign progress is safe.", "Restart night", Retry));
+        pause.back.onClick.AddListener(() => UiDialog.Confirm(pause.transform.parent,
+            "End this night?", "Leave this unfinished run and return to the chapter cards. Your saved campaign progress is safe.", "End night", NightSelect));
         settingsAction.onClick.AddListener(() => { pause.Hide(); FindFirstObjectByType<MetaMenuController>()?.ShowSettings(); });
-        helpAction.onClick.AddListener(() => { pause.Hide(); guidance.ShowHelp(() => pause.Show()); });
+        helpAction.onClick.AddListener(() => guidance.OpenHelpFrom(pause));
     }
     private void Update()
     {
@@ -44,6 +46,4 @@ public sealed class GameUiBinder : MonoBehaviour
     public void NightSelect() { UiSessionContext.TitleDestination = "ChooseNight"; UiSceneTransition.Load("TitleScene"); }
     public void PrimaryResult() => FindFirstObjectByType<RunResultPresenter>()?.Primary();
     public void SecondaryResult() => FindFirstObjectByType<RunResultPresenter>()?.Replay();
-    private void ConfirmLeave(UnityEngine.Events.UnityAction action) => UiDialog.Confirm(pause.transform.parent,
-        "End this night?", "This unfinished run will be discarded. Saved campaign progress stays on this device.", "End night", action);
 }

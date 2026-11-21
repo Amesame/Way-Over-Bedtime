@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Failed(Child)" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-20 08:31:29Z" end-time="2026-11-20 08:31:35Z" duration="5.8270576">
+  <test-suite type="TestSuite" id="1062" name="WayOverBedtime" fullname="WayOverBedtime" runstate="Runnable" testcasecount="40" result="Failed" site="Child" start-time="2026-11-20 08:31:29Z" end-time="2026-11-20 08:31:35Z" duration="5.827058" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1060" name="WayOverBedtime.Tests.PlayMode.dll" fullname="UiTestStorage" classname="UiTestStorage" runstate="Runnable" testcasecount="40" result="Failed" site="Child" start-time="2026-11-20 08:31:29Z" end-time="2026-11-20 08:31:35Z" duration="5.821746" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="230183" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1017" name="GuidancePointerTests" fullname="GuidancePointerTests" classname="GuidancePointerTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-11-20 08:31:29Z" end-time="2026-11-20 08:31:35Z" duration="5.816618" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1018" name="FirstRunBriefingPauseAndManualHelp" fullname="GuidancePointerTests.FirstRunBriefingPauseAndManualHelp" methodname="FirstRunBriefingPauseAndManualHelp" classname="GuidancePointerTests" runstate="Runnable" seed="1755849550" result="Failed" start-time="2026-11-20 08:31:29Z" end-time="2026-11-20 08:31:32Z" duration="3.151940" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Expected string length 19 but was 20. Strings differ at index 0.
+  Expected: "Keep your eyes open"
+  But was:  "Pretend to be asleep"
+  -----------^
+]]></message>
+            <stack-trace><![CDATA[at GuidancePointerTests+<FirstRunBriefingPauseAndManualHelp>d__5.MoveNext () [0x00308] in /home/sliderboo/.cache/wob-audit-jFdSBG/probe/Assets/Tests/PlayMode/GuidancePointerTests.cs:84
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@353f8d76a670/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[Guidance route TitleScene PlayNightButton (159.36, 279.84) → PlayNightButton
+Guidance route GameScene Back (93.86, 77.38) → Back
+Guidance route GameScene SecondaryAction (311.50, 72.10) → SecondaryAction
+Guidance route GameScene PrimaryAction (537.10, 77.38) → PrimaryAction
+Guidance route GameScene Back (93.86, 77.38) → Back
+Guidance route GameScene PrimaryAction (537.10, 77.38) → PrimaryAction
+Guidance route GameScene PrimaryAction (537.10, 77.38) → PrimaryAction
+]]></output>
+        </test-case>
+        <test-case id="1019" name="HomeAndDefeatRestoreTheirOwningPage" fullname="GuidancePointerTests.HomeAndDefeatRestoreTheirOwningPage" methodname="HomeAndDefeatRestoreTheirOwningPage" classname="GuidancePointerTests" runstate="Runnable" seed="231766580" result="Passed" start-time="2026-11-20 08:31:32Z" end-time="2026-11-20 08:31:35Z" duration="2.658072" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Guidance route TitleScene HelpButton (538.56, 48.96) → HelpButton
+Guidance route TitleScene Back (93.86, 77.38) → Back
+Guidance route DeathScene Help (467.80, 62.59) → Help
+Guidance route DeathScene Back (93.86, 77.38) → Back
+Guidance route DeathScene PrimaryAction (172.20, 62.59) → PrimaryAction
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: /home/sliderboo/.config/unity3d/WobGuestDiagnostics/WayOverBedtime/TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

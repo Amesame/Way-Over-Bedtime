@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Failed(Child)" total="5" passed="1" failed="4" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-20 16:22:23Z" end-time="2026-11-20 16:47:37Z" duration="1514.0951525">
+  <test-suite type="TestSuite" id="1075" name="WayOverBedtime" fullname="WayOverBedtime" runstate="Runnable" testcasecount="52" result="Failed" site="Child" start-time="2026-11-20 16:22:23Z" end-time="2026-11-20 16:47:37Z" duration="1514.095153" total="5" passed="1" failed="4" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1073" name="WayOverBedtime.Tests.PlayMode.dll" fullname="UiTestStorage" classname="UiTestStorage" runstate="Runnable" testcasecount="52" result="Failed" site="Child" start-time="2026-11-20 16:22:23Z" end-time="2026-11-20 16:47:37Z" duration="1514.081011" total="5" passed="1" failed="4" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="104001" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1006" name="EncounterWalkthrough" fullname="EncounterWalkthrough" classname="EncounterWalkthrough" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-11-20 16:22:23Z" end-time="2026-11-20 16:47:37Z" duration="1513.989828" total="5" passed="1" failed="4" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1007" name="FightThroughMother" fullname="EncounterWalkthrough.FightThroughMother" methodname="FightThroughMother" classname="EncounterWalkthrough" runstate="Runnable" seed="1777958688" result="Passed" start-time="2026-11-20 16:22:23Z" end-time="2026-11-20 16:24:19Z" duration="116.224433" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Timeout" value="600000" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene ChooseNightButton (159.36, 216.00) → ChooseNightButton
+Pointer route TitleScene Night1Button (125.01, 240.00) → Night1Button
+Pointer route GameScene PrimaryAction (518.40, 72.10) → PrimaryAction
+Night ended: Mother
+Encounter journey 1 natural defeat Mother → Retry
+Pointer route DeathScene PrimaryAction (109.41, 52.69) → PrimaryAction
+Pointer route GameScene PrimaryAction (518.40, 72.10) → PrimaryAction
+Encounter journey 1 objective 0
+Encounter journey 1 objective 10
+Encounter journey 1 cue Mother, progress 12
+Encounter journey 1 objective 20
+Encounter journey 1 cue Mother, progress 26
+Encounter journey 1 objective 30
+Encounter journey 1 objective 40
+Encounter journey 1 cue Mother, progress 45
+Encounter journey 1 objective 50
+Encounter journey 1 60 saved, unlocked 2, badges First Night
+Pointer route WinScene PrimaryAction (109.41, 52.69) → PrimaryAction
+]]></output>
+        </test-case>
+        <test-case id="1008" name="JumpThroughParents" fullname="EncounterWalkthrough.JumpThroughParents" methodname="JumpThroughParents" classname="EncounterWalkthrough" runstate="Runnable" seed="972111386" result="Failed" start-time="2026-11-20 16:24:20Z" end-time="2026-11-20 16:25:23Z" duration="63.135763" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Timeout" value="900000" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Obstacle
+  Expected string length 8 but was 10. Strings differ at index 0.
+  Expected: "WinScene"
+  But was:  "DeathScene"
+  -----------^
+]]></message>
+            <stack-trace><![CDATA[at EncounterWalkthrough+<WaitForResult>d__21.MoveNext () [0x0009f] in /home/sliderboo/.cache/wob-audit-jFdSBG/playthrough/Assets/Tests/PlayMode/EncounterWalkthrough.cs:264
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@353f8d76a670/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[Pointer route TitleScene ChooseNightButton (159.36, 216.00) → ChooseNightButton
+Pointer route TitleScene Night2Button (320.00, 240.00) → Night2Button
+Pointer route Night2Scene PrimaryAction (518.40, 72.10) → PrimaryAction
+Night ended: Obstacle
+Encounter journey 2 natural defeat Obstacle → Retry
+Pointer route DeathScene PrimaryAction (109.41, 52.69) → PrimaryAction
+Pointer route Night2Scene PrimaryAction (518.40, 72.10) → PrimaryAction
+Encounter journey 2 objective 0
+Encounter journey 2 cue Mother, progress 5
+Encounter journey 2 objective 10
+Encounter journey 2 cue Father, progress 11
+Night ended: Obstacle
+]]></output>
+        </test-case>
+        <test-case id="1010" name="ReleaseAtFathersFalseDeparture" fullname="EncounterWalkthrough.ReleaseAtFathersFalseDeparture" methodname="ReleaseAtFathersFalseDeparture" classname="EncounterWalkthrough" runstate="Runnable" seed="987078518" result="Failed" start-time="2026-11-20 16:25:23Z" end-time="2026-11-20 16:33:18Z" duration="475.636999" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Timeout" value="180000" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[Timeout value of 180000 ms was exceeded. If this is intended, increase the timeout value using a TimeoutAttribute.]]></message>
+            <stack-trace><![CDATA[]]></stack-trace>
+          </failure>
+          <output><![CDATA[Pointer route Night2Scene PrimaryAction (518.40, 72.10) → PrimaryAction
+]]></output>
+        </test-case>
+        <test-case id="1009" name="RunThroughShadow" fullname="EncounterWalkthrough.RunThroughShadow" methodname="RunThroughShadow" classname="EncounterWalkthrough" runstate="Runnable" seed="896940419" result="Failed" start-time="2026-11-20 16:33:18Z" end-time="2026-11-20 16:33:35Z" duration="16.666922" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Timeout" value="900000" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Expected string length 11 but was 10. Strings differ at index 0.
+  Expected: "Night3Scene"
+  But was:  "TitleScene"
+  -----------^
+]]></message>
+            <stack-trace><![CDATA[at EncounterWalkthrough+<StartPlaying>d__17.MoveNext () [0x0002d] in /home/sliderboo/.cache/wob-audit-jFdSBG/playthrough/Assets/Tests/PlayMode/EncounterWalkthrough.cs:220
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@353f8d76a670/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[Pointer route TitleScene ChooseNightButton (159.36, 216.00) → ChooseNightButton
+Pointer route TitleScene Night3Button (514.99, 240.00) → Night3Button
+]]></output>
+        </test-case>
+        <test-case id="1011" name="SleepThroughShadow" fullname="EncounterWalkthrough.SleepThroughShadow" methodname="SleepThroughShadow" classname="EncounterWalkthrough" runstate="Runnable" seed="1671186041" result="Failed" start-time="2026-11-20 16:33:35Z" end-time="2026-11-20 16:47:37Z" duration="841.849383" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Timeout" value="180000" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[Timeout value of 180000 ms was exceeded. If this is intended, increase the timeout value using a TimeoutAttribute.]]></message>
+            <stack-trace><![CDATA[]]></stack-trace>
+          </failure>
+          <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: /home/sliderboo/.config/unity3d/SMAICAO/WayOverBedtime/TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -176,8 +176,16 @@ public static class PhaseAReferencePreview
             float until = Time.realtimeSinceStartup + 3.5f;
             while (Time.realtimeSinceStartup < until) await Awaitable.NextFrameAsync();
             if (name=="Night3Scene") await Frame("night-3-flashlight");
-            PlayerScript.Instance.PullPhoneOut();
-            await Frame(name+"-phone-hud");
+            await RaisePhoneForCapture(name);
+            // Hold one playable pose while the visual observer reads multiple viewports.
+            // Otherwise a slow capture lets the untended lane game lose mid-specimen.
+            float clock = Time.timeScale;
+            try
+            {
+                Time.timeScale = 0;
+                await Frame(name+"-phone-hud");
+            }
+            finally { Time.timeScale = clock; }
             PlayerScript.Instance.PutPhoneAway();
             var binder=UnityEngine.Object.FindFirstObjectByType<GameUiBinder>();
             await Frame(name+"-pause",binder.ShowPause);
@@ -190,7 +198,39 @@ public static class PhaseAReferencePreview
             }
             var presenter=UnityEngine.Object.FindFirstObjectByType<DefeatPresentation>();
             await Frame(name+"-terminal",()=>presenter.Show(name=="GameScene"?DefeatCause.Mother:DefeatCause.Obstacle,NightController.Instance.NightId));
+            if (name == "Night2Scene")
+            {
+                presenter.overlay.SetActive(false);
+                await Frame("Night2Scene-Father-terminal", () => presenter.Show(DefeatCause.Father, 2));
+            }
+            if (name == "Night3Scene")
+            {
+                presenter.overlay.SetActive(false);
+                await Frame("Night3Scene-Shadow-terminal", () => presenter.Show(DefeatCause.Shadow, 3));
+            }
         }
+    }
+
+    static async Awaitable RaisePhoneForCapture(string scene)
+    {
+        var player = PlayerScript.Instance;
+        var visual = player.PlayerVisual;
+        player.PullPhoneOut();
+        double deadline = Time.realtimeSinceStartupAsDouble + 3;
+        while (Time.realtimeSinceStartupAsDouble < deadline)
+        {
+            await Awaitable.NextFrameAsync();
+            if (Vector3.Distance(visual.transform.localPosition, visual.revealedPosition) > .001f)
+                continue;
+            var glass = visual.PhoneScreenBounds;
+            var camera = Camera.main;
+            if (camera == null || !visual.IsPointOnPhoneScreen(glass.center)) continue;
+            var low = camera.WorldToViewportPoint(glass.min);
+            var high = camera.WorldToViewportPoint(glass.max);
+            if (low.z > 0 && low.x >= 0 && low.y >= 0 && high.x <= 1 && high.y <= 1)
+                return;
+        }
+        throw new InvalidOperationException(scene + " did not present its powered phone glass in the camera.");
     }
 
     static async Awaitable Settled()

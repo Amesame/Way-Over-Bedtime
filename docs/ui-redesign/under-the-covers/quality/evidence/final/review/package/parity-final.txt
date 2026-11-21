@@ -1,0 +1,15 @@
+Inventory comparison across the accepted working tree, Android copy, scene verification and final build.
+accepted-final: 1375 files, a71fad7d1ee7b54df7b518ab242a9b67c6a40d3a0209887eac76b3150c95f1a7
+working-final: 1375 files, a71fad7d1ee7b54df7b518ab242a9b67c6a40d3a0209887eac76b3150c95f1a7
+android-final: 1375 files, a71fad7d1ee7b54df7b518ab242a9b67c6a40d3a0209887eac76b3150c95f1a7
+imported-final: 1375 files, a71fad7d1ee7b54df7b518ab242a9b67c6a40d3a0209887eac76b3150c95f1a7
+built-final: 1375 files, a71fad7d1ee7b54df7b518ab242a9b67c6a40d3a0209887eac76b3150c95f1a7
+after-release: 1375 files, a71fad7d1ee7b54df7b518ab242a9b67c6a40d3a0209887eac76b3150c95f1a7
+
+Build entry point BuildAndroid.VerifyUiRedesign, Unity 6000.3.8f1.
+Aggregate cpu.max 200000 100000; allowed logical CPUs 2,4,6,8; nice 15.
+Unity job worker count 2, IL2CPP --jobs=2 --bee-jobs=2, JVM active processors 2, isolated offline Gradle worker maximum 2.
+Sampled process identities: Analytics (1), Unity (1), Unity.ILPP.Runn (1), UnityAutoQuitte (1), UnityLinker (1), UnityPackageMan (1), UnityShaderComp (1), adb (2), bash (2), bee_backend (4), clang++ (8), dotnet (2), il2cpp (1), java (3), ld.lld (1), llvm-objcopy (1), mono (1), netcorerun (3), ninja (1), python (2), unzip (1)
+Staged APK and delivery APK matched with cmp: 60730338 bytes, SHA-256 5cff6c5a20b05e83d37b94ea1de2564e0d7196c27ed8cdeea141859ec4f11f32.
+
+The scene-verification service invocation 7ca8d62881484c2e811fb55ca707db25 passed all six scenes and stopped before packaging because rg was absent from the service PATH. Invocation b89490998b1540c0bcc777a670ecc351 resumed from that checkpoint with the same resource limits, produced the single final APK, and exited successfully (status 0).

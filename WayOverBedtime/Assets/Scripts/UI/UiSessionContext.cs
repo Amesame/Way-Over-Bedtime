@@ -14,6 +14,8 @@ public sealed class RunUiSummary
     public int objectiveProgress;
     public string[] awardedBadges = Array.Empty<string>();
     public int unlockedNight;
+    public int newlyUnlockedNight;
+    public bool replayedClear;
     public bool submissionEligible;
     public SaveStatus saveOutcome;
     public string saveError;
@@ -25,5 +27,6 @@ public static class UiSessionContext
 {
     public static RunUiSummary Result;
     public static string TitleDestination;
+    public static string BriefingOrigin;
     public static string SceneForNight(int night) => night == 2 ? "Night2Scene" : night == 3 ? "Night3Scene" : "GameScene";
 }

@@ -23,7 +23,7 @@ public sealed class PaperLedgerRow : MonoBehaviour
         first.color = accent;
         middle.text = detail;
         last.text = value;
-        firstColumn.flexibleWidth = ranking ? .15f : .24f;
+        firstColumn.flexibleWidth = ranking ? .20f : .24f;
         lastColumn.flexibleWidth = ranking ? .25f : .21f;
     }
 }

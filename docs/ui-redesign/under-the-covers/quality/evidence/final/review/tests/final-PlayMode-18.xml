@@ -1,0 +1,492 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="47" result="Passed" total="47" passed="47" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-20 19:29:57Z" end-time="2026-11-20 19:32:29Z" duration="152.3363412">
+  <test-suite type="TestSuite" id="1069" name="WayOverBedtime" fullname="WayOverBedtime" runstate="Runnable" testcasecount="47" result="Passed" start-time="2026-11-20 19:29:57Z" end-time="2026-11-20 19:32:29Z" duration="152.336341" total="47" passed="47" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1067" name="WayOverBedtime.Tests.PlayMode.dll" fullname="UiTestStorage" classname="UiTestStorage" runstate="Runnable" testcasecount="47" result="Passed" start-time="2026-11-20 19:29:57Z" end-time="2026-11-20 19:32:29Z" duration="152.330658" total="47" passed="47" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="73329" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1004" name="AudioSeparationTests" fullname="AudioSeparationTests" classname="AudioSeparationTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-20 19:29:57Z" end-time="2026-11-20 19:29:58Z" duration="0.616959" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1005" name="EnemyAndPhoneAudioUseSeparateSources" fullname="AudioSeparationTests.EnemyAndPhoneAudioUseSeparateSources" methodname="EnemyAndPhoneAudioUseSeparateSources" classname="AudioSeparationTests" runstate="Runnable" seed="1984196608" result="Passed" start-time="2026-11-20 19:29:57Z" end-time="2026-11-20 19:29:58Z" duration="0.610275" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1006" name="FightPandaInputTests" fullname="FightPandaInputTests" classname="FightPandaInputTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-20 19:29:58Z" end-time="2026-11-20 19:30:18Z" duration="20.683478" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1007" name="HiddenPhoneClosedEyesAndPauseBlockAttacks" fullname="FightPandaInputTests.HiddenPhoneClosedEyesAndPauseBlockAttacks" methodname="HiddenPhoneClosedEyesAndPauseBlockAttacks" classname="FightPandaInputTests" runstate="Runnable" seed="696986694" result="Passed" start-time="2026-11-20 19:29:58Z" end-time="2026-11-20 19:30:05Z" duration="7.431553" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1009" name="RapidAttacks_ThenSwipeDown_PutsPhoneAwayWithoutClosingEyes" fullname="FightPandaInputTests.RapidAttacks_ThenSwipeDown_PutsPhoneAwayWithoutClosingEyes" methodname="RapidAttacks_ThenSwipeDown_PutsPhoneAwayWithoutClosingEyes" classname="FightPandaInputTests" runstate="Runnable" seed="1765877499" result="Passed" start-time="2026-11-20 19:30:05Z" end-time="2026-11-20 19:30:08Z" duration="3.178643" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1010" name="StuckDuplicateTouchId_DoesNotToggleEyesAndAllowsAttackTaps" fullname="FightPandaInputTests.StuckDuplicateTouchId_DoesNotToggleEyesAndAllowsAttackTaps" methodname="StuckDuplicateTouchId_DoesNotToggleEyesAndAllowsAttackTaps" classname="FightPandaInputTests" runstate="Runnable" seed="69373328" result="Passed" start-time="2026-11-20 19:30:08Z" end-time="2026-11-20 19:30:12Z" duration="3.586905" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1008" name="SwipeDownFromPhoneScreen_PutsPhoneAwayWithoutClosingEyes" fullname="FightPandaInputTests.SwipeDownFromPhoneScreen_PutsPhoneAwayWithoutClosingEyes" methodname="SwipeDownFromPhoneScreen_PutsPhoneAwayWithoutClosingEyes" classname="FightPandaInputTests" runstate="Runnable" seed="463073823" result="Passed" start-time="2026-11-20 19:30:12Z" end-time="2026-11-20 19:30:15Z" duration="3.181515" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1011" name="TwoDistinctFingersHeld_ClosesAndOpensEyes" fullname="FightPandaInputTests.TwoDistinctFingersHeld_ClosesAndOpensEyes" methodname="TwoDistinctFingersHeld_ClosesAndOpensEyes" classname="FightPandaInputTests" runstate="Runnable" seed="221277956" result="Passed" start-time="2026-11-20 19:30:15Z" end-time="2026-11-20 19:30:18Z" duration="3.303145" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1012" name="GameSceneWiringTests" fullname="GameSceneWiringTests" classname="GameSceneWiringTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-20 19:30:18Z" end-time="2026-11-20 19:30:31Z" duration="13.020872" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1013" name="GameScene_HasRefactoredComponents" fullname="GameSceneWiringTests.GameScene_HasRefactoredComponents" methodname="GameScene_HasRefactoredComponents" classname="GameSceneWiringTests" runstate="Runnable" seed="1495425466" result="Passed" start-time="2026-11-20 19:30:18Z" end-time="2026-11-20 19:30:19Z" duration="0.172661" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1014" name="NightScenes_ParentRendersBehindDoorAndDoorCyclesSprites" fullname="GameSceneWiringTests.NightScenes_ParentRendersBehindDoorAndDoorCyclesSprites" methodname="NightScenes_ParentRendersBehindDoorAndDoorCyclesSprites" classname="GameSceneWiringTests" runstate="Runnable" seed="1803641680" result="Passed" start-time="2026-11-20 19:30:19Z" end-time="2026-11-20 19:30:31Z" duration="12.847121" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1015" name="GuidancePointerTests" fullname="GuidancePointerTests" classname="GuidancePointerTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-20 19:30:31Z" end-time="2026-11-20 19:30:53Z" duration="21.651202" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1017" name="EveryChapterRestoresItsBriefingAndChapterSelection" fullname="GuidancePointerTests.EveryChapterRestoresItsBriefingAndChapterSelection" methodname="EveryChapterRestoresItsBriefingAndChapterSelection" classname="GuidancePointerTests" runstate="Runnable" seed="569310678" result="Passed" start-time="2026-11-20 19:30:31Z" end-time="2026-11-20 19:30:42Z" duration="10.232996" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene ChooseNightButton (159.36, 216.00) → ChooseNightButton
+Pointer route TitleScene Night1Button (125.01, 240.00) → Night1Button
+Pointer route GameScene SecondaryAction (314.33, 72.10) → SecondaryAction
+Pointer route GameScene PrimaryAction (528.41, 72.10) → PrimaryAction
+Pointer route GameScene Back (102.90, 72.10) → Back
+Pointer route GameScene Back (102.90, 72.10) → Back
+Pointer route GameScene Back (93.25, 72.10) → Back
+Pointer route TitleScene Night2Button (320.00, 240.00) → Night2Button
+Pointer route Night2Scene SecondaryAction (314.33, 72.10) → SecondaryAction
+Pointer route Night2Scene PrimaryAction (528.41, 72.10) → PrimaryAction
+Pointer route Night2Scene Back (102.90, 72.10) → Back
+Pointer route Night2Scene Back (102.90, 72.10) → Back
+Pointer route Night2Scene Back (93.25, 72.10) → Back
+Pointer route TitleScene Night3Button (514.99, 240.00) → Night3Button
+Pointer route Night3Scene SecondaryAction (314.33, 72.10) → SecondaryAction
+Pointer route Night3Scene PrimaryAction (528.41, 72.10) → PrimaryAction
+Pointer route Night3Scene Back (102.90, 72.10) → Back
+Pointer route Night3Scene Back (102.90, 72.10) → Back
+Pointer route Night3Scene Back (93.25, 72.10) → Back
+]]></output>
+        </test-case>
+        <test-case id="1016" name="FirstRunBriefingPauseAndManualHelp" fullname="GuidancePointerTests.FirstRunBriefingPauseAndManualHelp" methodname="FirstRunBriefingPauseAndManualHelp" classname="GuidancePointerTests" runstate="Runnable" seed="1362843205" result="Passed" start-time="2026-11-20 19:30:42Z" end-time="2026-11-20 19:30:50Z" duration="8.740185" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene PlayNightButton (159.36, 279.84) → PlayNightButton
+Pointer route GameScene Back (102.90, 72.10) → Back
+Pointer route GameScene SecondaryAction (314.33, 72.10) → SecondaryAction
+Pointer route GameScene PrimaryAction (528.41, 72.10) → PrimaryAction
+Pointer route GameScene MotherMusicExample (374.68, 160.72) → MotherMusicExample
+Pointer route GameScene MotherMusicExample (374.68, 160.72) → MotherMusicExample
+Pointer route GameScene FatherMusicExample (526.11, 160.72) → FatherMusicExample
+Pointer route GameScene Back (102.90, 72.10) → Back
+Pointer route GameScene PrimaryAction (528.41, 72.10) → PrimaryAction
+Pointer route GameScene PrimaryAction (528.41, 72.10) → PrimaryAction
+Pointer route GameScene PrimaryAction (528.41, 72.10) → PrimaryAction
+Pointer route GameScene PrimaryAction (518.40, 72.10) → PrimaryAction
+Pointer route GameScene PauseHud (55.43, 438.43) → PauseHud
+Pointer route GameScene Help (238.68, 211.65) → Help
+Pointer route GameScene Back (102.90, 72.10) → Back
+Pointer route GameScene PrimaryAction (320.00, 305.62) → PrimaryAction
+]]></output>
+        </test-case>
+        <test-case id="1018" name="HomeAndDefeatRestoreTheirOwningPage" fullname="GuidancePointerTests.HomeAndDefeatRestoreTheirOwningPage" methodname="HomeAndDefeatRestoreTheirOwningPage" classname="GuidancePointerTests" runstate="Runnable" seed="527634121" result="Passed" start-time="2026-11-20 19:30:50Z" end-time="2026-11-20 19:30:53Z" duration="2.669492" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene HelpButton (538.56, 48.96) → HelpButton
+Pointer route TitleScene Back (102.90, 72.10) → Back
+Pointer route DeathScene Help (378.89, 52.69) → Help
+Pointer route DeathScene Back (102.90, 72.10) → Back
+Pointer route DeathScene PrimaryAction (109.41, 52.69) → PrimaryAction
+]]></output>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1019" name="LeaderboardClientTests" fullname="LeaderboardClientTests" classname="LeaderboardClientTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-20 19:30:53Z" end-time="2026-11-20 19:30:53Z" duration="0.010803" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1023" name="DeleteGuestTreatsEmpty204AsSuccess" fullname="LeaderboardClientTests.DeleteGuestTreatsEmpty204AsSuccess" methodname="DeleteGuestTreatsEmpty204AsSuccess" classname="LeaderboardClientTests" runstate="Runnable" seed="736306" result="Passed" start-time="2026-11-20 19:30:53Z" end-time="2026-11-20 19:30:53Z" duration="0.002079" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1024" name="NetworkFailureIsRetryable" fullname="LeaderboardClientTests.NetworkFailureIsRetryable" methodname="NetworkFailureIsRetryable" classname="LeaderboardClientTests" runstate="Runnable" seed="527508744" result="Passed" start-time="2026-11-20 19:30:53Z" end-time="2026-11-20 19:30:53Z" duration="0.002926" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1020" name="RegisterGuestSerialisesNicknameAndParsesToken" fullname="LeaderboardClientTests.RegisterGuestSerialisesNicknameAndParsesToken" methodname="RegisterGuestSerialisesNicknameAndParsesToken" classname="LeaderboardClientTests" runstate="Runnable" seed="1172089688" result="Passed" start-time="2026-11-20 19:30:53Z" end-time="2026-11-20 19:30:53Z" duration="0.001805" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1022" name="RejectedResponseExposesStableErrorCode" fullname="LeaderboardClientTests.RejectedResponseExposesStableErrorCode" methodname="RejectedResponseExposesStableErrorCode" classname="LeaderboardClientTests" runstate="Runnable" seed="1632160714" result="Passed" start-time="2026-11-20 19:30:53Z" end-time="2026-11-20 19:30:53Z" duration="0.001465" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1021" name="SubmitRunUsesBearerAndStableRunId" fullname="LeaderboardClientTests.SubmitRunUsesBearerAndStableRunId" methodname="SubmitRunUsesBearerAndStableRunId" classname="LeaderboardClientTests" runstate="Runnable" seed="548240921" result="Passed" start-time="2026-11-20 19:30:53Z" end-time="2026-11-20 19:30:53Z" duration="0.001318" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1025" name="LedgerJourneyTests" fullname="LedgerJourneyTests" classname="LedgerJourneyTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-20 19:30:53Z" end-time="2026-11-20 19:31:01Z" duration="8.129625" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1027" name="CachedRankingsSurviveOfflineReplyWhileReadingAnotherSection" fullname="LedgerJourneyTests.CachedRankingsSurviveOfflineReplyWhileReadingAnotherSection" methodname="CachedRankingsSurviveOfflineReplyWhileReadingAnotherSection" classname="LedgerJourneyTests" runstate="Runnable" seed="817071967" result="Passed" start-time="2026-11-20 19:30:53Z" end-time="2026-11-20 19:30:56Z" duration="2.922678" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene LeaderboardButton (274.88, 48.96) → LeaderboardButton
+Pointer route TitleScene RefreshButton (541.71, 50.90) → RefreshButton
+Pointer route TitleScene RefreshButton (541.71, 50.90) → RefreshButton
+Pointer route TitleScene Tab1 (402.92, 423.21) → Tab1
+Pointer route TitleScene Tab0 (265.22, 423.21) → Tab0
+Pointer route TitleScene BoardNight2Button (230.09, 236.45) → BoardNight2Button
+Tween is started on GameObject that is not active in hierarchy: ActionSlip. To disable this warning, set 'PrimeTweenConfig.warnTweenOnDisabledTarget = false;'.
+Pointer route TitleScene RefreshButton (541.71, 50.90) → RefreshButton
+]]></output>
+        </test-case>
+        <test-case id="1026" name="OfferedVictoryCanRegisterSubmitAndRetryWithoutLosingItsRunId" fullname="LedgerJourneyTests.OfferedVictoryCanRegisterSubmitAndRetryWithoutLosingItsRunId" methodname="OfferedVictoryCanRegisterSubmitAndRetryWithoutLosingItsRunId" classname="LedgerJourneyTests" runstate="Runnable" seed="330031502" result="Passed" start-time="2026-11-20 19:30:56Z" end-time="2026-11-20 19:30:59Z" duration="3.192259" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route WinScene Submit (524.71, 52.69) → Submit
+Pointer route TitleScene NicknameInput (317.67, 183.06) → Caret
+Pointer route TitleScene RegisterButton (502.32, 183.06) → RegisterButton
+Pointer route TitleScene SubmitButton (541.71, 50.90) → SubmitButton
+Pointer route TitleScene RetrySubmission (385.89, 244.79) → RetrySubmission
+]]></output>
+        </test-case>
+        <test-case id="1028" name="RejectedSubmissionRemainsReadableWhenTheLedgerReopens" fullname="LedgerJourneyTests.RejectedSubmissionRemainsReadableWhenTheLedgerReopens" methodname="RejectedSubmissionRemainsReadableWhenTheLedgerReopens" classname="LedgerJourneyTests" runstate="Runnable" seed="2137175524" result="Passed" start-time="2026-11-20 19:30:59Z" end-time="2026-11-20 19:31:01Z" duration="2.013653" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene LeaderboardButton (274.88, 48.96) → LeaderboardButton
+Pointer route TitleScene Tab2 (540.62, 423.21) → Tab2
+Pointer route TitleScene SubmitButton (541.71, 50.90) → SubmitButton
+Pointer route TitleScene Back (101.27, 51.43) → Back
+Pointer route TitleScene LeaderboardButton (274.88, 48.96) → LeaderboardButton
+]]></output>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1029" name="LifecycleTests" fullname="LifecycleTests" classname="LifecycleTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-20 19:31:01Z" end-time="2026-11-20 19:31:07Z" duration="6.278441" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1030" name="LifecyclePause_ShowsPausePanelAndFreezesRun" fullname="LifecycleTests.LifecyclePause_ShowsPausePanelAndFreezesRun" methodname="LifecyclePause_ShowsPausePanelAndFreezesRun" classname="LifecycleTests" runstate="Runnable" seed="932777370" result="Passed" start-time="2026-11-20 19:31:01Z" end-time="2026-11-20 19:31:07Z" duration="6.277742" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1031" name="MetaMenuTests" fullname="MetaMenuTests" classname="MetaMenuTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-20 19:31:07Z" end-time="2026-11-20 19:31:11Z" duration="3.392889" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1033" name="GameplaySettingsPausesAndResumesRun" fullname="MetaMenuTests.GameplaySettingsPausesAndResumesRun" methodname="GameplaySettingsPausesAndResumesRun" classname="MetaMenuTests" runstate="Runnable" seed="1893102784" result="Passed" start-time="2026-11-20 19:31:07Z" end-time="2026-11-20 19:31:11Z" duration="3.184140" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1032" name="TitleSceneBuildsSettingsAndRecordsPanels" fullname="MetaMenuTests.TitleSceneBuildsSettingsAndRecordsPanels" methodname="TitleSceneBuildsSettingsAndRecordsPanels" classname="MetaMenuTests" runstate="Runnable" seed="707794160" result="Passed" start-time="2026-11-20 19:31:11Z" end-time="2026-11-20 19:31:11Z" duration="0.207976" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1034" name="MinigameHostFreezeTests" fullname="MinigameHostFreezeTests" classname="MinigameHostFreezeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-20 19:31:11Z" end-time="2026-11-20 19:31:19Z" duration="8.261179" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1035" name="Night2HostFreezesWhilePhoneIsHidden" fullname="MinigameHostFreezeTests.Night2HostFreezesWhilePhoneIsHidden" methodname="Night2HostFreezesWhilePhoneIsHidden" classname="MinigameHostFreezeTests" runstate="Runnable" seed="1704253802" result="Passed" start-time="2026-11-20 19:31:11Z" end-time="2026-11-20 19:31:15Z" duration="4.178362" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1036" name="Night3HostFreezesWhilePhoneIsHidden" fullname="MinigameHostFreezeTests.Night3HostFreezesWhilePhoneIsHidden" methodname="Night3HostFreezesWhilePhoneIsHidden" classname="MinigameHostFreezeTests" runstate="Runnable" seed="1068007555" result="Passed" start-time="2026-11-20 19:31:15Z" end-time="2026-11-20 19:31:19Z" duration="4.081218" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1037" name="Night2SceneTests" fullname="Night2SceneTests" classname="Night2SceneTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-20 19:31:19Z" end-time="2026-11-20 19:31:19Z" duration="0.183325" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1038" name="Night2Scene_HasJumpingPandaHostAndView" fullname="Night2SceneTests.Night2Scene_HasJumpingPandaHostAndView" methodname="Night2Scene_HasJumpingPandaHostAndView" classname="Night2SceneTests" runstate="Runnable" seed="1648762686" result="Passed" start-time="2026-11-20 19:31:19Z" end-time="2026-11-20 19:31:19Z" duration="0.182708" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1039" name="Night3SceneTests" fullname="Night3SceneTests" classname="Night3SceneTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-20 19:31:19Z" end-time="2026-11-20 19:31:23Z" duration="3.182021" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1040" name="Night3Scene_HasLaneRunnerAndShadowFlashlight" fullname="Night3SceneTests.Night3Scene_HasLaneRunnerAndShadowFlashlight" methodname="Night3Scene_HasLaneRunnerAndShadowFlashlight" classname="Night3SceneTests" runstate="Runnable" seed="1227465702" result="Passed" start-time="2026-11-20 19:31:19Z" end-time="2026-11-20 19:31:23Z" duration="3.181235" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1041" name="NightInputTests" fullname="NightInputTests" classname="NightInputTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-20 19:31:23Z" end-time="2026-11-20 19:31:33Z" duration="10.463628" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1043" name="Night2_TapStartsJumpingPandaJump" fullname="NightInputTests.Night2_TapStartsJumpingPandaJump" methodname="Night2_TapStartsJumpingPandaJump" classname="NightInputTests" runstate="Runnable" seed="2045770041" result="Passed" start-time="2026-11-20 19:31:23Z" end-time="2026-11-20 19:31:26Z" duration="3.485484" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1042" name="Night2InputDiagnostics" fullname="NightInputTests.Night2InputDiagnostics" methodname="Night2InputDiagnostics" classname="NightInputTests" runstate="Runnable" seed="432751919" result="Passed" start-time="2026-11-20 19:31:26Z" end-time="2026-11-20 19:31:29Z" duration="3.485727" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1044" name="Night3_LaneTapsMoveAdjacentLane" fullname="NightInputTests.Night3_LaneTapsMoveAdjacentLane" methodname="Night3_LaneTapsMoveAdjacentLane" classname="NightInputTests" runstate="Runnable" seed="1355608556" result="Passed" start-time="2026-11-20 19:31:29Z" end-time="2026-11-20 19:31:33Z" duration="3.491473" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1045" name="ResultNavigationTests" fullname="ResultNavigationTests" classname="ResultNavigationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-20 19:31:33Z" end-time="2026-11-20 19:31:41Z" duration="7.524234" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1048" name="NextNightAndRetryKeepTheirLabeledDestinations" fullname="ResultNavigationTests.NextNightAndRetryKeepTheirLabeledDestinations" methodname="NextNightAndRetryKeepTheirLabeledDestinations" classname="ResultNavigationTests" runstate="Runnable" seed="1265403619" result="Passed" start-time="2026-11-20 19:31:33Z" end-time="2026-11-20 19:31:37Z" duration="3.612541" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route WinScene PrimaryAction (109.41, 52.69) → PrimaryAction
+Pointer route WinScene PrimaryAction (109.41, 52.69) → PrimaryAction
+Pointer route DeathScene PrimaryAction (109.41, 52.69) → PrimaryAction
+Pointer route DeathScene PrimaryAction (109.41, 52.69) → PrimaryAction
+]]></output>
+        </test-case>
+        <test-case id="1047" name="RetrySaveAfterWriteFailureAndDiscardWithNewerSchema" fullname="ResultNavigationTests.RetrySaveAfterWriteFailureAndDiscardWithNewerSchema" methodname="RetrySaveAfterWriteFailureAndDiscardWithNewerSchema" classname="ResultNavigationTests" runstate="Runnable" seed="1641716454" result="Passed" start-time="2026-11-20 19:31:37Z" end-time="2026-11-20 19:31:38Z" duration="1.860600" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route WinScene RetrySave (524.71, 52.69) → RetrySave
+Pointer route WinScene PrimaryAction (109.41, 52.69) → PrimaryAction
+Pointer route WinScene PrimaryAction (425.82, 127.39) → PrimaryAction
+]]></output>
+        </test-case>
+        <test-case id="1046" name="SimultaneousConfirmationCommitsOnceAndRestoresInput" fullname="ResultNavigationTests.SimultaneousConfirmationCommitsOnceAndRestoresInput" methodname="SimultaneousConfirmationCommitsOnceAndRestoresInput" classname="ResultNavigationTests" runstate="Runnable" seed="411586284" result="Passed" start-time="2026-11-20 19:31:38Z" end-time="2026-11-20 19:31:39Z" duration="0.736286" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene HelpButton (538.56, 48.96) → HelpButton
+]]></output>
+        </test-case>
+        <test-case id="1049" name="UnsavedResultDialogCoversAndRestoresTheResult" fullname="ResultNavigationTests.UnsavedResultDialogCoversAndRestoresTheResult" methodname="UnsavedResultDialogCoversAndRestoresTheResult" classname="ResultNavigationTests" runstate="Runnable" seed="1730073540" result="Passed" start-time="2026-11-20 19:31:39Z" end-time="2026-11-20 19:31:41Z" duration="1.313628" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route WinScene PrimaryAction (109.41, 52.69) → PrimaryAction
+Pointer route WinScene Back (208.19, 127.39) → Back
+]]></output>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1050" name="ThreatDirectorTests" fullname="ThreatDirectorTests" classname="ThreatDirectorTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-20 19:31:41Z" end-time="2026-11-20 19:31:54Z" duration="13.780522" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1051" name="FatherEncounterIncludesFakeDepartureAndRecheck" fullname="ThreatDirectorTests.FatherEncounterIncludesFakeDepartureAndRecheck" methodname="FatherEncounterIncludesFakeDepartureAndRecheck" classname="ThreatDirectorTests" runstate="Runnable" seed="1862046856" result="Passed" start-time="2026-11-20 19:31:41Z" end-time="2026-11-20 19:31:44Z" duration="3.429555" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1054" name="MotherEncounter_CyclesDoorOpenBeforeInspectionAndClosesAfter" fullname="ThreatDirectorTests.MotherEncounter_CyclesDoorOpenBeforeInspectionAndClosesAfter" methodname="MotherEncounter_CyclesDoorOpenBeforeInspectionAndClosesAfter" classname="ThreatDirectorTests" runstate="Runnable" seed="834423898" result="Passed" start-time="2026-11-20 19:31:44Z" end-time="2026-11-20 19:31:48Z" duration="3.715017" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1053" name="MotherEncounter_DoesNotLoopDoorOpenClipOnEnemySource" fullname="ThreatDirectorTests.MotherEncounter_DoesNotLoopDoorOpenClipOnEnemySource" methodname="MotherEncounter_DoesNotLoopDoorOpenClipOnEnemySource" classname="ThreatDirectorTests" runstate="Runnable" seed="85939305" result="Passed" start-time="2026-11-20 19:31:48Z" end-time="2026-11-20 19:31:51Z" duration="3.334052" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1052" name="ShadowHoldWithFlashlightSurvivesDefence" fullname="ThreatDirectorTests.ShadowHoldWithFlashlightSurvivesDefence" methodname="ShadowHoldWithFlashlightSurvivesDefence" classname="ThreatDirectorTests" runstate="Runnable" seed="2004331335" result="Passed" start-time="2026-11-20 19:31:51Z" end-time="2026-11-20 19:31:54Z" duration="3.300698" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1055" name="UiInteractionTests" fullname="UiInteractionTests" classname="UiInteractionTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-20 19:31:54Z" end-time="2026-11-20 19:32:24Z" duration="29.402439" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1061" name="CompletedSafetyBoundaryDoesNotAdvanceWhilePaused" fullname="UiInteractionTests.CompletedSafetyBoundaryDoesNotAdvanceWhilePaused" methodname="CompletedSafetyBoundaryDoesNotAdvanceWhilePaused" classname="UiInteractionTests" runstate="Runnable" seed="1796309203" result="Passed" start-time="2026-11-20 19:31:54Z" end-time="2026-11-20 19:32:00Z" duration="6.196290" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1056" name="ContactBeginningOnUiRemainsOwnedAfterLeavingItsBounds" fullname="UiInteractionTests.ContactBeginningOnUiRemainsOwnedAfterLeavingItsBounds" methodname="ContactBeginningOnUiRemainsOwnedAfterLeavingItsBounds" classname="UiInteractionTests" runstate="Runnable" seed="939810034" result="Passed" start-time="2026-11-20 19:32:00Z" end-time="2026-11-20 19:32:04Z" duration="3.184418" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1060" name="InterruptedShadowDefenceKeepsEarnedHoldAndRemainingTime" fullname="UiInteractionTests.InterruptedShadowDefenceKeepsEarnedHoldAndRemainingTime" methodname="InterruptedShadowDefenceKeepsEarnedHoldAndRemainingTime" classname="UiInteractionTests" runstate="Runnable" seed="1488310562" result="Passed" start-time="2026-11-20 19:32:04Z" end-time="2026-11-20 19:32:11Z" duration="7.153558" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1057" name="ModalBlocksTapsSwipesAndSettingsReturnsToPause" fullname="UiInteractionTests.ModalBlocksTapsSwipesAndSettingsReturnsToPause" methodname="ModalBlocksTapsSwipesAndSettingsReturnsToPause" classname="UiInteractionTests" runstate="Runnable" seed="610063555" result="Passed" start-time="2026-11-20 19:32:11Z" end-time="2026-11-20 19:32:14Z" duration="3.186815" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1059" name="PhoneSurfaceWorksWithFightRendererDisabled" fullname="UiInteractionTests.PhoneSurfaceWorksWithFightRendererDisabled" methodname="PhoneSurfaceWorksWithFightRendererDisabled" classname="UiInteractionTests" runstate="Runnable" seed="1705921683" result="Passed" start-time="2026-11-20 19:32:14Z" end-time="2026-11-20 19:32:18Z" duration="3.493071" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1058" name="RepeatedPauseAndInterruptedPreparationKeepOriginalPhase" fullname="UiInteractionTests.RepeatedPauseAndInterruptedPreparationKeepOriginalPhase" methodname="RepeatedPauseAndInterruptedPreparationKeepOriginalPhase" classname="UiInteractionTests" runstate="Runnable" seed="1713177617" result="Passed" start-time="2026-11-20 19:32:18Z" end-time="2026-11-20 19:32:24Z" duration="6.186872" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1062" name="UiResponsiveTests" fullname="UiResponsiveTests" classname="UiResponsiveTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-20 19:32:24Z" end-time="2026-11-20 19:32:29Z" duration="5.743232" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1066" name="CancellingGuestDeletionRestoresTheFormAndInputOwner" fullname="UiResponsiveTests.CancellingGuestDeletionRestoresTheFormAndInputOwner" methodname="CancellingGuestDeletionRestoresTheFormAndInputOwner" classname="UiResponsiveTests" runstate="Runnable" seed="681191205" result="Passed" start-time="2026-11-20 19:32:24Z" end-time="2026-11-20 19:32:25Z" duration="1.763620" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene LeaderboardButton (274.88, 48.96) → LeaderboardButton
+Pointer route TitleScene Tab1 (402.92, 423.21) → Tab1
+Pointer route TitleScene DeleteButton (308.53, 183.06) → DeleteButton
+Pointer route TitleScene Back (208.19, 127.39) → Back
+Pointer route TitleScene Back (101.27, 51.43) → Back
+]]></output>
+        </test-case>
+        <test-case id="1063" name="EnlargedChaptersPageWithoutChangingUnlocks" fullname="UiResponsiveTests.EnlargedChaptersPageWithoutChangingUnlocks" methodname="EnlargedChaptersPageWithoutChangingUnlocks" classname="UiResponsiveTests" runstate="Runnable" seed="1558166843" result="Passed" start-time="2026-11-20 19:32:25Z" end-time="2026-11-20 19:32:26Z" duration="0.203332" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1064" name="GuestValidationIsVisibleFromTheGuestTab" fullname="UiResponsiveTests.GuestValidationIsVisibleFromTheGuestTab" methodname="GuestValidationIsVisibleFromTheGuestTab" classname="UiResponsiveTests" runstate="Runnable" seed="1826733581" result="Passed" start-time="2026-11-20 19:32:26Z" end-time="2026-11-20 19:32:28Z" duration="2.262854" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene LeaderboardButton (274.88, 48.96) → LeaderboardButton
+Pointer route TitleScene Tab1 (402.92, 423.21) → Tab1
+Pointer route TitleScene NicknameInput (317.67, 183.06) → Caret
+Pointer route TitleScene RegisterButton (502.32, 183.06) → RegisterButton
+Pointer route TitleScene Tab2 (540.62, 423.21) → Tab2
+Pointer route TitleScene Tab1 (402.92, 423.21) → Tab1
+Pointer route TitleScene Back (101.27, 51.43) → Back
+]]></output>
+        </test-case>
+        <test-case id="1065" name="NewerCampaignNoticeRestoresRecordsAndPreservesTheSave" fullname="UiResponsiveTests.NewerCampaignNoticeRestoresRecordsAndPreservesTheSave" methodname="NewerCampaignNoticeRestoresRecordsAndPreservesTheSave" classname="UiResponsiveTests" runstate="Runnable" seed="478186675" result="Passed" start-time="2026-11-20 19:32:28Z" end-time="2026-11-20 19:32:29Z" duration="1.512271" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene RecordsButton (131.52, 48.96) → RecordsButton
+Pointer route TitleScene PrimaryAction (320.00, 162.38) → PrimaryAction
+Pointer route TitleScene Tab1 (402.92, 423.21) → Tab1
+Pointer route TitleScene Back (101.27, 51.43) → Back
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: /home/sliderboo/.config/unity3d/SMAICAO/WayOverBedtime/TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

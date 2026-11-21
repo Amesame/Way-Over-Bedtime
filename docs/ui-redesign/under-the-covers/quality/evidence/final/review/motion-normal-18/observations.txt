@@ -1,0 +1,151 @@
+PASS Home and requested motion setting
+PASS Paper press scale
+PASS Release restores artwork and keeps hit bounds
+settings-open t=9.827 SettingsPanel=0.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+settings-open t=10.097 SettingsPanel=1.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+settings-open t=10.138 SettingsPanel=1.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+settings-open t=10.183 SettingsPanel=1.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+settings-open t=10.329 SettingsPanel=1.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+settings-open t=10.372 SettingsPanel=1.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+settings-open t=10.414 SettingsPanel=1.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+settings-open t=10.458 SettingsPanel=1.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+settings-open t=10.502 SettingsPanel=1.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+settings-open t=10.547 SettingsPanel=1.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+settings-open t=10.588 SettingsPanel=1.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+settings-open t=10.628 SettingsPanel=1.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS settings-open settles at full opacity
+PASS Music slider tap
+PASS Music slider drag
+PASS Display tab selection
+PASS Saved motion and flash choices
+PASS Settings return
+title: 60 editor frames, median 40.8 ms, p95 47.7 ms, Unity allocated 667 MiB, reserved 985 MiB; llvmpipe (LLVM 22.1.8, 256 bits)
+GameScene-phone-hud (held visual pose): 60 editor frames, median 89.4 ms, p95 90.6 ms, Unity allocated 807 MiB, reserved 1144 MiB; llvmpipe (LLVM 22.1.8, 256 bits)
+GameScene-pause t=33.307 ScreenFrame=0.08 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+GameScene-pause t=33.590 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+GameScene-pause t=33.766 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+GameScene-pause t=33.925 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+GameScene-pause t=34.178 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+GameScene-pause t=34.337 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+GameScene-pause t=34.497 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+GameScene-pause t=34.657 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+GameScene-pause t=34.816 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+GameScene-pause t=34.976 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+GameScene-pause t=35.135 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+GameScene-pause t=35.296 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS GameScene-pause settles at full opacity
+PASS Pause at zero time scale
+PASS Pause content fully visible
+game-confirm t=35.951 ScreenFrame=0.08 FocusStroke=0.00 FocusStroke=0.00
+game-confirm t=36.233 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=1.00
+game-confirm t=36.321 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=1.00
+game-confirm t=36.409 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=1.00
+game-confirm t=36.683 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=1.00
+game-confirm t=36.771 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=1.00
+game-confirm t=36.859 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=1.00
+game-confirm t=36.946 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=1.00
+game-confirm t=37.034 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=1.00
+game-confirm t=37.123 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=1.00
+game-confirm t=37.211 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=1.00
+game-confirm t=37.299 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=1.00
+PASS game-confirm settles at full opacity
+PASS Confirmation owns input
+GameScene-terminal t=38.485 ScreenFrame=0.08
+GameScene-terminal t=38.774 ScreenFrame=1.00
+GameScene-terminal t=38.863 ScreenFrame=1.00
+GameScene-terminal t=38.954 ScreenFrame=1.00
+GameScene-terminal t=39.235 ScreenFrame=1.00
+GameScene-terminal t=39.326 ScreenFrame=1.00
+GameScene-terminal t=39.417 ScreenFrame=1.00
+GameScene-terminal t=39.509 ScreenFrame=1.00
+GameScene-terminal t=39.598 ScreenFrame=1.00
+GameScene-terminal t=39.689 ScreenFrame=1.00
+GameScene-terminal t=39.781 ScreenFrame=1.00
+GameScene-terminal t=39.871 ScreenFrame=1.00
+PASS GameScene-terminal settles at full opacity
+PASS GameScene-terminal reaches full opacity
+Night2Scene-terminal t=46.790 ScreenFrame=0.08
+Night2Scene-terminal t=47.083 ScreenFrame=1.00
+Night2Scene-terminal t=47.176 ScreenFrame=1.00
+Night2Scene-terminal t=47.268 ScreenFrame=1.00
+Night2Scene-terminal t=47.561 ScreenFrame=1.00
+Night2Scene-terminal t=47.655 ScreenFrame=1.00
+Night2Scene-terminal t=47.749 ScreenFrame=1.00
+Night2Scene-terminal t=47.841 ScreenFrame=1.00
+Night2Scene-terminal t=47.933 ScreenFrame=1.00
+Night2Scene-terminal t=48.025 ScreenFrame=1.00
+Night2Scene-terminal t=48.117 ScreenFrame=1.00
+Night2Scene-terminal t=48.209 ScreenFrame=1.00
+PASS Night2Scene-terminal settles at full opacity
+PASS Night2Scene-terminal reaches full opacity
+Night2Scene-Father-terminal t=49.082 ScreenFrame=0.94
+Night2Scene-Father-terminal t=49.404 ScreenFrame=1.00
+Night2Scene-Father-terminal t=49.508 ScreenFrame=1.00
+Night2Scene-Father-terminal t=49.613 ScreenFrame=1.00
+Night2Scene-Father-terminal t=49.934 ScreenFrame=1.00
+Night2Scene-Father-terminal t=50.038 ScreenFrame=1.00
+Night2Scene-Father-terminal t=50.140 ScreenFrame=1.00
+Night2Scene-Father-terminal t=50.244 ScreenFrame=1.00
+Night2Scene-Father-terminal t=50.349 ScreenFrame=1.00
+Night2Scene-Father-terminal t=50.452 ScreenFrame=1.00
+Night2Scene-Father-terminal t=50.557 ScreenFrame=1.00
+Night2Scene-Father-terminal t=50.659 ScreenFrame=1.00
+PASS Night2Scene-Father-terminal settles at full opacity
+PASS Night2Scene-Father-terminal reaches full opacity
+Night3Scene-phone-hud (held visual pose): 60 editor frames, median 97.2 ms, p95 101.6 ms, Unity allocated 811 MiB, reserved 1176 MiB; llvmpipe (LLVM 22.1.8, 256 bits)
+Night3Scene-terminal t=63.720 ScreenFrame=0.08
+Night3Scene-terminal t=64.015 ScreenFrame=1.00
+Night3Scene-terminal t=64.108 ScreenFrame=1.00
+Night3Scene-terminal t=64.204 ScreenFrame=1.00
+Night3Scene-terminal t=64.501 ScreenFrame=1.00
+Night3Scene-terminal t=64.595 ScreenFrame=1.00
+Night3Scene-terminal t=64.688 ScreenFrame=1.00
+Night3Scene-terminal t=64.785 ScreenFrame=1.00
+Night3Scene-terminal t=64.877 ScreenFrame=1.00
+Night3Scene-terminal t=64.971 ScreenFrame=1.00
+Night3Scene-terminal t=65.067 ScreenFrame=1.00
+Night3Scene-terminal t=65.161 ScreenFrame=1.00
+PASS Night3Scene-terminal settles at full opacity
+PASS Night3Scene-terminal reaches full opacity
+Night3Scene-Shadow-terminal t=66.026 ScreenFrame=0.93
+Night3Scene-Shadow-terminal t=66.344 ScreenFrame=1.00
+Night3Scene-Shadow-terminal t=66.444 ScreenFrame=1.00
+Night3Scene-Shadow-terminal t=66.544 ScreenFrame=1.00
+Night3Scene-Shadow-terminal t=66.854 ScreenFrame=1.00
+Night3Scene-Shadow-terminal t=66.952 ScreenFrame=1.00
+Night3Scene-Shadow-terminal t=67.052 ScreenFrame=1.00
+Night3Scene-Shadow-terminal t=67.152 ScreenFrame=1.00
+Night3Scene-Shadow-terminal t=67.252 ScreenFrame=1.00
+Night3Scene-Shadow-terminal t=67.353 ScreenFrame=1.00
+Night3Scene-Shadow-terminal t=67.452 ScreenFrame=1.00
+Night3Scene-Shadow-terminal t=67.553 ScreenFrame=1.00
+PASS Night3Scene-Shadow-terminal settles at full opacity
+PASS Night3Scene-Shadow-terminal reaches full opacity
+defeat-opening t=68.621 ScreenFrame=0.98 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+defeat-opening t=68.790 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+defeat-opening t=68.834 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+defeat-opening t=68.879 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+defeat-opening t=69.024 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+defeat-opening t=69.069 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+defeat-opening t=69.114 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+defeat-opening t=69.158 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+defeat-opening t=69.202 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+defeat-opening t=69.246 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+defeat-opening t=69.291 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+defeat-opening t=69.335 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS defeat-opening settles at full opacity
+PASS defeat-1-Mother reaches full opacity
+win-opening t=74.310 ScreenFrame=0.65 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+win-opening t=74.476 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+win-opening t=74.519 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+win-opening t=74.563 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+win-opening t=74.705 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+win-opening t=74.748 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+win-opening t=74.796 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+win-opening t=74.841 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+win-opening t=74.885 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+win-opening t=74.928 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+win-opening t=74.972 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+win-opening t=75.015 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS win-opening settles at full opacity
+PASS win-1-None reaches full opacity

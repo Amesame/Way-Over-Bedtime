@@ -21,7 +21,8 @@ public sealed class UiEntryPager : MonoBehaviour
         bool large=page.Large; wasLarge=large;
         for(int i=0;i<entries.Length;i++) { entries[i].SetActive(!large || i==index); if(actions!=null && i<actions.Length) actions[i].SetActive(!large || i==index); }
         previous.gameObject.SetActive(large); next.gameObject.SetActive(large); position.gameObject.SetActive(large);
-        previous.interactable=index>0; next.interactable=index<entries.Length-1;
+        PaperControl.SetPageAvailable(previous, index > 0);
+        PaperControl.SetPageAvailable(next, index + 1 < entries.Length);
         position.text=(index+1)+" / "+entries.Length;
     }
 }

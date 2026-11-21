@@ -1,0 +1,10 @@
+ROUTE tap PlayNightButton (159.36, 279.84) hits Canvas/SafeArea/MetaViews/Home/ScreenFrame/PlayNightButton | Canvas/SafeArea/MetaViews/Home
+ROUTE first entry help=True next hits=Canvas/SafeArea/NightBriefing | Canvas/SafeArea/Guidance/Help/ScreenFrame/Actions/PrimaryAction | Canvas/SafeArea/Guidance/Help
+ROUTE before help=False screen=640x480 scale=1 large=True
+ROUTE tap SecondaryAction (422.05, 37.73) hits Canvas/SafeArea/NightBriefing/ScreenFrame/Actions/SecondaryAction | Canvas/SafeArea/NightBriefing
+ROUTE after help=True next hits=Canvas/SafeArea/NightBriefing | Canvas/SafeArea/Guidance/Help/ScreenFrame/Actions/PrimaryAction | Canvas/SafeArea/Guidance/Help briefing active=True
+ROUTE tap PrimaryAction (524.10, 73.01) hits Canvas/SafeArea/NightBriefing | Canvas/SafeArea/Guidance/Help/ScreenFrame/Actions/PrimaryAction | Canvas/SafeArea/Guidance/Help
+ROUTE after Next help title=The forbidden phone phase=Menu
+ROUTE tap PrimaryAction (217.95, 37.73) hits Canvas/SafeArea/NightBriefing/ScreenFrame/Actions/PrimaryAction | Canvas/SafeArea/NightBriefing | Canvas/SafeArea/Guidance/Help
+ROUTE after Start phase=Playing
+ROUTE end DeathScene title=Caught by Mother

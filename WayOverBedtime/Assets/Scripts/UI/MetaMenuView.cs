@@ -23,6 +23,8 @@ public sealed class MetaMenuView : MonoBehaviour
     public Button[] nightTabs;
     public Image[] nightSelection;
     public GameObject emptyHistoryArtwork, emptyRankArtwork, emptySubmissionArtwork;
+    public UiSectionTabs boardTabs;
+    public TMP_Text rankEmptyTitle, rankEmptyDetail, submissionStatus;
     public PaperLedgerRow ledgerRow;
     public Image[] badgeStamps;
     public TMP_Text[] badgeStates;

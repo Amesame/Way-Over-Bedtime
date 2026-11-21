@@ -11,7 +11,7 @@ public sealed class UiText : MonoBehaviour
     private TMP_Text label;
     private void OnEnable() { revision = -1; Refresh(); }
     private void Update() { if (revision != UiRoot.Revision) Refresh(); }
-    private void Refresh()
+    internal void Refresh()
     {
         label = GetComponent<TMP_Text>();
         var canvas = GetComponentInParent<Canvas>();

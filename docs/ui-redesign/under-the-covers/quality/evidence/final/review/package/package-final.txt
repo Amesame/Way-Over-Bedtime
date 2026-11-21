@@ -1,0 +1,38 @@
+5cff6c5a20b05e83d37b94ea1de2564e0d7196c27ed8cdeea141859ec4f11f32  /home/sliderboo/.cache/wob-audit-jFdSBG/android/Builds/Android/WayOverBedtime.apk
+Bytes 60730338
+No errors detected in compressed data of /home/sliderboo/.cache/wob-audit-jFdSBG/android/Builds/Android/WayOverBedtime.apk.
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: 52c5bb650fa1fbee8ccba7ccd85fa33c54c2bb56caed65eb28e8ffc2f17ab878
+Signer #1 certificate SHA-1 digest: 1e9c1298c31c58b8e1b272c9800cdf6ed611c376
+Signer #1 certificate MD5 digest: 7e190d1c14a5414f0445fb435c5383e0
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 341b9f8490c628308c74c03c54b54d6f1981036b1b59787265031864202f5b80
+Signer #1 public key SHA-1 digest: 13d50906a81dd3122c4be03d233f8c3132012390
+Signer #1 public key MD5 digest: c491251c2fe066e00cea9387b26b3230
+package: name='com.smaicao.wayoverbedtime' versionCode='1' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+sdkVersion:'26'
+targetSdkVersion:'36'
+application-label:'WayOverBedtime'
+launchable-activity: name='com.unity3d.player.UnityPlayerGameActivity'  label='' icon=''
+native-code: 'arm64-v8a'
+        A: android:name(0x01010003)="com.unity3d.player.UnityPlayerGameActivity" (Raw: "com.unity3d.player.UnityPlayerGameActivity")
+        A: android:screenOrientation(0x0101001e)=(type 0x10)0xb
+TitleScene level0 318220 bytes
+GameScene level1 185880 bytes
+DeathScene level2 98456 bytes
+WinScene level3 98984 bytes
+Night2Scene level4 185976 bytes
+Night3Scene level5 190200 bytes
+lib/arm64-v8a/libil2cpp.so 70060648 ELF64 AArch64
+lib/arm64-v8a/libunity.so 21706544 ELF64 AArch64
+lib/arm64-v8a/libmain.so 6696 ELF64 AArch64
+Packed resource/object names: AtkinsonHyperlegibleNext, BedroomPencil, ChapterPhone, GameUiBinder, HandRuledHeader, MetaViews, MotherOutcome, NightBriefing, NightSlip, ResultShell, SceneCurtain

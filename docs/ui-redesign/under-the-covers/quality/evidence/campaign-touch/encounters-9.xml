@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-20 15:58:43Z" end-time="2026-11-20 16:14:07Z" duration="923.9043793">
+  <test-suite type="TestSuite" id="1075" name="WayOverBedtime" fullname="WayOverBedtime" runstate="Runnable" testcasecount="52" result="Passed" start-time="2026-11-20 15:58:43Z" end-time="2026-11-20 16:14:07Z" duration="923.904379" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1073" name="WayOverBedtime.Tests.PlayMode.dll" fullname="UiTestStorage" classname="UiTestStorage" runstate="Runnable" testcasecount="52" result="Passed" start-time="2026-11-20 15:58:43Z" end-time="2026-11-20 16:14:07Z" duration="923.898834" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="70223" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1006" name="EncounterWalkthrough" fullname="EncounterWalkthrough" classname="EncounterWalkthrough" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-20 15:58:43Z" end-time="2026-11-20 16:14:07Z" duration="923.892161" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1007" name="FightThroughMother" fullname="EncounterWalkthrough.FightThroughMother" methodname="FightThroughMother" classname="EncounterWalkthrough" runstate="Runnable" seed="1086431801" result="Passed" start-time="2026-11-20 15:58:43Z" end-time="2026-11-20 16:00:40Z" duration="116.248383" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Timeout" value="600000" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene ChooseNightButton (159.36, 216.00) → ChooseNightButton
+Pointer route TitleScene Night1Button (125.01, 240.00) → Night1Button
+Pointer route GameScene PrimaryAction (518.40, 72.10) → PrimaryAction
+Night ended: Mother
+Encounter journey 1 natural defeat Mother → Retry
+Pointer route DeathScene PrimaryAction (109.41, 52.69) → PrimaryAction
+Pointer route GameScene PrimaryAction (518.40, 72.10) → PrimaryAction
+Encounter journey 1 objective 0
+Encounter journey 1 objective 10
+Encounter journey 1 cue Mother, progress 12
+Encounter journey 1 objective 20
+Encounter journey 1 cue Mother, progress 26
+Encounter journey 1 objective 30
+Encounter journey 1 objective 40
+Encounter journey 1 cue Mother, progress 45
+Encounter journey 1 objective 50
+Encounter journey 1 60 saved, unlocked 2, badges First Night
+Pointer route WinScene PrimaryAction (109.41, 52.69) → PrimaryAction
+]]></output>
+        </test-case>
+        <test-case id="1008" name="JumpThroughParents" fullname="EncounterWalkthrough.JumpThroughParents" methodname="JumpThroughParents" classname="EncounterWalkthrough" runstate="Runnable" seed="795577513" result="Passed" start-time="2026-11-20 16:00:40Z" end-time="2026-11-20 16:07:13Z" duration="393.868999" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Timeout" value="900000" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene ChooseNightButton (159.36, 216.00) → ChooseNightButton
+Pointer route TitleScene Night2Button (320.00, 240.00) → Night2Button
+Pointer route Night2Scene PrimaryAction (518.40, 72.10) → PrimaryAction
+Night ended: Obstacle
+Encounter journey 2 natural defeat Obstacle → Retry
+Pointer route DeathScene PrimaryAction (109.41, 52.69) → PrimaryAction
+Pointer route Night2Scene PrimaryAction (518.40, 72.10) → PrimaryAction
+Encounter journey 2 objective 0
+Encounter journey 2 cue Mother, progress 5
+Encounter journey 2 objective 10
+Encounter journey 2 cue Father, progress 11
+Encounter journey 2 cue Mother, progress 14
+Encounter journey 2 objective 20
+Encounter journey 2 cue Mother, progress 24
+Encounter journey 2 cue Father, progress 29
+Encounter journey 2 objective 30
+Encounter journey 2 cue Mother, progress 33
+Encounter journey 2 objective 40
+Encounter journey 2 cue Mother, progress 41
+Encounter journey 2 cue Father, progress 44
+Encounter journey 2 objective 50
+Encounter journey 2 cue Mother, progress 50
+Encounter journey 2 cue Father, progress 59
+Encounter journey 2 objective 60
+Encounter journey 2 cue Mother, progress 62
+Encounter journey 2 cue Mother, progress 69
+Encounter journey 2 objective 70
+Encounter journey 2 cue Father, progress 75
+Encounter journey 2 cue Mother, progress 79
+Encounter journey 2 objective 80
+Encounter journey 2 cue Mother, progress 86
+Encounter journey 2 objective 90
+Encounter journey 2 cue Father, progress 93
+Encounter journey 2 cue Mother, progress 98
+Encounter journey 2 objective 100
+Encounter journey 2 100 saved, unlocked 3, badges First Night
+Pointer route WinScene PrimaryAction (109.41, 52.69) → PrimaryAction
+]]></output>
+        </test-case>
+        <test-case id="1010" name="ReleaseAtFathersFalseDeparture" fullname="EncounterWalkthrough.ReleaseAtFathersFalseDeparture" methodname="ReleaseAtFathersFalseDeparture" classname="EncounterWalkthrough" runstate="Runnable" seed="1378455017" result="Passed" start-time="2026-11-20 16:07:13Z" end-time="2026-11-20 16:08:03Z" duration="50.052116" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Timeout" value="180000" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route Night2Scene PrimaryAction (518.40, 72.10) → PrimaryAction
+Night ended: Father
+Pointer route DeathScene Help (378.89, 52.69) → Help
+Pointer route DeathScene Back (102.90, 72.10) → Back
+Pointer route DeathScene PrimaryAction (109.41, 52.69) → PrimaryAction
+Encounter consequence 2: FakeDeparture → Father result → Help → Retry → briefing
+]]></output>
+        </test-case>
+        <test-case id="1009" name="RunThroughShadow" fullname="EncounterWalkthrough.RunThroughShadow" methodname="RunThroughShadow" classname="EncounterWalkthrough" runstate="Runnable" seed="468085976" result="Passed" start-time="2026-11-20 16:08:03Z" end-time="2026-11-20 16:13:22Z" duration="318.598523" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Timeout" value="900000" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene ChooseNightButton (159.36, 216.00) → ChooseNightButton
+Pointer route TitleScene Night3Button (514.99, 240.00) → Night3Button
+Pointer route Night3Scene PrimaryAction (518.40, 72.10) → PrimaryAction
+Night ended: Obstacle
+Encounter journey 3 natural defeat Obstacle → Retry
+Pointer route DeathScene PrimaryAction (109.41, 52.69) → PrimaryAction
+Pointer route Night3Scene PrimaryAction (518.40, 72.10) → PrimaryAction
+Encounter journey 3 objective 0
+Encounter journey 3 cue Mother, progress 3
+Encounter journey 3 cue Shadow, progress 5
+Encounter journey 3 cue Father, progress 9
+Encounter journey 3 objective 10
+Encounter journey 3 cue Mother, progress 11
+Encounter journey 3 cue Shadow, progress 13
+Encounter journey 3 cue Mother, progress 18
+Encounter journey 3 objective 20
+Encounter journey 3 cue Shadow, progress 22
+Encounter journey 3 cue Father, progress 23
+Encounter journey 3 cue Mother, progress 26
+Encounter journey 3 objective 30
+Encounter journey 3 cue Shadow, progress 31
+Encounter journey 3 cue Mother, progress 33
+Encounter journey 3 cue Father, progress 35
+Encounter journey 3 cue Mother, progress 39
+Encounter journey 3 objective 40
+Encounter journey 3 cue Shadow, progress 41
+Encounter journey 3 cue Father, progress 46
+Encounter journey 3 cue Mother, progress 48
+Encounter journey 3 cue Shadow, progress 49
+Encounter journey 3 objective 50
+Encounter journey 3 50 saved, unlocked 3, badges First Night, Wide Awake
+Pointer route WinScene PrimaryAction (109.41, 52.69) → PrimaryAction
+]]></output>
+        </test-case>
+        <test-case id="1011" name="SleepThroughShadow" fullname="EncounterWalkthrough.SleepThroughShadow" methodname="SleepThroughShadow" classname="EncounterWalkthrough" runstate="Runnable" seed="1630611215" result="Passed" start-time="2026-11-20 16:13:22Z" end-time="2026-11-20 16:14:07Z" duration="45.114982" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Timeout" value="180000" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route Night3Scene PrimaryAction (518.40, 72.10) → PrimaryAction
+Night ended: Shadow
+Pointer route DeathScene Help (378.89, 52.69) → Help
+Pointer route DeathScene Back (102.90, 72.10) → Back
+Pointer route DeathScene PrimaryAction (109.41, 52.69) → PrimaryAction
+Encounter consequence 3: Defence → Shadow result → Help → Retry → briefing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: /home/sliderboo/.config/unity3d/SMAICAO/WayOverBedtime/TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

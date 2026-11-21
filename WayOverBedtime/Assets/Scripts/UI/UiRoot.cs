@@ -15,6 +15,8 @@ public sealed class UiRoot : MonoBehaviour
     private Rect lastSafe;
     private Vector2 lastSize;
     private float lastKeyboard;
+    private Canvas sceneCanvas;
+    private float lastScale, lastPixelsPerDp;
 #if UNITY_EDITOR
     public static float EditorDpiOverride;
     public static Rect? EditorSafeAreaOverride;
@@ -61,6 +63,7 @@ public sealed class UiRoot : MonoBehaviour
     }
     private void Awake()
     {
+        sceneCanvas = GetComponent<Canvas>();
         var scaler = GetComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1280, 720);
@@ -72,7 +75,10 @@ public sealed class UiRoot : MonoBehaviour
     private void Update()
     {
         float keyboard = KeyboardHeight;
-        if (lastSafe != ScreenSafeArea || lastSize != new Vector2(Screen.width, Screen.height) || keyboard != lastKeyboard)
+        // CanvasScaler can change after the first safe-area refresh for a resize.
+        // Invalidate both physical touch minima and density-dependent text measurements.
+        if (lastSafe != ScreenSafeArea || lastSize != new Vector2(Screen.width, Screen.height) || keyboard != lastKeyboard
+            || !Mathf.Approximately(lastScale, sceneCanvas.scaleFactor) || !Mathf.Approximately(lastPixelsPerDp, PixelsPerDp))
             Refresh();
     }
     public void Refresh()
@@ -80,6 +86,8 @@ public sealed class UiRoot : MonoBehaviour
         lastSafe = ScreenSafeArea;
         lastSize = new Vector2(Screen.width, Screen.height);
         lastKeyboard = KeyboardHeight;
+        lastScale = sceneCanvas != null ? sceneCanvas.scaleFactor : 1;
+        lastPixelsPerDp = PixelsPerDp;
         if (safeArea == null || Screen.width == 0 || Screen.height == 0) return;
         Rect area = lastSafe;
         if (lastKeyboard > 0) area.yMin = Mathf.Max(area.yMin, lastKeyboard);

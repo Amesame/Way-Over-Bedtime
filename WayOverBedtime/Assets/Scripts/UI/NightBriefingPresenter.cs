@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 using WayOverBedtime.Data;
 
 public sealed class NightBriefingPresenter : MonoBehaviour
@@ -12,31 +13,41 @@ public sealed class NightBriefingPresenter : MonoBehaviour
     public Image helpArt;
     public Image secondGesture;
     public Sprite[] gestureArt;
+    public Image lessonIllustration;
+    public LessonGestureDemo gestureDemo;
+    public Image[] playingMarks;
+    public Sprite[] lessonPlates;
+    public Sprite[] objectivePlates;
     public Button[] musicExamples;
     public AudioClip[] motifs;
     public Sprite[] gameArt;
     private int page;
     private Action returnFromHelp;
     private AudioSource exampleSource;
+    private UiPageView origin;
+    private GameObject priorSelection;
+    private int playingExample = -1;
+    private static readonly string[] CueNames = { "Normal", "Mother", "Father", "Shadow" };
     public static readonly string[] Titles = { "Past Bedtime", "Something in the Room", "One Last Game" };
     public static readonly string[] Games = { "Fight Panda", "Jumping Panda", "Panda Lane Runner" };
-    public static readonly string[] Objectives = { "Reduce Panda’s 60 HP to zero. One accepted hit per second.", "Pass 100 obstacles. Tap to jump; you can jump again after landing.", "Pass 50 rows. Tap the left or right half to move one adjacent lane." };
+    public static readonly string[] Objectives = { "Land 60 hits. Tap once per second.", "Clear 100 obstacles. Tap to jump after landing.", "Pass 50 rows. Tap either half to move one lane." };
     private static readonly string[] HelpTitles = { "The forbidden phone", "Pretend to be asleep", "Keep your eyes open" };
     private static readonly string[] HelpCopy = {
-        "Swipe up from below the top edge to reveal the phone. Tap inside its glass to play. Swipe down to hide it. The game freezes while the phone is hidden or your eyes are closed.",
-        "Listen for Mother or Father’s music. Hide the phone, then hold two fingers to close your eyes. Keep holding until the music returns to normal. Father only pretends to leave: stay still through his recheck.",
-        "Shadow appears in Night 3. Hide the phone, keep your eyes OPEN, and hold Flashlight for two continuous seconds during defence. A second finger closes your eyes and cancels the hold. Sound is required; silent play has no equivalent threat cue."
+        "Swipe up from below the top edge. Tap the glass to play.\nSwipe down to hide it. Play freezes with your phone hidden or eyes closed.",
+        "Hide the phone. Hold two fingers to close your eyes.\nMother: wait for normal music. Father: hold through his false exit until his second cue ends.",
+        "Hear Shadow on Night 3? Hide the phone. Keep your eyes open.\nHold Flashlight for two full seconds. A second finger closes your eyes and cancels defence."
     };
     private void Awake()
     {
         exampleSource = gameObject.AddComponent<AudioSource>(); exampleSource.playOnAwake = false;
-        for (int i=0;i<musicExamples.Length;i++) { int index=i; musicExamples[i].onClick.AddListener(() => PlayExample(index)); }
+        for (int i=0;i<musicExamples.Length;i++) { int index=i; SetCueLabel(index, false); musicExamples[i].onClick.AddListener(() => PlayExample(index)); }
         help.primary.onClick.AddListener(NextPage);
-        help.back.onClick.AddListener(CloseHelp);
+        help.back.onClick.AddListener(PreviousPage);
         if (briefing != null)
         {
             briefing.primary.onClick.AddListener(StartRun);
-            briefing.secondary.onClick.AddListener(() => ShowHelp(null));
+            if (briefing.back != null) briefing.back.onClick.AddListener(ReturnBeforeNight);
+            briefing.secondary.onClick.AddListener(() => OpenHelpFrom(briefing));
         }
     }
     private void Start()
@@ -46,47 +57,147 @@ public sealed class NightBriefingPresenter : MonoBehaviour
         briefing.title.text = Titles[night];
         briefing.kicker.text="NIGHT " + (night+1).ToString("00");
         briefing.description.text = Games[night] + "\n" + Objectives[night];
-        briefing.GetComponent<NightBriefingView>().controls.text =
-            (night == 0 ? "Mother: hide your phone and hold two fingers until her music ends." : "Mother and Father: hide the phone and hold two fingers until normal music returns. Keep holding through Father’s false departure and recheck.") +
-            (night == 2 ? "\nShadow: hide your phone. Keep your eyes open. Hold Flashlight for two seconds." : "");
+        var view = briefing.GetComponent<NightBriefingView>();
+        view.ShowThreats(night);
+        view.controls.text =
+            (night == 0 ? "Mother: hide the phone. Hold two fingers until normal music returns." : "Parents: hide the phone and hold two fingers. Wait for Mother to leave or Father’s second cue to end.") +
+            (night == 2 ? "\nShadow: phone hidden, eyes open. Hold Flashlight for two seconds." : "");
         briefing.status.text="Sound required";
-        briefing.illustration.sprite = gameArt[night];
+        briefing.illustration.sprite = objectivePlates != null && night < objectivePlates.Length
+            ? objectivePlates[night] : gameArt[night];
         briefing.Show();
         new LocalStore().LoadPreferences(out var preferences);
-        if (!preferences.tutorialSeen) ShowHelp(null);
+        if (!preferences.tutorialSeen) OpenHelpFrom(briefing);
     }
     public void ShowHelp(Action onReturn)
     {
-        StopExamples();
-        var menu=FindFirstObjectByType<MetaMenuController>();
-        if(menu!=null && menu.view.home!=null) menu.view.home.Hide();
-        returnFromHelp = onReturn ?? (menu!=null && menu.view.home!=null ? (Action)(()=>menu.HidePanels()) : null); page = 0; RenderPage(); help.Show();
+        var menu = FindFirstObjectByType<MetaMenuController>();
+        OpenHelpFrom(briefing != null ? briefing : menu?.view.home, onReturn);
     }
+
+    public void OpenHelpFrom(UiPageView source, Action onReturn = null)
+    {
+        if (help.gameObject.activeInHierarchy) return;
+        priorSelection = EventSystem.current?.currentSelectedGameObject;
+        origin = source;
+        returnFromHelp = onReturn;
+        origin?.Hide();
+        transform.SetAsLastSibling();
+        page = 0;
+        RenderPage();
+        help.Show();
+        UiInputGate.CancelContacts();
+        EventSystem.current?.SetSelectedGameObject(help.primary.gameObject);
+    }
+
     private void RenderPage()
     {
         help.title.text = HelpTitles[page]; help.description.text = HelpCopy[page];
         pageCounter.text = (page+1) + " / 3";
         helpArt.sprite = gestureArt[page];
+        if (lessonIllustration != null)
+        {
+            lessonIllustration.sprite = lessonPlates[page];
+            gestureDemo?.Show(page,lessonPlates[page]);
+        }
+        var scroll = help.description.GetComponentInParent<ScrollRect>(true);
+        if (scroll != null) { scroll.StopMovement(); scroll.verticalNormalizedPosition = 1; }
         if (secondGesture != null) secondGesture.gameObject.SetActive(page == 0);
         for (int i=0;i<musicExamples.Length;i++) musicExamples[i].gameObject.SetActive(page==0 ? i==0 : page==1 ? i==1 || i==2 : i==3);
         help.primary.GetComponentInChildren<TMP_Text>().text = page == 2 ? "Finish" : "Next";
     }
-    private void NextPage() { StopExamples(); if (page < 2) { page++; RenderPage(); } else CloseHelp(); }
+    private void PreviousPage()
+    {
+        StopExamples();
+        if (page == 0) { CloseHelp(); return; }
+        page--;
+        RenderPage();
+    }
+
+    private void NextPage()
+    {
+        StopExamples();
+        if (page < HelpTitles.Length - 1)
+        {
+            page++;
+            RenderPage();
+            return;
+        }
+        var store = new LocalStore();
+        store.LoadPreferences(out var preferences);
+        preferences.tutorialSeen = true;
+        if (store.SavePreferences(preferences) != SaveStatus.Saved && briefing != null)
+            briefing.status.text = "Help preference could not be saved. You can still start the night.";
+        CloseHelp();
+    }
+
     public void CloseHelp()
     {
-        StopExamples(); help.Hide();
-        var store = new LocalStore(); store.LoadPreferences(out var preferences); preferences.tutorialSeen = true;
-        if (store.SavePreferences(preferences) != SaveStatus.Saved && briefing != null) briefing.status.text = "Help preference could not be saved. You can still start the night.";
-        returnFromHelp?.Invoke(); returnFromHelp = null;
+        if (!help.gameObject.activeSelf) return;
+        StopExamples();
+        help.Hide();
+        UiInputGate.CancelContacts();
+        origin?.Show();
+        origin = null;
+        var completed = returnFromHelp;
+        returnFromHelp = null;
+        completed?.Invoke();
+        if (priorSelection != null && priorSelection.activeInHierarchy)
+            EventSystem.current?.SetSelectedGameObject(priorSelection);
+        priorSelection = null;
     }
-    private void StartRun() { StopExamples(); help.Hide(); briefing.Hide(); NightController.Instance?.StartNight(); }
-    public void StopExamples() { if (exampleSource != null) exampleSource.Stop(); }
+
+    private void ReturnBeforeNight()
+    {
+        UiSessionContext.TitleDestination = UiSessionContext.BriefingOrigin;
+        UiSceneTransition.Load("TitleScene");
+    }
+
+    private void StartRun()
+    {
+        if (help.gameObject.activeInHierarchy) return;
+        StopExamples();
+        briefing.Hide();
+        UiInputGate.CancelContacts();
+        NightController.Instance?.StartNight();
+    }
+
+    public void StopExamples()
+    {
+        if (exampleSource != null) exampleSource.Stop();
+        if (playingExample < 0) return;
+        SetCueLabel(playingExample, false);
+        playingExample = -1;
+    }
+
+    private void SetCueLabel(int index, bool playing)
+    {
+        var label = musicExamples[index].GetComponentInChildren<TMP_Text>(true);
+        label.text = (playing ? "Stop " : "Play ") + CueNames[index];
+        if (playingMarks != null && index < playingMarks.Length)
+            playingMarks[index].gameObject.SetActive(playing);
+    }
+
+    private void Update()
+    {
+        if (playingExample >= 0 && !exampleSource.isPlaying) StopExamples();
+    }
+
     private void PlayExample(int index)
     {
-        if (NightController.Instance != null && !NightController.Instance.IsPaused && NightController.Instance.Phase != WayOverBedtime.Core.NightPhase.Menu) return;
-        StopExamples(); new LocalStore().LoadPreferences(out var preferences); exampleSource.volume = preferences.musicVolume;
-        exampleSource.clip = motifs[index]; exampleSource.Play();
+        if (NightController.Instance != null && !NightController.Instance.IsPaused &&
+            NightController.Instance.Phase != WayOverBedtime.Core.NightPhase.Menu) return;
+        bool stop = playingExample == index;
+        StopExamples();
+        if (stop) return;
+        new LocalStore().LoadPreferences(out var preferences);
+        exampleSource.volume = preferences.musicVolume;
+        exampleSource.clip = motifs[index];
+        exampleSource.Play();
+        playingExample = index;
+        SetCueLabel(index, true);
     }
+
     private void OnDisable() { StopExamples(); }
     private void OnApplicationFocus(bool focus) { if (!focus) StopExamples(); }
     private void OnApplicationPause(bool paused) { if (paused) StopExamples(); }

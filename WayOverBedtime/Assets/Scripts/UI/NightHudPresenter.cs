@@ -26,8 +26,8 @@ public sealed class NightHudPresenter : MonoBehaviour
         if (score != previousScore)
         {
             previousScore = score; feedback = .14f;
-            counter.text = night.Minigame == MinigameId.FightPanda ? "Panda  " + score + " HP"
-                : "Passed " + score + (night.Minigame == MinigameId.JumpingPanda ? " / 100" : " / 50");
+            counter.text = night.Minigame == MinigameId.FightPanda ? "Panda " + score + " HP"
+                : night.Minigame == MinigameId.JumpingPanda ? "Obstacles " + score + " / 100" : "Rows " + score + " / 50";
         }
         if (!night.IsPaused)
         {

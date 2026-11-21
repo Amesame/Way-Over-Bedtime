@@ -81,7 +81,7 @@ public static class ProductionMotionReview
 
     static async Awaitable Opening(string name)
     {
-        if(name!="GameScene-pause" && name!="GameScene-terminal" && name!="win-opening" && name!="defeat-opening" && name!="game-confirm") return;
+        if(name!="GameScene-pause" && !name.EndsWith("-terminal") && name!="win-opening" && name!="defeat-opening" && name!="game-confirm") return;
         if(!openings.Add(name)) return;
         var page = PresentedPage(name);
         await Sample(name,page);
@@ -102,8 +102,8 @@ public static class ProductionMotionReview
             Require(dialog!=null && UiInputGate.HasModal,"Confirmation owns input");
             await Frame(name);
         }
-        if(name=="GameScene-phone-hud" || name=="Night3Scene-phone-hud") await Profile(name);
-        if(name=="GameScene-terminal" || name=="defeat-1-Mother" || name=="win-1-None")
+        if(name=="GameScene-phone-hud" || name=="Night3Scene-phone-hud") await Profile(name + " (held visual pose)");
+        if(name.EndsWith("-terminal") || name=="defeat-1-Mother" || name=="win-1-None")
         {
             var page = PresentedPage(name);
             Require(page.GetComponent<PaperPage>().Content.alpha>.99f,name+" reaches full opacity");
@@ -117,7 +117,7 @@ public static class ProductionMotionReview
             return UnityEngine.Object.FindFirstObjectByType<UiDialogCover>().GetComponent<UiPageView>();
         if (name == "GameScene-pause")
             return UnityEngine.Object.FindFirstObjectByType<GameUiBinder>().pause;
-        if (name == "GameScene-terminal")
+        if (name.EndsWith("-terminal"))
             return UnityEngine.Object.FindFirstObjectByType<DefeatPresentation>().overlay.GetComponent<UiPageView>();
         return UnityEngine.Object.FindFirstObjectByType<RunResultPresenter>().view;
     }

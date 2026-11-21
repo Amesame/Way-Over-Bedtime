@@ -60,7 +60,7 @@ public static class Night1RoomBuilder
             DoorClosedSprite, 1107f, 536f, 374f, Vector4.zero, 0);
 
         GameObject blanket = CreateFullCanvas(root.transform, "Blanket", BlanketSprite, 50);
-        GameObject glow = CreateFullCanvas(root.transform, "PhoneLight", GlowSprite, 70);
+        GameObject glow = CreateFullCanvas(root.transform, "PhoneLight", GlowSprite, 59);
         if (glow != null)
         {
             if (glow.GetComponent<PhoneLightBinding>() == null) glow.AddComponent<PhoneLightBinding>();

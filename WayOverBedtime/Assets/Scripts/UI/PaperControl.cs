@@ -41,6 +41,17 @@ public sealed class PaperControl : MonoBehaviour, IPointerDownHandler, IPointerU
         if (control is Button button) button.onClick.AddListener(PlayFeedback);
     }
 
+    // A boundary keeps its place in the footer. Only a usable direction has a paper slip.
+    public static void SetPageAvailable(Button button, bool available)
+    {
+        button.interactable = available;
+        if (!button.TryGetComponent<PaperControl>(out var paper)) return;
+        if (paper.artwork != null) paper.artwork.enabled = available;
+        var caption = button.GetComponentInChildren<TMP_Text>(true);
+        if (caption != null) caption.alpha = available ? 1f : .62f;
+        if (!available && paper.isActiveAndEnabled) paper.Focus(false);
+    }
+
     public void SetSelected(bool selected)
     {
         if (selectionMark == null || selectedState == selected) return;

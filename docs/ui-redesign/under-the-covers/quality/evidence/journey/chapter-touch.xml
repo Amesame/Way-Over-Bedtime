@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-20 08:38:34Z" end-time="2026-11-20 08:38:55Z" duration="21.7057291">
+  <test-suite type="TestSuite" id="1063" name="WayOverBedtime" fullname="WayOverBedtime" runstate="Runnable" testcasecount="41" result="Passed" start-time="2026-11-20 08:38:34Z" end-time="2026-11-20 08:38:55Z" duration="21.705729" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1061" name="WayOverBedtime.Tests.PlayMode.dll" fullname="UiTestStorage" classname="UiTestStorage" runstate="Runnable" testcasecount="41" result="Passed" start-time="2026-11-20 08:38:34Z" end-time="2026-11-20 08:38:55Z" duration="21.700089" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="239257" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1017" name="GuidancePointerTests" fullname="GuidancePointerTests" classname="GuidancePointerTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-20 08:38:34Z" end-time="2026-11-20 08:38:55Z" duration="21.694869" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1019" name="EveryChapterRestoresItsBriefingAndChapterSelection" fullname="GuidancePointerTests.EveryChapterRestoresItsBriefingAndChapterSelection" methodname="EveryChapterRestoresItsBriefingAndChapterSelection" classname="GuidancePointerTests" runstate="Runnable" seed="2033329640" result="Passed" start-time="2026-11-20 08:38:34Z" end-time="2026-11-20 08:38:44Z" duration="10.309789" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Guidance route TitleScene ChooseNightButton (159.36, 216.00) → ChooseNightButton
+Guidance route TitleScene Night1Button (125.01, 240.00) → Night1Button
+Guidance route GameScene SecondaryAction (122.20, 145.17) → SecondaryAction
+Guidance route GameScene PrimaryAction (537.10, 77.38) → PrimaryAction
+Guidance route GameScene Back (93.86, 77.38) → Back
+Guidance route GameScene Back (93.86, 77.38) → Back
+Guidance route GameScene Back (93.25, 72.10) → Back
+Guidance route TitleScene Night2Button (320.00, 240.00) → Night2Button
+Guidance route Night2Scene SecondaryAction (122.20, 145.17) → SecondaryAction
+Guidance route Night2Scene PrimaryAction (537.10, 77.38) → PrimaryAction
+Guidance route Night2Scene Back (93.86, 77.38) → Back
+Guidance route Night2Scene Back (93.86, 77.38) → Back
+Guidance route Night2Scene Back (93.25, 72.10) → Back
+Guidance route TitleScene Night3Button (514.99, 240.00) → Night3Button
+Guidance route Night3Scene SecondaryAction (122.20, 145.17) → SecondaryAction
+Guidance route Night3Scene PrimaryAction (537.10, 77.38) → PrimaryAction
+Guidance route Night3Scene Back (93.86, 77.38) → Back
+Guidance route Night3Scene Back (93.86, 77.38) → Back
+Guidance route Night3Scene Back (93.25, 72.10) → Back
+]]></output>
+        </test-case>
+        <test-case id="1018" name="FirstRunBriefingPauseAndManualHelp" fullname="GuidancePointerTests.FirstRunBriefingPauseAndManualHelp" methodname="FirstRunBriefingPauseAndManualHelp" classname="GuidancePointerTests" runstate="Runnable" seed="575005617" result="Passed" start-time="2026-11-20 08:38:44Z" end-time="2026-11-20 08:38:53Z" duration="8.716378" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Guidance route TitleScene PlayNightButton (159.36, 279.84) → PlayNightButton
+Guidance route GameScene Back (93.86, 77.38) → Back
+Guidance route GameScene SecondaryAction (122.20, 145.17) → SecondaryAction
+Guidance route GameScene PrimaryAction (537.10, 77.38) → PrimaryAction
+Guidance route GameScene MotherMusicExample (378.80, 176.96) → MotherMusicExample
+Guidance route GameScene MotherMusicExample (378.80, 176.96) → MotherMusicExample
+Guidance route GameScene FatherMusicExample (541.62, 176.96) → FatherMusicExample
+Guidance route GameScene Back (93.86, 77.38) → Back
+Guidance route GameScene PrimaryAction (537.10, 77.38) → PrimaryAction
+Guidance route GameScene PrimaryAction (537.10, 77.38) → PrimaryAction
+Guidance route GameScene PrimaryAction (537.10, 77.38) → PrimaryAction
+Guidance route GameScene PrimaryAction (518.40, 72.10) → PrimaryAction
+Guidance route GameScene PauseHud (55.43, 438.43) → PauseHud
+Guidance route GameScene Help (246.10, 151.68) → Help
+Guidance route GameScene Back (93.86, 77.38) → Back
+Guidance route GameScene PrimaryAction (320.00, 295.06) → PrimaryAction
+]]></output>
+        </test-case>
+        <test-case id="1020" name="HomeAndDefeatRestoreTheirOwningPage" fullname="GuidancePointerTests.HomeAndDefeatRestoreTheirOwningPage" methodname="HomeAndDefeatRestoreTheirOwningPage" classname="GuidancePointerTests" runstate="Runnable" seed="684608956" result="Passed" start-time="2026-11-20 08:38:53Z" end-time="2026-11-20 08:38:55Z" duration="2.661556" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Guidance route TitleScene HelpButton (538.56, 48.96) → HelpButton
+Guidance route TitleScene Back (93.86, 77.38) → Back
+Guidance route DeathScene Help (467.80, 62.59) → Help
+Guidance route DeathScene Back (93.86, 77.38) → Back
+Guidance route DeathScene PrimaryAction (172.20, 62.59) → PrimaryAction
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: /home/sliderboo/.config/unity3d/WobGuestDiagnostics/WayOverBedtime/TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

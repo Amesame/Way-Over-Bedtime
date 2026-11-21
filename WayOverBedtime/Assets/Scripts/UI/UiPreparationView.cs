@@ -11,6 +11,7 @@ public sealed class UiPreparationView : MonoBehaviour
     public void Present(int seconds,bool resuming)
     {
         if(previousCount!=seconds) { previousCount=seconds; count.text=seconds.ToString(); }
-        hint.text=resuming ? "Resume your hold" : "Listen for the music";
+        heading.text = resuming ? "Back to the night" : "Get ready";
+        hint.text = resuming ? "The night resumes after the count" : "Listen for the music";
     }
 }

@@ -10,14 +10,24 @@ adb install -r WayOverBedtime/Builds/Android/WayOverBedtime.apk
 | --- | --- |
 | Application ID | `com.smaicao.wayoverbedtime` |
 | Version | 1.0 (code 1) |
-| Actual APK size | 59,028,648 bytes |
-| SHA-256 | `6270283a4002ebc116f00d74b11cf0d4bed85adf17c52940079c39c7256049b2` |
+| Actual APK size | 60,730,338 bytes |
+| SHA-256 | `5cff6c5a20b05e83d37b94ea1de2564e0d7196c27ed8cdeea141859ec4f11f32` |
 | Player | Unity 6000.3.8f1, IL2CPP, ARM64 |
 | Android API | Minimum 26, target 36 |
 | Orientation | User landscape, both landscape rotations enabled |
 | Signing | APK Signature Scheme v2, Android Debug certificate for local installation |
 
-The Android SDK verified the signature and ZIP alignment. The ZIP integrity test passed. The player package contains all six scene files, the two typefaces, authored UI resources, illustrated assets and native libraries. The staging APK and delivered file match byte for byte. [Package verification](package-verification.txt)
+The Android SDK verified the signature and ZIP alignment. The ZIP integrity test passed. The player package contains all six scene files, the two typefaces, authored UI resources, illustrated assets and native libraries. The staging APK and delivered file match byte for byte. [Final package verification](../quality/evidence/final/review/package/package-final.txt) · [Build and source parity](../quality/evidence/final/review/package/parity-final.txt)
+
+## Illustrated landscape release
+
+At 1280×576 and normal text, the chapter cards, illustrated briefings and tutorial navigation now use the measured space. Help returns to the briefing that opened it. The final result footer also works at 200% on the tablet. The accepted production inventory includes the enlarged ranking and encounter corrections. [Android-to-Editor comparison](../quality/evidence/final/review/android-editor-comparison.jpg) · [Final review and test evidence](../quality/evidence/final/review/README.md) · [Two critique passes](../quality/evidence/final/review/critique.md)
+
+The final build ran alone in its verification checkout. The systemd user service enforced an aggregate two-CPU quota, while taskset restricted subprocesses to logical processors 2, 4, 6 and 8 at nice 15. Unity, Gradle and IL2CPP each used two-worker limits. The live affinity records and signed package report identify the delivered build. [Worker observations](../quality/evidence/final/review/package/cpu-final.tsv) · [Package and CPU verification](../quality/evidence/final/review/package/parity-final.txt)
+
+## Earlier release evidence
+
+The following captures, timing figures and 1,560-case results document the preceding release. The illustrated landscape review above contains the current source, targeted replacement evidence and latest regression counts.
 
 ## Visual and interaction evidence
 

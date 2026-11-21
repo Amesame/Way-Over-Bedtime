@@ -16,7 +16,8 @@ public static class RunResultStore
                 return run.saveOutcome = SaveStatus.FutureSchemaPreserved;
             }
             var results = new List<RunRecord>(progress.recentResults ?? Array.Empty<RunRecord>());
-            if (!results.Exists(record => record.runId == run.runId))
+            bool runWasRecorded = results.Exists(record => record.runId == run.runId);
+            if (!runWasRecorded)
             {
                 results.Insert(0, new RunRecord { runId = run.runId, nightId = run.night,
                     rulesVersion = "standard-v4", outcome = run.victory ? "Victory" : "Defeat",
@@ -28,6 +29,9 @@ public static class RunResultStore
             {
                 var completed = new List<int>(progress.completedNightIds ?? Array.Empty<int>());
                 if (!completed.Contains(run.night)) completed.Add(run.night);
+                else if (!runWasRecorded) run.replayedClear = true;
+                if (run.night < 3 && progress.unlockedNight < run.night + 1)
+                    run.newlyUnlockedNight = run.night + 1;
                 completed.Sort(); progress.completedNightIds = completed.ToArray();
                 progress.unlockedNight = Math.Min(3, Math.Max(progress.unlockedNight, run.night + 1));
                 var bests = new List<NightBest>(progress.bestTimes ?? Array.Empty<NightBest>());

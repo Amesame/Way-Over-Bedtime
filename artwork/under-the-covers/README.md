@@ -10,7 +10,7 @@ Build Home and Settings first. Keep static UI in saved scenes and prefabs with s
 
 ## Runtime font build
 
-Install the pinned dependencies from `typography/angular/requirements.txt`. Regenerate the proof first, then run `python artwork/under-the-covers/typography/angular/build-production-font.py WayOverBedtime/Assets/UI/Fonts/BedroomPencil-Regular.ttf`. In Unity, **Tools → Way Over Bedtime → Under the Covers → Prepare font assets** creates missing SDF assets. The separate **Author Home and Settings** command wires missing migrated views while preserving an already authored page.
+Install the pinned dependencies from `typography/angular/requirements.txt`. Regenerate the proof first, then run `python artwork/under-the-covers/typography/angular/build-production-font.py WayOverBedtime/Assets/UI/Fonts/BedroomPencil-Regular.ttf`. In Unity, **Tools → Way Over Bedtime → Under the Covers → Prepare font assets** creates missing SDF assets. After changing Bedroom Pencil, **Rebuild Bedroom Pencil atlas** regenerates glyphs and kerning in place. The font, texture and shared material keep their serialized IDs. The separate **Author Home and Settings** command wires missing migrated views while preserving an already authored page.
 
 ## First production paint prompts
 

@@ -13,7 +13,7 @@ using WayOverBedtime.Data;
 // Copy alongside PhaseAReferencePreview into Assets/Editor in an isolated checkout.
 public static class ProductionReview
 {
-    static readonly (int w,int h,string edge)[] formats = {
+    static (int w,int h,string edge)[] formats = {
         (1280,720,"full"), (1440,720,"full"), (1560,720,"full"), (1600,720,"full"),
         (1024,768,"full"), (691,389,"full"), (1560,720,"left"), (1560,720,"right"),
         (1920,1080,"full"), (2400,1080,"dense")
@@ -23,6 +23,9 @@ public static class ProductionReview
     static object group;
     static string output;
     static bool probe;
+    static bool phone;
+    static bool reference;
+    static HashSet<string> selectedScreens;
     public static void RunKeyboard()
     {
         PhaseAReferencePreview.MenusOnly = true;
@@ -34,6 +37,12 @@ public static class ProductionReview
         output=Environment.GetEnvironmentVariable("WOB_REVIEW_OUTPUT");
         Directory.CreateDirectory(output);
         probe=Environment.GetEnvironmentVariable("WOB_PROBE")=="1";
+        phone = Environment.GetEnvironmentVariable("WOB_REVIEW_FAMILY") == "phone";
+        if (phone) formats = new[] {(1280,576,"inset240"),(1280,576,"full320")};
+        reference = Environment.GetEnvironmentVariable("WOB_REVIEW_FAMILY") == "reference";
+        if (reference) formats = new[] {(1280,720,"full"),(1280,576,"inset240"),(1280,576,"full320")};
+        string selection = Environment.GetEnvironmentVariable("WOB_SCREENS");
+        if (!string.IsNullOrEmpty(selection)) selectedScreens = new HashSet<string>(selection.Split(','));
         PhaseAReferencePreview.Inspect=Inspect;
         PhaseAReferencePreview.InspectMenus=PhaseAReferencePreview.MenusOnly ? Keyboard : Menus;
         PhaseAReferencePreview.InspectResults=Results;
@@ -78,6 +87,8 @@ public static class ProductionReview
                     throw new Exception("Guest field focus or simulated keyboard inset failed");
                 if (!view.register.IsInteractable() || view.nickname.text != "UnderTheCovers16")
                     throw new Exception("Guest input or registration action lost during keyboard layout");
+                if (view.guest.text.Contains("3–16"))
+                    throw new Exception("A corrected nickname is still marked invalid");
                 string key = $"{v.w}x{v.h}-{scale*100:0}";
                 await Record("keyboard-"+key);
                 view.nickname.text = "x";
@@ -86,11 +97,10 @@ public static class ProductionReview
                 UiRoot.EditorKeyboardHeight = null;
                 root.Refresh();
                 await Awaitable.NextFrameAsync();
-                var validation = root.safeArea.GetComponentInChildren<UiDialogCover>().GetComponent<UiPageView>();
-                if (!validation.description.text.Contains("3")) throw new Exception("Missing guest validation message");
+                if (!view.guest.isActiveAndEnabled || !view.guest.text.Contains("3–16") ||
+                    view.nickname.text != "x" || root.safeArea.GetComponentInChildren<UiDialogCover>() != null)
+                    throw new Exception("Guest validation must retain the nickname and show the correction on the Guest tab");
                 await Record("validation-"+key);
-                validation.primary.onClick.Invoke();
-                await Awaitable.NextFrameAsync();
                 if (!view.leaderboard.back.IsInteractable() || !view.leaderboard.back.gameObject.activeInHierarchy ||
                     !view.leaderboard.GetComponentInChildren<UiSectionTabs>().gameObject.activeInHierarchy)
                     throw new Exception("Leaderboard navigation failed to return after keyboard dismissal");
@@ -142,6 +152,7 @@ public static class ProductionReview
     }
     static async Awaitable Inspect(string screen)
     {
+        if (selectedScreens != null && !selectedScreens.Contains(screen)) return;
         if (screen == "scene-curtain")
         {
             await Awaitable.EndOfFrameAsync();
@@ -172,19 +183,19 @@ public static class ProductionReview
                 if (densityPass && v.edge!="dense") continue;
                 bool all=Environment.GetEnvironmentVariable("WOB_REVIEW_FAMILY")=="all";
                 if (!all && !densityPass && !readingPass && (v.h==1080 && !supplement || supplement && v.h!=1080 && !illustrated)) continue;
-                UiRoot.EditorDpiOverride=v.edge=="dense" ? 480 : 160;
+                UiRoot.EditorDpiOverride=v.edge=="inset240" ? 240 : v.edge=="full320" ? 320 : v.edge=="dense" ? 480 : 160;
                 if(probe && v.w!=691 && v.w!=1024 && v.edge!="left") continue;
                 window.GetType().GetProperty("selectedSizeIndex").SetValue(window,indices[(v.w,v.h)]);
                 await Awaitable.NextFrameAsync(); await Awaitable.NextFrameAsync();
                 if(Screen.width!=v.w || Screen.height!=v.h) throw new Exception("Game View resize failed");
                 var root=UnityEngine.Object.FindFirstObjectByType<UiRoot>();
-                UiRoot.EditorSafeAreaOverride=v.edge!="left" && v.edge!="right" ? (Rect?)null :
+                UiRoot.EditorSafeAreaOverride=v.edge=="inset240" ? new Rect(65,0,v.w-65,v.h) : v.edge!="left" && v.edge!="right" ? (Rect?)null :
                     new Rect(v.edge=="left" ? v.w*.075f : 0,0,v.w*.925f,v.h);
                 root.Refresh();
                 foreach(float scale in new[]{1f,1.5f,2f})
                 {
-                    if(probe && scale==1.5f) continue;
-                    UiRoot.Apply(new PreferencesData{textScale=scale,reducedMotion=true});
+                    if ((reference && scale != 1f) || (probe && scale == 1.5f)) continue;
+                    UiRoot.Apply(new PreferencesData{textScale=scale,reducedMotion=!reference});
                     for(int frame=0;frame<4;frame++) await Awaitable.NextFrameAsync();
                     await Awaitable.EndOfFrameAsync();
                     string key=$"{screen} {v.w}x{v.h} {v.edge} {scale*100:0}";
@@ -233,6 +244,12 @@ public static class ProductionReview
                         && (v.edge=="right" || v.edge=="left" || v.w==691 || v.w==1280) && scale!=1.5f)
                         SaveFrame(key.Replace(' ','-'));
                     if (densityPass && scale==2) SaveFrame(screen);
+                    if (selectedScreens != null &&
+                        (v.w == 691 || v.w == 1024 || v.w == 1280) && scale != 1.5f)
+                        SaveFrame(key.Replace(' ','-'));
+                    if (reference) SaveFrame(key.Replace(' ','-'));
+                    if (phone && ((v.edge=="inset240" && scale==1) || (v.edge=="full320" && scale==2)))
+                        SaveFrame(key.Replace(' ','-'));
                     foreach(var pager in owner.GetComponentsInChildren<UiEntryPager>())
                         if(pager.page.Large) await CheckPages(pager.previous,pager.next,errors);
                     foreach(var reader in owner.GetComponentsInChildren<UiReadingPages>())

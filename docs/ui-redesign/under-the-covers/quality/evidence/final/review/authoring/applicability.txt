@@ -1,0 +1,121 @@
+Production path comparison against accepted source inventory a71fad7d1ee7b54df7b518ab242a9b67c6a40d3a0209887eac76b3150c95f1a7
+Paths include Assets, Packages and ProjectSettings. User recovery files are excluded.
+
+broad, phone, keyboard (12): 1364/1375 matching. Changed production paths:
+  Assets/Artwork/Prefabs/Pause.prefab
+  Assets/Editor/UnderTheCoversPlay.cs
+  Assets/Editor/UnderTheCoversResults.cs
+  Assets/Editor/UnderTheCoversShortLandscape.cs
+  Assets/Scenes/GameScene.unity
+  Assets/Scenes/Night2Scene.unity
+  Assets/Scenes/Night3Scene.unity
+  Assets/Scripts/MetaMenuController.cs
+  Assets/Scripts/UI/PaperLedgerRow.cs
+  Assets/UI/Resources/UI/Confirmation.prefab
+  Assets/UI/Resources/UI/ResultShell.prefab
+  Isolated additions (0):
+shipping-clock campaign (13): 1367/1375 matching. Changed production paths:
+  Assets/Editor/UnderTheCoversPlay.cs
+  Assets/Editor/UnderTheCoversResults.cs
+  Assets/Scenes/GameScene.unity
+  Assets/Scenes/Night2Scene.unity
+  Assets/Scenes/Night3Scene.unity
+  Assets/Scripts/MetaMenuController.cs
+  Assets/Scripts/UI/PaperLedgerRow.cs
+  Assets/UI/Resources/UI/ResultShell.prefab
+  Isolated additions (14):
+    Assets/Editor/JourneyReview.cs
+    Assets/Editor/JourneyReview.cs.meta
+    Assets/Editor/JourneyTouchReview.cs
+    Assets/Editor/JourneyTouchReview.cs.meta
+    Assets/Editor/JourneyTypeStudy.cs
+    Assets/Editor/JourneyTypeStudy.cs.meta
+    Assets/Editor/PhaseAReferencePreview.cs
+    Assets/Editor/PhaseAReferencePreview.cs.meta
+    Assets/Editor/ProductionMotionReview.cs
+    Assets/Editor/ProductionMotionReview.cs.meta
+    Assets/Editor/ProductionReview.cs
+    Assets/Editor/ProductionReview.cs.meta
+    Assets/Tests/PlayMode/EncounterWalkthrough.cs
+    Assets/Tests/PlayMode/EncounterWalkthrough.cs.meta
+populated ranking (16): 1369/1375 matching. Changed production paths:
+  Assets/Editor/UnderTheCoversPlay.cs
+  Assets/Editor/UnderTheCoversResults.cs
+  Assets/Scenes/GameScene.unity
+  Assets/Scenes/Night2Scene.unity
+  Assets/Scenes/Night3Scene.unity
+  Assets/UI/Resources/UI/ResultShell.prefab
+  Isolated additions (18):
+    Assets/Editor/FinalReadingMargins.cs
+    Assets/Editor/FinalReadingMargins.cs.meta
+    Assets/Editor/JourneyReview.cs
+    Assets/Editor/JourneyReview.cs.meta
+    Assets/Editor/JourneyTouchReview.cs
+    Assets/Editor/JourneyTouchReview.cs.meta
+    Assets/Editor/JourneyTypeStudy.cs
+    Assets/Editor/JourneyTypeStudy.cs.meta
+    Assets/Editor/PhaseAReferencePreview.cs
+    Assets/Editor/PhaseAReferencePreview.cs.meta
+    Assets/Editor/ProductionMotionReview.cs
+    Assets/Editor/ProductionMotionReview.cs.meta
+    Assets/Editor/ProductionReview.cs
+    Assets/Editor/ProductionReview.cs.meta
+    Assets/Editor/RefreshTeachingReview.cs
+    Assets/Editor/RefreshTeachingReview.cs.meta
+    Assets/Editor/ReviewArtBatch.cs
+    Assets/Editor/ReviewArtBatch.cs.meta
+results and touch (17): 1371/1375 matching. Changed production paths:
+  Assets/Editor/UnderTheCoversPlay.cs
+  Assets/Scenes/GameScene.unity
+  Assets/Scenes/Night2Scene.unity
+  Assets/Scenes/Night3Scene.unity
+  Isolated additions (29):
+    Assets/Editor/AuditWideView.cs
+    Assets/Editor/AuditWideView.cs.meta
+    Assets/Editor/FinalReadingMargins.cs
+    Assets/Editor/FinalReadingMargins.cs.meta
+    Assets/Editor/FinishPlateReview.cs
+    Assets/Editor/FinishPlateReview.cs.meta
+    Assets/Editor/JourneyReview.cs
+    Assets/Editor/JourneyReview.cs.meta
+    Assets/Editor/JourneyTouchReview.cs
+    Assets/Editor/JourneyTouchReview.cs.meta
+    Assets/Editor/JourneyTypeStudy.cs
+    Assets/Editor/JourneyTypeStudy.cs.meta
+    Assets/Editor/LandscapeCheckpoint.cs
+    Assets/Editor/LandscapeCheckpoint.cs.meta
+    Assets/Editor/PhaseAReferencePreview.cs
+    Assets/Editor/PhaseAReferencePreview.cs.meta
+    Assets/Editor/ProductionMotionReview.cs
+    Assets/Editor/ProductionMotionReview.cs.meta
+    Assets/Editor/ProductionReview.cs
+    Assets/Editor/ProductionReview.cs.meta
+    Assets/InitTestScenefb1985cb-e9e6-4091-98f5-d2db57244a36.unity
+    Assets/InitTestScenefb1985cb-e9e6-4091-98f5-d2db57244a36.unity.meta
+    Assets/ReviewFonts.meta
+    Assets/ReviewFonts/AmaticSC-Bold.ttf
+    Assets/ReviewFonts/AmaticSC-Bold.ttf.meta
+    Assets/ReviewFonts/BedroomPencil-Proof.ttf
+    Assets/ReviewFonts/BedroomPencil-Proof.ttf.meta
+    Assets/ReviewFonts/RoadRage-Regular.ttf
+    Assets/ReviewFonts/RoadRage-Regular.ttf.meta
+terminal and suites (18): 1375/1375 matching. Changed production paths:
+  None
+  Isolated additions (14):
+    Assets/Editor/FinalReadingMargins.cs
+    Assets/Editor/FinalReadingMargins.cs.meta
+    Assets/Editor/JourneyReview.cs
+    Assets/Editor/JourneyReview.cs.meta
+    Assets/Editor/JourneyTouchReview.cs
+    Assets/Editor/JourneyTouchReview.cs.meta
+    Assets/Editor/JourneyTypeStudy.cs
+    Assets/Editor/JourneyTypeStudy.cs.meta
+    Assets/Editor/PhaseAReferencePreview.cs
+    Assets/Editor/PhaseAReferencePreview.cs.meta
+    Assets/Editor/ProductionMotionReview.cs
+    Assets/Editor/ProductionMotionReview.cs.meta
+    Assets/Editor/ProductionReview.cs
+    Assets/Editor/ProductionReview.cs.meta
+
+The isolated repeat and confirm inventories contain the same 1,375 production hashes. Four authored outputs replaced earlier working copies.
+The first two revision-18 manifest files in the cache used the incorrect root and were excluded.

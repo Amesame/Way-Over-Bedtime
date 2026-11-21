@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Failed(Child)" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-20 10:47:23Z" end-time="2026-11-20 10:49:28Z" duration="124.797591">
+  <test-suite type="TestSuite" id="1069" name="WayOverBedtime" fullname="WayOverBedtime" runstate="Runnable" testcasecount="46" result="Failed" site="Child" start-time="2026-11-20 10:47:23Z" end-time="2026-11-20 10:49:28Z" duration="124.797591" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1067" name="WayOverBedtime.Tests.PlayMode.dll" fullname="UiTestStorage" classname="UiTestStorage" runstate="Runnable" testcasecount="46" result="Failed" site="Child" start-time="2026-11-20 10:47:23Z" end-time="2026-11-20 10:49:28Z" duration="124.786144" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="346127" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1006" name="EncounterWalkthrough" fullname="EncounterWalkthrough" classname="EncounterWalkthrough" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-11-20 10:47:23Z" end-time="2026-11-20 10:49:28Z" duration="124.775156" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1007" name="FightThroughMother" fullname="EncounterWalkthrough.FightThroughMother" methodname="FightThroughMother" classname="EncounterWalkthrough" runstate="Runnable" seed="1257383983" result="Failed" start-time="2026-11-20 10:47:23Z" end-time="2026-11-20 10:47:24Z" duration="0.865217" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Timeout" value="600000" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  ChooseNightButton at (159.36, 216.00) of 640×480, rect (x:-152.97, y:-44.89, width:305.95, height:89.79)
+  Expected: not <empty>
+  But was:  <empty>
+]]></message>
+            <stack-trace><![CDATA[at UiPointerFixture+<Tap>d__5.MoveNext () [0x000e8] in /home/sliderboo/.cache/wob-audit-jFdSBG/playthrough/Assets/Tests/PlayMode/UiPointerFixture.cs:38
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@353f8d76a670/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+          </failure>
+        </test-case>
+        <test-case id="1008" name="JumpThroughParents" fullname="EncounterWalkthrough.JumpThroughParents" methodname="JumpThroughParents" classname="EncounterWalkthrough" runstate="Runnable" seed="789147433" result="Failed" start-time="2026-11-20 10:47:24Z" end-time="2026-11-20 10:48:21Z" duration="56.480211" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Timeout" value="900000" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Phone power after a touch swipe
+  Expected: True
+  But was:  False
+]]></message>
+            <stack-trace><![CDATA[at EncounterWalkthrough+<SwipePhone>d__8.MoveNext () [0x00125] in /home/sliderboo/.cache/wob-audit-jFdSBG/playthrough/Assets/Tests/PlayMode/EncounterWalkthrough.cs:154
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@353f8d76a670/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[Pointer route TitleScene ChooseNightButton (159.36, 216.00) → ChooseNightButton
+Pointer route TitleScene Night2Button (320.00, 240.00) → Night2Button
+Pointer route Night2Scene PrimaryAction (518.40, 72.10) → PrimaryAction
+Night ended: Obstacle
+Encounter journey 2 natural defeat Obstacle → Retry
+Pointer route DeathScene PrimaryAction (109.41, 52.69) → PrimaryAction
+Pointer route Night2Scene PrimaryAction (518.40, 72.10) → PrimaryAction
+Encounter journey 2 objective 0
+Encounter journey 2 cue Mother, progress 5
+Encounter journey 2 objective 10
+Encounter journey 2 cue Father, progress 11
+]]></output>
+        </test-case>
+        <test-case id="1009" name="RunThroughShadow" fullname="EncounterWalkthrough.RunThroughShadow" methodname="RunThroughShadow" classname="EncounterWalkthrough" runstate="Runnable" seed="890594355" result="Failed" start-time="2026-11-20 10:48:21Z" end-time="2026-11-20 10:49:28Z" duration="67.417500" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Timeout" value="900000" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Phone power after a touch swipe
+  Expected: True
+  But was:  False
+]]></message>
+            <stack-trace><![CDATA[at EncounterWalkthrough+<SwipePhone>d__8.MoveNext () [0x00125] in /home/sliderboo/.cache/wob-audit-jFdSBG/playthrough/Assets/Tests/PlayMode/EncounterWalkthrough.cs:154
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@353f8d76a670/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[Pointer route TitleScene ChooseNightButton (159.36, 216.00) → ChooseNightButton
+Pointer route TitleScene Night3Button (514.99, 240.00) → Night3Button
+Pointer route Night3Scene PrimaryAction (518.40, 72.10) → PrimaryAction
+Night ended: Obstacle
+Encounter journey 3 natural defeat Obstacle → Retry
+Pointer route DeathScene PrimaryAction (109.41, 52.69) → PrimaryAction
+Pointer route Night3Scene PrimaryAction (518.40, 72.10) → PrimaryAction
+Encounter journey 3 objective 0
+Encounter journey 3 cue Mother, progress 3
+Encounter journey 3 cue Shadow, progress 5
+Encounter journey 3 cue Father, progress 9
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: /home/sliderboo/.config/unity3d/SMAICAO/WayOverBedtime/TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

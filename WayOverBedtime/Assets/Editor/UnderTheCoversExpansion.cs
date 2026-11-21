@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>Adopts the generated layout and existing presenter bindings without rerunning the scene generator.</summary>
-public static class UnderTheCoversExpansion
+public static partial class UnderTheCoversExpansion
 {
     private const string Runtime = "Assets/UI/Resources/UI/";
     private const string Artwork = "Assets/Artwork/";
@@ -118,6 +118,14 @@ public static class UnderTheCoversExpansion
         if (!string.IsNullOrEmpty(scene)) EditorSceneManager.OpenScene(scene);
         AuthorPlayPresentation();
         AuthorResponsive();
+        AuthorPlayerJourney();
+        AuthorResultPresentation();
+        AuthorJournalSpreads();
+        AuthorEncounterInterface();
+        AuthorRoomBackdrops();
+        AuthorShortLandscape();
+        AuthorNotices();
+        AuthorTeachingDetails();
         AssetDatabase.SaveAssets();
     }
 
@@ -146,7 +154,7 @@ public static class UnderTheCoversExpansion
         UnderTheCoversSlice.Box(backLabel.rectTransform,new Rect(.22f,0,.68f,1));
         backLabel.alignment = TextAlignmentOptions.MidlineLeft;
         var footer = back.transform.parent.GetComponent<GridLayoutGroup>();
-        footer.childAlignment = TextAnchor.MiddleLeft;
+        if (footer != null) footer.childAlignment = TextAnchor.MiddleLeft;
         var chips = Descendant(page, "Chapters");
         var illustrations = ChapterArt();
         var cards = chips.Cast<Transform>().ToArray();
@@ -382,8 +390,11 @@ public static class UnderTheCoversExpansion
         page.back.transform.SetAsFirstSibling();
         page.primary.transform.SetAsLastSibling();
         var footer = page.back.transform.parent.GetComponent<GridLayoutGroup>();
-        footer.constraintCount = 4;
-        footer.cellSize = new Vector2(222,58);
+        if (footer != null)
+        {
+            footer.constraintCount = 4;
+            footer.cellSize = new Vector2(222,58);
+        }
         var cues = new[] {"Normal music","Mother’s music","Father’s music","Shadow’s music"};
         for (int i=0; i<cues.Length; i++)
         {
@@ -491,7 +502,7 @@ public static class UnderTheCoversExpansion
     {
         var section = page.GetComponentsInChildren<RectTransform>(true).FirstOrDefault(r => r.name == sectionName);
         if (section == null) return null;
-        var existing = section.Find(name);
+        var existing = section.GetComponentsInChildren<Transform>(true).FirstOrDefault(item => item.name == name);
         if (existing != null) return existing.gameObject;
         // Beyond the text column and behind list rows.
         var ink = Layer(section,name,mark,new Rect(.66f,.37f,.25f,.49f),0);
@@ -834,9 +845,9 @@ public static class UnderTheCoversExpansion
         UnderTheCoversSlice.Box(target,bounds);
         var adaptive = page.GetComponent<UiAdaptivePage>();
         if (adaptive == null) return;
-        int index = Array.FindIndex(adaptive.regions, r => r.rect == target);
-        if (index >= 0)
-            adaptive.regions[index].normal = new Vector4(bounds.x,1-bounds.yMax,bounds.width,bounds.height);
+        for (int i = 0; i < adaptive.regions.Length; i++)
+            if (adaptive.regions[i].rect == target)
+                adaptive.regions[i].normal = new Vector4(bounds.x,1-bounds.yMax,bounds.width,bounds.height);
     }
 
     private static Image Room(UiPageView page, string name, string layerName = "IllustratedRoom")

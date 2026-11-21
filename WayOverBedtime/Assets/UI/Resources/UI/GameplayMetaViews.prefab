@@ -2380,6 +2380,7 @@ GameObject:
   - component: {fileID: 3610445272425917465}
   - component: {fileID: 5565888115676325592}
   - component: {fileID: 2237608892829711666}
+  - component: {fileID: 8966248550412976533}
   m_Layer: 0
   m_Name: UnderTheCoversArtwork
   m_TagString: Untagged
@@ -2458,6 +2459,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.AspectRatioFitter
   m_AspectMode: 4
   m_AspectRatio: 1.7777778
+--- !u!114 &8966248550412976533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2654458321971952376}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acc6e37a300b1450e99fccfbca68cac4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiRoomBackdrop
 --- !u!1 &2971953983476248749
 GameObject:
   m_ObjectHideFlags: 0
@@ -5685,6 +5698,10 @@ MonoBehaviour:
   emptyHistoryArtwork: {fileID: 0}
   emptyRankArtwork: {fileID: 0}
   emptySubmissionArtwork: {fileID: 0}
+  boardTabs: {fileID: 0}
+  rankEmptyTitle: {fileID: 0}
+  rankEmptyDetail: {fileID: 0}
+  submissionStatus: {fileID: 0}
   ledgerRow: {fileID: 0}
   badgeStamps: []
   badgeStates: []
@@ -6561,6 +6578,7 @@ MonoBehaviour:
   secondary: {fileID: 0}
   back: {fileID: 6736079539422059151}
   illustration: {fileID: 0}
+  consequenceStock: {fileID: 0}
 --- !u!114 &6931176663279592250
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6589,42 +6607,194 @@ MonoBehaviour:
   - rect: {fileID: 7527385357470181033}
     normal: {x: 0.25, y: 0.796, z: 0.5, w: 0.12}
     large: {x: 0.24, y: 0.782, z: 0.52, w: 0.168}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 8774625585240720310}
     normal: {x: 0.315, y: 0.672, z: 0.397, w: 0.112}
     large: {x: 0.245, y: 0.65900004, z: 0.517, w: 0.122}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 580498210452087523}
     normal: {x: 0.244, y: 0.666, z: 0.543, w: 0.013}
     large: {x: 0.244, y: 0.65199995, z: 0.543, w: 0.013}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 8320781079502844022}
     normal: {x: 0.302, y: 0.553, z: 0.335, w: 0.078}
     large: {x: 0.288, y: 0.553, z: 0.365, w: 0.118}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 4513977586358513946}
     normal: {x: 0.643, y: 0.553, z: 0.142, w: 0.078}
     large: {x: 0.655, y: 0.553, z: 0.148, w: 0.118}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 6074355336063487768}
     normal: {x: 0.302, y: 0.35399997, z: 0.335, w: 0.078}
     large: {x: 0.288, y: 0.35399997, z: 0.365, w: 0.118}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 3484634764050166404}
     normal: {x: 0.643, y: 0.35399997, z: 0.142, w: 0.078}
     large: {x: 0.655, y: 0.35399997, z: 0.148, w: 0.118}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 798438407313224981}
     normal: {x: 0.302, y: 0.553, z: 0.335, w: 0.078}
     large: {x: 0.288, y: 0.553, z: 0.365, w: 0.118}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 2475491657823494202}
     normal: {x: 0.643, y: 0.553, z: 0.142, w: 0.078}
     large: {x: 0.655, y: 0.553, z: 0.148, w: 0.118}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 3688582068333805739}
     normal: {x: 0.295, y: 0.34599996, z: 0.5, w: 0.095}
     large: {x: 0.255, y: 0.32099998, z: 0.555, w: 0.126}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 4223312304874822122}
     normal: {x: 0.295, y: 0.21399999, z: 0.5, w: 0.095}
     large: {x: 0.255, y: 0.18900001, z: 0.555, w: 0.126}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 8815033003972397133}
+    normal: {x: 0.027, y: 0.029999971, z: 0.24500002, w: 0.09200001}
+    large: {x: 0.027, y: 0.029999971, z: 0.24500002, w: 0.09200001}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 4933506359658611988}
+    normal: {x: 0.29, y: 0.14500004, z: 0.45000002, w: 0.08499998}
+    large: {x: 0.29, y: 0.14500004, z: 0.45000002, w: 0.08499998}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 3102131858116264281}
+    normal: {x: 0.307, y: 0.47000003, z: 0.47799996, w: 0.09200001}
+    large: {x: 0.307, y: 0.47000003, z: 0.47799996, w: 0.09200001}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 8377048104578795817}
+    normal: {x: 0.307, y: 0.27099997, z: 0.47799996, w: 0.09200001}
+    large: {x: 0.307, y: 0.27099997, z: 0.47799996, w: 0.09200001}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 515663087271014648}
+    normal: {x: 0.307, y: 0.48299998, z: 0.47799996, w: 0.09200001}
+    large: {x: 0.307, y: 0.48299998, z: 0.47799996, w: 0.09200001}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 7341804185335085589}
+    normal: {x: 0.215, y: 0.513, z: 0.07500002, w: 0.120000005}
+    large: {x: 0.215, y: 0.513, z: 0.07500002, w: 0.120000005}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 6841387908989346484}
+    normal: {x: 0.215, y: 0.31399995, z: 0.07500002, w: 0.120000005}
+    large: {x: 0.215, y: 0.31399995, z: 0.07500002, w: 0.120000005}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  shortLandscape:
+  - rect: {fileID: 7527385357470181033}
+    normal: {x: 0.2, y: 0.795, z: 0.29, w: 0.17}
+    large: {x: 0.2, y: 0.795, z: 0.29, w: 0.17}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 8774625585240720310}
+    normal: {x: 0.5, y: 0.796, z: 0.322, w: 0.16}
+    large: {x: 0.46, y: 0.796, z: 0.4, w: 0.166}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 580498210452087523}
+    normal: {x: 0.23, y: 0.777, z: 0.59, w: 0.012}
+    large: {x: 0.23, y: 0.777, z: 0.59, w: 0.012}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 8815033003972397133}
+    normal: {x: 0.022, y: 0.003000021, z: 0.182, w: 0.173}
+    large: {x: 0.022, y: 0.003000021, z: 0.182, w: 0.173}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 4933506359658611988}
+    normal: {x: 0.28, y: 0.004000008, z: 0.55, w: 0.17}
+    large: {x: 0.28, y: 0.004000008, z: 0.55, w: 0.17}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 8320781079502844022}
+    normal: {x: 0.29, y: 0.612, z: 0.36, w: 0.153}
+    large: {x: 0.29, y: 0.612, z: 0.36, w: 0.153}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 4513977586358513946}
+    normal: {x: 0.65, y: 0.612, z: 0.15, w: 0.153}
+    large: {x: 0.65, y: 0.612, z: 0.15, w: 0.153}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 3102131858116264281}
+    normal: {x: 0.295, y: 0.49600005, z: 0.5, w: 0.118}
+    large: {x: 0.295, y: 0.49600005, z: 0.5, w: 0.118}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 6074355336063487768}
+    normal: {x: 0.29, y: 0.30699998, z: 0.36, w: 0.153}
+    large: {x: 0.29, y: 0.30699998, z: 0.36, w: 0.153}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 3484634764050166404}
+    normal: {x: 0.65, y: 0.30699998, z: 0.15, w: 0.153}
+    large: {x: 0.65, y: 0.30699998, z: 0.15, w: 0.153}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 8377048104578795817}
+    normal: {x: 0.295, y: 0.19099998, z: 0.5, w: 0.118}
+    large: {x: 0.295, y: 0.19099998, z: 0.5, w: 0.118}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 798438407313224981}
+    normal: {x: 0.29, y: 0.656, z: 0.36, w: 0.153}
+    large: {x: 0.29, y: 0.656, z: 0.36, w: 0.153}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 2475491657823494202}
+    normal: {x: 0.65, y: 0.656, z: 0.15, w: 0.153}
+    large: {x: 0.65, y: 0.656, z: 0.15, w: 0.153}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 515663087271014648}
+    normal: {x: 0.295, y: 0.53999996, z: 0.5, w: 0.118}
+    large: {x: 0.295, y: 0.53999996, z: 0.5, w: 0.118}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 7341804185335085589}
+    normal: {x: 0.207, y: 0.626, z: 0.065, w: 0.13}
+    large: {x: 0.207, y: 0.626, z: 0.065, w: 0.13}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 6841387908989346484}
+    normal: {x: 0.207, y: 0.31700003, z: 0.065, w: 0.13}
+    large: {x: 0.207, y: 0.31700003, z: 0.065, w: 0.13}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 3688582068333805739}
+    normal: {x: 0.23, y: 0.342, z: 0.58, w: 0.165}
+    large: {x: 0.23, y: 0.342, z: 0.58, w: 0.165}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 4223312304874822122}
+    normal: {x: 0.23, y: 0.16599995, z: 0.58, w: 0.165}
+    large: {x: 0.23, y: 0.16599995, z: 0.58, w: 0.165}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  keyboardField: {fileID: 0}
+  hideWithKeyboard: []
   largeOnly: []
   normalOnly: []
   footer: {fileID: 0}
   width: {fileID: 0}
   normalMaximum: 1120
   useTextScaleOnly: 1
+  illustratedMinimum: {x: 790, y: 370}
+  illustratedLabels: []
 --- !u!114 &3197903162944864654
 MonoBehaviour:
   m_ObjectHideFlags: 0

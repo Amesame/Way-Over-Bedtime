@@ -3,7 +3,8 @@ using UnityEngine;
 public sealed class UiContentWidth : MonoBehaviour
 {
     public float maximum=1120;
-    private void LateUpdate()
+    private void LateUpdate() => Refresh();
+    public void Refresh()
     {
         var rect=(RectTransform)transform;
         var parent=transform.parent as RectTransform;

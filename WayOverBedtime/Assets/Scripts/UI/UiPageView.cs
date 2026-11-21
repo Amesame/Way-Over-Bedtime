@@ -12,6 +12,7 @@ public sealed class UiPageView : MonoBehaviour
     public Button secondary;
     public Button back;
     public Image illustration;
+    public Image consequenceStock;
     public void Show() { gameObject.SetActive(true); transform.SetAsLastSibling(); }
     public void Hide() { gameObject.SetActive(false); }
 }

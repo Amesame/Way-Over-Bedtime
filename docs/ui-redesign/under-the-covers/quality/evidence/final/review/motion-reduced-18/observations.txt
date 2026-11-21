@@ -1,0 +1,271 @@
+PASS Home and requested motion setting
+PASS Paper press scale
+PASS Release restores artwork and keeps hit bounds
+PASS settings-open immediately visible with reduced motion
+settings-open t=9.751 SettingsPanel=1.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS settings-open immediately visible with reduced motion
+settings-open t=9.946 SettingsPanel=1.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS settings-open immediately visible with reduced motion
+settings-open t=9.986 SettingsPanel=1.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS settings-open immediately visible with reduced motion
+settings-open t=10.027 SettingsPanel=1.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS settings-open immediately visible with reduced motion
+settings-open t=10.165 SettingsPanel=1.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS settings-open immediately visible with reduced motion
+settings-open t=10.206 SettingsPanel=1.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS settings-open immediately visible with reduced motion
+settings-open t=10.247 SettingsPanel=1.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS settings-open immediately visible with reduced motion
+settings-open t=10.289 SettingsPanel=1.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS settings-open immediately visible with reduced motion
+settings-open t=10.331 SettingsPanel=1.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS settings-open immediately visible with reduced motion
+settings-open t=10.373 SettingsPanel=1.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS settings-open immediately visible with reduced motion
+settings-open t=10.413 SettingsPanel=1.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS settings-open immediately visible with reduced motion
+settings-open t=10.454 SettingsPanel=1.00 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS settings-open settles at full opacity
+PASS Music slider tap
+PASS Music slider drag
+PASS Display tab selection
+PASS Saved motion and flash choices
+PASS Settings return
+title: 60 editor frames, median 41.4 ms, p95 47.4 ms, Unity allocated 666 MiB, reserved 980 MiB; llvmpipe (LLVM 22.1.8, 256 bits)
+GameScene-phone-hud (held visual pose): 60 editor frames, median 92.7 ms, p95 95.8 ms, Unity allocated 807 MiB, reserved 1139 MiB; llvmpipe (LLVM 22.1.8, 256 bits)
+PASS GameScene-pause immediately visible with reduced motion
+GameScene-pause t=32.927 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS GameScene-pause immediately visible with reduced motion
+GameScene-pause t=33.223 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS GameScene-pause immediately visible with reduced motion
+GameScene-pause t=33.398 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS GameScene-pause immediately visible with reduced motion
+GameScene-pause t=33.564 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS GameScene-pause immediately visible with reduced motion
+GameScene-pause t=33.822 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS GameScene-pause immediately visible with reduced motion
+GameScene-pause t=33.989 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS GameScene-pause immediately visible with reduced motion
+GameScene-pause t=34.155 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS GameScene-pause immediately visible with reduced motion
+GameScene-pause t=34.322 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS GameScene-pause immediately visible with reduced motion
+GameScene-pause t=34.488 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS GameScene-pause immediately visible with reduced motion
+GameScene-pause t=34.654 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS GameScene-pause immediately visible with reduced motion
+GameScene-pause t=34.824 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS GameScene-pause immediately visible with reduced motion
+GameScene-pause t=34.989 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS GameScene-pause settles at full opacity
+PASS Pause at zero time scale
+PASS Pause content fully visible
+PASS game-confirm immediately visible with reduced motion
+game-confirm t=35.679 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=1.00
+PASS game-confirm immediately visible with reduced motion
+game-confirm t=35.980 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=1.00
+PASS game-confirm immediately visible with reduced motion
+game-confirm t=36.072 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=1.00
+PASS game-confirm immediately visible with reduced motion
+game-confirm t=36.163 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=1.00
+PASS game-confirm immediately visible with reduced motion
+game-confirm t=36.447 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=1.00
+PASS game-confirm immediately visible with reduced motion
+game-confirm t=36.540 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=1.00
+PASS game-confirm immediately visible with reduced motion
+game-confirm t=36.634 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=1.00
+PASS game-confirm immediately visible with reduced motion
+game-confirm t=36.727 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=1.00
+PASS game-confirm immediately visible with reduced motion
+game-confirm t=36.819 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=1.00
+PASS game-confirm immediately visible with reduced motion
+game-confirm t=36.909 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=1.00
+PASS game-confirm immediately visible with reduced motion
+game-confirm t=37.000 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=1.00
+PASS game-confirm immediately visible with reduced motion
+game-confirm t=37.093 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=1.00
+PASS game-confirm settles at full opacity
+PASS Confirmation owns input
+PASS GameScene-terminal immediately visible with reduced motion
+GameScene-terminal t=38.251 ScreenFrame=1.00
+PASS GameScene-terminal immediately visible with reduced motion
+GameScene-terminal t=38.551 ScreenFrame=1.00
+PASS GameScene-terminal immediately visible with reduced motion
+GameScene-terminal t=38.645 ScreenFrame=1.00
+PASS GameScene-terminal immediately visible with reduced motion
+GameScene-terminal t=38.738 ScreenFrame=1.00
+PASS GameScene-terminal immediately visible with reduced motion
+GameScene-terminal t=39.028 ScreenFrame=1.00
+PASS GameScene-terminal immediately visible with reduced motion
+GameScene-terminal t=39.122 ScreenFrame=1.00
+PASS GameScene-terminal immediately visible with reduced motion
+GameScene-terminal t=39.215 ScreenFrame=1.00
+PASS GameScene-terminal immediately visible with reduced motion
+GameScene-terminal t=39.309 ScreenFrame=1.00
+PASS GameScene-terminal immediately visible with reduced motion
+GameScene-terminal t=39.402 ScreenFrame=1.00
+PASS GameScene-terminal immediately visible with reduced motion
+GameScene-terminal t=39.498 ScreenFrame=1.00
+PASS GameScene-terminal immediately visible with reduced motion
+GameScene-terminal t=39.597 ScreenFrame=1.00
+PASS GameScene-terminal immediately visible with reduced motion
+GameScene-terminal t=39.690 ScreenFrame=1.00
+PASS GameScene-terminal settles at full opacity
+PASS GameScene-terminal reaches full opacity
+PASS Night2Scene-terminal immediately visible with reduced motion
+Night2Scene-terminal t=46.474 ScreenFrame=1.00
+PASS Night2Scene-terminal immediately visible with reduced motion
+Night2Scene-terminal t=46.782 ScreenFrame=1.00
+PASS Night2Scene-terminal immediately visible with reduced motion
+Night2Scene-terminal t=46.877 ScreenFrame=1.00
+PASS Night2Scene-terminal immediately visible with reduced motion
+Night2Scene-terminal t=46.975 ScreenFrame=1.00
+PASS Night2Scene-terminal immediately visible with reduced motion
+Night2Scene-terminal t=47.268 ScreenFrame=1.00
+PASS Night2Scene-terminal immediately visible with reduced motion
+Night2Scene-terminal t=47.367 ScreenFrame=1.00
+PASS Night2Scene-terminal immediately visible with reduced motion
+Night2Scene-terminal t=47.462 ScreenFrame=1.00
+PASS Night2Scene-terminal immediately visible with reduced motion
+Night2Scene-terminal t=47.557 ScreenFrame=1.00
+PASS Night2Scene-terminal immediately visible with reduced motion
+Night2Scene-terminal t=47.652 ScreenFrame=1.00
+PASS Night2Scene-terminal immediately visible with reduced motion
+Night2Scene-terminal t=47.750 ScreenFrame=1.00
+PASS Night2Scene-terminal immediately visible with reduced motion
+Night2Scene-terminal t=47.848 ScreenFrame=1.00
+PASS Night2Scene-terminal immediately visible with reduced motion
+Night2Scene-terminal t=47.946 ScreenFrame=1.00
+PASS Night2Scene-terminal settles at full opacity
+PASS Night2Scene-terminal reaches full opacity
+PASS Night2Scene-Father-terminal immediately visible with reduced motion
+Night2Scene-Father-terminal t=48.834 ScreenFrame=1.00
+PASS Night2Scene-Father-terminal immediately visible with reduced motion
+Night2Scene-Father-terminal t=49.168 ScreenFrame=1.00
+PASS Night2Scene-Father-terminal immediately visible with reduced motion
+Night2Scene-Father-terminal t=49.270 ScreenFrame=1.00
+PASS Night2Scene-Father-terminal immediately visible with reduced motion
+Night2Scene-Father-terminal t=49.377 ScreenFrame=1.00
+PASS Night2Scene-Father-terminal immediately visible with reduced motion
+Night2Scene-Father-terminal t=49.695 ScreenFrame=1.00
+PASS Night2Scene-Father-terminal immediately visible with reduced motion
+Night2Scene-Father-terminal t=49.800 ScreenFrame=1.00
+PASS Night2Scene-Father-terminal immediately visible with reduced motion
+Night2Scene-Father-terminal t=49.902 ScreenFrame=1.00
+PASS Night2Scene-Father-terminal immediately visible with reduced motion
+Night2Scene-Father-terminal t=50.004 ScreenFrame=1.00
+PASS Night2Scene-Father-terminal immediately visible with reduced motion
+Night2Scene-Father-terminal t=50.106 ScreenFrame=1.00
+PASS Night2Scene-Father-terminal immediately visible with reduced motion
+Night2Scene-Father-terminal t=50.209 ScreenFrame=1.00
+PASS Night2Scene-Father-terminal immediately visible with reduced motion
+Night2Scene-Father-terminal t=50.311 ScreenFrame=1.00
+PASS Night2Scene-Father-terminal immediately visible with reduced motion
+Night2Scene-Father-terminal t=50.412 ScreenFrame=1.00
+PASS Night2Scene-Father-terminal settles at full opacity
+PASS Night2Scene-Father-terminal reaches full opacity
+Night3Scene-phone-hud (held visual pose): 60 editor frames, median 97.5 ms, p95 101.0 ms, Unity allocated 810 MiB, reserved 1171 MiB; llvmpipe (LLVM 22.1.8, 256 bits)
+PASS Night3Scene-terminal immediately visible with reduced motion
+Night3Scene-terminal t=63.333 ScreenFrame=1.00
+PASS Night3Scene-terminal immediately visible with reduced motion
+Night3Scene-terminal t=63.639 ScreenFrame=1.00
+PASS Night3Scene-terminal immediately visible with reduced motion
+Night3Scene-terminal t=63.732 ScreenFrame=1.00
+PASS Night3Scene-terminal immediately visible with reduced motion
+Night3Scene-terminal t=63.825 ScreenFrame=1.00
+PASS Night3Scene-terminal immediately visible with reduced motion
+Night3Scene-terminal t=64.116 ScreenFrame=1.00
+PASS Night3Scene-terminal immediately visible with reduced motion
+Night3Scene-terminal t=64.211 ScreenFrame=1.00
+PASS Night3Scene-terminal immediately visible with reduced motion
+Night3Scene-terminal t=64.304 ScreenFrame=1.00
+PASS Night3Scene-terminal immediately visible with reduced motion
+Night3Scene-terminal t=64.398 ScreenFrame=1.00
+PASS Night3Scene-terminal immediately visible with reduced motion
+Night3Scene-terminal t=64.491 ScreenFrame=1.00
+PASS Night3Scene-terminal immediately visible with reduced motion
+Night3Scene-terminal t=64.587 ScreenFrame=1.00
+PASS Night3Scene-terminal immediately visible with reduced motion
+Night3Scene-terminal t=64.682 ScreenFrame=1.00
+PASS Night3Scene-terminal immediately visible with reduced motion
+Night3Scene-terminal t=64.781 ScreenFrame=1.00
+PASS Night3Scene-terminal settles at full opacity
+PASS Night3Scene-terminal reaches full opacity
+PASS Night3Scene-Shadow-terminal immediately visible with reduced motion
+Night3Scene-Shadow-terminal t=65.657 ScreenFrame=1.00
+PASS Night3Scene-Shadow-terminal immediately visible with reduced motion
+Night3Scene-Shadow-terminal t=65.981 ScreenFrame=1.00
+PASS Night3Scene-Shadow-terminal immediately visible with reduced motion
+Night3Scene-Shadow-terminal t=66.082 ScreenFrame=1.00
+PASS Night3Scene-Shadow-terminal immediately visible with reduced motion
+Night3Scene-Shadow-terminal t=66.183 ScreenFrame=1.00
+PASS Night3Scene-Shadow-terminal immediately visible with reduced motion
+Night3Scene-Shadow-terminal t=66.496 ScreenFrame=1.00
+PASS Night3Scene-Shadow-terminal immediately visible with reduced motion
+Night3Scene-Shadow-terminal t=66.597 ScreenFrame=1.00
+PASS Night3Scene-Shadow-terminal immediately visible with reduced motion
+Night3Scene-Shadow-terminal t=66.697 ScreenFrame=1.00
+PASS Night3Scene-Shadow-terminal immediately visible with reduced motion
+Night3Scene-Shadow-terminal t=66.799 ScreenFrame=1.00
+PASS Night3Scene-Shadow-terminal immediately visible with reduced motion
+Night3Scene-Shadow-terminal t=66.900 ScreenFrame=1.00
+PASS Night3Scene-Shadow-terminal immediately visible with reduced motion
+Night3Scene-Shadow-terminal t=67.005 ScreenFrame=1.00
+PASS Night3Scene-Shadow-terminal immediately visible with reduced motion
+Night3Scene-Shadow-terminal t=67.105 ScreenFrame=1.00
+PASS Night3Scene-Shadow-terminal immediately visible with reduced motion
+Night3Scene-Shadow-terminal t=67.206 ScreenFrame=1.00
+PASS Night3Scene-Shadow-terminal settles at full opacity
+PASS Night3Scene-Shadow-terminal reaches full opacity
+PASS defeat-opening immediately visible with reduced motion
+defeat-opening t=68.281 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS defeat-opening immediately visible with reduced motion
+defeat-opening t=68.449 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS defeat-opening immediately visible with reduced motion
+defeat-opening t=68.493 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS defeat-opening immediately visible with reduced motion
+defeat-opening t=68.537 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS defeat-opening immediately visible with reduced motion
+defeat-opening t=68.681 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS defeat-opening immediately visible with reduced motion
+defeat-opening t=68.726 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS defeat-opening immediately visible with reduced motion
+defeat-opening t=68.770 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS defeat-opening immediately visible with reduced motion
+defeat-opening t=68.815 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS defeat-opening immediately visible with reduced motion
+defeat-opening t=68.859 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS defeat-opening immediately visible with reduced motion
+defeat-opening t=68.903 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS defeat-opening immediately visible with reduced motion
+defeat-opening t=68.947 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS defeat-opening immediately visible with reduced motion
+defeat-opening t=68.991 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS defeat-opening settles at full opacity
+PASS defeat-1-Mother reaches full opacity
+PASS win-opening immediately visible with reduced motion
+win-opening t=73.980 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS win-opening immediately visible with reduced motion
+win-opening t=74.148 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS win-opening immediately visible with reduced motion
+win-opening t=74.192 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS win-opening immediately visible with reduced motion
+win-opening t=74.235 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS win-opening immediately visible with reduced motion
+win-opening t=74.377 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS win-opening immediately visible with reduced motion
+win-opening t=74.421 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS win-opening immediately visible with reduced motion
+win-opening t=74.465 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS win-opening immediately visible with reduced motion
+win-opening t=74.509 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS win-opening immediately visible with reduced motion
+win-opening t=74.553 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS win-opening immediately visible with reduced motion
+win-opening t=74.596 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS win-opening immediately visible with reduced motion
+win-opening t=74.640 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS win-opening immediately visible with reduced motion
+win-opening t=74.684 ScreenFrame=1.00 FocusStroke=0.00 FocusStroke=0.00 FocusStroke=0.00
+PASS win-opening settles at full opacity
+PASS win-1-None reaches full opacity
