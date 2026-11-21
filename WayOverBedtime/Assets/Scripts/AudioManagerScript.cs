@@ -31,6 +31,7 @@ public class AudioManagerScript : MonoBehaviour
     public AudioClip jumpScareClip;
 
     private AudioSource phoneAudioSource;
+    private const float PhoneMusicGain = 0.35f;
     public AudioClip normalMusic;
     public AudioClip motherMusic;
     public AudioClip fatherMusic;
@@ -107,7 +108,7 @@ public class AudioManagerScript : MonoBehaviour
     {
         volume = Mathf.Clamp01(volume);
         if (sfxSource != null) sfxSource.volume = volume;
-        if (phoneAudioSource != null) phoneAudioSource.volume = volume;
+        if (phoneAudioSource != null) phoneAudioSource.volume = volume * PhoneMusicGain;
     }
 
     private void OnDestroy()

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="10" result="Passed" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-21 03:33:09Z" end-time="2026-11-21 03:33:56Z" duration="46.5679497">
+  <test-suite type="TestSuite" id="1070" name="WayOverBedtime" fullname="WayOverBedtime" runstate="Runnable" testcasecount="48" result="Passed" start-time="2026-11-21 03:33:09Z" end-time="2026-11-21 03:33:56Z" duration="46.567950" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1068" name="WayOverBedtime.Tests.PlayMode.dll" fullname="UiTestStorage" classname="UiTestStorage" runstate="Runnable" testcasecount="48" result="Passed" start-time="2026-11-21 03:33:09Z" end-time="2026-11-21 03:33:56Z" duration="46.562461" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="455533" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1004" name="AudioSeparationTests" fullname="AudioSeparationTests" classname="AudioSeparationTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-21 03:33:09Z" end-time="2026-11-21 03:33:14Z" duration="4.213618" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1006" name="EnemyAndPhoneAudioUseSeparateSources" fullname="AudioSeparationTests.EnemyAndPhoneAudioUseSeparateSources" methodname="EnemyAndPhoneAudioUseSeparateSources" classname="AudioSeparationTests" runstate="Runnable" seed="373082203" result="Passed" start-time="2026-11-21 03:33:09Z" end-time="2026-11-21 03:33:10Z" duration="0.749657" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1005" name="RaisingPhonePlaysQuieterMusicAndPreservesThreatMix" fullname="AudioSeparationTests.RaisingPhonePlaysQuieterMusicAndPreservesThreatMix" methodname="RaisingPhonePlaysQuieterMusicAndPreservesThreatMix" classname="AudioSeparationTests" runstate="Runnable" seed="1026741301" result="Passed" start-time="2026-11-21 03:33:10Z" end-time="2026-11-21 03:33:14Z" duration="3.456999" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1007" name="FightPandaInputTests" fullname="FightPandaInputTests" classname="FightPandaInputTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-21 03:33:14Z" end-time="2026-11-21 03:33:34Z" duration="20.581280" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1008" name="HiddenPhoneClosedEyesAndPauseBlockAttacks" fullname="FightPandaInputTests.HiddenPhoneClosedEyesAndPauseBlockAttacks" methodname="HiddenPhoneClosedEyesAndPauseBlockAttacks" classname="FightPandaInputTests" runstate="Runnable" seed="1782799299" result="Passed" start-time="2026-11-21 03:33:14Z" end-time="2026-11-21 03:33:21Z" duration="7.318506" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1010" name="RapidAttacks_ThenSwipeDown_PutsPhoneAwayWithoutClosingEyes" fullname="FightPandaInputTests.RapidAttacks_ThenSwipeDown_PutsPhoneAwayWithoutClosingEyes" methodname="RapidAttacks_ThenSwipeDown_PutsPhoneAwayWithoutClosingEyes" classname="FightPandaInputTests" runstate="Runnable" seed="960076550" result="Passed" start-time="2026-11-21 03:33:21Z" end-time="2026-11-21 03:33:24Z" duration="3.196449" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1011" name="StuckDuplicateTouchId_DoesNotToggleEyesAndAllowsAttackTaps" fullname="FightPandaInputTests.StuckDuplicateTouchId_DoesNotToggleEyesAndAllowsAttackTaps" methodname="StuckDuplicateTouchId_DoesNotToggleEyesAndAllowsAttackTaps" classname="FightPandaInputTests" runstate="Runnable" seed="62509960" result="Passed" start-time="2026-11-21 03:33:24Z" end-time="2026-11-21 03:33:28Z" duration="3.544959" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1009" name="SwipeDownFromPhoneScreen_PutsPhoneAwayWithoutClosingEyes" fullname="FightPandaInputTests.SwipeDownFromPhoneScreen_PutsPhoneAwayWithoutClosingEyes" methodname="SwipeDownFromPhoneScreen_PutsPhoneAwayWithoutClosingEyes" classname="FightPandaInputTests" runstate="Runnable" seed="1440382679" result="Passed" start-time="2026-11-21 03:33:28Z" end-time="2026-11-21 03:33:31Z" duration="3.200302" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1012" name="TwoDistinctFingersHeld_ClosesAndOpensEyes" fullname="FightPandaInputTests.TwoDistinctFingersHeld_ClosesAndOpensEyes" methodname="TwoDistinctFingersHeld_ClosesAndOpensEyes" classname="FightPandaInputTests" runstate="Runnable" seed="1618091732" result="Passed" start-time="2026-11-21 03:33:31Z" end-time="2026-11-21 03:33:34Z" duration="3.318632" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1016" name="GuidancePointerTests" fullname="GuidancePointerTests" classname="GuidancePointerTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-21 03:33:34Z" end-time="2026-11-21 03:33:56Z" duration="21.761398" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1018" name="EveryChapterRestoresItsBriefingAndChapterSelection" fullname="GuidancePointerTests.EveryChapterRestoresItsBriefingAndChapterSelection" methodname="EveryChapterRestoresItsBriefingAndChapterSelection" classname="GuidancePointerTests" runstate="Runnable" seed="230980463" result="Passed" start-time="2026-11-21 03:33:34Z" end-time="2026-11-21 03:33:44Z" duration="10.131381" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene ChooseNightButton (159.36, 216.00) → ChooseNightButton
+Pointer route TitleScene Night1Button (125.01, 240.00) → Night1Button
+Pointer route GameScene SecondaryAction (314.33, 72.10) → SecondaryAction
+Pointer route GameScene PrimaryAction (528.41, 72.10) → PrimaryAction
+Pointer route GameScene Back (102.90, 72.10) → Back
+Pointer route GameScene Back (102.90, 72.10) → Back
+Pointer route GameScene Back (93.25, 72.10) → Back
+Pointer route TitleScene Night2Button (320.00, 240.00) → Night2Button
+Pointer route Night2Scene SecondaryAction (314.33, 72.10) → SecondaryAction
+Pointer route Night2Scene PrimaryAction (528.41, 72.10) → PrimaryAction
+Pointer route Night2Scene Back (102.90, 72.10) → Back
+Pointer route Night2Scene Back (102.90, 72.10) → Back
+Pointer route Night2Scene Back (93.25, 72.10) → Back
+Pointer route TitleScene Night3Button (514.99, 240.00) → Night3Button
+Pointer route Night3Scene SecondaryAction (314.33, 72.10) → SecondaryAction
+Pointer route Night3Scene PrimaryAction (528.41, 72.10) → PrimaryAction
+Pointer route Night3Scene Back (102.90, 72.10) → Back
+Pointer route Night3Scene Back (102.90, 72.10) → Back
+Pointer route Night3Scene Back (93.25, 72.10) → Back
+]]></output>
+        </test-case>
+        <test-case id="1017" name="FirstRunBriefingPauseAndManualHelp" fullname="GuidancePointerTests.FirstRunBriefingPauseAndManualHelp" methodname="FirstRunBriefingPauseAndManualHelp" classname="GuidancePointerTests" runstate="Runnable" seed="524633765" result="Passed" start-time="2026-11-21 03:33:44Z" end-time="2026-11-21 03:33:53Z" duration="8.737017" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene PlayNightButton (159.36, 279.84) → PlayNightButton
+Pointer route GameScene Back (102.90, 72.10) → Back
+Pointer route GameScene SecondaryAction (314.33, 72.10) → SecondaryAction
+Pointer route GameScene PrimaryAction (528.41, 72.10) → PrimaryAction
+Pointer route GameScene MotherMusicExample (374.68, 160.72) → MotherMusicExample
+Pointer route GameScene MotherMusicExample (374.68, 160.72) → MotherMusicExample
+Pointer route GameScene FatherMusicExample (526.11, 160.72) → FatherMusicExample
+Pointer route GameScene Back (102.90, 72.10) → Back
+Pointer route GameScene PrimaryAction (528.41, 72.10) → PrimaryAction
+Pointer route GameScene PrimaryAction (528.41, 72.10) → PrimaryAction
+Pointer route GameScene PrimaryAction (528.41, 72.10) → PrimaryAction
+Pointer route GameScene PrimaryAction (518.40, 72.10) → PrimaryAction
+Pointer route GameScene PauseHud (55.43, 438.43) → PauseHud
+Pointer route GameScene Help (238.68, 211.65) → Help
+Pointer route GameScene Back (102.90, 72.10) → Back
+Pointer route GameScene PrimaryAction (320.00, 305.62) → PrimaryAction
+]]></output>
+        </test-case>
+        <test-case id="1019" name="HomeAndDefeatRestoreTheirOwningPage" fullname="GuidancePointerTests.HomeAndDefeatRestoreTheirOwningPage" methodname="HomeAndDefeatRestoreTheirOwningPage" classname="GuidancePointerTests" runstate="Runnable" seed="1775892705" result="Passed" start-time="2026-11-21 03:33:53Z" end-time="2026-11-21 03:33:56Z" duration="2.891457" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene HelpButton (538.56, 48.96) → HelpButton
+Pointer route TitleScene Back (102.90, 72.10) → Back
+Pointer route DeathScene Help (378.89, 52.69) → Help
+Pointer route DeathScene Back (102.90, 72.10) → Back
+Pointer route DeathScene PrimaryAction (109.41, 52.69) → PrimaryAction
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: /home/sliderboo/.config/unity3d/SMAICAO/WayOverBedtime/TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

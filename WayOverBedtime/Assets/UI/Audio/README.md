@@ -1,1 +1,3 @@
-Four 4-second, mono 22050 Hz PCM loops exported directly from musicBuffer() in docs/assignment-1/prototype/index.html. All original motif note timings, envelopes, harmonics, amplitudes and Shadow frequency rise preserved. Shared by Help and gameplay. Phone-speaker mix acceptance requires hardware.
+Help and gameplay share four original 4-second, mono 22050 Hz PCM loops from `musicBuffer()` in `docs/assignment-1/prototype/index.html`. The Music slider controls their level. At export, apply a constant gain to the original PCM samples: Normal 0 dB, Mother +8 dB, Father +3 dB and Shadow +5 dB. Round each scaled sample to the nearest signed 16-bit integer. This preserves the note timing, envelopes, harmonics and Shadow’s frequency rise.
+
+Raising the phone starts the separate ReClaimed loop at 35% of the Effects slider level (−9.1 dB). The phone’s toggle sound and other effects use their usual levels.
