@@ -1,18 +1,12 @@
 \begin{figure}[H]\centering
 \begin{tikzpicture}[x=1cm,y=1cm,seqtext/.style={dlabel,text width=34mm,font=\small}]
-\seqhead[-4.8]{2}{C1 Input}\seqhead[-4.8]{6}{C7 Threats}\seqhead[-4.8]{10}{C3 Run}\seqhead[-4.8]{14}{C6 LocalStore}
-\seqmsg{2}{6}{-2.0}{fresh beam\\press / release}
-\seqmsg{6}{10}{-3.2}{2 s beam: success\\6 s limit: failure}
-\seqmsg{10}{14}{-4.4}{only on run end: commit once}
-\end{tikzpicture}
-\caption{Night 3: 4 s rising dissonant MusicLeadIn, then defence with phone hidden, eyes open. C7 owns beam/deadline; C4 music continues independently of phone state. Pause freezes phase/music; resume needs a fresh press.}
-\end{figure}
-\begin{figure}[H]\centering
-\begin{tikzpicture}[x=1cm,y=1cm,seqtext/.style={dlabel,text width=34mm,font=\small}]
-\seqhead[-4.8]{2}{C6 LocalStore}\seqhead[-4.8]{6}{C8 Client}\seqhead[-4.8]{10}{API}\seqhead[-4.8]{14}{Database}
+\seqhead[-8]{2}{C6 Local data}\seqhead[-8]{6}{C8 Client}\seqhead[-8]{10}{API}\seqhead[-8]{14}{Database}
 \seqmsg{2}{6}{-2.0}{save Pending\\then send}
-\seqmsg{6}{10}{-3.2}{POST runId\\and game result}
-\seqmsg{10}{14}{-4.4}{insert or return\\the same run}
+\seqmsg{6}{10}{-3.1}{POST run ID\\and result}
+\seqmsg{10}{14}{-4.2}{insert the\\validated run}
+\seqreturn{14}{10}{-5.3}{created or\\already stored}
+\seqreturn{10}{6}{-6.4}{201 or 200\\acknowledgement}
+\seqmsg{6}{2}{-7.5}{mark the local\\submission Sent}
 \end{tikzpicture}
-\caption{Validate v3 night/game metadata before insert. Mark Sent only after acknowledgement. A lost response leaves Pending; retry uses the identical runId/payload and cannot insert twice.}
+\caption{The submission sequence saves the result locally before sending it. A lost response leaves Pending. Retrying the same run ID and payload returns the existing acknowledgement.}
 \end{figure}

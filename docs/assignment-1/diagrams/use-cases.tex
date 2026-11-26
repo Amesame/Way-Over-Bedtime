@@ -1,49 +1,18 @@
-% Use-case diagram: two actors, system boundary, UC-01..UC-05, one extend.
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[x=1cm,y=.8cm]
-\newcommand{\stick}[3]{%
-  \begin{scope}[shift={(#1,#2)}]
-  \draw[ink,line width=.7pt] (0,.50) circle (.15);
-  \draw[ink,line width=.7pt] (0,.35)--(0,.05);
-  \draw[ink,line width=.7pt] (-.27,.25)--(.27,.25);
-  \draw[ink,line width=.7pt] (0,.05)--(-.21,-.30);
-  \draw[ink,line width=.7pt] (0,.05)--(.21,-.30);
-  \node[font=\fontsize{9}{11}\selectfont,align=center,text width=2.1cm] at (0,-.55) {#3};
-  \end{scope}}
-% ------------------------------------------------------------- system boundary
-\draw[draw=ink,line width=.7pt,rounded corners=3pt] (3.7,-0.3) rectangle (10.3,-9.45);
-\node[anchor=south west,font=\fontsize{8.5}{10}\selectfont\bfseries,text=muted]
-  at (3.7,-.1) {Way Over Bedtime (offline app)};
-
-% ------------------------------------------------------------- use cases
-\node[dcase,text width=36mm,font=\fontsize{9}{11}\selectfont] (uc1) at (7.0,-1.50)
-  {UC-01\\Begin a night};
-\node[dcase,text width=36mm,font=\fontsize{9}{11}\selectfont] (uc2) at (7.0,-3.30)
-  {UC-02\\Play selected minigame};
-\node[dcase,text width=36mm,font=\fontsize{9}{11}\selectfont] (uc3) at (7.0,-5.10)
-  {UC-03\\Survive Mother/Father};
-\node[dcase,text width=36mm,font=\fontsize{9}{11}\selectfont] (uc4) at (7.0,-6.80)
-  {UC-04\\Interrupt and resume};
-\node[dcase,text width=36mm,font=\fontsize{9}{11}\selectfont] (uc5) at (7.0,-8.60)
-  {UC-05\\Change preferences};
-
-% ------------------------------------------------------------- actors
-\stick{1.6}{-3.6}{Player}
-\stick{12.2}{-6.8}{OS / Platform}
-
-% ------------------------------------------------------------- associations
-\foreach \id in {uc1,uc2,uc3,uc4,uc5}{
-  \draw[muted,line width=.6pt] (1.78,-3.5) -- (\id.west);
-}
-\draw[muted,line width=.6pt] (12.0,-6.8) -- (uc4.east);
-\node[dlabel,font=\fontsize{8}{9.5}\selectfont,align=center,text width=22mm] at (11.7,-8.1)
-  {lifecycle events};
-
-% ------------------------------------------------------------- extend (right margin)
-\draw[dline,dashed] (uc4.north east) -- (10.0,-6.2) -- (10.0,-1.50) -- (uc1.east);
-\node[dlabel,font=\fontsize{8}{9.5}\selectfont,rotate=90] at (10.0,-4.05) {extend};
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[rounded corners,draw=ink] (4,1.6) rectangle (12,-10.3);
+\node[font=\small\bfseries] at (8,1.3) {Way Over Bedtime};
+\node[font=\small] (player) at (1,-4.6) {Player};
+\node[ucase,text width=49mm] (n1) at (8,0) {UC-01 Choose any night};
+\node[ucase,text width=49mm] (n2) at (8,-1.6) {UC-02 Play and hide phone};
+\node[ucase,text width=49mm] (n3) at (8,-3.2) {UC-03 Respond to threats};
+\node[ucase,text width=49mm] (n4) at (8,-4.8) {UC-04 Pause and resume};
+\node[ucase,text width=49mm] (n5) at (8,-6.4) {UC-05 Help and settings};
+\node[ucase,text width=49mm] (n6) at (8,-8) {UC-06 Review and replay};
+\node[ucase,text width=49mm] (n7) at (8,-9.6) {UC-07 Submit and rankings};
+\foreach \n in {n1,n2,n3,n4,n5,n6,n7} \draw[draw=ink] (player)--(\n);
+\node[font=\small,align=center] (api) at (14,-9.6) {Ranking\\service};
+\draw[draw=ink] (n7)--(api);
 \end{tikzpicture}
-\caption{Player goals UC-01-UC-05 within the app boundary. OS lifecycle events drive UC-04, which extends an active night (UC-01).}
-\label{fig:use-cases}
+\caption{The player controls local play and chooses whether to use online functions. The ranking service participates only in UC-07.}\label{fig:use-cases}
 \end{figure}

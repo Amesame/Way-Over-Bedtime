@@ -1,49 +1,48 @@
-\section{App structure and technology}
+\section{System architecture and technology choices}
 \label{sec:architecture}
-\subsection{How the app is divided}
-The app separates game rules, screens/feedback and local/remote data, following the course guidance on responsibility boundaries~\cite{architecture-slides}. For example, input reads a touch, game rules check it and the screen shows the action; the screen does not decide the result.
+\subsection{Overall structure}
+The architecture separates a self-contained Unity game from an optional online ranking service. Input, simulation and presentation stay on the device. Local data supports offline play. Only guest identity and selected winning results cross the HTTPS boundary. A slow or unavailable server therefore cannot alter a threat timer or undo a local victory.
+
 \input{diagrams/architecture}
-\begin{longtable}{L{10mm}L{43mm}L{97mm}}
-\caption{Component ownership and three-layer mapping}\\
-\toprule ID & Component / course layer & Exclusive responsibility\\\midrule\endfirsthead
-\toprule ID & Component / course layer & Exclusive responsibility\\\endhead
-C1 & MobileGestureManager / Logic & Tracks contacts; validates origin, gestures and cancellation. Emits one command; never changes health or scenes.\\
-C2 & PlayerController / Logic & Owns phone, selected Fight/Jump/Lane Runner state and minigame audio only; validates taps and updates its objective. No UI ownership.\\
-C3 & NightController / Logic & Owns run phase, elapsed time and one final result; commits the outcome once. C7 reports threat failures.\\
-C4 & Presentation \& Audio / UI & Renders scenes and beam feedback; owns enemy soundtrack independently of phone/game audio. Optional action haptics, never threat signals.\\
-C5 & Screen \& Lifecycle / UI & Owns S1-S9, tutorial, guest screens, safe areas and pause/preparation; forwards OS events.\\
-C6 & LocalStore / Data & Saves preferences, completed progress, history and pending runs with backup. No unfinished night is persisted.\\
-C7 & ThreatDirector / Logic & Owns Mother/Father/Shadow clocks, safety, fake departure, recheck, beam and grace. Never overlaps encounters.\\
-C8 & LeaderboardClient / Data & Owns guest requests, submission status, board cache and remote deletion.\\\bottomrule
-\end{longtable}
 
-\subsection{Technology decisions}
-The choices fit a small 2D game with optional online scores. The alternatives below are reasonable options; the table explains why we chose this design.
-\begin{table}[H]
-\caption{Technology choices, alternatives and costs}
-\begin{tabularx}{\textwidth}{L{32mm}L{30mm}Y}
-\toprule Choice & Alternative & Why this choice / cost\\\midrule
-Unity, URP 2D & Native Android or Flutter & Built-in 2D scenes, animation and audio. The app is larger and still needs mobile profiling.\\
-Enhanced Touch & One generic tap handler & Tracks each finger separately for swipes and two-finger holds. Cancellation and UI contact ownership need careful tests.\\
-Plain C\# state machine & Rules inside scene scripts & Keeps timing and outcomes testable without a scene. Requires explicit commands between components.\\
-\texttt{ScriptableObject} profiles & Hard-coded values & Groups each night's fixed rules in one asset. Changes must carry a new rules/profile version.\\
-Local JSON + backup & SQLite on the phone & Enough for a small settings/progress/history file. No complex queries or unfinished-night recovery.\\
-FastAPI + PostgreSQL & Managed backend service & Direct control over validation and one-record-per-run constraints. The team must host and maintain the API/database.\\\bottomrule
-\end{tabularx}
-\end{table}
-Progress stays offline. A guest identity avoids email/password setup, but a lost guest token cannot recover the old identity. Music-only danger cues preserve the selected experience, but sound is required; they do not provide an accessible silent mode.
+\subsection{Responsibilities inside the app}
+The application follows three layers: presentation handles screens, gestures and audiovisual feedback. Gameplay owns rules and the run state. Data handles persistence and network operations~\cite{architecture-slides}. The separation is designed around eight components.
 
+\begin{table}[H]\caption{In-app components and boundaries}
+\begin{tabularx}{\textwidth}{L{14mm}L{32mm}Y}
+\toprule ID & Component & Responsibility\\\midrule
+C1 & Gesture input & Classify touch contacts, cancel conflicting actions and issue a single logical command.\\
+C2 & Player and minigame & Own phone and eye state. Apply the selected game's input, scoring, collision and freeze rules.\\
+C3 & Run controller & Own phase and elapsed time, evaluate the final outcome and end a run once.\\
+C4 & Presentation and audio & Render room, phone and HUD. Play independent phone and threat audio and respond to state changes.\\
+C5 & Navigation and lifecycle & Route Home, Help, Pause and results. Coordinate focus loss, contact clearing and explicit resume.\\
+C6 & Local data & Validate and save preferences, completion and results. Maintain recovery, queue and board cache.\\
+C7 & Threat director & Schedule eligible enemies. Own inspection, recheck and defence phases and safety checks.\\
+C8 & Online client & Manage guest registration, explicit submissions, boards, retry and deletion.\\\bottomrule
+\end{tabularx}\end{table}
 
-\subsection{Night state model}
+The run controller is the authority for victory and defeat. UI animation cannot award points or finish an encounter. The threat director chooses an enemy and checks safety. Presentation expresses those decisions. Each minigame shares the same input and lifecycle rules, avoiding three separate versions of hiding, pausing or saving.
+
+\subsection{State and encounter coordination}
 \input{diagrams/states}
-Each night selects one minigame. C7 owns all enemy encounters; C3 owns one result. Playing and the four-second MusicLeadIn permit C2 input when phone is out and eyes open. Hidden phone, closed eyes, inspection/fake leave/recheck or Shadow defence freezes C2, not enemy music. Active elapsed includes these phases, but not loading, pause or three-second resume preparation. Approach clocks advance only in Playing with no active threat, even while hidden or eyes closed.
-Mother uses a low repeated motif; Father an unresolved lower motif through first inspection, fake leave and recheck; Shadow a rising dissonant motif. No threat captions, visual cues or haptics substitute for sound. Normal music returns only after the whole encounter succeeds, never at Father's fake leave. C3's final outcome stops the cue once.
+Only eligible threats are scheduled for the selected night. An encounter freezes the minigame and competing threat clocks, while its own phase and music progress together. Completing Father's first inspection does not restore ordinary play: the false departure and recheck are still part of the encounter.
 
-Frame order is terminal/pause guard, enemy safety/deadline, minigame collision, then objective win. Thus an unsafe player cannot win with a final hit, 100th or 50th point. C3 alone latches the result; C7 reports threat outcomes and C2 reports objective events.
+Pause is an overlay on the current state. It retains minigame position, cooldown, obstacle state, cue position and Shadow progress. Resume clears stale input, waits through frozen preparation and continues the same phase. Closing and reopening the operating-system process starts a new run rather than restoring an unfinished encounter.
 
-\subsection{Interaction sequences}
-The sequences cover selected-game taps, continuous parent safety, lifecycle recovery and Night 3 Shadow defence. Mode and flashlight contacts cannot also become gameplay or swipe commands. Pause or audio-focus loss freezes cue position and game phase together; both remain frozen through three-second preparation, then resume from the saved position without replay, skip or advance. Old contacts clear; beam needs a fresh press.
-\input{diagrams/sequence-attack}
+\subsection{Main interaction sequence: parent inspection}
 \input{diagrams/sequence-inspection}
-\input{diagrams/sequence-lifecycle}
+Hiding the phone leaves the enemy soundtrack audible so the player can recognise the end of an encounter. C7 checks safety every frame. C3 resolves failure before a simultaneous minigame victory.
+
+\subsection{Main data sequence: submit a result}
 \input{diagrams/sequence-shadow-submit}
+
+\subsection{Technology choices}
+\begin{table}[H]\caption{Technologies and their role in the application}
+\begin{tabularx}{\textwidth}{L{36mm}Y}
+\toprule Technology & Use in Way Over Bedtime\\\midrule
+Unity, URP 2D and C\# & Compose the bedroom and sprites, control animation and audio, and run the minigame and encounter rules.\\
+Unity Input System & Track multi-touch contacts and separate gameplay gestures from menu input.\\
+Local JSON and backup & Store the small preference and result records for offline use. A valid backup supports recovery after a damaged write.\\
+FastAPI and HTTPS & Provide guest registration, result validation, rankings and deletion through a REST API.\\
+PostgreSQL & Store guest ownership and runs. Transactions and a unique run ID prevent duplicate submissions.\\\bottomrule
+\end{tabularx}\end{table}

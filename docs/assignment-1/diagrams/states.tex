@@ -2,7 +2,7 @@
 \begin{tikzpicture}[x=1cm,y=1cm]
 \node[dbox,text width=42mm] (play) at (8,0) {Playing\\eligible threat clocks};
 \node[dbox,text width=40mm] (mw) at (2.5,-2.0) {MotherCue\\4 s, all nights};
-\node[dbox,text width=40mm] (fw) at (8,-2.0) {FatherCue\\4 s, Nights 2/3};
+\node[dbox,text width=40mm] (fw) at (8,-2.0) {FatherCue\\4 s, Nights 2 and 3};
 \node[dbox,text width=40mm] (sw) at (13.5,-2.0) {ShadowCue\\4 s, Night 3 only};
 \node[dbox,text width=40mm] (mi) at (2.5,-4.0) {Inspection 5 s\\hidden + two fingers};
 \node[dbox,text width=40mm] (fi) at (8,-4.0) {First inspection 5 s\\hidden + two fingers};
@@ -11,7 +11,7 @@
 \draw[dline] (play)--(mw);\draw[dline] (play)--(fw);\draw[dline] (play)--(sw);
 \draw[dline] (mw)--(mi);\draw[dline] (fw)--(fi);\draw[dline] (sw)--(sd);
 \draw[dline] (fi)--(fr);
-\node[dlabel,text width=148mm] at (8,-7.5) {Whole encounter survived: Playing + 4 s no-new-threat grace.\\Unsafe/deadline: defeat. Eligible objective complete: victory.};
+\node[dlabel,text width=148mm] at (8,-7.5) {Whole encounter survived: Playing + 4 s no-new-threat grace.\\Unsafe response or missed deadline: defeat. Eligible objective complete: victory.};
 \end{tikzpicture}
-\caption{Cues are MusicLeadIn; minigame remains available. Earliest due wins; ties Mother, Father, Shadow. Other clocks freeze; only the resolved enemy advances its index. Cyclic seconds: Mother 12/10/15/11; Father 20/24/18/22; Shadow 14/12/18/16. Father's motif continues through recheck; pause freezes phase and music.}\label{fig:states}
+\caption{Encounter states and their required responses. Only one threat is active. Normal play resumes after the whole encounter, including Father's recheck.}\label{fig:states}
 \end{figure}

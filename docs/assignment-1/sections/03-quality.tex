@@ -1,37 +1,28 @@
-\section{Quality goals and mobile support}
+\section{Quality requirements and mobile constraints}
 \label{sec:quality}
-\subsection{Measurable acceptance targets}
-These are Assignment 2 targets, not measured results, and follow the course focus on user experience, privacy and product goals~\cite{design-slides}. Test a release build on the device. If a device or tool is unavailable, mark the check Blocked and explain why.
+The quality goals connect directly to the experience: responsive gestures keep failure fair, frozen interruption handling protects the player, and offline operation avoids turning a short game into an account or network task. The table defines the acceptance targets.
 
-\begin{description}
-\item[NFR-01 - frame pacing.] In a scripted ten-minute encounter, at least 95\% of frames finish within 16.7 ms on the reference device; no frame exceeds 100 ms outside scene transitions. The rendering target is 60 FPS. Report median, p95, worst frame and thermal state per trial.
-\item[NFR-02 - responsiveness.] Touch-to-visible response p95 is at most 100 ms across 30 gestures and 20 game actions spanning Fight, Jump and Lane Runner. Cold launch reaches interactive Menu within 5 s in five force-stopped trials.
-\item[NFR-03 - offline reliability.] All three minigames, tutorial, settings and local results work in airplane mode without registration; only leaderboards require internet. After 30 s backgrounded, game state, threat clocks and elapsed time stay unchanged until explicit resume and preparation.
-\item[NFR-04 - platform compatibility.] Android minimum API 26, target API 34 or higher, IL2CPP/ARM64; iOS minimum 13.0, ARM64. Landscape only. Verify player settings, build and installation on available devices.
-\item[NFR-05 - layout.] Support both landscape orientations and 16:9/20:9 without clipped UI or shifted gesture regions. Use Canvas Scaler at 1920$\times$1080, match 0.5. HUD/help respect \texttt{Screen.safeArea}; gestures use the full physical display.
-\item[NFR-06 - accessible controls, required sound.] Music alone signals threats; muted play is unsupported, a deliberate accessibility limitation stated in setup/help/settings. Preserve 48-logical-pixel menu targets and text contrast of at least 4.5:1. Explain the two-finger rule; optional haptics never signal threats.
-\item[NFR-07 - privacy and permissions.] No email/password account or camera, microphone, location or contacts permission. Use network access only for explicit leaderboard actions; store nickname and run statistics remotely with consent. Vibration is optional. Use HTTPS and secure guest-token storage; keep secrets out of logs and secrets and credentials out of the repository and build. Verify the manifest, repository and installation without optional permission prompts.
-\item[NFR-08 - resource use.] Peak encounter memory target is 400 MB with ASTC textures and compressed audio. No game timer, audio or haptic runs while backgrounded. Report peak resident memory and package size separately.
-\item[NFR-09 - online reliability.] Requests time out after 5 s and never block a game frame. Retries retain run IDs, so a timeout after server acceptance cannot duplicate a run. Offline mode preserves local play/progress; boards show cached timestamps. HTTPS, server validation, token protection and remote deletion are required. AT-15 checks these on a controlled backend; no network measurements are claimed.
-\end{description}
+\begin{longtable}{L{18mm}L{32mm}L{98mm}}
+\toprule ID & Quality & Measurable requirement\\\midrule\endhead
+NFR-01 & Smooth rendering & Target 60 FPS. At least 95\% of frames within 16.7 ms during a ten-minute reference-device run. No frame above 100 ms outside scene changes.\\
+NFR-02 & Response and launch & Touch-to-visible response p95 at most 100 ms across game and menu actions. Interactive Home within 5 s of a cold launch.\\
+NFR-03 & Offline and lifecycle & All nights, Help, settings and local records work in airplane mode. A 30 s interruption changes no gameplay timer or cue position before explicit Resume.\\
+NFR-04 & Platform & Android API 26+, ARM64 with IL2CPP, landscape. Target a current supported Android SDK. iOS is a secondary design target whose build and installation require separate verification.\\
+NFR-05 & Layout & Support 16:9 and 20:9, both landscape orientations and safe-area insets without clipped actions or shifted gesture regions.\\
+NFR-06 & Readability and comfort & Menu targets at least 48 logical pixels, text contrast at least 4.5:1, content-page text scaling up to 200\%. Clearly disclose required audio and two-handed input.\\
+NFR-07 & Privacy and security & No camera, microphone, contacts or location access. Use HTTPS. Keep guest secrets out of public responses, ordinary JSON and logs. Upload only explicitly selected results.\\
+NFR-08 & Resource use & Peak encounter memory target 400 MB on the reference phone. Stop simulation, game audio and haptics while backgrounded. Review battery drain during a controlled 20-minute session.\\
+NFR-09 & Online resilience & A request times out after 5 s, never blocks gameplay and cannot duplicate a run on retry. Cached boards state their age. Deletion needs acknowledgement.\\\bottomrule
+\end{longtable}
 
-\subsection{Reference device and measurement protocol}
-The user-supplied reference device is a Xiaomi 14T Pro: Dimensity 9300+, 12 GB physical RAM plus 6 GB virtual-memory extension, 512 GB storage, Android 16/API 36, HyperOS 3.0.303.0.WNNMIXM.C07, Android build BP2A.250605.031.A3. These are device details, not results. Disable virtual-memory extension and record density, free storage, battery health, room temperature and initial thermal state on the test date.
+\subsection{Interruption handling as a mobile requirement}
+Incoming calls, lock, focus loss and audio-focus loss pause the session. Android Back opens Pause during play and otherwise follows navigation. Returning does not immediately expose the player to an inspection: the app clears existing contacts, shows Pause and requires Resume. During the following 3 s, gameplay, encounter time and audio remain frozen. Cue playback and simulation then continue together.
 
-The 3 GB/API 26 compatibility floor is distinct from the reference-device performance gates (NFR-01, NFR-02, NFR-08). Emulators cover layout and API-level installation, not timing, haptics or multi-touch. iOS installation requires macOS/Xcode and a device, currently unavailable to the team.
+No unfinished night is persisted after process death. Earlier completed nights and settings remain. Saving is tied to meaningful actions rather than depending on an operating-system quit callback.
 
-\begin{description}
-\item[Common conditions.] Record APK checksum, commit, Unity/package versions, release configuration and capture tools. Use 50\% brightness, disable adaptive brightness and battery saver, close unrelated apps and use the same documented starting thermal band. Cool between trials; use nearest-rank p95 and report each trial.
-\item[Frames, memory and battery.] After two-minute warmup, run three identical ten-minute scripts spanning all minigames, Father fake/recheck, Shadow, failure and restart. Capture frames, mark transitions and sample resident memory each second (NFR-01, NFR-08). Record percentage-point drain in three 20-minute runs with identical brightness, wireless and starting charge band; do not infer an unmeasured battery-life guarantee.
-\item[Latency and launch.] Capture 30 gestures and 20 mixed game actions at 240 frames/s, from contact to visible response; state one-frame uncertainty. Log launch/interactive timestamps in five cold starts (NFR-02).
-\item[Lifecycle.] Background/lock in each minigame, music lead-ins, inspections, Father's fake/recheck, Shadow defence and outcomes. Compare game state, cue position, clocks, elapsed time and beam progress; verify silence and frozen 3 s preparation, then phase-aligned playback without replay/skip (NFR-03; FR-08).
-\item[Layout and feedback.] Capture both landscape orientations, 16:9/20:9 and cutout bounds. Measure targets/contrast; assess audible motif recognition and Father's uninterrupted motif, with no visual/haptic threat substitute. Record muted-play exclusion and check optional feedback with unsupported haptics (NFR-05, NFR-06).
-\end{description}
-AT-10 consolidates quality evidence; AT-06 and AT-08 cover feedback and lifecycle. Section~\ref{sec:problem} states the evidence boundary.
+\subsection{Planned verification}
+The reference performance device is the team's Xiaomi 14T Pro with Android 16. Minimum-platform installation and layout are separate compatibility checks. Frame pacing, latency, memory and battery are measured on the handset.
 
-\subsection{Platform, storage and privacy boundary}
-Unity URP 2D and the Input System's Enhanced Touch API support the supplied interaction design~\cite{mobile-spec}; the platform targets above are project decisions. Gesture/session logic and preference validation are plain C\#, testable apart from scene objects. Shipped configuration comes from Android/iOS player settings, not editor defaults.
+The verification plan covers repeatable scenarios across all three minigames, Father's recheck and Shadow defence. It includes frame time, touch response, safe areas, enlarged text and interruptions during each encounter phase. Audio evaluation includes speakers and headphones, cue recognition and independent sound levels. Accessibility review considers target size, contrast, reading order and sustained two-finger comfort.
 
-Android Back pauses play; elsewhere it follows the menu hierarchy and confirms exit at the menu. Calls, lock, notification shading and audio-focus loss pause the session. Persistence does not rely on a quit callback because the OS may kill a background process. Preferences and progress use separate, validated versioned JSON files with backup in the persistent directory (Section~\ref{sec:data}). As stated in help, clearing data or uninstalling removes preferences, progress and the tutorial flag. An unfinished night is not saved.
-
-Local storage holds preferences, campaign progress, results, the submission queue and a board cache. No advertising identifier is used. The backend stores a guest nickname and selected winning runs. Remote deletion must leave local campaign progress intact. Validate tokens and payloads, enforce rate limits and keep network work off gameplay frames. AT-15 tests offline, timeout, duplicate and rejected submissions.
+Privacy review checks requested permissions, secure token handling, explicit upload and remote deletion. Network fault scenarios cover offline use, timeout after acceptance, invalid results and unavailable service.

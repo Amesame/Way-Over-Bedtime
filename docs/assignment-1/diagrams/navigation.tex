@@ -1,16 +1,17 @@
 \begin{figure}[H]\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
-\node[dbox] (menu) at (1.8,0) {S1 Menu};
-\node[dbox] (choose) at (7.8,0) {S7 Choose Night};
-\node[dbox] (play) at (13.8,0) {S3 Bedroom\\selected minigame};
-\node[dbox] (tut) at (1.8,-2.3) {S2 Tutorial\\optional Practice};
-\node[dbox] (records) at (7.8,-2.3) {S8 Records};
-\node[dbox] (result) at (13.8,-2.3) {S5 Victory / S6 Defeat};
-\node[dbox] (board) at (7.8,-4.6) {S9 Leaderboard\\guest setup / deletion};
-\draw[dline] (menu)--(choose);\draw[dline] (choose)--(play);
-\draw[dline] (menu)--(tut);\draw[dline] (menu)--(records);
-\draw[dline] (play)--(result);\draw[dline] (result)--(board);
-\draw[dline] (records)--(board);
+\node[dbox,text width=32mm] (home) at (2,0) {Home};
+\node[dbox,text width=32mm] (choose) at (7,0) {Choose any night};
+\node[dbox,text width=32mm] (brief) at (12,0) {Chapter briefing};
+\node[dbox,text width=32mm] (help) at (2,-2.4) {Help and Settings};
+\node[dbox,text width=32mm] (pause) at (7,-2.4) {Pause and Resume};
+\node[dbox,text width=32mm] (game) at (12,-2.4) {Bedroom game};
+\node[dbox,text width=32mm] (records) at (2,-4.8) {Records};
+\node[dbox,text width=32mm] (board) at (7,-4.8) {Rankings and guest};
+\node[dbox,text width=32mm] (result) at (12,-4.8) {Victory or Defeat};
+\draw[dline] (home)--(choose);\draw[dline] (choose)--(brief);\draw[dline] (brief)--(game);
+\draw[dline] (home)--(help);\draw[dline] (home.west)--++(-.65,0)|-(records.west);\draw[dline] (records)--(board);
+\draw[dline] (game)--(pause);\draw[dline] (pause)--(help);\draw[dline] (game)--(result);\draw[dline] (result)--(board);
 \end{tikzpicture}
-\caption{Choose Night maps 1/2/3 to Fight/Jump/Lane Runner. S4 Pause remains reachable from play. Retry resets the selected night and course; Next Night is an optional shortcut; all three nights are independently selectable. Secondary screens return to their caller. Guest setup is only for submission.}\label{fig:navigation}
+\caption{Main navigation. Help and Settings return to their caller. Records and Rankings are also reachable directly from Home. Outcomes offer Retry, Home and chapter selection. Victory may offer Next Night as a shortcut.}\label{fig:navigation}
 \end{figure}

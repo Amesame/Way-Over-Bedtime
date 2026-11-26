@@ -1,99 +1,97 @@
-\section{Functional requirements}
+\section{Game experience and functional requirements}
 \label{sec:requirements}
-\subsection{Required and optional features}
-\textbf{MoSCoW.} FR-01-FR-08 and FR-10-FR-14 are \emph{Must}: navigation, gestures, three minigames, enemies, feedback, tutorial/settings and lifecycle handling. FR-09 comfort options and FR-15 Practice are \emph{Should}. Extra nights, bedroom art and phone skins are \emph{Could}. Email/password accounts, cloud saves, ads, purchases, multiplayer and mid-night process persistence are \emph{Won't} for this release.
+\subsection{The core play loop}
+The player chooses a night, reads its briefing and plays a minigame on the virtual phone. Threats interrupt that progress. Revealing the phone enables play. Hiding it suspends the minigame. Surviving the encounter restores the same minigame state. Completing the objective wins the night, while an obstacle collision or incorrect defensive response ends it.
 
-The rules below define game behavior. Section~\ref{sec:tests} gives later checks, including invalid actions and errors. Health, timing and gesture values are fixed before a night starts.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=8mm, every node/.style={font=\small}]
+\node[dbox,text width=26mm] (a) {Choose a night};
+\node[dbox,text width=30mm,right=of a] (b) {Reveal phone\\and play};
+\node[dbox,text width=30mm,right=of b] (c) {Hear a cue\\and respond};
+\node[dbox,text width=28mm,right=of c] (d) {Survive and\\continue};
+\draw[dline] (a)--(b);\draw[dline] (b)--(c);\draw[dline] (c)--(d);
+\draw[dline] (d.south)--++(0,-.65)-|(b.south);
+\end{tikzpicture}
+\caption{The same listening-and-response loop supports three different phone games.}
+\end{figure}
 
-\begin{table}[htbp]
-\centering
-\caption{Gameplay and input baseline}
-\begin{tabularx}{\textwidth}{L{43mm}Y}
-\toprule Parameter & Contract\\\midrule
-Night objectives & Fight Panda: 60 HP, hit 1 per $\ge1$ s; Jumping Panda: 100 passed obstacles; Panda Lane Runner: 50 safe rows.\\
-Threat timing & Mother: 4 s music lead-in + 5 s inspection. Father: 4 s music lead-in + 5 s inspection + 1 s fake departure + immediate 3 s recheck.\\
-Shadow & Night 3 only: 4 s music lead-in, 6 s defence, 2 s continuous valid flashlight hold.\\
-Inspection safety & Phone hidden and at least two fingers every frame, including Father's fake departure and recheck.\\
-Swipe origin & Start in the right half or lower half of the display. Two-finger holds work anywhere.\\
-Classification & $|\Delta y|\ge48$ dp: vertical swipe. Total travel below 48 dp: tap candidate. All other travel: discard, never tap.\\
-Defeat / resume & Defeat scene 2 s after jumpscare begins; resume preparation freezes simulation for 3 s.\\\bottomrule
-\end{tabularx}
-\end{table}
+\subsection{Three nights, available in any order}
+\label{sec:campaign}
+The night-selection requirement allows Night 1, Night 2 and Night 3 from first launch, including offline. Each chapter must have an available Play action regardless of earlier results. The chapter card shows its game, threats, completion and best time.
 
-\subsection{Why these features come first}
-MoSCoW sets acceptance; impact-effort explains delivery order~\cite{design-slides}. Impact means support for G1-G3 and the play/hide loop. Effort is a team estimate, not measured person-days. High-effort Must work remains in scope.
+\begin{table}[H]\caption{Night objectives and difficulty}
+\begin{tabularx}{\textwidth}{L{18mm}L{31mm}YL{32mm}}
+\toprule Night & Phone game & Objective and input & Bedroom threats\\\midrule
+1 & Fight Panda & Tap to reduce 60 HP to zero. Each accepted hit removes 1 HP. Hits are at least 1 s apart. & Mother\\
+2 & Jumping Panda & Tap to jump. Pass 100 obstacles, scoring 1 per obstacle. A collision loses. & Mother, Father\\
+3 & Panda Lane Runner & Tap left and right to change between three lanes. Pass 50 obstacle rows. A collision loses. & Mother, Father, Shadow\\\bottomrule
+\end{tabularx}\end{table}
 
-\begin{table}[H]
-\caption{Impact-effort assessment for the MVP}
-\begin{tabularx}{\textwidth}{L{30mm}L{55mm}Y}
-\toprule Quadrant & Features & Decision and reason\\\midrule
-High impact, lower effort & Music motifs, Retry/Menu routes, fixed night configuration. & Make threat identity and recovery clear before visual polish.\\
-High impact, higher effort & Three minigames, gesture cancellation, enemy phases and pause/resume. & Implement in small slices; validate boundaries early.\\
-Lower impact, lower effort & Reduced-flash/vibration switches and minor presentation polish. & Comfort switches remain Should; schedule after Must behavior.\\
-Lower impact, higher effort & Nights beyond three, skins, cloud persistence and multiplayer. & Exclude from MVP; content and infrastructure do not resolve the main interaction risks.\\\bottomrule
-\end{tabularx}
-\end{table}
-The MVP covers the complete start-learn-play-result journey, not just combat. This roadmap does not override Must priority or add future features to acceptance.
+Fight Panda introduces timing and hiding with a stationary target. Jumping Panda adds movement and jump timing. Lane Runner changes attention to lane choice while adding Shadow's different defensive response. The minigames provide variety while sharing gestures, encounter rules and result screens.
 
-\subsection{User stories linked to the design}
-Stories state player value; requirements specify behavior. Use cases give preconditions, alternatives and outcomes.
-\begin{table}[H]
-\caption{Player stories and requirement links}
-\begin{tabularx}{\textwidth}{L{12mm}YL{28mm}}
-\toprule Story & As a player, I want\ldots\ so that\ldots & Links\\\midrule
-US-01 & to learn one action at a time, so that I can enter the encounter knowing how to hide. & FR-07; UC-01\\
-US-02 & to play a different phone game each night with distinct controls, so that hiding never causes an accidental game action. & FR-02-04; UC-02\\
-US-03 & to infer threats and their end from distinct music motifs, so that listening and continuous hiding determine survival. & FR-05-06; UC-03\\
-US-04 & to pause and prepare before returning, so that an interruption does not cause an unavoidable loss. & FR-08; UC-04\\
-US-05 & to keep audio/feedback settings between launches, so that I do not repeat setup every session. & FR-07,09; UC-05\\\bottomrule
-\end{tabularx}
-\end{table}
+Jumping Panda uses a fixed course: obstacles cross every 2 s of active minigame time, beginning at 2 s. A jump lasts 0.8 s. Only grounded taps start a jump. Lane Runner begins in the centre lane, has no speed increase, and presents one blocked lane every 3 s, beginning at 3 s. The blocked lane repeats left, centre, right. The other two remain open. Outward taps at the edge do nothing. An obstacle scores only once after a safe pass. Hiding, closed eyes and encounters cannot award progress.
 
-\subsection{Game behavior}
-\req{FR-01}{Start and navigate}{Must}{The menu has Play (Choose Night), Tutorial, Records, Leaderboard and Settings. Any selected night or Retry starts its assigned minigame from defaults: 60 HP, Jump score 0/grounded, or Lane Runner centre lane/score 0/first row. Phone is hidden/off, eyes open, no hit cooldown, threat clocks/indices fresh and no result. Start only after loading; scene/asset failure offers Retry/Menu. See AT-01.}
+\subsection{Touch controls and input ownership}
+\begin{table}[H]\caption{Gestures connected to the fiction}
+\begin{tabularx}{\textwidth}{L{34mm}L{35mm}Y}
+\toprule Action & Input & Rule\\\midrule
+Reveal or hide phone & Swipe up or down & At least 48 logical dp vertically, beginning in the right or lower half. A swipe cannot also become a tap.\\
+Play phone game & Release a tap & Inside the visible phone game, eyes open, with travel below 48 dp and an eligible gameplay phase.\\
+Pretend to sleep & Hold two fingers & Works anywhere. The second contact cancels the current single-finger action. A fresh contact is needed afterwards.\\
+Repel Shadow & Hold Flashlight & Phone hidden and eyes open. The held contact belongs to the flashlight, not a phone action.\\
+Use menus & Tap a control & UI controls consume their contacts. A menu tap must not trigger gameplay.\\\bottomrule
+\end{tabularx}\end{table}
 
-\req{FR-02}{Take out and hide the phone}{Must}{A one-finger swipe must begin in the right half or lower half of the display. Moving up at least 48 dp takes out and turns on the phone; moving down at least 48 dp hides and turns it off. Only minigame audio follows phone state; enemy music continues.
+\subsection{Threats and sound design}
+Music is the only advance warning. Each enemy has a distinct motif. No threat banner, warning flash, countdown or vibration substitutes for it. Hiding the phone or closing the eyes does not mute the enemy soundtrack. Help lets the player hear and compare the motifs before play.
 
-Each swipe gives at most one action and no minigame action. Repeating the current state changes nothing, including audio, animation and cooldown. Cancelled touches or contacts interrupted by a second finger give no action. Discard movement missing the vertical threshold. Convert coordinates with dp = pixels / densityScale: Android densityDpi/160; iOS supplies points-to-pixels scale. If unavailable, use the 1920 by 1080 Canvas scale and record the fallback. See AT-02.}
+\begin{table}[H]\caption{Recognise the threat and choose the response}
+\begin{tabularx}{\textwidth}{L{20mm}L{49mm}Y}
+\toprule Threat & Encounter structure & Required response\\\midrule
+Mother & 4 s musical lead-in, then 5 s inspection. & Hide the phone and maintain two fingers throughout the inspection.\\
+Father & 4 s lead-in, 5 s inspection, 1 s false departure and an immediate 3 s recheck. & Keep the phone hidden and continue holding two fingers through the entire sequence. The unresolved music continues until the recheck ends.\\
+Shadow & Night 3 only. 4 s lead-in, then a 6 s defence window. & Keep eyes open and phone hidden. Hold Flashlight continuously for 2 s during defence.\\\bottomrule
+\end{tabularx}\end{table}
 
-\req{FR-03}{Pretend to sleep}{Must}{At least two fingers anywhere close eyes next frame. Hide room/phone; enemy music continues without status overlays. Block taps/swipes and freeze minigame simulation. During Playing, threat clocks and active elapsed time continue while eyes are closed or the phone is hidden.
+A broken parent-safety condition causes immediate defeat. For Shadow, releasing the button, leaving it or adding a second finger resets beam progress. Holding during the lead-in does not earn defence time. Completing 2 s exactly at the deadline succeeds. Beam progress is feedback on the player's action, not a warning of arrival.
 
-Lifting fingers until fewer than two remain opens the eyes immediately. A touch interrupted by a second finger cannot later become a tap or swipe; start a new touch instead. See AT-03.}
+Only one encounter is active at a time. Threat clocks advance during ordinary play, including while the phone is hidden. The earliest due enemy is chosen. Ties use Mother, Father, then Shadow. Other clocks freeze during an encounter. After the whole encounter, normal music returns and a 4 s grace period prevents an immediate new threat. Father's false departure is part of one encounter. For repeatable difficulty, approach intervals cycle through Mother 12, 10, 15 and 11 s, Father 20, 24, 18 and 22 s and Shadow 14, 12, 18 and 16 s.
 
-\req{FR-04}{Play the selected minigame}{Must}{Accept a press/release moving less than 48 dp only inside its assigned phone game area, with phone out, eyes open, unpaused and Playing or MusicLeadIn. Lane-button/flashlight contacts cannot also trigger a swipe or another game action. Reject input during inspection, fake departure, recheck or Shadow defence; never queue invalid actions.
+\subsection{Prioritised functional specification}
+MoSCoW distinguishes the essential product from optional extensions~\cite{design-slides}. Must requirements form the acceptance baseline. Should items improve comfort or teaching without changing the central rules.
 
-Night 1 Fight Panda: each accepted hit removes 1 of 60 HP, with at least 1 s between hits. Early taps do not reset cooldown; HP 0 wins. Night 2 Jumping Panda: auto-run; tap jumps only when grounded, with no queue/double jump. Obstacles cross every 2 s of simulation, first at 2 s; a jump lasts 0.8 s with its safe crossing at 0.4 s. Actual hitbox collision, not merely being airborne, loses; passing each obstacle once without collision scores 1; score 100 wins. Use a fixed course and speed. Night 3 Panda Lane Runner: auto-run in three lanes, starting centre. Inside-phone left/right taps move one adjacent lane; outward edge taps do nothing. Consume button contacts; no swipe, attack, jump or beam action, queued taps, jump/slide, powerups or speed increase. Fixed lane-v1 crosses one row every 3 s of simulation, first at 3 s; exactly one blocked lane cycles Left, Centre, Right, leaving two open. At matching hitbox overlap, the current lane decides collision (Obstacle defeat); switching far from crossing is safe. Each safely passed row scores 1 once; 50 wins. Obstacles are game content, not bedroom threat warnings. Freeze cooldown, jumps, row positions, course elapsed, lane and score whenever phone hidden, eyes closed, inspection/fake/recheck/defence, pause or preparation; resume unchanged, without reset/free score. See AT-04.}
+\begin{longtable}{L{17mm}L{23mm}L{108mm}}
+\toprule ID & Priority & Required behaviour\\\midrule\endhead
+FR-01 & Must & Navigate Home, chapter briefing, game and outcome screens. Invalid scene loading offers recovery to Home.\\
+FR-02 & Must & Classify reveal and hide swipes and taps without duplicate actions. Reject gestures outside their allowed origin or phase.\\
+FR-03 & Must & Apply phone and eye states consistently. A second finger cancels single-finger input.\\
+FR-04 & Must & Run the selected Fight, Jump or Lane game with its specified scoring, collision, cooldown and freeze rules.\\
+FR-05 & Must & Resolve each eligible threat with the correct cue, safety condition and complete encounter sequence.\\
+FR-06 & Must & Produce one final outcome, explain the failure cause and offer Retry or Home. A threat defeat includes a 2 s jumpscare transition.\\
+FR-07 & Must & Teach controls and motifs in Help. Persist settings, including separate Phone, Mother, Father and Shadow sound levels. State the required-sound condition.\\
+FR-08 & Must & Pause simulation and audio on interruptions. Clear active contacts and require explicit Resume followed by 3 s of frozen preparation.\\
+FR-09 & Should & Offer reduced-motion and reduced-effect and readable text choices while retaining the information necessary for play.\\
+FR-10 & Must & Allow all three nights from first launch, in any order and offline. Completion never controls access.\\
+FR-11 & Must & On Night 3, accept only a valid continuous flashlight hold and preserve defence state across pause.\\
+FR-12 & Must & Save completed nights, personal bests and results together. Recover a valid backup and make failed saving visible.\\
+FR-13 & Must & Show recent results, best times and earned badges. Winning Night 3 first completes only Night 3. All three distinct wins complete the campaign.\\
+FR-14 & Must & Support optional guest registration, explicit result submission, per-night rankings, retry, offline cache and remote guest deletion.\\
+FR-15 & Should & Offer labelled threat Practice without changing Standard results, badges or leaderboard submissions.\\\bottomrule
+\end{longtable}
 
-\req{FR-05}{Survive Mother and Father}{Must}{Mother appears every night; Father only on Nights 2/3. A 4 s music lead-in precedes 5 s inspection: Mother's low repeated motif or Father's unresolved lower motif. Mother then leaves. Father has a 1 s fake departure and immediate 3 s recheck, with no new lead-in or grace.
+Extra nights and cosmetic skins are Could features. Accounts, purchases, cloud saves and multiplayer are outside this project.
 
-Keep phone hidden and at least two fingers throughout inspection and Father's entire fake/recheck. Any unsafe frame, including boundaries, triggers one immediate jumpscare. Father's motif continues through all phases; normal music resumes only after the whole encounter succeeds, never at fake departure. No checking, keep-holding or safe messages. Timings are proposed, not measured balance. See AT-05.}
-
-\req{FR-06}{Show results and feedback}{Must}{Defeat plays one scream, requests 1.5 s strong vibration and shows the defeat screen after 2 s. A terminal result stops all gameplay/threat clocks and is set once. Evaluate terminal guard, enemy safety/deadline (valid Shadow completion at its deadline counts), minigame collision, then minigame win. A final hit, 100th or 50th point cannot bypass an unsafe enemy frame.
-
-Music alone signals threat arrival and completion: no warning text, visual indicators, haptic pulses or countdowns. Retain encounter scenes and game/beam feedback; optional haptics cover hits, phone movement and defeat only. Skip disabled/unsupported vibration without changing play. Final outcome stops the enemy cue once. See AT-06.}
-
-\req{FR-07}{Learn the controls and change settings}{Must}{The skippable tutorial teaches phone swipes, Fight taps, grounded jumps, left/right lane taps, Mother's hold, Father's fake departure/recheck and Shadow's flashlight. Finish/Skip returns to Menu without changing an existing night.
-
-Music/effect volume and vibration settings apply immediately and save after each change. Setup, Tutorial and Settings state ``Sound on - music cues are required''; music volume affects cue audibility, with no muted-play equivalent. Invalid settings follow Section~\ref{sec:data}; save failure reports session-only values and offers Retry. See AT-07.}
-
-\req{FR-08}{Pause and return safely}{Must}{Backgrounding, lock or audio-focus loss freezes phase/threat clocks, elapsed time, minigame state, cue playback and vibration; clear contacts. Return requires Resume, then 3 s frozen preparation. Resume the saved cue position with its phase, never replay/skip/advance. Safety checks resume on the first frame.
-
-Old contacts cannot become game actions or swipes. Process death discards the night and reopens Menu. Android Back pauses gameplay; elsewhere follow screen hierarchy and confirm exit from Menu. See AT-08.}
-
-\req{FR-09}{Reduce intense effects}{Should}{Reduced flash lowers attack/jumpscare flashes without removing the events. Reduced vibration turns off all vibration patterns. These options do not change any game timer or the two-finger safety rule. Explain that rule in Tutorial and Help. See AT-09.}
-
-\subsection{Main player tasks (use cases)}
+\subsection{Use cases and acceptance criteria}
 \input{diagrams/use-cases}
-The player initiates gameplay; OS interruption initiates UC-04. The use cases below define the resulting flows and alternatives.
+\begin{longtable}{L{16mm}L{37mm}L{95mm}}
+\toprule Use case & Player flow & Acceptance criterion\\\midrule\endhead
+UC-01 & Choose a night and start & A new offline profile can start Night 3, Night 2 or Night 1 directly. The briefing matches the selected game and threats.\\
+UC-02 & Play and hide the phone & A valid action affects only the selected minigame. Hiding freezes its state. Revealing restores it without awarding points or resetting cooldown.\\
+UC-03 & Survive an encounter & Parent safety is maintained throughout inspection, including Father's recheck. Shadow requires the flashlight response with eyes open. An invalid response ends the run once.\\
+UC-04 & Pause and resume & A call, lock or focus loss freezes game, threats and cue position. Returning shows Pause. Old contacts cannot resume actions. Preparation lasts 3 s before continuing.\\
+UC-05 & Learn and adjust settings & The player can replay motif examples and return to the calling screen. Sound levels survive relaunch and apply to examples and gameplay.\\
+UC-06 & Review a result and replay & A win saves that night's completion and best. A loss preserves earlier records. Retry starts a new run. All nights remain selectable after either outcome.\\
+UC-07 & Submit or browse rankings & A chosen Standard victory is saved locally before sending. A timeout leaves Pending. Retry cannot duplicate it. Offline play remains available.\\\bottomrule
+\end{longtable}
 
-\uc{UC-01}{Begin a night}{Player at menu.}{Choose any of the three nights; load FR-01 defaults.}{Load failure offers Retry/Menu; confirm replacing an active night.}{Fresh assigned minigame, hidden phone, no terminal state.}
-
-\uc{UC-02}{Play the selected minigame}{Phone out; eyes open; eligible phase.}{Validate Fight tap, grounded jump or left/right lane tap under FR-04.}{Reject invalid state/contacts; enemy safety and game loss precede win.}{One valid action or none; objective completion enters victory once.}
-
-\uc{UC-03}{Survive Mother or Father}{Enemy music lead-in/inspection.}{Hide phone and hold two fingers; for Father continue through fake departure and immediate recheck.}{Any unsafe evaluation frame triggers one jumpscare, then defeat after 2 s.}{Next interval/grace only after the full encounter, or one defeat.}
-
-\uc{UC-04}{Interrupt and resume}{Night in progress.}{Background, lock or lose audio focus; return, explicitly resume and place hands during preparation.}{Process death discards the night.}{Same in-memory phase and values; no elapsed simulation time or stale command.}
-
-\uc{UC-05}{Adjust preferences}{Menu or pause.}{Open settings, change preferences, return to origin.}{Invalid data follows recovery/default rules; write failure reports session-only values and permits retry.}{Immediate changes, durable across launches if saved.}
-
-\input{sections/02-expanded-game}
+\textbf{Result rules.} Evaluate unsafe threat conditions and collisions before a simultaneous objective win, and commit one final result. Active elapsed time includes hidden-phone play and encounters, but excludes loading, pause and preparation. Retry uses a fresh run ID. Best times and online boards compare Standard victories within the same night and rules version. There is no risk bonus.

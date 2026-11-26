@@ -26,15 +26,15 @@
 \input{diagrams/styles}
 
 \coursename{\textbf{Mobile Application Development (CO3043)}}
-\reporttype{Course Project -- Assignment 1}
+\reporttype{Course Project: Assignment 1}
 \title{Way Over Bedtime}
 \advisor{%
-  & Phan Trần Minh Khuê (CSE--HCMUT) \\
+ & Phan Trần Minh Khuê (CSE, HCMUT) \\
 }
 \stuname{%
-  & Nguyễn Duy Khang & ID: 2352475 \\
-  & Nguyễn Thành Đạt & ID: 2352237 \\
-  & Trương Phước Minh Hoàng & ID: 2352359 \\
+ & Nguyễn Duy Khang & ID: 2352475 \\
+ & Nguyễn Thành Đạt & ID: 2352237 \\
+ & Trương Phước Minh Hoàng & ID: 2352359 \\
 }
 
 \geometry{left=3cm,right=2cm,top=2.5cm,bottom=2.5cm}
@@ -50,70 +50,754 @@
 \setlist[description]{style=unboxed,leftmargin=0pt,labelindent=0pt,itemsep=3pt}
 \renewcommand{\arraystretch}{1.15}
 
+\newcommand{\appshot}[2]{%
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{assets/interface/#1.pdf}
+\caption{#2}\end{figure}}
 \begin{document}
 \coverpage
 \clearpage
-
 \section*{Project Information}
 \addcontentsline{toc}{section}{Project Information}
-\noindent
-\begin{tabularx}{\textwidth}{@{}L{4.2cm}X@{}}
+\begin{tabularx}{\textwidth}{@{}L{37mm}X@{}}
 \toprule
-Title (English) & Way Over Bedtime -- A gesture-driven Unity mobile stealth game \\
-Course & Mobile Application Development (CO3043) \\
-Semester & HK261, academic year 2026--2027 \\
-Instructor & Phan Trần Minh Khuê (CSE--HCMUT) \\
-Students & Nguyễn Duy Khang (2352475), Nguyễn Thành Đạt (2352237), Trương Phước Minh Hoàng (2352359) \\
-Design revision & Version 1.2, 26 November 2026. Free night selection; per-night scoring remains \texttt{standard-v4} \\
-Platforms & Android is the main target. iOS is included in the design, but has not been tested on a device. \\
-Scope of this document & Revised design, implementation status, diagrams, screen concepts and remaining acceptance work. The Unity client, Android build and HTTPS service have recorded implementation evidence. Free night selection is the newly approved requirement and awaits a code change. \\
-\bottomrule
+Project & Way Over Bedtime, a gesture-driven mobile horror game\\
+Course & Mobile Application Development (CO3043), HK261, 2026-2027\\
+Deliverable & Assignment 1: Product Specification and Design\\
+Instructor & Phan Trần Minh Khuê\\
+Team & Nguyễn Duy Khang (2352475), Nguyễn Thành Đạt (2352237), Trương Phước Minh Hoàng (2352359)\\
+Primary platform & Android, landscape orientation\\\bottomrule
 \end{tabularx}
+
+% <!--
+% # REPORT WRITING INSTRUCTIONS
+
+% Follow these instructions whenever writing, editing, rewriting,
+% reviewing, or expanding this report.
+
+% Apply them consistently to all newly written and modified content.
+% Preserve this comment in all future revisions.
+
+% The objective is to produce a natural, accurate, and readable
+% academic report written at the level of an undergraduate
+% Computer Science or Software Engineering student.
+
+% Prioritize technical accuracy, meaningful content, clarity,
+% and natural expression over stylistic sophistication.
+
+% ## 1. General Writing Style
+
+% - Write in natural, moderately formal academic English.
+% - Use straightforward language that an undergraduate student
+%   would reasonably use in a technical report.
+% - Write with clarity, confidence, and restraint.
+% - Prefer simple and precise expressions over unnecessarily
+%   sophisticated academic language.
+% - Avoid promotional, dramatic, journalistic, and corporate language.
+% - Avoid conversational chatbot language.
+% - Do not make the report sound like a textbook, tutorial,
+%   marketing brochure, or research paper written by an expert
+%   when that level of writing is inappropriate for the assignment.
+% - Match the existing author's vocabulary, tone, and writing
+%   habits whenever suitable writing samples are available.
+% - Vary sentence length and paragraph length according to the
+%   complexity of the subject.
+% - Allow simple ideas to have simple explanations.
+% - Do not expand a clear sentence into several sentences merely
+%   to make the explanation appear more thorough.
+% - Do not artificially introduce grammatical errors, awkward
+%   expressions, informal slang, or random stylistic variation.
+% - Write naturally from the beginning rather than producing
+%   mechanical prose and replacing individual words afterward.
+
+% ## 2. Punctuation
+
+% - NEVER use em dashes (U+2014) in report prose.
+% - Do not substitute em dashes with en dashes or double hyphens.
+% - Avoid semicolons. Use separate sentences instead.
+% - Avoid forward slashes in ordinary prose. Use "and" or "or".
+% - Preserve necessary punctuation in code, URLs, file paths,
+%   mathematical expressions, citations, and technical notation.
+% - Avoid excessive colons, parentheses, and quotation marks.
+% - Avoid interrupting sentences with unnecessary parenthetical
+%   explanations.
+% - Do not put ordinary technical terms in quotation marks
+%   without a meaningful reason.
+% - Prefer periods and commas.
+% - Preserve necessary hyphens in compound words and technical terms.
+% - Do not compensate for the absence of em dashes by creating
+%   long sentences with excessive commas or subordinate clauses.
+% - Split overloaded sentences into shorter, complete sentences.
+
+% ## 3. Vocabulary and Sentence Construction
+
+% - Prefer familiar, precise words over inflated vocabulary.
+% - Use concrete nouns and specific verbs.
+% - Use ordinary verbs such as "is", "has", "uses", "stores",
+%   "checks", and "returns" when they express the meaning clearly.
+% - Do not replace simple verbs with unnecessarily elaborate
+%   constructions.
+
+%   Prefer:
+%   "The server validates the request."
+
+%   Instead of:
+%   "The server performs the validation of the request."
+
+%   Prefer:
+%   "The database stores user information."
+
+%   Instead of:
+%   "The database serves as a centralized repository for
+%   the storage of user information."
+
+% - Avoid unnecessary nominalization. Prefer verbs over abstract
+%   noun phrases when describing actions.
+% - Prefer active voice when it makes the responsible component
+%   or actor clearer.
+% - Use passive voice when the action or result is more important
+%   than the actor, or when appropriate for academic conventions.
+% - Keep subjects and verbs close together where possible.
+% - Avoid long chains of subordinate clauses.
+% - Avoid excessive use of sentence-ending participial phrases
+%   such as "ensuring...", "enabling...", and "thereby improving...".
+% - Avoid unnecessary introductory phrases before the main point.
+% - Use consistent technical terminology throughout the report.
+% - Do not replace established technical terms with synonyms
+%   merely to create vocabulary variation.
+% - Repeat a precise technical term when repetition is clearer
+%   than an ambiguous synonym.
+
+% Avoid unnecessary use of typical AI vocabulary, including:
+
+%   delve, leverage, seamless, robust, pivotal, crucial,
+%   comprehensive, holistic, multifaceted, intricate, underscore,
+%   foster, showcase, transformative, cutting-edge, paramount,
+%   realm, landscape, tapestry, facilitate, streamline,
+%   sophisticated, groundbreaking, and noteworthy.
+
+% These words are not prohibited when they convey a precise
+% technical meaning. Do not avoid a legitimate technical term
+% merely because it appears in this list.
+
+% Avoid formulaic expressions such as:
+
+%   "It is important to note that"
+%   "It is worth mentioning that"
+%   "This underscores the importance of"
+%   "This highlights the significance of"
+%   "Plays a crucial role in"
+%   "A testament to"
+%   "By leveraging the power of"
+%   "In today's rapidly evolving world"
+%   "In the ever-evolving landscape of"
+%   "At the heart of"
+%   "This paves the way for"
+
+% State the actual information directly.
+
+% ## 4. Directness and Non-Defensive Writing
+
+% - Write to explain the subject, not to defend the author
+%   against potential criticism.
+% - Write for an informed academic reader, not an adversarial
+%   reviewer.
+% - Do not write as though every statement might be challenged.
+% - Do not anticipate objections that the reader has no reason
+%   to raise.
+% - Do not proactively defend ordinary technical decisions.
+% - Do not justify every minor implementation choice.
+% - Do not introduce hypothetical criticisms just to address them.
+% - Do not add disclaimers merely to make statements harder
+%   to criticize.
+% - Do not explain what a statement does not mean unless there
+%   is a genuine and consequential ambiguity.
+% - Describe what the system is and what it does instead of
+%   repeatedly explaining what it is not.
+% - Do not compare the implementation against unrelated alternatives
+%   merely to justify the selected approach.
+% - Do not repeatedly remind the reader about assignment scope,
+%   project constraints, or intended use.
+% - Do not use the limited scope of an undergraduate assignment
+%   as an excuse for implementation decisions.
+% - Do not defend missing features unless their absence is directly
+%   relevant to the requirements or evaluation.
+% - Avoid unnecessary caveats, qualifications, concessions,
+%   precautionary statements, and apologies.
+% - State established facts directly.
+% - Use hedging only when genuine uncertainty exists.
+% - Do not stack multiple hedging expressions in one sentence.
+% - Do not mechanically balance every positive statement with
+%   a negative statement.
+% - Do not end every paragraph with a limitation, qualification,
+%   justification, or defensive remark.
+% - Do not repeat obvious conditions or universally applicable
+%   limitations.
+% - Allow straightforward statements to stand on their own.
+% - Trust the reader to make reasonable inferences.
+% - Keep meaningful technical limitations and trade-offs.
+%   Discuss them where they are relevant rather than scattering
+%   defensive remarks throughout the report.
+% - Preserve necessary uncertainty and qualifications when they
+%   materially affect the accuracy of a claim.
+% - If a sentence exists primarily to prevent hypothetical
+%   criticism rather than improve understanding, remove it.
+
+% Avoid unnecessary defensive constructions such as:
+
+%   "It should be noted that..."
+%   "This is not to suggest that..."
+%   "This does not necessarily mean that..."
+%   "This should not be interpreted as..."
+%   "This is not intended to..."
+%   "While this approach may not be ideal..."
+%   "Although this approach has its limitations..."
+%   "It is acknowledged that..."
+%   "Within the scope of this assignment..."
+%   "For the purposes of this project..."
+%   "Given the constraints of the project..."
+%   "Rather than attempting to..."
+%   "The intention is not to..."
+%   "This is a deliberate choice rather than an oversight."
+%   "This should not be mistaken for..."
+%   "This is sufficient for the intended use case."
+
+% These expressions may be used when they communicate necessary
+% information. Do not use them as default sentence structures.
+
+% Examples:
+
+% Bad:
+% "Although the system does not implement a fully distributed
+% architecture, this should not be interpreted as a limitation,
+% since the centralized design is appropriate within the scope
+% of this assignment."
+
+% Good:
+% "The system uses a centralized architecture in which the server
+% handles application logic and database access."
+
+% Bad:
+% "While other algorithms could potentially offer better
+% performance under certain circumstances, binary search is
+% considered appropriate for the requirements of this project."
+
+% Good:
+% "The algorithm uses binary search to locate records in a
+% sorted collection."
+
+% Bad:
+% "The test results suggest that the implementation may be capable
+% of handling the tested inputs correctly, although this does
+% not necessarily guarantee correctness in all possible scenarios."
+
+% Good:
+% "The implementation passed all test cases in the test suite."
+
+% Bad:
+% "The absence of caching is a deliberate design choice rather
+% than an oversight."
+
+% Good:
+% Omit the statement unless caching is relevant to the discussion.
+
+% ## 5. Report Perspective and Narrative
+
+% - Write an academic report, NOT a development diary, changelog,
+%   commit summary, implementation log, or coding session recap.
+% - Present the system as a coherent product in its current state.
+% - Describe its architecture, behavior, methodology, functionality,
+%   design decisions, and results.
+% - Focus on what the system does, how it works, and why important
+%   design decisions were made.
+% - Organize explanations by concepts, functionality, and logical
+%   relationships rather than chronological development order.
+% - Do not narrate the process of creating or modifying source code.
+% - Do not describe when features were added, changed, removed,
+%   refactored, or fixed unless development history is explicitly
+%   required by the assignment.
+% - Do not compare the current implementation with previous versions
+%   unless the comparison is academically relevant.
+% - Do not describe routine development activities such as creating
+%   files, editing functions, updating imports, installing packages,
+%   moving code, or resolving compilation errors.
+% - Do not turn the report into a file-by-file explanation
+%   of the repository.
+% - Do not mention filenames, directory paths, line numbers,
+%   commit hashes, or internal identifiers unless they are essential
+%   to the explanation or explicitly requested.
+% - Do not list modified files or summarize recent code changes.
+% - Do not expose the AI's workflow, reasoning process, editing
+%   activities, or interaction with the codebase.
+% - Never write from the perspective of an AI coding assistant.
+% - Use present tense for current system behavior, architecture,
+%   functionality, and established facts.
+% - Use past tense for completed experiments, evaluation procedures,
+%   and observed results where appropriate.
+% - Use chronological explanations when the sequence itself matters,
+%   such as algorithms, system execution, experimental procedures,
+%   or explicitly required development history.
+% - When updating the report after source code changes, integrate
+%   the new information into the relevant existing sections.
+% - Remove outdated descriptions instead of narrating how they
+%   were replaced.
+% - Write as though the reader is encountering the system for
+%   the first time.
+% - The reader should not need access to previous versions,
+%   coding conversations, or commit history to understand the report.
+
+% Avoid phrases such as:
+
+%   "We first added..."
+%   "We then modified..."
+%   "The file was updated to..."
+%   "The previous implementation was replaced with..."
+%   "The following changes were made..."
+%   "This was fixed by..."
+%   "The current version now supports..."
+%   "After reviewing the codebase..."
+%   "As part of this update..."
+%   "The implementation has been updated to..."
+
+% Examples:
+
+% Bad:
+% "We first created the authentication module in auth.py and then
+% modified routes.py to validate incoming requests. After that,
+% we updated the database schema to support user sessions."
+
+% Good:
+% "The authentication module validates user credentials and manages
+% user sessions. Incoming requests are checked before access to
+% protected resources is granted."
+
+% Bad:
+% "The previous implementation used a linear search, but we
+% replaced it with a hash map to improve performance."
+
+% Good:
+% "A hash map stores records by their unique identifiers, allowing
+% lookup operations in constant time on average."
+
+% Bad:
+% "We updated the testing files and added several new test cases
+% to check whether the system handles invalid inputs correctly."
+
+% Good:
+% "The test suite evaluates the system's response to invalid inputs,
+% including missing values and incorrect data types."
+
+% ## 6. Avoid Artificial Writing Patterns
+
+% - Do not force ideas, examples, benefits, or requirements
+%   into groups of three.
+% - Use the number of items naturally required by the content.
+% - Do not repeatedly end sentences with groups of generic benefits
+%   such as "efficiency, reliability, and maintainability".
+% - Avoid repeated negative parallelisms such as:
+%   "Not only X, but also Y"
+%   "It is not X, but Y"
+%   "Rather than X, the system Y"
+%   "More than just X"
+% - State the intended point directly unless the contrast itself
+%   conveys useful information.
+% - Do not create artificial contrasts merely to make ordinary
+%   observations sound insightful.
+% - Avoid unnecessary rhetorical questions.
+% - Avoid dramatic statements, metaphors, analogies, and
+%   philosophical observations in technical explanations.
+% - Do not artificially inflate the importance of routine
+%   implementation details.
+% - Do not present ordinary programming practices as significant
+%   achievements or innovations.
+% - Avoid vague concluding statements that claim a feature
+%   contributes to overall system quality without explaining how.
+% - Do not manufacture insights, lessons, or broader implications
+%   after every technical observation.
+% - Avoid repeatedly using the same sentence openings.
+% - Avoid giving multiple consecutive paragraphs identical
+%   rhetorical structures.
+% - Do not force every section into a pattern of introduction,
+%   explanation, benefits, limitations, and conclusion.
+% - Do not mechanically alternate between short and long sentences.
+% - Let sentence length, paragraph length, and organization emerge
+%   naturally from the subject matter.
+
+% Examples:
+
+% Bad:
+% "The module enhances efficiency, improves reliability, and
+% promotes maintainability."
+
+% Good:
+% "The module validates requests before they reach the database."
+
+% Bad:
+% "Rather than simply storing data, the database plays a crucial
+% role in ensuring the integrity of the entire system."
+
+% Good:
+% "The database enforces referential integrity through
+% foreign key constraints."
+
+% Bad:
+% "This is not just a testing mechanism but a fundamental
+% component of the system's quality assurance strategy."
+
+% Good:
+% "The test suite checks the behavior of the system's main functions."
+
+% ## 7. Technical Content and Depth
+
+% - Use source code as evidence for understanding the system,
+%   not as an outline for the report.
+% - Translate implementation details into meaningful technical
+%   and conceptual explanations.
+% - Explain important design decisions and their rationale
+%   when relevant and supported by the available information.
+% - Describe relationships between components rather than merely
+%   listing their individual responsibilities.
+% - Explain algorithms, data structures, architecture, and workflows
+%   at an appropriate level of abstraction.
+% - Include specific code references only when they contribute
+%   directly to understanding an important technical concept.
+% - Do not explain obvious code operations line by line.
+% - Do not define basic technical concepts that the intended
+%   academic audience is already expected to understand unless
+%   the assignment specifically requires them.
+% - Do not write step-by-step programming instructions unless
+%   the section explicitly requires a procedural explanation.
+% - Do not address the reader as "you" or instruct the reader
+%   to perform development tasks in ordinary report sections.
+% - Prefer system-specific explanations over generic descriptions
+%   that could apply to any software project.
+% - Explain the actual mechanism behind a claimed benefit.
+% - Do not attach generic claims about performance, reliability,
+%   security, usability, scalability, or maintainability to
+%   every feature.
+% - Distinguish functionality from its measurable effects.
+% - Discuss meaningful trade-offs and limitations when relevant.
+% - Do not manufacture trade-offs merely to make the discussion
+%   appear balanced.
+% - Do not make unsupported performance or quality claims.
+% - Do not repeat what is already obvious from a figure, table,
+%   formula, or code snippet.
+% - Explain the relevant interpretation of results rather than
+%   merely restating the displayed values.
+% - Provide enough technical detail to satisfy the assignment
+%   without overwhelming the reader with irrelevant implementation
+%   details.
+% - Prioritize explanations that demonstrate understanding of
+%   the subject rather than familiarity with the repository.
+
+% Examples:
+
+% Bad:
+% "The system uses Redis, which significantly improves efficiency,
+% scalability, reliability, and overall performance."
+
+% Good:
+% "Redis caches frequently requested product information to
+% reduce repeated database queries."
+
+% Bad:
+% "The application uses an array, which is a fundamental data
+% structure in computer science that allows multiple elements
+% to be stored in a contiguous collection."
+
+% Good:
+% "The application stores the available memory blocks in an array
+% indexed by block number."
+
+% Bad:
+% "To implement this feature, you first need to create a function
+% and then call it from the main program."
+
+% Good:
+% "The main program calls the allocation function when a process
+% requests additional memory."
+
+% ## 8. Paragraphs, Structure, and Formatting
+
+% - Follow the assignment requirements and grading rubric.
+% - Preserve the existing report structure unless instructed otherwise.
+% - Use meaningful and descriptive section headings.
+% - Prefer well-developed paragraphs for explanatory content.
+% - Use bullet points for genuine enumerations, requirements,
+%   steps, and information that benefits from a list format.
+% - Use tables when they improve comparison or presentation.
+% - Avoid excessive bold text, italic text, and unnecessary headings.
+% - Do not bold ordinary words merely to emphasize them.
+% - Avoid excessive subdivision into short subsections.
+% - Do not force every section or paragraph to have the same length.
+% - Develop important topics in greater detail than minor topics.
+% - Keep each paragraph focused on a coherent subject.
+% - Arrange information in a logical order.
+% - Introduce concepts before discussing details that depend on them.
+% - Make references such as "this", "these", and "it" unambiguous.
+% - Connect paragraphs through their actual subject matter rather
+%   than relying on generic transition words.
+% - Do not overuse Furthermore, Moreover, Additionally,
+%   Consequently, and In conclusion.
+% - Avoid unnecessary signposting that announces what the next
+%   paragraph or section will explain.
+% - Do not begin every section by repeating its heading in
+%   sentence form.
+% - Do not add introductory or concluding paragraphs to every
+%   subsection merely for structural consistency.
+% - Do not end paragraphs by repeating their main point in
+%   different words.
+% - Do not add summaries where the original explanation is
+%   already short and clear.
+% - Avoid repeating information across different sections.
+% - Let the content determine the structure.
+% - Preserve existing citation formats, figure numbers, table
+%   numbers, equations, cross-references, and document conventions.
+
+% ## 9. Context Independence
+
+% - The report must be understandable as a standalone document.
+% - Do not assume the reader has access to the conversation
+%   between the user and the AI.
+% - Do not refer to user instructions, prompts, editing requests,
+%   or previously generated responses.
+% - Do not mention that a section was requested, rewritten,
+%   simplified, expanded, or corrected.
+% - Do not refer to the grading rubric as a justification for
+%   including ordinary report content.
+% - Satisfy the rubric through the actual quality and coverage
+%   of the report rather than repeatedly stating that a requirement
+%   has been satisfied.
+% - Do not insert AI-related commentary, editor notes,
+%   revision summaries, or conversational responses.
+% - Do not write phrases such as:
+%   "As requested..."
+%   "Based on the provided code..."
+%   "According to the assignment requirements..."
+%   "As mentioned in the previous response..."
+%   "The following section has been revised..."
+%   "This section satisfies the requirement to..."
+% - References to the assignment specification are acceptable
+%   when they communicate relevant system requirements or constraints.
+
+% Examples:
+
+% Bad:
+% "As requested in the assignment, the system implements a
+% priority-based scheduling algorithm to demonstrate an
+% understanding of process scheduling."
+
+% Good:
+% "The scheduler selects the next process according to its
+% assigned priority."
+
+% Bad:
+% "Based on the provided source code, the system appears to
+% use a linked list for memory management."
+
+% Good:
+% "The memory manager uses a linked list to track free memory blocks."
+
+% Use the direct version only when the available evidence
+% establishes the claim.
+
+% ## 10. Academic Accuracy and Integrity
+
+% - Base the report on the assignment description, source code,
+%   provided materials, relevant references, and actual findings.
+% - Never fabricate citations, references, statistics, experiments,
+%   implementation details, or test results.
+% - Do not invent motivations for design decisions.
+% - Do not present assumptions as established facts.
+% - Distinguish observed results from expected behavior when relevant.
+% - Do not present incomplete or unimplemented functionality
+%   as completed work.
+% - Do not claim that tests were executed unless they were
+%   actually executed.
+% - Do not claim that a requirement is satisfied without evidence.
+% - Do not infer runtime performance solely from source code.
+% - Preserve technical accuracy and the original intended meaning.
+% - Preserve meaningful uncertainty, assumptions, constraints,
+%   and limitations.
+% - Do not exaggerate the complexity, originality, significance,
+%   or effectiveness of the implementation.
+% - Do not add citations merely to make the report appear academic.
+% - Preserve existing valid citations and their connection
+%   to the claims they support.
+% - If essential information is missing, raise the issue outside
+%   the report rather than inventing details or inserting speculative
+%   and defensive explanations.
+% - Follow the institution's rules on AI-assisted writing.
+
+% ## 11. Editing Behavior
+
+% - Modify only the sections relevant to the requested task.
+% - Preserve existing accurate and well-written content.
+% - Do not rewrite entire sections unnecessarily.
+% - Do not change technical meaning merely to improve style.
+% - Maintain consistency in terminology, tone, tense,
+%   spelling conventions, and formatting.
+% - Integrate new information into existing explanations
+%   where appropriate.
+% - Remove outdated information instead of describing its replacement.
+% - Resolve contradictions introduced by changes to the system.
+% - Do not append new paragraphs that merely repeat or clarify
+%   information that could be integrated into an existing paragraph.
+% - Do not expand the report merely to make it appear more detailed.
+% - When removing redundant content, do not replace it with
+%   different filler or unnecessary qualifications.
+% - Preserve valid Markdown syntax, mathematical notation,
+%   code blocks, references, and document structure.
+% - Do not modify unrelated technical content to enforce
+%   stylistic preferences unless necessary.
+% - Do not insert TODO notes, editing commentary, or revision
+%   summaries into the visible report.
+% - Preserve the author's voice rather than imposing a generic
+%   AI-generated academic style.
+
+% ## 12. Final Review
+
+% Before completing any writing or editing task, silently review
+% all newly written and modified content at both sentence level
+% and document level.
+
+% Check that:
+
+% - No em dashes remain in the modified prose.
+% - Unnecessary semicolons and forward slashes are removed.
+% - Sentences are natural, clear, and academically appropriate.
+% - Simple ideas are not expressed through unnecessarily
+%   complicated sentences.
+% - Generic filler, inflated vocabulary, and promotional
+%   claims are removed.
+% - The report does not read like a development diary,
+%   changelog, coding session recap, or programming tutorial.
+% - The explanation focuses on the system rather than
+%   the process of modifying its source code.
+% - Unnecessary filenames, paths, and development history
+%   are removed.
+% - The writing does not sound defensive, apologetic,
+%   argumentative, or excessively cautious.
+% - Unnecessary disclaimers, caveats, and hedging are removed.
+% - Hypothetical objections are not introduced unnecessarily.
+% - Ordinary design decisions are not overjustified.
+% - Genuine technical limitations and uncertainty remain accurate.
+% - Artificial groups of three, forced contrasts, and repetitive
+%   sentence structures are removed.
+% - Paragraphs do not follow unnecessarily uniform patterns.
+% - Generic benefits and inflated claims are replaced with
+%   specific technical explanations where appropriate.
+% - No sentence merely announces, summarizes, or praises
+%   information that is already clear.
+% - Technical claims are supported by available evidence.
+% - Terminology and formatting remain consistent.
+% - Relevant assignment requirements are addressed.
+% - No conversation context, editing history, or AI-related
+%   meta-commentary appears in the report.
+
+% Apply the following tests during revision.
+
+% ### Deletion Test
+
+% If removing a sentence would not cause the reader to lose
+% meaningful technical or academic information, remove it.
+
+% Keep necessary transitions and context that contribute to
+% readability, even when they do not introduce new technical facts.
+
+% ### Defensive Writing Test
+
+% If a sentence exists mainly to anticipate criticism, justify
+% an ordinary decision, or protect the author from hypothetical
+% objections, remove it unless it communicates a genuine limitation,
+% assumption, or relevant constraint.
+
+% ### Specificity Test
+
+% If a sentence could be inserted into an unrelated software
+% project without meaningful changes, it is probably too generic.
+
+% Replace it with a system-specific explanation when supported
+% by the available information, or remove it.
+
+% ### Standalone Report Test
+
+% If a sentence only makes sense to someone who knows the
+% development history, coding conversation, previous implementation,
+% or editing request, rewrite it from the perspective of a reader
+% encountering the current system for the first time.
+
+% ### Natural Reading Test
+
+% Read the modified prose as a continuous academic document.
+
+% Check for awkward transitions, repeated sentence patterns,
+% unnecessary contrasts, excessive explanations, artificial
+% symmetry, and language that sounds more complicated than
+% the underlying idea.
+
+% Correct these issues without introducing new factual claims
+% or unnecessary stylistic variation.
+
+% ## 13. Instruction Priorities
+
+% When stylistic preferences conflict, use the following priorities:
+
+% 1. Technical accuracy and academic integrity.
+% 2. Explicit assignment requirements.
+% 3. Clear and meaningful communication.
+% 4. Consistency with the existing author's writing style.
+% 5. Conciseness and natural expression.
+% 6. Other stylistic preferences.
+
+% Do not sacrifice accuracy, necessary detail, or required
+% academic content merely to satisfy a stylistic preference.
+
+% The prohibition on em dashes remains a strict requirement
+% for newly written and modified report prose.
+
+% The goal is not to produce an exhaustive explanation that
+% anticipates every possible objection.
+
+% The goal is to communicate relevant technical information
+% naturally, accurately, directly, and at an appropriate level
+% of detail.
+
+% Write an academic report, not a development diary.
+% Explain the system, not the process of editing it.
+% Communicate knowledge, not an impression of sophistication.
+% Write for an informed academic reader, not an adversarial reviewer.
+
+% Preserve this instruction comment in all future revisions.
+% Do not render, summarize, or reproduce these instructions
+% as part of the visible report.
+% -->
+
+\section*{Executive summary}
+\addcontentsline{toc}{section}{Executive summary}
+\textbf{Way Over Bedtime} turns secretly playing on a phone after bedtime into a mobile horror game. The player lies in bed, opens a virtual phone and advances a small game while listening for bedroom threats. Playing advances the minigame while exposing the phone to threats. The player must hide it and respond to each encounter.
+
+The design includes three independently selectable nights: Fight Panda, Jumping Panda and Panda Lane Runner. Mother checks whether the player is asleep, Father pretends to leave before inspecting again, and Shadow must be repelled with a flashlight. Swiping, tapping and holding two fingers replace a virtual gamepad, linking the real touchscreen to the story.
+
+The app combines a dark, hand-drawn bedroom with paper-style navigation, guided Help, pause and resume and local records. All nights work offline. An optional guest leaderboard lets players submit selected victories without an email account. Completion and personal bests record achievement. The night-selection requirements keep access independent from these records.
 
 \clearpage
 {\singlespacing\tableofcontents}
 \clearpage
-
-\section*{Executive summary}
-\addcontentsline{toc}{section}{Executive summary}
-\textbf{Way Over Bedtime} is a mobile horror-stealth game about secretly playing on a phone after bedtime. Each night has a different minigame: Fight Panda, Jumping Panda or Panda Lane Runner. The revised design makes all three available from first launch, so the player can choose any night without completing an earlier one.
-
-Swipe up to reveal the phone, tap to play, swipe down to hide it and hold two fingers to pretend to sleep. Music alone signals Mother, Father and Shadow: there are no threat alerts on screen. Father pretends to leave and rechecks; Night 3 adds Shadow's flashlight response. Sound is required.
-
-\begin{tabularx}{\textwidth}{@{}L{29mm}Y@{}}
-\toprule Item & Design overview\\\midrule
-Version & 1.2 -- any night may be selected from first launch, 26 November 2026. Per-night objectives and \texttt{standard-v4} scoring are retained.\\
-Required scope & Three independently selectable nights, Mother/Father/Shadow, flashlight, tutorial, completion records, badges, leaderboard and pause/resume. An Android IL2CPP build and HTTPS service are available.\\
-Excluded & Email/password accounts, cloud saves, multiplayer, paid features, extra rooms and saving an unfinished night.\\
-Platforms & Android is the main target. iOS is included in the design, but has not been tested on a device.\\
-Current work & Three Unity night scenes and minigames, illustrated landscape UI, local storage, guest leaderboard client/service and recorded Editor tests. Handset acceptance and participant usability work remain pending. The current client still applies the earlier unlock policy.\\
-\bottomrule
-\end{tabularx}
-
-\textbf{Labels used in tables:} FR = game feature; NFR = quality goal; UC = player task; S = screen; C = app component; AT = planned acceptance test. Must means required; Should means desirable; Could means a possible later addition.
-
-\clearpage
-\input{sections/00-progress}
-\clearpage
+\setstretch{1.15}
 \input{sections/01-problem}
 \clearpage\input{sections/02-requirements}
-\input{diagrams/expanded-modules}
-\clearpage\input{sections/03-quality}
+\clearpage\input{sections/06-ui}
 \clearpage\input{sections/04-architecture}
 \clearpage\input{sections/05-data-api}
-\clearpage\input{sections/06-ui}
+\clearpage\input{sections/03-quality}
 \clearpage\input{sections/07-traceability}
-\clearpage
-\input{sections/08-delivery}
 \clearpage\input{sections/09-credits}
 \clearpage
-
 \renewcommand{\refname}{References}
 \renewcommand{\bibfont}{\small}
 \phantomsection
 \addcontentsline{toc}{section}{References}
 \bibliographystyle{plainnat}
-\nocite{*}
 \bibliography{refs/reference}
-
 \end{document}

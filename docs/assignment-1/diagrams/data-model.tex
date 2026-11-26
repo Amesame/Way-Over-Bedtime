@@ -1,8 +1,8 @@
 \begin{figure}[H]\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
-\node[dbox,text width=48mm] (config) at (3,0) {Immutable GameConfig\\standard-v4, night/game\\Lane course lane-v1};
+\node[dbox,text width=48mm] (config) at (3,0) {Immutable GameConfig\\night and game configuration\\fixed minigame courses};
 \node[dbox,text width=48mm] (session) at (11,0) {Memory-only Session\\selected minigame state\\three eligible threat clocks};
-\node[dbox,text width=48mm] (progress) at (3,-2.6) {Local Progress\\night/version bests\\completion, badges, queue};
+\node[dbox,text width=48mm] (progress) at (3,-2.6) {Local Progress\\night and rules version bests\\completion, badges, queue};
 \node[dbox,text width=48mm] (result) at (11,-2.6) {RunResult\\game, objective, active time\\enemy counters};
 \node[dbox,text width=48mm] (guest) at (3,-5.2) {Remote Guest\\id, nickname, tokenHash};
 \node[dbox,text width=48mm] (run) at (11,-5.2) {Remote Run\\runId PK, guestId FK\\same objective metadata};
@@ -12,5 +12,5 @@
 \draw[dline] (guest)--node[dlabel,above]{1 owns many}(run);
 \draw[dline] (result)--node[dlabel,right]{explicit Submit}(run);
 \end{tikzpicture}
-\caption{One immutable runId per result; persist completed progress only. Optional remote copies are selected Standard victories, partitioned by night/version. Previous records cannot enter v4 boards. Guest secrets use secure storage.}\label{fig:data-model}
+\caption{One immutable runId per result. Persist completed progress only. Optional remote copies are selected Standard victories, partitioned by night and rules version. Boards compare the same night and rules version. Guest secrets use secure storage.}\label{fig:data-model}
 \end{figure}

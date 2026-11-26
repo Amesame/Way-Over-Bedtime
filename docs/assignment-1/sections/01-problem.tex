@@ -1,113 +1,45 @@
-\section{Game idea and player needs}
+\section{Problem, players and product concept}
 \label{sec:problem}
-\subsection{Game idea and intended players}
-Way Over Bedtime is a single-player game about secretly using a phone after bedtime. Each night pairs a different minigame with more bedroom threats. Taking out the phone allows play but creates risk; hiding it freezes the minigame.
+\subsection{Problem and game concept}
+The team's genre interviews identify missed inputs and unclear controls as sources of frustration during mobile horror games. Way Over Bedtime uses one bedroom and a small set of gestures to reduce the number of controls the player needs to learn. The player is a child secretly playing after bedtime. Looking at the phone advances a minigame, but leaves the player exposed to whoever enters the room.
 
-The game targets students and young adults who enjoy short suspense or horror games. Touch actions follow the story: take out the phone, tap to play, put it away and pretend to sleep. The handset acts as a prop instead of using a virtual gamepad.
+The player switches between making progress on the phone and responding to bedroom threats. Each musical cue identifies a threat and its required response. Father checks again after appearing to leave. Shadow requires the player to keep their eyes open and use a flashlight.
 
-The design aims for suspense through music rather than on-screen threat alerts. Sound is required: silent play is not equivalent. Five genre interviews and public reviews inform questions, not validation of these choices.
+\subsection{Intended players and use context}
+The intended audience is students and young adults who enjoy compact horror or suspense games. A night is a self-contained challenge that can be replayed to improve its completion time. Landscape play leaves room for the bedroom, the virtual phone and two-handed gestures. Headphones or an audible speaker are necessary because music carries information about danger.
 
-\textbf{A player situation.} A student opens the game during a short break. They choose any of the three nights, play a simple phone game and listen for danger. A call interrupts the night, so the app freezes both play and music. After the call, the player chooses Resume and gets three seconds to prepare. This is a design scenario, not an interview finding.
+\textbf{Illustrative persona.} Linh is a university student who enjoys horror games during breaks. Linh wants to understand the controls before a tense encounter, retry quickly after a mistake and keep personal bests without creating an account.
 
-\subsection{Scope and success conditions}
-The landscape Unity/URP 2D game has three nights: Fight Panda with Mother; Jumping Panda with Mother and Father; Panda Lane Runner with both parents and Shadow. Tutorial, menus, feedback, pause/resume, saved progress, records and a guest leaderboard complete the scope. Section~\ref{sec:requirements} defines the rules; Section~\ref{sec:quality} defines platform and measurement targets.
+\textbf{Typical situation.} Linh chooses Night 2, reads its objective, learns Father's music in Help and starts Jumping Panda. When the music changes, Linh hides the phone and holds two fingers on the screen. Father appears to leave, but the unresolved motif signals that the encounter continues. After a phone call interrupts play, Linh returns to Pause and deliberately resumes.
 
-The team designs the controls, rules, screens and recovery flow as one mobile experience. Document and asset notes are in Section~\ref{sec:credits}.
+Players are the primary stakeholders. The team also needs a design that separates input, gameplay, presentation and data so the three minigames can share the same bedroom systems.
 
-Email/password accounts, multiplayer, cloud saves, ads, purchases, extra nights and saving an unfinished night are excluded. Practice is optional. A virtual gamepad is excluded because it would replace the phone-as-prop interaction. Help states the one-handed and assistive-input limits of the retained two-finger eye closure.
+\subsection{Requirements elicitation}
+The team conducted five face-to-face interviews about mobile horror games, covering fear, controls, saving, sound, lighting and advertising~\cite{player-interviews}. Participants are anonymised as P1 to P5. The answers are recorded as worksheet summaries. The findings guide the gesture, saving and audio requirements.
 
-
-\textbf{Later implementation success.} Assignment 2 must demonstrate every Must acceptance clause on the reference device, both completion and deliberate failure through the taught gestures, an Android APK reproducible from the README, and clear records of each member's work and source credits. iOS installation evidence requires macOS/Xcode and an iOS device.
-
-\subsection{People and situations considered in the design}
-Players need learnable cues, fair timing and reliable controls; testers need repeatable checks. The instructor needs an assessable scope, and the team needs work that is easy to divide and review.
-
-\textbf{Illustrative persona:} Linh is a student who enjoys short mobile horror games and wants to learn the controls and music cues before a tense encounter. Tutorial and pause/resume support this goal (FR-07/08). Linh is a design example, not a validated interview persona.
-
-
-\subsection{Design inputs and key decisions}
-The design uses the team's current specification, course slides and assignment rubric~\cite{mobile-spec,intro-slides,design-slides,rubric}.
-\begin{table}[H]
-\caption{Player need and chosen design response}
-\begin{tabularx}{\textwidth}{L{47mm}Y}
-\toprule Need & Design response\\\midrule
-Learn the controls quickly & Teach swipe up, tap, swipe down and a two-finger hold in separate tutorial steps.\\
-Recognise danger & Use distinct Mother, Father and Shadow music motifs; normal music returns only after the whole encounter.\\
-Know why a night ends & State the two safety conditions and stop the night as soon as either is broken during inspection.\\
-Avoid accidental actions & Separate swipes, minigame taps and UI controls; cancel a single-finger action when another finger joins.\\
-Handle interruptions fairly & Freeze play when the app loses focus; require Resume and three seconds of preparation.\\
-Know the audio limit & State in setup/help that music cues are required; no visual or haptic threat substitute is provided.\\\bottomrule
-\end{tabularx}
-\end{table}
-
-\textbf{Work completed.} The repository contains three playable Unity night scenes, the illustrated landscape UI, local save/recovery, an HTTPS guest leaderboard and recorded automated and Editor-layout evidence. The implementation-status section identifies the tested revisions and the older Android artifact. The newly approved free-selection policy is documented here ahead of its code change. Participant usability and physical-device acceptance remain open.
-
-\subsection{Design process and product goals}
-The course sequence is idea and audience $\rightarrow$ research questions $\rightarrow$ feature priorities $\rightarrow$ user flows $\rightarrow$ wireframe and mockup $\rightarrow$ prototype review and revision~\cite{intro-slides,design-slides}. This game aims for clear rules and suspense in a short session. The interviews give genre context; the experience still needs a design review.
-
-\begin{table}[H]
-\caption{Product goals and proposed design-review measures}
-\begin{tabularx}{\textwidth}{L{25mm}YL{53mm}}
-\toprule Goal & Design response & Proposed evaluation target\\\midrule
-G1: learn the rules & Four staged tutorial actions with immediate feedback. & At least 4 of 5 planned participants explain the two safety conditions without prompting.\\
-G2: understand danger & Four-second music lead-in; unresolved Father motif; clear result cause. & At least 4 of 5 identify the music cue, required response and full encounter end.\\
-G3: return safely & Explicit pause, frozen preparation and clear return routes. & At least 4 of 5 complete a simulated pause/resume and find Retry without help.\\\bottomrule
-\end{tabularx}
-\end{table}
-These are proposed thresholds for a small design review, not population estimates or achieved results. Record timing, completion, assistance and misunderstandings separately; Section~\ref{sec:design-evaluation} defines the protocol. Engineering gates are in Section~\ref{sec:quality}.
-
-\textbf{Three quality pillars.} Clear feedback and recovery support user experience. Minimal permissions, local progress and consent-based leaderboard data support privacy. One room and three small minigames bound course effort. Initial distribution is an Android classroom demonstration, without ads or purchases; device support and asset rights still need checking.
-
-\subsection{Research questions and positioning}
-\textbf{Player interviews.} The team spreadsheet records five mobile horror players' answers to seven questions about mobile play, fear, touch controls, saving, sound, lighting and advertising~\cite{player-interviews}. We call them P1-P5; \texttt{interviews.md} summarises each question anonymously. The spreadsheet does not record the date, recruitment method, consent procedure or a review of our concept or mockups. This small sample is not representative.
-
-\begin{itemize}
-\item \textbf{Fear and feedback.} P1/P3 dislike cheap jumpscares; P2/P4 accept some, while P5 values pacing. This motivates reviewing music and defeat timing (FR-05/06) and reduced effects (FR-09), not assuming their intensity is suitable.
-\item \textbf{Touch and fairness.} P1 reports slipping when panicked, P4 uncontrolled swipes, and P2 missed taps. P3 prefers few controls; P5 wants customisation or gyro. These views motivate the tutorial and gesture rules (FR-02/03/07), but D5 must test our actual gestures; gyro remains out of scope.
-\item \textbf{Saving and interruptions.} P1-P4 request different checkpoints or autosaves; P5 prefers manual saving. The revised design saves completion between nights. It still does not save an unfinished night. Evaluate whether these between-night checkpoints are sufficient; they do not meet every requested save style.
-\item \textbf{Audio and advertisements.} P4 sometimes uses a speaker because headphones feel too frightening; other audio preferences vary. These views motivate audio settings, not validation of music-only danger cues. All five object to some ad/payment practices; the game has neither.
-\end{itemize}
-Participants were not asked to use our two-finger hold or explain its release. The planned D1-D5 review remains necessary; we claim no mockup task results, device observations or population-wide conclusions.
-
-\textbf{Secondary player evidence, not interviews.} On 5 November 2026 we reviewed three public Google Play reviews of \emph{The House Horror Game}, another mobile horror game~\cite{house-reviews}. These unsolicited comments concern that game; the reviewers did not see our mockups or answer our questions. Their ages, session habits and fit with our target audience are unknown. This convenience sample is neither representative nor a usability test.
-\begin{itemize}
-\item A review dated 20 August 2025 reports missing sound/graphics settings and uncomfortable, stiff controls. This motivates checking audio settings and touch comfort; FR-07 specifies sound controls, while D5 must still test our gestures.
-\item A review dated 1 January 2025 reports a ghost with no perceived way to run, hide or defend. This motivates teaching responses and checking music-cue recognition in D2; it does not prove our timing is fair.
-\item A review dated 2 March 2026 praises the graphics and story but questions the online requirement and asks for offline play. This motivates retaining the offline scope in Section~\ref{sec:quality}; it does not establish that our implementation works offline.
-\end{itemize}
-These comments inform questions, not validated requirements. D1-D5 must still review our controls, music cues and interruption recovery.
-
-\begin{table}[H]
-\caption{Interaction alternatives: design assessment, not competitor findings}
-\begin{tabularx}{\textwidth}{L{34mm}YY}
-\toprule Alternative & Expected strength & Tradeoff for this project\\\midrule
-Virtual action buttons & Visible actions can be discovered without gesture knowledge. & Additional HUD controls; weaker link between the real phone and the fiction.\\
-Tilt/shake controls & Direct physical input may reinforce tension. & Motion, posture and sensor variability add risk without serving the required loop.\\
-Selected swipe/tap/hold design & Actions express revealing, playing and hiding the phone. & Hidden gestures need teaching; sustained two-finger input excludes some users.\\\bottomrule
-\end{tabularx}
-\end{table}
-A later review should compare two mobile suspense games and one short-session game on onboarding, input, audio cues, recovery and offline use. The table above is not market research or evidence of superiority.
-
-\begin{table}[H]
-\caption{SWOT: reasoned design hypotheses}
-\begin{tabularx}{\textwidth}{L{28mm}Y}
-\toprule Dimension & Assessment and design consequence\\\midrule
-Strength & Phone-as-prop interaction and a bounded encounter give a clear focus; keep the four actions central.\\
-Weakness & Hidden gestures and two-finger holding may confuse or fatigue players; prioritise tutorial and hand-placement review.\\
-Opportunity & Distinct music motifs can build suspense without HUD alerts; review recognition and interrupted playback.\\
-Threat & OS interruptions, device variation and uncertain asset rights can undermine delivery; specify lifecycle rules, early device checks and provenance review.\\\bottomrule
-\end{tabularx}
-\end{table}
-The SWOT guides questions and scope, but does not establish demand, competitor behaviour or comfort. Named competitor observations and genuine feedback can refine it later without inventing Assignment 1 evidence.
-
-\subsection{What the interviews do and do not tell us}
-The team confirms that the five interviews were face to face, using direct questions and answers. Date, recruitment method and session length were not recorded. The worksheet summaries are evidence, not audio transcripts. No participant has been recorded completing our prototype tasks.
-\begin{table}[H]\caption{From feedback to a design choice}
-\begin{tabularx}{\textwidth}{L{37mm}YL{43mm}}
-\toprule Observation & Team decision & Next check\\\midrule
-P1/P2/P4 dislike losing too much progress. & Save completed nights, not unfinished runs. & Ask whether replaying a whole night is acceptable.\\
-P1/P2/P4 mention missed touches. & Use logical touch sizes, separate game actions and distinct threat cues. & Observe actual fingers on a phone.\\
-P1/P3 dislike cheap jumpscares. & Use a music lead-in and reduced effects, not threat banners. & Review cue recognition and Father's false departure.\\
-Players did not validate these additions. & Three minigames, Father, Shadow and the leaderboard are team design choices. & Review comprehension and replay value.\\\bottomrule
+\begin{table}[H]\caption{From player feedback to a design decision}
+\begin{tabularx}{\textwidth}{L{48mm}Y}
+\toprule Interview observation & Design response\\\midrule
+P1, P2 and P4 describe missed taps, slipping or uncontrolled swipes under pressure. & Use few gestures, separate taps from swipes and teach actions one at a time.\\
+P1 and P3 dislike cheap jumpscares. P5 values pacing. & Build anticipation through music. Show a clear failure cause rather than relying only on surprise.\\
+P1 to P4 ask for different forms of checkpoints or automatic saving. & Preserve completed nights, results and personal bests. Restart an interrupted unfinished night rather than introduce mid-night checkpoints.\\
+Audio preferences differ. P4 sometimes avoids headphones. & Provide sound examples and separate volume controls, with a clear notice that audible music is necessary.\\
+All five object to some advertising or payment practices. & Keep the project free of advertising, purchases and paid progression.\\\bottomrule
 \end{tabularx}\end{table}
-The five genre interviews and planned five-person prototype review are separate activities. Neither the participant count nor the proposed 4-of-5 target is a result of testing this game.
+
+Public reviews of \emph{The House Horror Game} provide a secondary comparison~\cite{house-reviews}. The selected comments raise concerns about stiff controls, unclear defensive options and mandatory connectivity. These concerns inform the gesture tutorial, instructions for responding to threats and offline play.
+
+\subsection{Product goals and scope}
+\begin{table}[H]\caption{Product goals}
+\begin{tabularx}{\textwidth}{L{29mm}Y}
+\toprule Goal & Intended player value\\\midrule
+G1: learnable interaction & The tutorial makes reveal, play, hide and pretend-to-sleep actions understandable before the first encounter.\\
+G2: readable suspense & Different music motifs teach different responses. Failure explains the threat or obstacle that ended the night.\\
+G3: player control & Any night can be chosen immediately. Pause, Retry, local records and optional online submission support independent play.\\\bottomrule
+\end{tabularx}\end{table}
+
+The core scope is three minigames in one bedroom, Mother, Father and Shadow encounters, tutorial and Help, pause and resume, settings, local records and a guest leaderboard. Android is the primary platform. The visual direction is a dark hand-drawn bedroom with paper-like menus.
+
+The project excludes multiplayer, email and password accounts, cloud saves, advertising, purchases, additional rooms and unfinished-night saving. Guided Practice is a desirable extension.
+
+\textbf{Interaction constraints.} The game requires audible music and a sustained two-finger hold during parent inspections. Help explains these requirements before play. The usability review checks cue recognition and hand comfort.

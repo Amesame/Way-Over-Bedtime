@@ -1,55 +1,47 @@
-\section{Links between requirements, design and tests}
+\section{Traceability and design evaluation}
 \label{sec:trace}
-\subsection{Requirement, design and test matrix}
-FR/UC identifiers are defined in Section~\ref{sec:requirements}, components C1-C8 in Section~\ref{sec:architecture}, screens S1-S9 in Section~\ref{sec:ui}, and AT-01-AT-16 in Section~\ref{sec:tests}. Tests verify all linked acceptance clauses, not merely the main flow.
+\subsection{Requirements connected to the design}
 
-\begin{longtable}{L{14mm}L{32mm}L{25mm}L{29mm}L{29mm}L{14mm}}
-\caption{Functional requirement traceability}\\
-\toprule ID & Need & Use cases & Screens & Components & Test\\\midrule\endfirsthead
-\toprule ID & Need & Use cases & Screens & Components & Test\\\midrule\endhead
-FR-01 & Entry & UC-01 & S1,S2,S3,S5,S6 & C3,C5 & AT-01\\
-FR-02 & Phone as prop & UC-01,02,03 & S2,S3 & C1,C2,C4 & AT-02\\
-FR-03 & Stealth hold & UC-03 & S2,S3 & C1,C3,C4 & AT-03\\
-FR-04 & Three minigames & UC-02 & S3,S5,S6 & C1,C2,C3,C4 & AT-04\\
-FR-05 & Mother/Father & UC-03 & S3,S6 & C1,C3,C4,C7 & AT-05\\
-FR-06 & Results & UC-02,03 & S3,S5,S6 & C3,C4 & AT-06\\
-FR-07 & Learning/settings & UC-01,05 & S1,S2,S4 & C5,C6 & AT-07\\
-FR-08 & Interruptions & UC-04 & S3,S4 & C1,C3,C5,C7 & AT-08\\
-FR-09 & Comfort & UC-05 & S4 & C4,C6 & AT-09\\\bottomrule
+\begin{longtable}{L{27mm}L{17mm}L{40mm}L{25mm}L{32mm}}
+\toprule Requirements & Task & Screen & Components & Acceptance focus\\\midrule\endhead
+FR-01, FR-10 & UC-01 & Home, chapters, briefing & C3, C5 & Any night starts on a fresh offline profile.\\
+FR-02 to FR-04 & UC-02 & Bedroom and phone & C1, C2 & One gesture, one action. Correct scoring and freeze.\\
+FR-05, FR-11 & UC-03 & Bedroom and flashlight & C2, C3, C4, C7 & Whole parent encounter. Valid Shadow defence.\\
+FR-06, FR-12 to FR-13 & UC-06 & Victory, defeat, records & C3, C4, C6 & One outcome. Durable, independent completion and bests.\\
+FR-07, FR-09, FR-15 & UC-05 & Help, settings, Practice & C1, C4, C5, C6 & Understand gestures and motifs. Retain settings.\\
+FR-08 & UC-04 & Pause and preparation & C1 to C5, C7 & Freeze and resume the same state without stale contacts.\\
+FR-14 & UC-07 & Guest, rankings, pending & C5, C6, C8 & Optional upload, safe retry and honest offline states.\\\bottomrule
 \end{longtable}
 
-\begin{table}[H]
-\centering
-\caption{Quality requirement traceability}
-\begin{tabularx}{\textwidth}{L{29mm}L{30mm}Y}
-\toprule Requirements & Owners & Evidence\\\midrule
-NFR-01, NFR-02 & C1-C5 & AT-10 frame timing, latency and cold launch.\\
-NFR-03 & C3,C5 & AT-08 lifecycle; AT-10 airplane mode.\\
-NFR-04, NFR-05 & C4,C5, build & AT-10 build/install, rotation and safe areas.\\
-NFR-06 & C4,C5 & AT-06 music-only cues; AT-10 contrast, targets, sound limitation.\\
-NFR-07 & C5,C6,C8, backend & AT-10 manifest, permissions and repository review.\\
-NFR-09 & C6,C8, backend & AT-15 online timeout, retry, token and deletion checks.\\
-NFR-08 & C4, build & AT-10 memory, package and background activity.\\\bottomrule
-\end{tabularx}
-\end{table}
+\subsection{Acceptance scenarios}
+Acceptance scenarios cover ordinary actions, invalid input and recovery from failures.
 
-\subsection{Design rationale coverage}
-G1-G3 in Section~\ref{sec:problem} connect intended player value to review tasks D1-D6 in Section~\ref{sec:design-evaluation}. US-01 maps to tutorial screens S1/S2 and FR-07; US-02 to S3 and FR-02-04; US-03 to S3 and FR-05-06; US-04 to S4 and FR-08; US-05 to S4 and FR-07/09. The impact-effort assessment explains ordering rather than creating another set of requirements. Formative tasks review comprehension and usability; AT-01-AT-16 later verify the implemented contract. The recorded Unity suites cover specific implementation subcases. The planned participant tasks and full physical-device acceptance remain open.
+\begin{longtable}{L{17mm}L{131mm}}
+\toprule Check & Expected behaviour\\\midrule\endhead
+A1 & With no earlier wins and no internet, start Night 3, then Night 2 and Night 1. After win, defeat, relaunch, reset or recovery, all three remain playable. Night 3 first records only its own completion.\\
+A2 & Reveal, tap and hide in each minigame. Reject short swipes and swipes outside the allowed origin, cooldown taps, airborne jumps and outward edge taps. Hidden-phone and closed-eye periods cannot score or skip obstacles.\\
+A3 & Survive Mother and Father's full inspection and recheck, then deliberately release or reveal too early. Correct defence survives. An unsafe frame produces one defeat and the correct cause.\\
+A4 & On Night 3, hold Flashlight with phone hidden and eyes open. Release, leave the control or add a finger to reset. A continuous 2 s within defence succeeds, including exactly at its deadline.\\
+A5 & Interrupt during play, lead-in, recheck and Shadow defence. Returning requires Resume. Timers and music stay frozen during 3 s preparation and then continue together.\\
+A6 & Win, lose and retry. Relaunch to inspect bests and recent history. Corrupt primary storage to recover a backup. A failed write is visible and cannot silently erase the previous valid result.\\
+A7 & Submit a chosen Standard victory, lose the response and retry. Exactly one remote run exists. Offline rankings use a labelled cache. Registration or deletion failure does not block local play.\\
+A8 & Review Help, enlarged text, both landscape grips and all sound controls. Instructions and actions remain readable and the player can return to the originating screen.\\\bottomrule
+\end{longtable}
 
-\subsection{Baseline and change control}
-Version 1.2 uses Fight Panda, Jumping Panda and simple Panda Lane Runner; Father retains continuous fake-departure/recheck, and Shadow remains Night 3 only. \texttt{standard-v4} fixes night mapping, courses and three threat clocks. The 26 November revision replaces progression locks with independent selection and completion. Per-night scoring retains \texttt{standard-v4}. \texttt{CHANGELOG.md} records revisions. Further changes record requirement IDs, old/new rules, rationale, reviewer, tests and implementation commit; never drop a Must clause to hide a failed test.
+\subsection{Usability evaluation plan}
+\label{sec:design-evaluation}
+The planned formative review involves five target players who receive the same instructions and task order. Each session records task completion, requests for help, mistaken interpretations and participant comments. The facilitator observes actions without coaching.
 
-The matrices record requirement coverage. Recorded test results are summarized in the implementation-status section and remain limited to their source revision and environment. Section~\ref{sec:problem} states the evidence limits; Section~\ref{sec:tests} records planned acceptance work and Section~\ref{sec:submission} lists the submission evidence. The repository includes the Unity network client and the deployed FastAPI/PostgreSQL service, with separate API smoke evidence.
+\begin{table}[H]\caption{Tasks for a formative design review}
+\begin{tabularx}{\textwidth}{L{16mm}YL{54mm}}
+\toprule Task & Player activity & What to observe\\\midrule
+D1 & Find a night, read the briefing and explain its objective. & Whether free choice and the Start route are clear.\\
+D2 & Hear each motif and explain the correct response. & Confusion between parent safety and Shadow. Early release after Father's false departure.\\
+D3 & Read a defeat result and try again. & Whether the cause and recovery action are understood.\\
+D4 & Pause, open Help and return to the same run. & Whether the return path and preparation feel predictable.\\
+D5 & Perform gestures and adjust sound on a phone. & Missed input, hand comfort and cue audibility.\\\bottomrule
+\end{tabularx}\end{table}
 
-\subsection{Campaign and online traceability}
-\begin{table}[H]\begin{tabularx}{\textwidth}{L{20mm}L{27mm}L{30mm}L{30mm}Y}
-\toprule Feature & Task & Screens & Components & Planned check\\\midrule
-FR-10 night mapping & UC-06 & S7,S3,S5,S6 & C2,C3,C5,C6 & AT-11\\
-FR-11 Shadow & UC-07 & S2,S3,S4,S6 & C1,C3,C4,C7 & AT-12\\
-FR-12 progress & UC-06,08 & S7,S8,S5 & C3,C6 & AT-13\\
-FR-13 records & UC-08 & S5,S6,S8 & C5,C6 & AT-14\\
-FR-14 online & UC-08 & S5,S9 & C5,C6,C8,backend & AT-15; NFR-09\\
-FR-15 Practice & UC-07 & S2,S3 & C3,C5,C7 & AT-16 (Should)\\\bottomrule
-\end{tabularx}\caption{Campaign/online requirement coverage. Use the implementation-status section for recorded evidence and pending checks.}
-\end{table}
-Free night selection is the approved change awaiting implementation. Existing minigames, threat flows, records and online features have recorded implementation evidence. Core play remains offline; leaderboard delivery is Must but player use is optional. Practice remains Should. Boards and bests separate night/version; old previous results cannot enter v4.
+The review target is that at least four of five participants explain the safety rules, identify the response to each cue and complete pause and retry navigation without prompting. Observed confusion will guide changes to instructions, control placement and cue teaching.
+
+The review also examines two-finger comfort, recognition of Father's unfinished motif, recall of Shadow's response and the readability of each minigame while monitoring the room.

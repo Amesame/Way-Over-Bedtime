@@ -1,36 +1,34 @@
-# Assignment 1 — Way Over Bedtime
+# Assignment 1: Way Over Bedtime
 
-Report revision **1.2, 26 November 2026** defines three independently selectable nights. No earlier win is required; completion, badges and bests are separate records. Per-night objectives and leaderboard rules remain `standard-v4`.
+This report describes the game concept, player needs, functional requirements, interface, architecture, data and API design, quality targets and evaluation plan. It is the product specification for Assignment 1 and a source for the team's presentation.
 
-**Implementation boundary:** Unity and the legacy browser walkthrough still apply sequential unlock checks. This report edit approves the new access policy; it does not implement it. The three minigames, illustrated UI, local storage and guest API already have implementation evidence. See the [development plan](../development-plan.md).
+The report defines three independently selectable nights. Completion and personal bests are separate from access. Night 1 uses Fight Panda, Night 2 uses Jumping Panda and Night 3 uses Panda Lane Runner. The game shares bedroom threats, listening cues and phone gestures across these challenges.
 
-| Night | Minigame | Enemies |
-|---|---|---|
-| 1 | Fight Panda: reduce 60 HP to zero | Mother |
-| 2 | Jumping Panda: pass 100 obstacles | Mother + Father |
-| 3 | Panda Lane Runner: pass 50 rows | Mother + Father + Shadow |
+## Report
 
-Father pretends to leave and immediately rechecks. Music alone signals danger and encounter completion; sound is required. Hiding freezes the minigame, not the enemy soundtrack.
+- [Aldine project](https://aldine.sliderboo.io.vn/p/qeffo354eb): editable report with the institutional template.
+- [Compiled PDF](report.pdf): 36 pages with ten illustrated Unity interface figures.
+- `report.tex`: document structure, cover fields and the author's hidden writing-instruction comment. Preserve that comment in future revisions.
+- `sections/`: product analysis, gameplay, interface, architecture, data, quality and evaluation.
+- `diagrams/`: use cases, navigation, component relationships, encounter states and interaction sequences.
+- `assets/interface/`: figures used in the report and their source list.
+- `refs/reference.bib`: cited research and course material.
 
-## Report source and build
+Build history, APK identity, test-run output and implementation status belong in the [development plan](../development-plan.md) and delivery documentation. They are separate from the report's product explanation and quality targets. The Unity night-access change remains implementation work.
 
-The current report is maintained in [Aldine](https://aldine.sliderboo.io.vn/p/qeffo354eb). This directory mirrors its HCMUT class, cover, bibliography and LaTeX source. `report.pdf` is the compiled Aldine revision. Avoid replacing the live report with an older local template.
+## Build
 
 ```sh
 ./build.sh
 ```
 
-Use pdfLaTeX, latexmk and BibTeX with the class dependencies, including Vietnamese/T5 support, TikZ, natbib and minted. The code style loads minted, so local builds enable shell escape. On Aldine/Overleaf select `report.tex` and pdfLaTeX. The report uses local figures and `refs/reference.bib`. Aldine compiled the current revision successfully with no reported errors or warnings. This workstation's local build is blocked by missing `vntex.sty`; install the Vietnamese language package before building here.
+Use pdfLaTeX, latexmk and BibTeX with the HCMUT class dependencies, including Vietnamese/T5 support, TikZ, natbib and minted. The build script enables shell escape for the code style. On Aldine or Overleaf, select `report.tex` and pdfLaTeX. This workstation needs the Vietnamese language package providing `vntex.sty` for a local build. The PDF in this directory is compiled in Aldine.
 
-- `sections/00-progress.tex`: dated implementation snapshot and remaining work.
-- `sections/`, `diagrams/`: requirements, architecture, UI, data/API, acceptance and credits.
-- [Production UI review](../ui-redesign/under-the-covers/quality/evidence/final/review/README.md): current illustrated UI and recorded Editor evidence. Older pixel plates retained in the report are labelled historical concepts.
-- [Delivery](../ui-redesign/under-the-covers/delivery/README.md): APK identity and limitations. The delivered APK predates current audio Mix source changes.
-- [Artwork](../../artwork/README.md): selected sprites, sources and Unity package.
-- [Figma](figma/README.md), [presentation](presentation/README.md) and `prototype/index.html`: earlier design artifacts; their visuals and sequential-access behavior need reconciliation before using them to demonstrate revision 1.2.
-- `interviews.md`: five anonymised genre-interview summaries, separate from prototype usability results.
-- `CHECKLIST.md`, `CHANGELOG.md`, `SOURCES.md`: remaining submission work, revisions and provenance.
+The interface PDF figures preserve the original JPEG image data in text-compatible PDF containers. They require no image-generation or conversion step during compilation.
 
-## Evidence limits
+## Related materials
 
-Android is the primary target. The Unity client, Android build and deployed API have recorded evidence; this does not complete every acceptance subcase. Physical-device input/audio, accessibility and performance checks, participant usability sessions and iOS Keychain/build verification remain open. Interview dates, recruitment and consent details still need confirmation. Keep actual authorship, licences and the AI declaration accurate.
+- [Presentation](presentation/README.md), [Figma records](figma/README.md) and the browser walkthrough are separate artifacts. Their content should be checked against the report before presentation.
+- [Artwork](../../artwork/README.md) contains game illustrations and provenance.
+- `interviews.md` contains the anonymised genre-interview summaries.
+- `CHECKLIST.md`, `CHANGELOG.md` and `SOURCES.md` contain submission tasks, design history and source attribution.

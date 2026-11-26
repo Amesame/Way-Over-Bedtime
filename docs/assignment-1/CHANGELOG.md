@@ -2,6 +2,13 @@
 
 Entries record design and report revisions. Current implementation progress and recorded checks are tracked in the [development plan](../development-plan.md).
 
+## Assignment 1 report presentation pass, 26 November 2026
+
+- Reorganised the report around player needs, gameplay, interface design, architecture, data and API, quality requirements and evaluation.
+- Removed implementation snapshots, build identities, test-run counts and operational delivery history from the report.
+- Included ten illustrated Unity interface figures and clarified the result submission sequence.
+- Applied the author's report-writing instructions and preserved the live instruction comment exactly. The compiled report has 36 pages.
+
 ## Version 1.2 — free night selection and progress reconciliation — 26 November 2026
 
 - Approved Night 1/2/3 selection from first launch, including offline and legacy/recovered profiles. Completion, badges and bests no longer determine playability. The campaign requires all three distinct wins in any order.

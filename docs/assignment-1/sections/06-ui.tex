@@ -1,109 +1,70 @@
-\section{UI/UX and linked mockups}
+\section{User experience and interface design}
 \label{sec:ui}
-The current Under the Covers interface uses illustrated paper pages, charcoal bedroom art, warm ivory controls, Bedroom Pencil headings and Atkinson body text. The Unity layouts support landscape viewports, cutouts and 100--200\% text settings with recorded Editor review. Music remains the anticipatory threat cue. The report retains earlier browser plates as historical flow illustrations; their pixel art is superseded by the Unity visual design.
+\subsection{A hand-drawn bedroom and a paper interface}
+The visual identity combines charcoal-like figures, irregular pencil lines and muted bedroom lighting. The room is viewed from the bed, making the virtual phone the main foreground object. Darkness and negative space preserve the sense of watching and listening. Each enemy has a distinct silhouette so an encounter and its outcome remain recognisable.
 
-\subsection{Screen inventory and navigation}
-\begin{table}[H]
-\caption{Primary screens and their responsibilities}
-\label{tab:ui-primary}
-\begin{tabularx}{\textwidth}{L{12mm}L{32mm}Y}
-\toprule ID & Screen & Content and exits\\\midrule
-S1 & Menu & Open Choose Night, Tutorial, Records, Leaderboard or Settings.\\
-S2 & Tutorial & Teach shared gestures, each minigame and separate threat responses; return to S1.\\
-S3 & Bedroom & Stowed, active, music lead-in and encounter states; Pause opens S4; outcomes lead to S5 or S6.\\
-S4 & Pause / Settings & Freeze the current night, resume with preparation, change preferences or End Night; settings returns to its caller.\\
-S5 & Victory & Night objective complete; Replay resets that minigame, Menu returns to S1.\\
-S6 & Defeat & Names Mother, Father, Shadow or Obstacle; Retry resets the selected night.\\
-S7 & Choose Night & Show all three playable nights with completion and best records; choose any order.\\
-S8 & Records & Local bests, badges and recent results.\\
-S9 & Leaderboard & Per-night board, guest setup, submission status and remote deletion.\\
-\bottomrule
-\end{tabularx}
-\end{table}
+Menus use warm paper surfaces, illustrated chapter pages and restrained ink colours. Bedroom Pencil gives headings their handwritten character. Atkinson keeps instructions and records readable. Decorative marks frame content without competing with the main action. Paper pages organise briefings, Help, settings and records without covering the bedroom during ordinary play.
 
+The interface figures show the Unity screens. Record and ranking values are examples used to illustrate the display.
+
+\appshot{home}{Home keeps the room visible and groups Play, chapters, records, rankings, settings and Help around a clear starting action.}
+
+\subsection{Navigation and first-time learning}
 \input{diagrams/navigation}
-\input{sections/06-design-method}
+A first-time player learns the phone gestures and listening rules before the night begins. The chapter briefing states the objective and eligible threats. Help is also available later from Home and Pause. Returning from Help restores the page that opened it, so reviewing an instruction does not restart a run.
 
+\appshot{help}{Help introduces a gesture with an illustration and a short instruction. Separate steps teach the parent and Shadow responses.}
+\appshot{briefing}{The chapter briefing combines a minigame objective, the night's threats and the Start action.}
 
-\subsection{Reading the mockups and trying the flow}
-The pixel images below are the earlier browser screen model. They illustrate gesture and recovery flows and are retained as historical design artefacts. The revised S7 schematic replaces the obsolete locked-night image. Existing browser and Unity entry points still need the requested free-selection code change. The current illustrated Unity screenshots and review records are linked in the implementation-status section. Names, ranks and times in browser plates are examples. Use the PDF index for navigation between plates.
+\subsection{Choosing any night}
+The specified selector has three independent chapter cards. Each includes the minigame, threats, a Play or Replay action and any personal best. Completion is shown as an achievement marker. Players can choose a night without completing another one.
 
-\textbf{One-minute walkthrough.} (1) Menu $\rightarrow$ Choose Night; explain that the revised design permits any of the three nights, with completion shown separately. (2) Open a selected night and use the reviewer control to reveal the phone. (3) Tap once, then demonstrate hiding. (4) Pause and show the frozen three-second preparation. (5) Use the labelled near-win reviewer state, land the final hit and show the result. (6) Simulate offline submission: Pending $\rightarrow$ reconnect $\rightarrow$ Retry $\rightarrow$ Sent. This browser route demonstrates a flow fixture. The Unity client and live service have separate implementation evidence; physical timing still requires handset measurement.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=6mm]
+\node[dbox,text width=40mm] (a) {Night 1\\Fight Panda\\Mother\\Play or Replay};
+\node[dbox,text width=40mm,right=of a] (b) {Night 2\\Jumping Panda\\Mother + Father\\Play or Replay};
+\node[dbox,text width=40mm,right=of b] (c) {Night 3\\Lane Runner\\All three threats\\Play or Replay};
+\node[dlabel,text width=140mm,below=9mm of b] {Completion and personal best appear separately on each card. All three Play actions are available.};
+\end{tikzpicture}
+\caption{Night-selection layout: three parallel choices, with no prerequisite path.}\label{fig:ui-s7-nights}
+\end{figure}
 
-\newcommand{\screenplate}[4]{%
-\par\medskip\noindent\begin{minipage}{\textwidth}
-\hypertarget{#1}{}\centering
-\includegraphics[width=.94\textwidth]{assets/mockups/#2.png}
-\captionof{figure}{Earlier browser concept. #3}\label{#4}
-\smallskip\hyperlink{ui-index}{\textcolor{muted}{Back to mockup index}}
-\end{minipage}\par\medskip}
+\subsection{Gameplay composition}
+The virtual phone contains the minigame, while the room remains the surrounding threat space. A small HUD reports objective progress and elapsed time. Pause stays reachable without covering the phone's touch area. The phone's light follows its visibility, reinforcing the risk of exposing it.
 
-\hypertarget{ui-index}{}
-\begin{table}[H]\caption{Mockup index: select a view}
-\begin{tabularx}{\textwidth}{YYY}\toprule
-Before play & During play & Results and online\\\midrule
-\hyperlink{ui-s1-menu}{S1 Menu} & \hyperlink{ui-s3-active}{S3 Fight Panda} & \hyperlink{ui-s5-victory}{S5 Victory}\\
-\hyperlink{ui-s7-nights}{S7 Choose Night} & \hyperlink{ui-s3-jump}{S3 Jumping Panda} & \hyperlink{ui-s6-defeat}{S6 Defeat}\\
-\hyperlink{ui-s2-tutorial}{S2 Tutorial} & \hyperlink{ui-s3-runner}{S3 Lane Runner} & \hyperlink{ui-s8-records}{S8 Records}\\
-\hyperlink{ui-s4-settings}{S4 Settings} & \hyperlink{ui-s3-stowed}{S3 Hidden / closed eyes} & \hyperlink{ui-s9-board}{S9 Leaderboard}\\
-\hyperlink{ui-s1-loading}{S1 Load failure} & \hyperlink{ui-s4-pause}{S4 Pause / prepare} & \hyperlink{ui-s9-guest}{S9 Guest / Pending}\\
- & \hyperlink{ui-s3-shadow}{S3 Shadow defence} & \hyperlink{ui-s9-delete}{S9 Delete / retry}\\\bottomrule
+\appshot{fight}{Night 1: Fight Panda uses a clear target and cooldown-based taps inside the virtual phone.}
+\appshot{jump}{Night 2: Jumping Panda uses the same phone area for a running course and grounded jumps.}
+\appshot{runner}{Night 3: Lane Runner presents three lanes with left and right actions. The room remains visible around the phone.}
+\appshot{shadow}{Shadow defence hides the phone and exposes the flashlight action. Eyes must remain open.}
+
+Phone-hidden and eyes-closed states remove the corresponding visual information without silencing the threat music. The player receives no visual countdown or warning label that reveals an approaching enemy. The beam meter reports only a flashlight action already in progress.
+
+\subsection{Outcomes and player records}
+A victory uses a dawn composition to release tension and shows the result, personal best and available actions. Defeat identifies Mother, Father, Shadow or an obstacle, so the player can connect the outcome to a rule. Retry stays prominent. Records separate completed nights, recent runs, best times and badges.
+
+\appshot{victory}{Victory communicates completion and the next available actions through a dawn scene.}
+\appshot{defeat}{Defeat names its cause and offers a direct retry.}
+
+\subsection{Settings, rankings and exceptional states}
+Settings are available from Home and Pause. Phone, Mother, Father and Shadow have independent levels so the player can balance minigame sound against each cue. Help examples use the same preferences. Display choices support text scaling and reduced effects. The required-sound notice remains visible in Settings.
+
+Rankings are optional. Registration explains that nickname and selected winning time become public. Boards distinguish nights and display rank, nickname and time. A result is local before the player chooses Submit. A pending run has its own Retry action.
+
+\appshot{rankings}{Rankings present comparable runs in a ledger layout, separated by night.}
+
+\begin{table}[H]\caption{Secondary states and recovery actions}
+\begin{tabularx}{\textwidth}{L{34mm}YL{36mm}}
+\toprule Situation & Information shown & Player action\\\midrule
+Loading & A short loading message. Repeated Start inputs are disabled. & Wait, or return Home after a loading error.\\
+No history or scores & An explanation that no run has been saved or submitted yet. & Play a night or return.\\
+Offline rankings & Labelled cached board and update time, or no saved board. & Retry later. Continue local play.\\
+Invalid nickname & An inline reason next to the form. & Correct the name. Preserve the typed value.\\
+Pending submission & Local victory retained. Upload is unconfirmed. & Retry the selected run.\\
+Failed save & Current result is not durable. Earlier valid data remains. & Retry saving before leaving.\\
+Guest deletion & Explain removal of public identity and scores. Local progress stays. & Confirm or cancel. Show success only after acknowledgement.\\\bottomrule
 \end{tabularx}\end{table}
 
-\screenplate{ui-s1-menu}{menu}{S1 Menu: Choose Night is the main action. Tutorial, Records, Leaderboard and Settings remain easy to find.}{fig:ui-s1-menu}
-\screenplate{ui-s2-tutorial}{tutorial}{S2 Tutorial: teach the four gestures, phone-game actions and enemy responses. Practice leaves Standard completion and submission records unchanged.}{fig:ui-s2-tutorial}
+\subsection{Mobile layout and accessibility}
+Landscape layouts respect safe areas and keep menu targets at least 48 logical pixels. Text aims for a contrast ratio of 4.5:1, supports enlargement up to 200\% on content pages, and reflows rather than covering controls. The room can adapt to wider screens while the phone and important actions remain readable.
 
-\hypertarget{ui-s3-cue}{}\label{fig:ui-s3-cue}
-\screenplate{ui-s3-active}{fight}{S3 Fight Panda: tap the phone to remove one HP, with a one-second cooldown. A music lead-in leaves this view unchanged: there is no visible threat warning.}{fig:ui-s3-active}
-\screenplate{ui-s3-jump}{jump}{S3 Jumping Panda: a grounded tap starts a jump; the goal is 100 safely passed obstacles. Hidden phone, closed eyes and encounters freeze the minigame.}{fig:ui-s3-jump}
-\screenplate{ui-s3-runner}{runner}{S3 Panda Lane Runner: Left/Right moves one adjacent lane. Pass 50 fixed obstacle rows; a same-lane collision loses. Lane controls capture their own contacts.}{fig:ui-s3-runner}
-\screenplate{ui-s3-stowed}{hidden}{S3 Phone hidden: the minigame freezes, while enemy music and encounter time continue. Hiding alone does not satisfy a parent's check.}{fig:ui-s3-stowed}
-\hypertarget{ui-s3-safe}{}
-\screenplate{ui-s3-father}{closed}{S3 Closed eyes: no checking or all-clear label. Keep the phone hidden and two fingers held through Father's full check, fake leave and recheck; wait for normal music.}{fig:ui-s3-father}
-\screenplate{ui-s4-pause}{pause}{S4 Pause freezes game state and music position. Resume first opens a frozen three-second preparation; old contacts are cleared.}{fig:ui-s4-pause}
-\screenplate{ui-s4-prepare}{prepare}{S4 Preparation lets the player restore the required hold before the saved game and music continue. The reviewer advances the preview from outside the game UI; the implemented game must time these three seconds itself.}{fig:ui-s4-prepare}
-\screenplate{ui-s4-settings}{settings}{S4 Settings explains required sound. This earlier browser plate demonstrates music volume. Current Unity Settings includes stored master levels, four mix sliders, previews and display options.}{fig:ui-s4-settings}
-\hypertarget{ui-s5-expanded}{}
-\screenplate{ui-s5-victory}{result}{S5 Victory confirms saved progress and offers Replay, Next Night, Records and optional submission. The time shown is an example.}{fig:ui-s5-victory}
-\hypertarget{ui-s3-unsafe}{}\hypertarget{ui-s6-jumpscare}{}
-\screenplate{ui-s6-defeat}{defeat}{S6 Defeat explains the cause, keeps earlier completed nights and offers Retry. The specified two-second jumpscare transition is not animated in this browser view.}{fig:ui-s6-defeat}
-\screenplate{ui-s1-loading}{load-error}{S1 Load failure: explain the local scene problem, then offer Retry or Menu. This is an export-only illustration, not a real file-failure test.}{fig:ui-s1-loading}
-\screenplate{ui-s4-savefail}{save-error}{S5 Save failure: do not claim progress was saved. Retry saving before online submission; the preview response is simulated.}{fig:ui-s4-savefail}
-
-\subsection{Secondary states and recovery}
-These states distinguish local failures, session-only settings and platform limitations.
-
-\begin{table}[H]
-\caption{Secondary states, visible copy and recovery}
-\label{tab:ui-secondary}
-\begin{tabularx}{\textwidth}{L{33mm}YL{42mm}}
-\toprule
-State and trigger & Visible copy or behaviour & Recovery\\\midrule
-Loading failure: launch with missing or unreadable scene data. & ``Could not load the bedroom. Required scene data is missing or unreadable. Nothing was changed.'' & Retry re-reads local data; Menu returns to S1. No network retry is implied.\\
-Paused: focus loss, backgrounding or explicit pause. & ``Night paused. Resume starts a 3 s preparation.'' & Freeze music and gameplay through preparation; restore the saved cue position, not replay or skip.\\
-Unsaved settings: the preference write fails. & ``Could not save settings. Changes apply now, but they will reset on the next launch.'' & Retry the write, or Continue with session-only values; never report success.\\
-Unsupported haptics: no vibration support. & ``Haptics are not available on this device.'' & Disable toggle; accepted-action/defeat reinforcement is optional, never a threat signal.\\
-Sound setup: Music is zero or player opens Tutorial/Settings. & ``Sound on - music cues are required.'' & Explain that mute removes threat information. No gameplay banner or visual/haptic substitute.\\
-Process-kill return: the operating system terminates the app mid-night. & S1 opens without a resume card. & Start resets the selected minigame and authored board; no mid-night resume.\\
-\bottomrule
-\end{tabularx}
-\end{table}
-The app can detect its own zero music setting, not every device-level mute; required sound is disclosed before play.
-
-\subsection{Visual and interaction specification}
-\begin{itemize}
-\item \textbf{Layout and safe area.} The reference is 1920 by 1080 landscape, with Canvas Scaler match 0.5. HUD and help use \texttt{Screen.safeArea}; gestures use the full display. Safe-area padding guides layout, not gestures. Acceptance covers 16:9 and 20:9, both landscape orientations and display cutouts.
-\item \textbf{Touch targets.} Controls target at least 48 dp. Only the phone accepts hits, grounded jumps or lane taps. Left/right and Flashlight capture their contacts; 2+ fingers cancel single-contact actions. Runner taps require press/release under 48 dp movement, move one adjacent lane, ignore outward edge taps and never queue.
-\item \textbf{Legibility.} Essential text targets 4.5:1 contrast. Text size, cutout clearance and finger occlusion need device measurement under AT-10. Gameplay threat cues are music-only; other UI uses words/shapes as well as grayscale contrast.
-\item \textbf{Feedback and suspension.} C7 schedules Mother all nights, Father nights 2/3 and Shadow night 3. Music lead-in permits play; hidden/closed-eye states freeze minigame simulation, not enemy music or threat clocks. Inspection, fake leave/recheck and defence also freeze the minigame. Pause/audio-focus loss freezes music and game together, including preparation.
-\item \textbf{Accessibility boundary.} Sound and continuous 2+ contact holds are required; Father continues through his return. No safe/checking overlays or equivalent muted-play cues exist. Reduced flash affects non-threat effects only; no single-finger alternative is specified.
-\end{itemize}
-
-
-
-
-\input{sections/06-campaign-ui}
-
-\input{sections/06-design-evaluation}
-
-\input{sections/06-review-refinements}
+Instructional text supports gestures with pictures and sound examples. Colour is not the sole indicator of a button state or result. Reduced motion and effects can limit visual discomfort. Two-handed input and audible cues remain explicit constraints. Players should know them before starting.
