@@ -62,6 +62,11 @@ public class RunResultStoreTests
         File.WriteAllText(store.PreferencesPath,"{\"schemaVersion\":1,\"musicVolume\":0.4,\"tutorialSeen\":true}");
         store.LoadPreferences(out var preferences); Assert.AreEqual(1,preferences.textScale);
         Assert.IsFalse(preferences.reducedMotion); Assert.IsTrue(preferences.tutorialSeen); Assert.AreEqual(.4f,preferences.musicVolume);
+        CollectionAssert.AreEqual(new[] { .35f, .8f, .8f, .8f }, preferences.soundMix);
+        preferences.soundMix = new[] { 1f, .5f, 0f, .25f };
+        Assert.AreEqual(SaveStatus.Saved, store.SavePreferences(preferences));
+        Assert.AreEqual(LoadStatus.Loaded, store.LoadPreferences(out var reopened));
+        CollectionAssert.AreEqual(preferences.soundMix, reopened.soundMix);
     }
     [Test] public void FutureBackupIsPreservedWhenPrimaryIsCorrupt()
     {

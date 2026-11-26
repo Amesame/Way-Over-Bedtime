@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
+using WayOverBedtime.Data;
 
 public static partial class UnderTheCoversExpansion
 {
@@ -103,13 +105,98 @@ public static partial class UnderTheCoversExpansion
         layout.Save();
     }
 
+    [MenuItem("Tools/Way Over Bedtime/Under the Covers/Author sound mix")]
+    public static void AuthorSoundMix()
+    {
+        if (EditorApplication.isPlaying) throw new InvalidOperationException("Exit Play Mode before authoring.");
+        foreach (var prefab in new[] { "MetaViews", "GameplayMetaViews" })
+            Edit(Runtime + prefab + ".prefab", root => ShortSettings(root.GetComponent<MetaMenuView>()));
+        AssetDatabase.SaveAssets();
+    }
+
+    private static void SoundMix(MetaMenuView view, UiSectionTabs tabs, ShortPage layout)
+    {
+        var page = view.settings;
+        if (tabs.sections.Length == 2)
+        {
+            var mix = new GameObject("SoundMix", typeof(RectTransform));
+            mix.transform.SetParent(tabs.sections[0].transform.parent, false);
+            UnderTheCoversSlice.Box((RectTransform)mix.transform, new Rect(0,0,1,1));
+            var tab = UnityEngine.Object.Instantiate(tabs.buttons[1], tabs.transform, false);
+            tab.name = "MixTab";
+            tab.GetComponentInChildren<TMP_Text>(true).text = "Mix";
+            Array.Resize(ref tabs.buttons, 3);
+            Array.Resize(ref tabs.sections, 3);
+            Array.Resize(ref tabs.paperTabs, 3);
+            tabs.buttons[2] = tab;
+            tabs.paperTabs[2] = tab.GetComponent<PaperControl>();
+            tabs.sections[2] = mix;
+            var defaults = PreferencesData.DefaultSoundMix();
+            view.mixSliders = new Slider[defaults.Length];
+            view.mixValues = new TMP_Text[defaults.Length];
+            var caption = Descendant(page, "MusicValueCaption").GetComponent<TMP_Text>();
+            for (int i = 0; i < defaults.Length; i++)
+            {
+                string name = ((MixChannel)i).ToString();
+                var label = UnityEngine.Object.Instantiate(caption, mix.transform, false);
+                label.name = name + "Caption";
+                label.text = name;
+                var value = UnityEngine.Object.Instantiate(view.musicValue, mix.transform, false);
+                value.name = name + "Value";
+                value.text = Mathf.RoundToInt(defaults[i] * 100) + "%";
+                view.mixValues[i] = value;
+                var slider = UnityEngine.Object.Instantiate(view.music, mix.transform, false);
+                slider.name = name + "Slider";
+                slider.SetValueWithoutNotify(defaults[i]);
+                view.mixSliders[i] = slider;
+            }
+            mix.SetActive(false);
+        }
+        if (view.mixPreview == null)
+        {
+            view.mixPreview = tabs.sections[2].AddComponent<AudioSource>();
+            view.mixPreview.playOnAwake = false;
+            view.mixClips = new[] {
+                AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/ReClaimed.mp3"),
+                AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/UI/Audio/Mother.wav"),
+                AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/UI/Audio/Father.wav"),
+                AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/UI/Audio/Shadow.wav")
+            };
+        }
+        // Keep Display's existing tab index for saved routes and authoring tools.
+        var tabOrder = new[] { tabs.buttons[0], tabs.buttons[2], tabs.buttons[1] };
+        for (int i = 0; i < tabOrder.Length; i++)
+        {
+            tabOrder[i].transform.SetSiblingIndex(i);
+            UnderTheCoversSlice.Box((RectTransform)tabOrder[i].transform, new Rect(i / 3f,0,.327f,1));
+        }
+        PlaceRegion(page, tabs, new Rect(.239f,.215f,.554f,.11f), new Rect(.208f,.207f,.604f,.131f));
+        layout.Place(tabs, new Rect(.443f,.044f,.416f,.16f), new Rect(.408f,.038f,.487f,.166f));
+        for (int i = 0; i < view.mixSliders.Length; i++)
+        {
+            float x = i % 2 == 0 ? .193f : .53f;
+            float y = .355f + i / 2 * .209f;
+            float shortY = .223f + i / 2 * .314f;
+            var label = Descendant(tabs.sections[2].transform, ((MixChannel)i) + "Caption");
+            void Position(Component part, Rect normal, Rect compact)
+            {
+                PlaceRegion(page, part, normal);
+                layout.Place(part, compact);
+            }
+            view.mixValues[i].textWrappingMode = TextWrappingModes.NoWrap;
+            Position(label, new Rect(x,y-.01f,.185f,.13f), new Rect(x,shortY,.185f,.152f));
+            Position(view.mixValues[i], new Rect(x+.16f,y-.01f,.149f,.13f), new Rect(x+.16f,shortY,.149f,.152f));
+            Position(view.mixSliders[i], new Rect(x,y+.108f,.309f,.1f), new Rect(x,shortY+.151f,.309f,.13f));
+        }
+    }
+
     private static void ShortSettings(MetaMenuView view)
     {
         var page = view.settings;
         var layout = new ShortPage(page);
         var tabs = page.GetComponentInChildren<UiSectionTabs>(true);
-        layout.Place(page.title,new Rect(.20f,.035f,.29f,.17f));
-        layout.Place(tabs,new Rect(.50f,.044f,.322f,.16f),new Rect(.46f,.038f,.40f,.166f));
+        layout.Place(page.title,new Rect(.175f,.035f,.25f,.17f));
+        SoundMix(view, tabs, layout);
         layout.Place(Descendant(page,"PencilRule"),new Rect(.23f,.211f,.59f,.012f));
         layout.Place(page.back,new Rect(.022f,.824f,.182f,.173f));
         layout.Place(page.status,new Rect(.28f,.826f,.55f,.17f));

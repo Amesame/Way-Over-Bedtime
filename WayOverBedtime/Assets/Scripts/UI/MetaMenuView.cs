@@ -11,6 +11,10 @@ public sealed class MetaMenuView : MonoBehaviour
     public TMP_Text[] chapterBests;
     public Slider music, effects, textScale;
     public TMP_Text musicValue, effectsValue, textScaleValue;
+    public Slider[] mixSliders = System.Array.Empty<Slider>();
+    public TMP_Text[] mixValues = System.Array.Empty<TMP_Text>();
+    public AudioSource mixPreview;
+    public AudioClip[] mixClips;
     public Button reducedMotion, reducedFlash;
     public TMP_Text reducedMotionLabel, reducedFlashLabel;
     public TMP_InputField nickname;

@@ -6,6 +6,7 @@ using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using WayOverBedtime.Core;
+using WayOverBedtime.Data;
 using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 public class AudioSeparationTests
@@ -49,12 +50,12 @@ public class AudioSeparationTests
                 Assert.IsNotNull(cue);
                 Assert.AreSame(cue, guide.motifs[i + 1]);
                 audio.PlayEnemyMusic(cue);
-                Assert.AreEqual(0.6f, audio.EnemySource.volume, 0.001f);
+                Assert.AreEqual(0.6f * PreferencesData.DefaultCueLevel, audio.EnemySource.volume, 0.001f);
                 var samples = new float[cue.samples * cue.channels];
                 Assert.IsTrue(cue.GetData(samples, 0), cue.name);
                 float peak = 0f;
                 foreach (float sample in samples) peak = Mathf.Max(peak, Mathf.Abs(sample));
-                Assert.AreEqual(expectedPeakDb[i], 20f * Mathf.Log10(peak), 1f, cue.name);
+                Assert.AreEqual(expectedPeakDb[i], 20f * Mathf.Log10(peak * PreferencesData.DefaultCueLevel), 1f, cue.name);
             }
             PlayerScript.Instance.PutPhoneAway();
             Assert.IsFalse(audio.PhoneSource.isPlaying);
@@ -62,7 +63,7 @@ public class AudioSeparationTests
             audio.SetEffectsVolume(0f);
             PlayerScript.Instance.PullPhoneOut();
             Assert.AreEqual(0f, audio.PhoneSource.volume);
-            Assert.AreEqual(0.6f, audio.EnemySource.volume, 0.001f);
+            Assert.AreEqual(0.6f * PreferencesData.DefaultCueLevel, audio.EnemySource.volume, 0.001f);
             audio.SetMusicVolume(0f);
             Assert.AreEqual(0f, audio.EnemySource.volume);
         }

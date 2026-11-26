@@ -28,6 +28,7 @@ public sealed class NightBriefingPresenter : MonoBehaviour
     private GameObject priorSelection;
     private int playingExample = -1;
     private static readonly string[] CueNames = { "Normal", "Mother", "Father", "Shadow" };
+    private static readonly MixChannel[] ThreatExamples = { MixChannel.Mother, MixChannel.Father, MixChannel.Shadow };
     public static readonly string[] Titles = { "Past Bedtime", "Something in the Room", "One Last Game" };
     public static readonly string[] Games = { "Fight Panda", "Jumping Panda", "Panda Lane Runner" };
     public static readonly string[] Objectives = { "Land 60 hits. Tap once per second.", "Clear 100 obstacles. Tap to jump after landing.", "Pass 50 rows. Tap either half to move one lane." };
@@ -191,7 +192,7 @@ public sealed class NightBriefingPresenter : MonoBehaviour
         StopExamples();
         if (stop) return;
         new LocalStore().LoadPreferences(out var preferences);
-        exampleSource.volume = preferences.musicVolume;
+        exampleSource.volume = preferences.musicVolume * (index == 0 ? 1f : preferences.soundMix[(int)ThreatExamples[index - 1]]);
         exampleSource.clip = motifs[index];
         exampleSource.Play();
         playingExample = index;

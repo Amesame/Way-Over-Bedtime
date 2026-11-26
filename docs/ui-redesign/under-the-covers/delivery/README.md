@@ -17,7 +17,7 @@ adb install -r WayOverBedtime/Builds/Android/WayOverBedtime.apk
 | Orientation | User landscape, both landscape rotations enabled |
 | Signing | APK Signature Scheme v2, Android Debug certificate for local installation |
 
-The APK identified above uses the audio mix from [the illustrated UI release](https://github.com/Amesame/BTL-Mobile/commit/8e87c905d2fa195f82e5dc24d797b36e545e84a7). The subsequent source update lowers the raised-phone track and increases the Mother, Father and Shadow motifs. [Audio levels](../../../../WayOverBedtime/Assets/UI/Audio/README.md)
+The APK identified above uses the audio mix from [the illustrated UI release](https://github.com/Amesame/BTL-Mobile/commit/8e87c905d2fa195f82e5dc24d797b36e545e84a7). The current source also offers four independent levels under **Settings → Mix**, available from Home and Pause. The quieter phone track and stronger threat cues are the defaults. [Audio levels](../../../../WayOverBedtime/Assets/UI/Audio/README.md)
 
 The Android SDK verified the signature and ZIP alignment. The ZIP integrity test passed. The player package contains all six scene files, the two typefaces, authored UI resources, illustrated assets and native libraries. The staging APK and delivered file match byte for byte. [Final package verification](../quality/evidence/final/review/package/package-final.txt) · [Build and source parity](../quality/evidence/final/review/package/parity-final.txt)
 

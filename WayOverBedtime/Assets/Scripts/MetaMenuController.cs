@@ -17,6 +17,7 @@ public sealed class MetaMenuController : MonoBehaviour
     private GuestSessionData guestSession;
     private LoadStatus progressLoad, preferencesLoad;
     private bool busy;
+    private float? mixSaveAt;
     private readonly string[] rankingMessages = new string[3];
     private string guestMessage, submissionMessage;
     private const string NicknameHint = "Use 3–16 letters, digits or _.";
@@ -75,6 +76,11 @@ public sealed class MetaMenuController : MonoBehaviour
         view.settings.back.onClick.AddListener(CloseSettings);
         view.music.onValueChanged.AddListener(value => { preferences.musicVolume=value; SavePreferences(); });
         view.effects.onValueChanged.AddListener(value => { preferences.effectsVolume=value; SavePreferences(); });
+        for (int i = 0; i < view.mixSliders.Length; i++)
+        {
+            int channel = i;
+            view.mixSliders[i].onValueChanged.AddListener(value => ChangeMixLevel(channel, value));
+        }
         view.textScale.onValueChanged.AddListener(value => { preferences.textScale=1+value; SavePreferences(); });
         view.reducedMotion.onClick.AddListener(() => { preferences.reducedMotion=!preferences.reducedMotion; SavePreferences(); });
         view.reducedFlash.onClick.AddListener(() => { preferences.reducedFlash=!preferences.reducedFlash; SavePreferences(); });
@@ -131,9 +137,18 @@ public sealed class MetaMenuController : MonoBehaviour
         UiSessionContext.BriefingOrigin = ChooseNightVisible ? "ChooseNight" : null;
         UiSceneTransition.Load(UiSessionContext.SceneForNight(night));
     }
-    public void ShowSettings() { Open(view.settings); SyncPreferences(); }
+    public void ShowSettings()
+    {
+        // Help can finish after this controller loaded its copy of the preferences.
+        store.LoadPreferences(out var current);
+        preferences.tutorialSeen |= current.tutorialSeen;
+        Open(view.settings);
+        SyncPreferences();
+    }
     private void CloseSettings()
     {
+        FlushMix();
+        view.mixPreview?.Stop();
         var page = view.settings.GetComponent<PaperPage>();
         if (page != null && view.home != null)
             page.CloseOver(view.home.GetComponent<PaperPage>(), HidePanels);
@@ -146,6 +161,11 @@ public sealed class MetaMenuController : MonoBehaviour
         view.textScale.SetValueWithoutNotify(preferences.textScale-1);
         view.musicValue.text= Mathf.RoundToInt(preferences.musicVolume*100) + "%";
         view.effectsValue.text= Mathf.RoundToInt(preferences.effectsVolume*100) + "%";
+        for (int i = 0; i < view.mixSliders.Length; i++)
+        {
+            view.mixSliders[i].SetValueWithoutNotify(preferences.soundMix[i]);
+            view.mixValues[i].text = Mathf.RoundToInt(preferences.soundMix[i] * 100) + "%";
+        }
         view.textScaleValue.text= Mathf.RoundToInt(preferences.textScale*100) + "%";
         view.reducedMotionLabel.text=(preferences.reducedMotion ? "On" : "Off");
         view.reducedFlashLabel.text=(preferences.reducedFlash ? "On" : "Off");
@@ -154,13 +174,52 @@ public sealed class MetaMenuController : MonoBehaviour
     }
     private void SavePreferences()
     {
+        mixSaveAt = null;
         var saved=store.SavePreferences(preferences);
         view.settings.status.text=saved==SaveStatus.Saved ? "" : saved==SaveStatus.FutureSchemaPreserved ? "Newer preferences preserved. These changes apply only until you leave." : "Preferences not saved. Adjust a setting to retry.";
         UiRoot.Apply(preferences); ApplyAudio(); SyncPreferences();
         if(saved!=SaveStatus.Saved) { UiDialog.Notice(transform,"Settings",view.settings.status.text); view.settings.status.text=""; }
     }
     private void ApplyAudio()
-    { AudioManagerScript.Instance?.SetMusicVolume(preferences.musicVolume); AudioManagerScript.Instance?.SetEffectsVolume(preferences.effectsVolume); }
+    { AudioManagerScript.Instance?.ApplyPreferences(preferences); }
+
+    private void ChangeMixLevel(int channel, float level)
+    {
+        preferences.soundMix[channel] = level;
+        view.mixValues[channel].text = Mathf.RoundToInt(level * 100) + "%";
+        ApplyAudio();
+        mixSaveAt = Time.unscaledTime + .25f;
+        var preview = view.mixPreview;
+        if (!preview.isActiveAndEnabled) return;
+        preview.volume = level * (channel == (int)MixChannel.Phone ? preferences.effectsVolume : preferences.musicVolume);
+        var clip = view.mixClips[channel];
+        if (preview.clip == clip && preview.isPlaying) return;
+        preview.clip = clip;
+        preview.Play();
+        preview.SetScheduledEndTime(AudioSettings.dspTime + Mathf.Min(4f, clip.length));
+    }
+
+    private void Update()
+    {
+        if (mixSaveAt.HasValue && Time.unscaledTime >= mixSaveAt.Value) FlushMix();
+    }
+
+    private void FlushMix()
+    {
+        if (mixSaveAt.HasValue) SavePreferences();
+    }
+
+    private void OnApplicationPause(bool paused)
+    {
+        if (!paused) return;
+        view?.mixPreview?.Stop();
+        FlushMix();
+    }
+
+    private void OnDisable()
+    {
+        if (mixSaveAt.HasValue) { store.SavePreferences(preferences); mixSaveAt = null; }
+    }
     public void ShowRecords()
     {
         ReloadProgress(); Open(view.records); RenderRecords();

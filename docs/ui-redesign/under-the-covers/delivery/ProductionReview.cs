@@ -45,6 +45,8 @@ public static class ProductionReview
         if (!string.IsNullOrEmpty(selection)) selectedScreens = new HashSet<string>(selection.Split(','));
         PhaseAReferencePreview.Inspect=Inspect;
         PhaseAReferencePreview.InspectMenus=PhaseAReferencePreview.MenusOnly ? Keyboard : Menus;
+        if (selectedScreens != null && selectedScreens.All(name => name.StartsWith("settings-")))
+            PhaseAReferencePreview.MenusOnly = true;
         PhaseAReferencePreview.InspectResults=Results;
         PhaseAReferencePreview.Run();
         var a=typeof(EditorWindow).Assembly;
@@ -128,6 +130,18 @@ public static class ProductionReview
         await Awaitable.WaitForSecondsAsync(.3f);
         var tabs=menu.view.settings.GetComponentInChildren<UiSectionTabs>();
         tabs.Select(0); await Inspect("settings-audio");
+        if (tabs.sections.Length > 2)
+        {
+            tabs.Select(2);
+            await Inspect("settings-mix");
+            if (selectedScreens != null && selectedScreens.Contains("settings-mix-max"))
+            {
+                var levels = menu.view.mixSliders.Select(slider => slider.value).ToArray();
+                foreach (var slider in menu.view.mixSliders) slider.value = 1;
+                await Inspect("settings-mix-max");
+                for (int i = 0; i < levels.Length; i++) menu.view.mixSliders[i].value = levels[i];
+            }
+        }
         tabs.Select(1); await Inspect("settings-display");
         menu.HidePanels();
     }

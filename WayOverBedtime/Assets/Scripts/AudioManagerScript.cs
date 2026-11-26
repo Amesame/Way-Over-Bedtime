@@ -31,7 +31,8 @@ public class AudioManagerScript : MonoBehaviour
     public AudioClip jumpScareClip;
 
     private AudioSource phoneAudioSource;
-    private const float PhoneMusicGain = 0.35f;
+    private PreferencesData mix = new PreferencesData();
+    private float musicVolume = 1f;
     public AudioClip normalMusic;
     public AudioClip motherMusic;
     public AudioClip fatherMusic;
@@ -92,6 +93,12 @@ public class AudioManagerScript : MonoBehaviour
     {
         LocalStore store = new LocalStore();
         store.LoadPreferences(out PreferencesData preferences);
+        ApplyPreferences(preferences);
+    }
+
+    public void ApplyPreferences(PreferencesData preferences)
+    {
+        mix = preferences;
         SetMusicVolume(preferences.musicVolume);
         SetEffectsVolume(preferences.effectsVolume);
     }
@@ -99,7 +106,8 @@ public class AudioManagerScript : MonoBehaviour
     public void SetMusicVolume(float volume)
     {
         volume = Mathf.Clamp01(volume);
-        if (musicSource != null) musicSource.volume = volume;
+        musicVolume = volume;
+        if (musicSource != null) UpdateCueVolume();
         if (ambientSource1 != null) ambientSource1.volume = volume;
         if (ambientSource2 != null) ambientSource2.volume = volume;
     }
@@ -108,7 +116,17 @@ public class AudioManagerScript : MonoBehaviour
     {
         volume = Mathf.Clamp01(volume);
         if (sfxSource != null) sfxSource.volume = volume;
-        if (phoneAudioSource != null) phoneAudioSource.volume = volume * PhoneMusicGain;
+        if (phoneAudioSource != null) phoneAudioSource.volume = volume * mix.soundMix[(int)MixChannel.Phone];
+    }
+
+    private void UpdateCueVolume()
+    {
+        var clip = musicSource.clip;
+        float gain = 1f;
+        if (clip != null && clip == motherMusic) gain = mix.soundMix[(int)MixChannel.Mother];
+        else if (clip != null && clip == fatherMusic) gain = mix.soundMix[(int)MixChannel.Father];
+        else if (clip != null && clip == shadowMusic) gain = mix.soundMix[(int)MixChannel.Shadow];
+        musicSource.volume = musicVolume * gain;
     }
 
     private void OnDestroy()
@@ -129,6 +147,7 @@ public class AudioManagerScript : MonoBehaviour
         }
 
         musicSource.clip = clip;
+        UpdateCueVolume();
         musicSource.loop = true;
         musicSource.Play();
     }

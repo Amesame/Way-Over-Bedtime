@@ -4,12 +4,17 @@ using UnityEngine;
 
 namespace WayOverBedtime.Data
 {
+    public enum MixChannel { Phone, Mother, Father, Shadow }
+
     [Serializable]
     public sealed class PreferencesData
     {
         public int schemaVersion = LocalStore.SchemaVersion;
         public float musicVolume = 1f;
         public float effectsVolume = 1f;
+        public const float DefaultCueLevel = 0.8f;
+        public float[] soundMix = DefaultSoundMix();
+        public static float[] DefaultSoundMix() => new[] { 0.35f, DefaultCueLevel, DefaultCueLevel, DefaultCueLevel };
         public bool hapticsEnabled = true;
         public bool reducedFlash;
         public bool reducedVibration;
@@ -100,6 +105,12 @@ namespace WayOverBedtime.Data
         public LoadStatus LoadPreferences(out PreferencesData data)
         {
             LoadStatus status = Load(PreferencesPath, out data);
+            var levels = data.soundMix;
+            var defaults = PreferencesData.DefaultSoundMix();
+            for (int i = 0; i < defaults.Length; i++)
+                if (levels != null && i < levels.Length && !float.IsNaN(levels[i]) && !float.IsInfinity(levels[i]))
+                    defaults[i] = Mathf.Clamp01(levels[i]);
+            data.soundMix = defaults;
             data.textScale = Mathf.Clamp(data.textScale <= 0 || float.IsNaN(data.textScale) ? 1 : data.textScale, 1, 2);
             return status;
         }
