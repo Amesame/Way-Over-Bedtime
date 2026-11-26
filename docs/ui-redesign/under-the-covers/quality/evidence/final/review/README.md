@@ -46,3 +46,18 @@ The original device photographs establish the earlier behavior. ADB listed zero 
 - Capture Home → first Help → briefing → Start, and chapters → briefing Help → Back → Start in both landscape grips. Record the APK hash, Unity-reported screen, safe area, Canvas scale, DPI, text scale and motion setting alongside the frame. Repeat the music controls and Night 3 flashlight with real fingers.
 - Check nickname editing with the native IME, dismissal and reopening, system Back, TalkBack focus/order/activation, lock/unlock, interruption during Father’s recheck, audio focus, speaker/headphone recognition and Resume.
 - Carry out five cold launches, 30 gestures and 20 game actions. The project targets an interactive Home within 5 seconds and p95 touch response within 100 ms. In three ten-minute encounter trials after warm-up, collect frame and memory traces with thermal state. Targets are at least 95% of frames within 16.7 ms, no non-transition frame over 100 ms and peak encounter memory at or below 400 MB. [Assignment measurement protocol](../../../../../../assignment-1/sections/03-quality.tex)
+
+
+## Current source recheck — 26 November 2026
+
+Source checkpoint: [`dd98ce4c`](https://github.com/Amesame/BTL-Mobile/commit/dd98ce4c6bf354a7592fee853bc464494584c410), including persistent Phone/Mother/Father/Shadow Mix controls and the two added SoundMix tests. No gameplay, test, prefab, scene or audio content was changed during this report-update task; source/asset hashes were compared before and after verification.
+
+| Run | Result | Evidence |
+|---|---|---|
+| Unity 6000.3.8f1 EditMode, batch, no graphics | 65 passed / 65 | [XML](tests/current-20261126-EditMode.xml) |
+| PlayMode, batch, no graphics | 40 passed / 49; 9 failed | [XML](tests/current-20261126-PlayMode-nullgraphics.xml) |
+| PlayMode, batch, Xvfb 1920×1080×24, llvmpipe graphics enabled | 40 passed / 49; the same 9 failed | [XML](tests/current-20261126-PlayMode-xvfb.xml) |
+
+The nine failures are UI raycast assertions in GuidancePointerTests (3), LedgerJourneyTests (2), SoundMixTests (1) and UiResponsiveTests (3). They report empty pointer-hit lists while Unity reports a 640×480 Game View. Enabling graphics alone did not resolve them. Their cause remains unresolved; these runs do not establish a full current PlayMode pass. The historical accepted results above remain tied to their earlier revisions. Gameplay or harness fixes were deferred because the user requested a report update without code implementation.
+
+The report now approves independent access to all three nights, but the existing selector still applies `unlockedNight`. No new APK was built and no physical-device acceptance or participant study was performed. The API/database read-only health endpoint returned OK on 26 November; the earlier write smoke suite was not rerun.

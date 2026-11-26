@@ -2,6 +2,14 @@
 
 Entries record design and report revisions. Current implementation progress and recorded checks are tracked in the [development plan](../development-plan.md).
 
+## Version 1.2 — free night selection and progress reconciliation — 26 November 2026
+
+- Approved Night 1/2/3 selection from first launch, including offline and legacy/recovered profiles. Completion, badges and bests no longer determine playability. The campaign requires all three distinct wins in any order.
+- Updated requirements, use cases, save-data contract, S7/navigation/data diagrams and AT-01/11/13. Kept the per-night `standard-v4` objectives, threats, courses and score-validation rules.
+- Updated the current report through Aldine MCP, preserving its HCMUT class, cover and bibliography. Mirrored that authoritative source and compiled PDF locally.
+- Reconciled implementation claims with the three Unity night scenes, illustrated Under the Covers UI, local persistence, guest service/client, Android Keystore, current Mix source, recorded tests and delivered APK identity. Earlier pixel plates are labelled historical concepts.
+- Explicitly left Unity/browser unlock logic unchanged at the user's request. Free selection is approved design with implementation pending. The existing APK predates current Mix source; handset acceptance, participant sessions and iOS Keychain remain open.
+
 ## Pixel UI and presentation update — 9 November 2026
 
 - Kept design 1.1 / standard-v4 rules, interview evidence and the AI declaration unchanged.

@@ -1,6 +1,6 @@
 # Way Over Bedtime
 
-Mobile horror game project for CO3043. Each night combines a phone minigame with bedroom threats. The design baseline is version 1.1 / `standard-v4`.
+Mobile horror game project for CO3043. Each night combines a phone minigame with bedroom threats. The design baseline is report revision 1.2 / `standard-v4`. All three nights are specified as freely selectable; the existing unlock checks await implementation.
 
 | Night | Phone game | Enemies |
 |---|---|---|
@@ -8,7 +8,7 @@ Mobile horror game project for CO3043. Each night combines a phone minigame with
 | 2 | Jumping Panda, 100 obstacles | Mother and Father |
 | 3 | Panda Lane Runner, 50 rows | Mother, Father and Shadow |
 
-The Unity project contains the Night 1–3 scenes, minigame rules, local progress, title/pause settings and local Records. The merged baseline includes Android IL2CPP build tooling and 53 EditMode/15 PlayMode tests. The guest leaderboard FastAPI/PostgreSQL service is deployed at `https://wayoverbedtime-api.sliderboo.io.vn`; the Unity guest/leaderboard/submit/delete UI is implemented; device acceptance and Android Keystore token storage remain tracked in the development plan.
+The Unity project contains the Night 1–3 scenes, minigame rules, local progress, title/pause settings and local Records. The illustrated UI revision records 65 EditMode/47 PlayMode passes; the 26 November recheck passed 65/65 EditMode and 40/49 PlayMode, with nine unresolved UI pointer failures (see the [development plan](docs/development-plan.md)). Android ARM64/IL2CPP build tooling and a delivered APK are available. The guest leaderboard FastAPI/PostgreSQL service is deployed at `https://wayoverbedtime-api.sliderboo.io.vn`; the Unity guest/leaderboard/submit/delete UI is implemented; Android Keystore storage is implemented; iOS Keychain and physical-device acceptance remain open. Current source also adds independent Phone/Mother/Father/Shadow audio levels; the delivered APK predates these changes.
 
 ## Project files
 

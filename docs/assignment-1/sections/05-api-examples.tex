@@ -1,5 +1,5 @@
 \subsection{API examples}
-Python/FastAPI and PostgreSQL are design choices, not a deployed system. Pin dependency versions in Assignment 2 and generate OpenAPI from the implemented routes. Timestamps use UTC; elapsed times use integer milliseconds.
+FastAPI and PostgreSQL are implemented under the repository API directory. The deployed HTTPS service exposes the routes below; recorded smoke checks cover registration, submissions, retries, boards and deletion. The health endpoint returned API/database OK on 26 November 2026. Dependency and deployment instructions are recorded with the API source. Timestamps use UTC; elapsed times use integer milliseconds.
 \begin{verbatim}
 POST /v1/runs
 Authorization: Bearer <secret kept off logs>

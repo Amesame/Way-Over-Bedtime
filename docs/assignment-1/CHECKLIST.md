@@ -1,4 +1,4 @@
-# Submission checklist - version 1.1
+# Submission checklist — report revision 1.2
 
 ## Before the A01 presentation/submission
 
@@ -6,7 +6,7 @@
 - [ ] Record the author and licence of each external asset or script actually used in implementation.
 - [ ] Check the AI declaration against the course's required format and record actual member contributions.
 - [ ] Confirm platform commitments: Android is the primary target; iOS support is specified but unverified. Do not describe a target as an executed build.
-- [ ] Review the HTTPS guest/leaderboard API and offline recovery design. Assignment 2 must implement and demonstrate the actual service; documentation alone does not establish integration credit.
+- [ ] Review the HTTPS guest/leaderboard API and offline recovery design. The service/client and earlier smoke evidence exist; complete the build-specific fault and device checks. Documentation alone does not establish full integration credit.
 - [ ] Review G1-G3, D1-D5, music-only threat cues and the sound-required accessibility limit as design decisions, not completed studies.
 - [ ] Rehearse the linked PDF journey across all three minigames, Father's fake departure and Night-3 Shadow. These are static designs, not a playable demo.
 - [ ] Review the final PDF on the presentation computer and check internal links in its viewer.
@@ -14,7 +14,7 @@
 
 ## A02 work, not fabricated A01 results
 
-- [ ] Implement the current three-night design on an implementation branch; preserve credits for any external material actually used.
+- [ ] Implement revision 1.2 free night selection. Current Unity/browser access checks still require earlier wins; keep completion and bests separate. Preserve actual asset/code credits.
 - [ ] Implement the Must requirements and run every AT-01–AT-16 subcase; record Pass/Fail/Blocked, device, build and evidence.
 - [ ] Measure frame timing, latency, startup, memory, layout and accessibility on the Xiaomi 14T Pro; test minimum-platform coverage separately.
 - [ ] Record the actual iOS build/install status when hardware is available.
@@ -30,9 +30,9 @@
 
 The report contains detailed acceptance and delivery procedures; this checklist tracks missing evidence.
 
-## Review follow-up (v1.1)
+## Review follow-up
 
 - [ ] Record actual interview date/recruitment if the team can confirm them.
 - [ ] Carry out the planned prototype sessions; store original comments and changes.
 - [ ] Review the assigned A02 owners weekly and record actual commits separately.
-- [ ] Implement and validate the service and Unity rules; the HTML screen checks do not satisfy game/backend acceptance.
+- [ ] Complete outstanding acceptance for the implemented service and Unity rules; HTML screen checks do not satisfy device/backend acceptance.

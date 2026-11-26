@@ -50,7 +50,7 @@ US-05 & to keep audio/feedback settings between launches, so that I do not repea
 \end{table}
 
 \subsection{Game behavior}
-\req{FR-01}{Start and navigate}{Must}{The menu has Play (Choose Night), Tutorial, Records, Leaderboard and Settings. An unlocked night or Retry starts its assigned minigame from defaults: 60 HP, Jump score 0/grounded, or Lane Runner centre lane/score 0/first row. Phone is hidden/off, eyes open, no hit cooldown, threat clocks/indices fresh and no result. Start only after loading; scene/asset failure offers Retry/Menu. See AT-01.}
+\req{FR-01}{Start and navigate}{Must}{The menu has Play (Choose Night), Tutorial, Records, Leaderboard and Settings. Any selected night or Retry starts its assigned minigame from defaults: 60 HP, Jump score 0/grounded, or Lane Runner centre lane/score 0/first row. Phone is hidden/off, eyes open, no hit cooldown, threat clocks/indices fresh and no result. Start only after loading; scene/asset failure offers Retry/Menu. See AT-01.}
 
 \req{FR-02}{Take out and hide the phone}{Must}{A one-finger swipe must begin in the right half or lower half of the display. Moving up at least 48 dp takes out and turns on the phone; moving down at least 48 dp hides and turns it off. Only minigame audio follows phone state; enemy music continues.
 
@@ -86,7 +86,7 @@ Old contacts cannot become game actions or swipes. Process death discards the ni
 \input{diagrams/use-cases}
 The player initiates gameplay; OS interruption initiates UC-04. The use cases below define the resulting flows and alternatives.
 
-\uc{UC-01}{Begin a night}{Player at menu.}{Choose unlocked night; load FR-01 defaults.}{Load failure offers Retry/Menu; confirm replacing an active night.}{Fresh assigned minigame, hidden phone, no terminal state.}
+\uc{UC-01}{Begin a night}{Player at menu.}{Choose any of the three nights; load FR-01 defaults.}{Load failure offers Retry/Menu; confirm replacing an active night.}{Fresh assigned minigame, hidden phone, no terminal state.}
 
 \uc{UC-02}{Play the selected minigame}{Phone out; eyes open; eligible phase.}{Validate Fight tap, grounded jump or left/right lane tap under FR-04.}{Reject invalid state/contacts; enemy safety and game loss precede win.}{One valid action or none; objective completion enters victory once.}
 

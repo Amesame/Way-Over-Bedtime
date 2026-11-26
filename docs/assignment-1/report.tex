@@ -1,55 +1,47 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[T5,T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage[vietnamese,english]{babel}
-  \usepackage{mathptmx}
-  \newcommand{\vnames}[1]{\foreignlanguage{vietnamese}{#1}}
-\else
-  \usepackage{fontspec}
-  \setmainfont{Carlito}
-  \setsansfont{Carlito}
-  \newfontfamily\vietnameseNameFont{Liberation Sans}
-  \newcommand{\vnames}[1]{{\vietnameseNameFont #1}}
-\fi
-\usepackage[left=24mm,right=22mm,top=27mm,bottom=24mm,headheight=35pt,headsep=7mm]{geometry}
-\usepackage{microtype,graphicx,array,booktabs,longtable,tabularx,enumitem,amsmath}
-\usepackage[dvipsnames,table]{xcolor}
+% Way Over Bedtime -- CO3043 Assignment 1 report.
+% Built on the HCMUT report class and style used by project bbl3jpgtcq.
+\documentclass[oneside,english,vietnam]{hcmut-report}
+\usepackage{codespace}
+\usepackage{graphicx}
+\usepackage{array,longtable,booktabs,enumitem,tabularx}
+\usepackage{float,etoolbox}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
-\usepackage{fancyhdr,titlesec,xurl,setspace,lastpage,caption,float,etoolbox,needspace}
-\usepackage[colorlinks=true,linkcolor=black,urlcolor=MidnightBlue,citecolor=black]{hyperref}
+
+% Paragraph column that still honours \\ inside cells.
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
 \definecolor{ink}{HTML}{17263D}
 \definecolor{accent}{HTML}{E9B85B}
 \definecolor{mist}{HTML}{EEF3F8}
 \definecolor{muted}{HTML}{40536B}
 \definecolor{reportBlue}{HTML}{195A7A}
 \definecolor{sage}{HTML}{A9D3BF}
+
+\newcommand{\vnames}[1]{#1}
+\newcommand{\req}[4]{\subsubsection*{#1 - #2 \hfill{\small #3}}#4}
+\newcommand{\uc}[6]{\par\medskip\textbf{#1 - #2}\par\nopagebreak\textbf{Precondition:} #3 \textbf{Flow:} #4 \textbf{Alternative:} #5 \textbf{Outcome:} #6\par}
+\tikzset{box/.style={draw=ink,rounded corners,fill=mist,align=center,font=\small,minimum height=10mm,text width=33mm},arr/.style={-{Latex},thick,draw=ink},ucase/.style={ellipse,draw=ink,fill=mist,align=center,font=\small,text width=29mm,minimum height=12mm}}
+\input{diagrams/styles}
+
+\coursename{\textbf{Mobile Application Development (CO3043)}}
+\reporttype{Course Project -- Assignment 1}
+\title{Way Over Bedtime}
+\advisor{%
+  & Phan Trần Minh Khuê (CSE--HCMUT) \\
+}
+\stuname{%
+  & Nguyễn Duy Khang & ID: 2352475 \\
+  & Nguyễn Thành Đạt & ID: 2352237 \\
+  & Trương Phước Minh Hoàng & ID: 2352359 \\
+}
+
+\geometry{left=3cm,right=2cm,top=2.5cm,bottom=2.5cm}
 \hypersetup{pdftitle={Way Over Bedtime - Assignment 1 Specification},pdfauthor={Nguyen Duy Khang, Nguyen Thanh Dat, Truong Phuoc Minh Hoang},pdfsubject={Mobile Application Development CO3043}}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\begin{tabular}{@{}m{10mm}l@{}}
-\includegraphics[width=8mm]{assets/hcmut-logo.png} &
-\begin{tabular}{@{}l@{}}\footnotesize\bfseries Ho Chi Minh City University of Technology\\
-\footnotesize Faculty of Computer Science and Engineering\end{tabular}
-\end{tabular}}
-\fancyfoot[L]{\sffamily\color{muted}\footnotesize Mobile Development - Assignment 1}
-\fancyfoot[R]{\sffamily\color{muted}\footnotesize Page \thepage\ of \pageref*{LastPage}}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
-\titleformat{\section}{\Large\sffamily\bfseries\color{reportBlue}}{\thesection.}{0.6em}{}[\vspace{3pt}\titlerule]
-\titleformat{\subsection}{\large\sffamily\bfseries\color{reportBlue}}{\thesubsection}{0.7em}{}
-\titlespacing*{\section}{0pt}{14pt}{7pt}
-\titlespacing*{\subsection}{0pt}{10pt}{5pt}
-\titlespacing*{\subsubsection}{0pt}{8pt}{4pt}
-\setstretch{1.10}
-\raggedbottom
+
 \setcounter{tocdepth}{1}
-% Non-floating mockup plates link directly to their captions.
 \captionsetup{font=small,labelfont={bf,sf},skip=6pt,hypcap=false}
-\numberwithin{figure}{section}
-\numberwithin{table}{section}
 \AtBeginEnvironment{longtable}{\small\setstretch{1.05}}
 \AtBeginEnvironment{tabularx}{\small\setstretch{1.05}}
 \setlength{\emergencystretch}{2em}
@@ -57,39 +49,51 @@
 \setlist{nosep,leftmargin=*,topsep=3pt}
 \setlist[description]{style=unboxed,leftmargin=0pt,labelindent=0pt,itemsep=3pt}
 \renewcommand{\arraystretch}{1.15}
-\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
-\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\newcommand{\req}[4]{\subsubsection*{#1 - #2 \hfill{\small #3}}#4}
-\newcommand{\uc}[6]{\par\medskip\textbf{#1 - #2}\par\nopagebreak\textbf{Precondition:} #3 \textbf{Flow:} #4 \textbf{Alternative:} #5 \textbf{Outcome:} #6\par}
-\tikzset{box/.style={draw=ink,rounded corners,fill=mist,align=center,font=\small,minimum height=10mm,text width=33mm},arr/.style={-{Latex},thick,draw=ink},ucase/.style={ellipse,draw=ink,fill=mist,align=center,font=\small,text width=29mm,minimum height=12mm}}
-\input{diagrams/styles}
+
 \begin{document}
-\hypersetup{pageanchor=false}
-\input{cover}
+\coverpage
+\clearpage
 
-\hypersetup{pageanchor=true}
-\section*{Executive summary}
-\addcontentsline{toc}{section}{Executive summary}
-\textbf{Way Over Bedtime} is a mobile horror-stealth game about secretly playing on a phone after bedtime. Each night has a different minigame: Fight Panda, Jumping Panda or Panda Lane Runner.
-
-Swipe up to reveal the phone, tap to play, swipe down to hide it and hold two fingers to pretend to sleep. Music alone signals Mother, Father and Shadow: there are no threat alerts on screen. Father pretends to leave and rechecks; Night 3 adds Shadow's flashlight response. Sound is required.
-
-
-\begin{tabularx}{\textwidth}{@{}L{29mm}Y@{}}
-\toprule Item & Design overview\\\midrule
-Version & 1.1 - simpler three-lane runner for Night 3, 5 November 2026.\\
-Required scope & Three nights, Mother/Father/Shadow, flashlight, tutorial, progress, records, badges, leaderboard and pause/resume. The Android build is planned for Assignment 2.\\
-Excluded & Email/password accounts, cloud saves, multiplayer, paid features, extra rooms and saving an unfinished night.\\
-Platforms & Android is the main target. iOS is included in the design, but has not been tested on a device.\\
-Current work & Written game design, diagrams, screen mockups, a linked navigation PDF, a browser screen walkthrough and five interviews about mobile horror games. Mockup usability and device tests have not been carried out.\\
+\section*{Project Information}
+\addcontentsline{toc}{section}{Project Information}
+\noindent
+\begin{tabularx}{\textwidth}{@{}L{4.2cm}X@{}}
+\toprule
+Title (English) & Way Over Bedtime -- A gesture-driven Unity mobile stealth game \\
+Course & Mobile Application Development (CO3043) \\
+Semester & HK261, academic year 2026--2027 \\
+Instructor & Phan Trần Minh Khuê (CSE--HCMUT) \\
+Students & Nguyễn Duy Khang (2352475), Nguyễn Thành Đạt (2352237), Trương Phước Minh Hoàng (2352359) \\
+Design revision & Version 1.2, 26 November 2026. Free night selection; per-night scoring remains \texttt{standard-v4} \\
+Platforms & Android is the main target. iOS is included in the design, but has not been tested on a device. \\
+Scope of this document & Revised design, implementation status, diagrams, screen concepts and remaining acceptance work. The Unity client, Android build and HTTPS service have recorded implementation evidence. Free night selection is the newly approved requirement and awaits a code change. \\
 \bottomrule
 \end{tabularx}
 
+\clearpage
+{\singlespacing\tableofcontents}
+\clearpage
+
+\section*{Executive summary}
+\addcontentsline{toc}{section}{Executive summary}
+\textbf{Way Over Bedtime} is a mobile horror-stealth game about secretly playing on a phone after bedtime. Each night has a different minigame: Fight Panda, Jumping Panda or Panda Lane Runner. The revised design makes all three available from first launch, so the player can choose any night without completing an earlier one.
+
+Swipe up to reveal the phone, tap to play, swipe down to hide it and hold two fingers to pretend to sleep. Music alone signals Mother, Father and Shadow: there are no threat alerts on screen. Father pretends to leave and rechecks; Night 3 adds Shadow's flashlight response. Sound is required.
+
+\begin{tabularx}{\textwidth}{@{}L{29mm}Y@{}}
+\toprule Item & Design overview\\\midrule
+Version & 1.2 -- any night may be selected from first launch, 26 November 2026. Per-night objectives and \texttt{standard-v4} scoring are retained.\\
+Required scope & Three independently selectable nights, Mother/Father/Shadow, flashlight, tutorial, completion records, badges, leaderboard and pause/resume. An Android IL2CPP build and HTTPS service are available.\\
+Excluded & Email/password accounts, cloud saves, multiplayer, paid features, extra rooms and saving an unfinished night.\\
+Platforms & Android is the main target. iOS is included in the design, but has not been tested on a device.\\
+Current work & Three Unity night scenes and minigames, illustrated landscape UI, local storage, guest leaderboard client/service and recorded Editor tests. Handset acceptance and participant usability work remain pending. The current client still applies the earlier unlock policy.\\
+\bottomrule
+\end{tabularx}
 
 \textbf{Labels used in tables:} FR = game feature; NFR = quality goal; UC = player task; S = screen; C = app component; AT = planned acceptance test. Must means required; Should means desirable; Could means a possible later addition.
 
 \clearpage
-\begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\input{sections/00-progress}
 \clearpage
 \input{sections/01-problem}
 \clearpage\input{sections/02-requirements}
@@ -102,5 +106,14 @@ Current work & Written game design, diagrams, screen mockups, a linked navigatio
 \clearpage
 \input{sections/08-delivery}
 \clearpage\input{sections/09-credits}
-\clearpage\input{references}
+\clearpage
+
+\renewcommand{\refname}{References}
+\renewcommand{\bibfont}{\small}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{plainnat}
+\nocite{*}
+\bibliography{refs/reference}
+
 \end{document}

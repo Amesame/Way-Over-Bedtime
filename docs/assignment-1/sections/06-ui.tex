@@ -1,6 +1,6 @@
 \section{UI/UX and linked mockups}
 \label{sec:ui}
-The game uses a black-and-white pixel style: square panels, clear text and distinct character shapes. Gray separates surfaces; white marks the main action. The layout is landscape 16:9, with safe-area adjustments planned for 20:9. Music alone signals approaching threats; the art does not add warning banners, flashes or haptics.
+The current Under the Covers interface uses illustrated paper pages, charcoal bedroom art, warm ivory controls, Bedroom Pencil headings and Atkinson body text. The Unity layouts support landscape viewports, cutouts and 100--200\% text settings with recorded Editor review. Music remains the anticipatory threat cue. The report retains earlier browser plates as historical flow illustrations; their pixel art is superseded by the Unity visual design.
 
 \subsection{Screen inventory and navigation}
 \begin{table}[H]
@@ -14,7 +14,7 @@ S3 & Bedroom & Stowed, active, music lead-in and encounter states; Pause opens S
 S4 & Pause / Settings & Freeze the current night, resume with preparation, change preferences or End Night; settings returns to its caller.\\
 S5 & Victory & Night objective complete; Replay resets that minigame, Menu returns to S1.\\
 S6 & Defeat & Names Mother, Father, Shadow or Obstacle; Retry resets the selected night.\\
-S7 & Choose Night & Show completed/available/locked nights; start or replay an unlocked night.\\
+S7 & Choose Night & Show all three playable nights with completion and best records; choose any order.\\
 S8 & Records & Local bests, badges and recent results.\\
 S9 & Leaderboard & Per-night board, guest setup, submission status and remote deletion.\\
 \bottomrule
@@ -26,15 +26,15 @@ S9 & Leaderboard & Per-night board, guest setup, submission status and remote de
 
 
 \subsection{Reading the mockups and trying the flow}
-The images below come from the local browser screen model, not a Unity build. Open \texttt{index.html} in the \texttt{prototype} folder for clickable routes; the PDF index jumps between views. Screenshot buttons are images, so use the index for PDF navigation. Names, ranks and times are examples. Browser reviewer controls are outside the pictured game UI.
+The pixel images below are the earlier browser screen model. They illustrate gesture and recovery flows and are retained as historical design artefacts. The revised S7 schematic replaces the obsolete locked-night image. Existing browser and Unity entry points still need the requested free-selection code change. The current illustrated Unity screenshots and review records are linked in the implementation-status section. Names, ranks and times in browser plates are examples. Use the PDF index for navigation between plates.
 
-\textbf{One-minute walkthrough.} (1) Menu $\rightarrow$ Choose Night; point out Completed, Available and Locked. (2) Open Night 1 and use the reviewer control to reveal the phone. (3) Tap once, then demonstrate hiding. (4) Pause and show the frozen three-second preparation. (5) Use the labelled near-win reviewer state, land the final hit and show the result. (6) Simulate offline submission: Pending $\rightarrow$ reconnect $\rightarrow$ Retry $\rightarrow$ Sent. This demonstrates the proposed flow, not device timing or a live service.
+\textbf{One-minute walkthrough.} (1) Menu $\rightarrow$ Choose Night; explain that the revised design permits any of the three nights, with completion shown separately. (2) Open a selected night and use the reviewer control to reveal the phone. (3) Tap once, then demonstrate hiding. (4) Pause and show the frozen three-second preparation. (5) Use the labelled near-win reviewer state, land the final hit and show the result. (6) Simulate offline submission: Pending $\rightarrow$ reconnect $\rightarrow$ Retry $\rightarrow$ Sent. This browser route demonstrates a flow fixture. The Unity client and live service have separate implementation evidence; physical timing still requires handset measurement.
 
 \newcommand{\screenplate}[4]{%
 \par\medskip\noindent\begin{minipage}{\textwidth}
 \hypertarget{#1}{}\centering
 \includegraphics[width=.94\textwidth]{assets/mockups/#2.png}
-\captionof{figure}{#3}\label{#4}
+\captionof{figure}{Earlier browser concept. #3}\label{#4}
 \smallskip\hyperlink{ui-index}{\textcolor{muted}{Back to mockup index}}
 \end{minipage}\par\medskip}
 
@@ -51,18 +51,18 @@ Before play & During play & Results and online\\\midrule
 \end{tabularx}\end{table}
 
 \screenplate{ui-s1-menu}{menu}{S1 Menu: Choose Night is the main action. Tutorial, Records, Leaderboard and Settings remain easy to find.}{fig:ui-s1-menu}
-\screenplate{ui-s2-tutorial}{tutorial}{S2 Tutorial: teach the four gestures, phone-game actions and enemy responses. Practice does not unlock nights or send scores.}{fig:ui-s2-tutorial}
+\screenplate{ui-s2-tutorial}{tutorial}{S2 Tutorial: teach the four gestures, phone-game actions and enemy responses. Practice leaves Standard completion and submission records unchanged.}{fig:ui-s2-tutorial}
 
 \hypertarget{ui-s3-cue}{}\label{fig:ui-s3-cue}
 \screenplate{ui-s3-active}{fight}{S3 Fight Panda: tap the phone to remove one HP, with a one-second cooldown. A music lead-in leaves this view unchanged: there is no visible threat warning.}{fig:ui-s3-active}
 \screenplate{ui-s3-jump}{jump}{S3 Jumping Panda: a grounded tap starts a jump; the goal is 100 safely passed obstacles. Hidden phone, closed eyes and encounters freeze the minigame.}{fig:ui-s3-jump}
-\screenplate{ui-s3-runner}{runner}{S3 Panda Lane Runner: Left/Right moves one adjacent lane. Pass 50 fixed obstacle rows; a same-lane collision loses. Square controls capture their own contacts.}{fig:ui-s3-runner}
+\screenplate{ui-s3-runner}{runner}{S3 Panda Lane Runner: Left/Right moves one adjacent lane. Pass 50 fixed obstacle rows; a same-lane collision loses. Lane controls capture their own contacts.}{fig:ui-s3-runner}
 \screenplate{ui-s3-stowed}{hidden}{S3 Phone hidden: the minigame freezes, while enemy music and encounter time continue. Hiding alone does not satisfy a parent's check.}{fig:ui-s3-stowed}
 \hypertarget{ui-s3-safe}{}
 \screenplate{ui-s3-father}{closed}{S3 Closed eyes: no checking or all-clear label. Keep the phone hidden and two fingers held through Father's full check, fake leave and recheck; wait for normal music.}{fig:ui-s3-father}
 \screenplate{ui-s4-pause}{pause}{S4 Pause freezes game state and music position. Resume first opens a frozen three-second preparation; old contacts are cleared.}{fig:ui-s4-pause}
 \screenplate{ui-s4-prepare}{prepare}{S4 Preparation lets the player restore the required hold before the saved game and music continue. The reviewer advances the preview from outside the game UI; the implemented game must time these three seconds itself.}{fig:ui-s4-prepare}
-\screenplate{ui-s4-settings}{settings}{S4 Settings explains required sound. The browser demonstrates music volume only; full settings and device persistence remain specified implementation work.}{fig:ui-s4-settings}
+\screenplate{ui-s4-settings}{settings}{S4 Settings explains required sound. This earlier browser plate demonstrates music volume. Current Unity Settings includes stored master levels, four mix sliders, previews and display options.}{fig:ui-s4-settings}
 \hypertarget{ui-s5-expanded}{}
 \screenplate{ui-s5-victory}{result}{S5 Victory confirms saved progress and offers Replay, Next Night, Records and optional submission. The time shown is an example.}{fig:ui-s5-victory}
 \hypertarget{ui-s3-unsafe}{}\hypertarget{ui-s6-jumpscare}{}

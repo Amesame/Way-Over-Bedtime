@@ -8,11 +8,12 @@ The campaign selects one minigame and eligible enemies per night. Standard recor
 \node[dbox,text width=39mm] (n3) at (13.5,0) {Night 3\\Panda Lane Runner\\Mother + Father\\+ Shadow};
 \node[dbox,text width=38mm] (save) at (5,-3.0) {Local progress\\results, bests, badges};
 \node[dbox,text width=38mm] (board) at (12,-3.0) {Leaderboard\\explicit submission};
-\draw[dline] (n1)--(n2);\draw[dline] (n2)--(n3);
-\draw[dline] (n2)--(save);
+\node[dbox,text width=85mm] (choose) at (8,2.3) {Choose Night -- all three available};
+\draw[dline] (choose)--(n1);\draw[dline] (choose)--(n2);\draw[dline] (choose)--(n3);
+\draw[dline] (n1)--(save);\draw[dline] (n2)--(save);\draw[dline] (n3)--(save);
 \draw[dline] (save)--node[dlabel,above,text width=25mm]{selected\\Standard victory}(board);
 \end{tikzpicture}
-\caption{Victory unlocks the next night; unlocked nights can be replayed. Every completed result saves locally. Practice gives no unlock, badge, best or submission.}
+\caption{All three nights are selectable on first launch and in any order. Results, completion and bests save per night. Practice leaves Standard completion, badges, bests and submissions unchanged.}
 \label{fig:campaign-flow}
 \end{figure}
 

@@ -1,6 +1,6 @@
 \section{Development plan for Assignment 2}
 \label{sec:plan}
-The six weeks start with Assignment 2, not course deadlines. This is planned work. Version 1.1 / \texttt{standard-v4} is the acceptance baseline; implementation must produce the evidence below.
+The roadmap below records the original Assignment 2 work packages. The implementation-status section summarizes delivered code, Editor evidence, the Android artifact and remaining checks as of 26 November 2026. Version 1.2 adds free night selection to the existing \texttt{standard-v4} per-night rules. Prioritize that approved access-policy change, source-to-APK parity and physical acceptance before declaring completion.
 \begin{longtable}{L{13mm}L{69mm}L{49mm}L{16mm}}
 \caption{Six-week roadmap and exit evidence}\\
 \toprule Stage & Work & Exit evidence & Role\\\midrule\endfirsthead
@@ -29,12 +29,12 @@ Late build failure / Build & Install at Week 1 and each milestone; pin and recor
 
 \section{Planned checks for Assignment 2}
 \label{sec:tests}
-\textbf{Status: Not run for every test and subcase.} Each letter is a required runnable check. Run all applicable letters before assigning an overall Pass. Record results using the template below; this catalogue is a plan.
+\textbf{Status is recorded per subcase and build.} Existing Editor tests and reviews provide partial evidence; the newly revised free-selection cases await implementation, and physical-device gates remain pending. Each letter below remains a required acceptance check. An Editor pass does not establish the corresponding physical measurement.
 \begin{longtable}{L{14mm}L{112mm}L{24mm}}
-\caption{Acceptance subcase checklist (all Not run)}\\
+\caption{Acceptance subcase checklist and required evidence}\\
 \toprule Test & Action $\rightarrow$ expected outcome & Evidence\\\midrule\endfirsthead
 \toprule Test & Action $\rightarrow$ expected outcome & Evidence\\\endhead
-AT-01 & \textbf{a} Launch $\rightarrow$ Play, Tutorial, Records, Leaderboard, Settings; selected unlocked night has FR-01 game defaults and fresh threat clocks.\newline
+AT-01 & \textbf{a} Launch $\rightarrow$ Play, Tutorial, Records, Leaderboard, Settings; any selected night has FR-01 game defaults and fresh threat clocks.\newline
 \textbf{b} Retry each outcome $\rightarrow$ same night, fresh game/UUID, hidden phone, open eyes, no result.\newline
 \textbf{c} Settings returns to menu/pause origin; Tutorial opens from Menu.\newline
 \textbf{d} Missing scene/asset $\rightarrow$ Retry/Menu, no endless spinner. & Navigation capture; state dump.\\
@@ -90,15 +90,15 @@ Report unavailable coverage, including iOS. & Measurement sheet; raw captures.\\
 
 
 \subsection{Campaign and online acceptance cases}
-Every case below is planned and Not run. Use the same build/device/evidence template for each AT-01-AT-16 subcase.
+Use the same build/device/evidence template for each AT-01-AT-16 subcase below. Relate existing automated results to their actual assertions. The free-selection and migration cases are pending by explicit instruction to update the report before changing code.
 \begin{longtable}{L{18mm}L{132mm}}
 \toprule Check & Required actions and expected outcomes\\\midrule\endhead
-AT-11 & First launch: Night 1 Fight/Mother only. Night 2: Jump/Mother/Father, no Shadow. Night 3: Lane Runner/all three enemies. Locked starts fail in UI/logic. Win 1/2 unlocks next once; loss unlocks none. Retry resets selected game/course/clocks/UUID; completed replay works; Night 3 win completes campaign.\\
+AT-11 & On first launch and with no victories, directly start Night 3, then Night 2, then Night 1, including offline. Verify Night 1 Fight/Mother; Night 2 Jump/Mother/Father, no Shadow; Night 3 Lane Runner/all three enemies. All three cards stay playable after a win, loss, relaunch, save reset or backup recovery. Retry resets the selected game/course/clocks/UUID. Winning Night 3 first records only Night 3 completion; the campaign is complete only after all three distinct wins. Invalid IDs and loading failures recover safely. Next Night is a shortcut, never an unlock.\\
 AT-12 & Verify eligible \texttt{standard-v4} lists: Mother 12/10/15/11, Father 20/24/18/22, Shadow 14/12/18/16 s; fresh indices on Retry. Clocks run only in Playing, freeze other clocks during threats, resolve own index only; earliest due wins, ties Mother then Father then Shadow. Test deferred expiry, 4 s post-encounter grace (Father after recheck), pause and no overlap. Shadow only Night 3: 4 s music lead-in/6 s defence, 1.99/2.00 s hold fails/succeeds, exact deadline completion succeeds; release/exit/second finger resets. Lead-in hold counts only in defence. Pause preserves deadline/progress and requires fresh press, including arming in frozen preparation. At 1.8 s progress/0.2 s left, resume completes in 0.2 s; test release reset, repeated pause and no preparation progress. Invalid beam contacts never act in game; timeout gives one Shadow loss.\\
-AT-13 & Save/relaunch restores unlock, best and badge atomically. Failure before replacement retains old valid data and labels current result unsaved; Retry saves once. Corrupt primary uses backup; both corrupt use defaults/notice; future schema preserved. Kill mid-night retains earlier wins only. Settings-only migration preserves preferences and starts Night 1.\\
-AT-14 & Verify Mother/Father/Shadow/Obstacle causes, assigned minigame, progress bounds 60/100/50 and separate enemy counts (ineligible counts zero). Active time includes hidden/closed play and every threat phase, excludes loading/pause/preparation, stops at outcome. Best is per night/version and improves only for faster wins. Keep latest 20 without deleting pending payloads. First Night/Wide Awake award once; locked conditions visible; Practice alters no Standard statistic.\\
+AT-13 & Save/relaunch restores completion, best and badge atomically. Failure before replacement retains old valid data and labels current result unsaved; Retry saves once. Corrupt primary uses backup; both corrupt use defaults/notice; future schema preserved. Kill mid-night retains earlier wins only. Settings-only and legacy unlock-based saves preserve preferences, completion and bests while allowing all three night IDs under the revised access policy; old unlockedNight cannot restrict access.\\
+AT-14 & Verify Mother/Father/Shadow/Obstacle causes, assigned minigame, progress bounds 60/100/50 and separate enemy counts (ineligible counts zero). Active time includes hidden/closed play and every threat phase, excludes loading/pause/preparation, stops at outcome. Best is per night/version and improves only for faster wins. Keep latest 20 without deleting pending payloads. First Night/Wide Awake award once; unearned badge conditions visible; Practice alters no Standard statistic.\\
 AT-15 & Register valid/invalid nickname; tokens absent from JSON/logs. Submit valid Fight/Jump/Lane Runner wins to separate night/\texttt{standard-v4} boards; one best/guest and stable ties. Reject defeat/Practice, mismatched game/progress, invalid counters/auth and previous-version uploads. Test Night 1 below/at 59 s minimum; never apply it to Nights 2/3. Plausible fabricated runs remain undetectable. Disconnect before/after insert $\rightarrow$ honest Pending; identical Retry returns one run, changed payload same ID gives 409. Test empty/cache/no-cache, timeout, 401/422/429/5xx recovery; kill after acknowledgement before Sent save; full queue choice. Confirmed deletion removes remote guest/runs/token, not campaign. Offline deletion reports failure; lost response retried with same token/deletionId within 24 h gives 204; expired receipt remains unconfirmed. Lost token has no fake recovery. Verify staging database, not UI alone.\\
-AT-16 & Mother/Father/Shadow Practice drills restart and explain rules; no unlocks, Standard badges/bests or submission queue. Should coverage.\\\bottomrule
+AT-16 & Mother/Father/Shadow Practice drills restart and explain rules; no changes to completion, Standard badges/bests or submission queue. Should coverage.\\\bottomrule
 \end{longtable}
 
 \section{Submission, presentation and demonstration}
@@ -111,6 +111,6 @@ Assignment 1 supplies the specification, source credits, architecture/data contr
 
 \textbf{Assignment 2 demonstration (6-8 min):} each minigame's action and loss/win boundary; Mother hold, Father's continuous motif/fake/recheck and Night 3 Shadow; phone-independent enemy music, background/resume and saved settings. Explain required sound and credit outside assets. Debug shortcuts are not normal-course evidence.
 
-\textbf{Submission checklist:} reproducible Android APK/repository instructions; iOS gaps; exact tools/packages; code/asset provenance/licences; all acceptance subcases; external change log against version 1.1; contributions; limitations. Implementation is capped at 40/100 if README cannot build/run the app.
+\textbf{Submission checklist:} reproducible Android APK/repository instructions; iOS gaps; exact tools/packages; code/asset provenance/licences; all acceptance subcases; external change log against version 1.2; contributions; limitations. Implementation is capped at 40/100 if README cannot build/run the app.
 
 \input{sections/08-delivery-details}

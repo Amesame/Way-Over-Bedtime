@@ -1,10 +1,10 @@
 # Way Over Bedtime — Development plan
 
-**Updated:** 11 November 2026
-**Baseline:** report version 1.1 / rules `standard-v4` (5 November 2026)
+**Updated:** 26 November 2026
+**Baseline:** report revision 1.2 / rules `standard-v4` (night access revised; per-night rules unchanged)
 **Current branch:** `main`, including the Hoang implementation merged on 11 November 2026.
 **Unity:** `6000.3.8f1` (Unity 6.3 LTS), URP 2D, Input System 1.18
-**Status:** Night 1 prototype, five artwork batches, 61 sprites, four A/B clips and 11 UI prefabs are present. Gameplay presentation wiring and device acceptance remain pending.
+**Status:** Three night scenes/minigames, Father/Shadow encounters, illustrated Under the Covers UI, local storage, guest leaderboard/service and Android Keystore are implemented. Current source includes independent audio Mix levels. Free night selection is approved in the report but still needs a code change. The latest delivered APK predates Mix work; physical-device acceptance remains pending.
 
 This plan is the working checklist. The report remains the acceptance contract; where this plan and the report disagree, the report wins and the difference must be logged in the [design changelog](assignment-1/CHANGELOG.md).
 
@@ -12,11 +12,24 @@ This plan is the working checklist. The report remains the acceptance contract; 
 
 | Order | Work | Completion evidence |
 |---|---|---|
-| 1 | Compose one polished Night 1 screen in Unity. Place the blanket, curtains and stool; bind phone-light visibility to the lit phone. Assign MotherIdle and wire the existing UI actions. | Unity capture, working reveal/hide and eyes-closed states, readable controls and correct draw order. |
-| 2 | Bring the selected art into the A1 walkthrough/Figma and refresh report and presentation captures. | Matching Night 1, result, Tutorial and night-selection visuals across the submission. |
-| 3 | Build and install the integrated Night 1 APK on the reference phone. | Recorded checks for touch areas, two-finger hold, pause/resume, legibility, clipping and audio. |
-| 4 | Implement Jumping Panda, then Lane Runner and the Father/Shadow encounters. Reuse the installed art and A/B clips. | Minigame collision/scoring tests and complete playthroughs of Nights 2/3. |
-| 5 | Complete campaign saves, lifecycle, settings, records and the guest API. | Offline recovery, unlocks, saved results and explicit submission/retry acceptance checks. |
+| 1 | Implement report revision 1.2: allow Night 1/2/3 from first launch, including offline; keep completion and bests separate from access. **Not implemented during the report-update task.** | Fresh profile starts 3 → 2 → 1; loss, win, relaunch, reset, recovery and legacy saves retain access; Night 3 first records only Night 3. |
+| 2 | Validate the selector/entry guards and legacy saves, then rebuild an APK from the same committed source, including the current Mix controls. | Relevant automated tests, commit identity and new APK SHA-256; do not reuse an older artifact's evidence. |
+| 3 | Install on the reference phone and run the three nights and interruption/audio routes. | Real touch/hold/flashlight, Father recheck, audio focus, safe areas, IME, accessibility and performance observations. |
+| 4 | Refresh presentation/Figma/browser captures where needed and carry out planned usability sessions. | Submission visuals match the production UI and approved access policy; participant evidence is recorded separately. |
+
+## Current progress — 26 November 2026
+
+- [x] Report revised through [Aldine MCP](https://aldine.sliderboo.io.vn/p/qeffo354eb), preserving the HCMUT template and distinguishing approved requirements from shipped behavior.
+- [x] Three minigames, Father recheck and Shadow defence are in Unity; accepted Editor evidence includes full objectives and distinct defeat flows.
+- [x] Illustrated UI, chapter briefings, Help, Pause, Settings, Records and online states are implemented. Review covers simulated viewport/inset and text-scale cases; it does not establish physical-device acceptance.
+- [x] Local persistence/recovery, guest submission/cache/deletion, live FastAPI/PostgreSQL service and Android Keystore are implemented. Read-only API/database health check returned OK on 26 November.
+- [x] Current source adds persistent Phone/Mother/Father/Shadow levels, previews and Help/gameplay consistency. Existing focused evidence records 10/10 Mix tests on 21 November.
+- [x] Current source recheck: 65/65 EditMode passes on 26 November. PlayMode passed 40/49 with nine UI pointer-hit assertion failures at 640×480. The same nine failures reproduced with Xvfb graphics enabled; cause unresolved. Code was left unchanged during this report task.
+- [x] Delivered APK: 60,730,338 bytes, SHA-256 `5cff6c5a20b05e83d37b94ea1de2564e0d7196c27ed8cdeea141859ec4f11f32`. It predates current Mix work; no APK was rebuilt for this report edit.
+- [ ] Implement independent night access; Unity and the historical browser walkthrough still gate by prior wins.
+- [ ] Rebuild the APK; complete handset acceptance, performance measurements and participant sessions. iOS Keychain remains open.
+
+[Accepted illustrated UI evidence](ui-redesign/under-the-covers/quality/evidence/final/review/README.md) · [Delivery and artifact identity](ui-redesign/under-the-covers/delivery/README.md)
 
 ## Artwork status
 
@@ -73,19 +86,17 @@ Implementation progress (11 November):
 
 ## 0. Current implementation
 
-Updated 11 November 2026 from the merged source tree.
+The current snapshot is recorded above. Earlier November 10–11 progress entries preserve their original test counts and APK hashes; those artifacts are historical.
 
-| Area | Current state |
+| Area | Current source / limitation |
 |---|---|
-| Scenes | TitleScene, GameScene, Night2Scene, Night3Scene, DeathScene and WinScene |
-| Gameplay | Night 1 phone controls, Fight Panda, Mother inspection and win/defeat flow; Night 2/3 scenes carry the Jumping Panda/Lane Runner models, hosts and views |
-| Components | MobileGestureManager, NightController and ThreatDirector extracted from the earlier GameManagerScript |
-| Audio | Separate enemy and phone AudioSources |
-| Tests | 55 EditMode and 20 PlayMode tests pass, including the leaderboard client, title panel and guest-session storage; a live Unity HTTPS register/submit/board/delete smoke test and the deployed API smoke test pass. |
-| Android | BuildAndroid configures API 26+, landscape and ARM64/IL2CPP. The integrated APK with Night 2/3, Choose Night and settings was rebuilt on 11 November (48 MB, SHA-256 recorded). Device install/run remains pending. |
-| API | FastAPI/PostgreSQL deployed behind Caddy at `https://wayoverbedtime-api.sliderboo.io.vn`; PostgreSQL is internal-only; guest/run/leaderboard/deletion smoke test passes. |
-| Artwork | 61 sprites, four paired-pose clips and 11 editable UI prefabs, with headless Unity import and legacy scene-reference verification |
-| Remaining game systems | Device playthrough checks for Night 2/3 and iOS Keychain remain; the backend API, Android Keystore storage and the Unity guest/leaderboard/submit/delete UI are implemented and live-tested |
+| Scenes and gameplay | TitleScene, GameScene, Night2Scene, Night3Scene, DeathScene, WinScene; all three minigames, threat scheduler and Father/Shadow handlers |
+| UI | Under the Covers illustrated navigation, briefings, Help, Pause, Settings, Records, Rankings and outcomes; older pixel mockups are historical |
+| Audio | Separate phone/threat sources; four persistent Mix levels and slider previews in current source |
+| Data and API | Atomic local store/recovery, results, guest UI/client and deployed service; Android Keystore implemented, iOS Keychain pending |
+| Night access | Approved: all nights available immediately. Current selector still applies `unlockedNight`; implementation pending |
+| Verification | Dated test XML and review captures linked above; physical-device and participant acceptance remain separate work |
+| Artwork | 61 original collection sprites, four A/B clips and 11 UI prefabs, plus later production UI; no additional generation needed before device review |
 
 The root README links to build instructions, selected artwork and Assignment 1 source. [Project index](../README.md)
 
@@ -95,7 +106,7 @@ The root README links to build instructions, selected artwork and Assignment 1 s
 
 Assignment 2 is done when all of the following are true:
 
-- [ ] All **Must** requirements from report v1.1 are implemented: FR-01–FR-08, FR-10–FR-14.
+- [ ] All **Must** requirements from report v1.2 are implemented: FR-01–FR-08, FR-10–FR-14.
 - [ ] **Should** items FR-09 (comfort) and FR-15 (Practice) are implemented if time allows; otherwise recorded as a documented gap without weakening Must.
 - [ ] AT-01–AT-16 applicable subcases pass on the reference device and staging backend, with Pass/Fail/Blocked evidence.
 - [ ] A clean checkout builds a signed Android APK from `README.md` (gate: no build = 40/100 cap).
@@ -105,7 +116,7 @@ Assignment 2 is done when all of the following are true:
 - [ ] Performance targets measured: ≥95% frames ≤16.7 ms, touch p95 ≤100 ms, cold launch ≤5 s, peak encounter memory ≤400 MB on the reference device.
 - [ ] Accessibility: 48-dp targets, 4.5:1 text contrast, 200% text scaling where specified, reduced flash/vibration, required-sound limitation disclosed.
 - [ ] Asset licences/provenance and AI-assistance declaration are recorded.
-- [ ] `CHANGELOG.md` records every deviation from report v1.1 with rationale, test and commit.
+- [ ] `CHANGELOG.md` records every deviation from report v1.2 with rationale, test and commit.
 - [ ] 6–8 minute demo rehearsed; each member can explain their own code and tests.
 
 ---
@@ -121,9 +132,9 @@ Assignment 2 is done when all of the following are true:
 | C3 | `Assets/Scripts/Game/NightController.cs` | Run phase, active elapsed, one final result, run UUID, ordering guard | `NightController` |
 | C4 | `Assets/Scripts/Presentation/AudioDirector.cs`, `HUDPresenter.cs` | Enemy soundtrack independent of phone audio; view/feedback; optional haptics | `AudioManagerScript`, visual scripts |
 | C5 | `Assets/Scripts/UI/ScreenRouter.cs`, `Assets/Scripts/UI/LifecycleGuard.cs` | S1–S9, pause/preparation, safe areas, OS events | `ButtonScript`, `NightController` |
-| C6 | `Assets/Scripts/Data/LocalStore.cs`, `SaveModels.cs` | Preferences/progress/results/queue, atomic write, backup, schema migration | none |
+| C6 | `Assets/Scripts/Data/LocalStore.cs`, `SaveModels.cs` | Preferences/progress/results/queue, atomic write, backup, schema migration | `LocalStore` and data models |
 | C7 | `Assets/Scripts/Game/Threat/ThreatDirector.cs`, `ThreatClock.cs`, `EncounterRunner.cs` | Mother/Father/Shadow clocks, safety, fake departure/recheck, beam, grace | `ParentScript`, `NightController` |
-| C8 | `Assets/Scripts/Data/LeaderboardClient.cs` | Guest registration, submit status, board cache, deletion | none |
+| C8 | `Assets/Scripts/Data/LeaderboardClient.cs` | Guest registration, submit status, board cache, deletion | `LeaderboardClient`, `UnityApiTransport` |
 
 ### 2.2 Folder layout and assemblies
 
@@ -159,7 +170,7 @@ Assembly definitions:
 Use ScriptableObjects instead of hard-coded values:
 
 - `GameRules`: rulesVersion/profileId `standard-v4`, night mapping, grace 4 s, result order.
-- `NightDefinition`: night id, minigame id, objective (60/100/50), course id (`lane-v1` for Night 3), unlocked-by.
+- `NightDefinition`: night id, minigame id, objective (60/100/50), course id (`lane-v1` for Night 3); no completion prerequisite for access.
 - `ThreatProfile`: Mother/Father/Shadow lead-in, inspection, fake/recheck, defence/hold, approach lists and tie order.
 - `AudioProfile`: phone/minigame clips and enemy motif clips, volumes.
 - `UICopy`: labels, error strings, required-sound notice.
@@ -198,6 +209,8 @@ Owners: **K** = Khang (C1/C2/C3/C7), **Đ** = Đạt (C6/C8/backend), **H** = Ho
 - [ ] Verify the integrated build from a clean checkout (All).
 
 **Exit:** installable baseline APK + tests run + licence list.
+
+> The week-by-week checklist below is the original implementation breakdown. Completed-system entries and earlier acceptance gaps should be read alongside the dated current snapshot above; they are not a fresh acceptance result.
 
 ### Week 1 — core logic + Night 1 vertical slice
 
@@ -263,7 +276,7 @@ Owners: **K** = Khang (C1/C2/C3/C7), **Đ** = Đạt (C6/C8/backend), **H** = Ho
 
 - [ ] Run AT-01–AT-16 Must suite on the reference device + staging backend; log Pass/Fail/Blocked (All).
 - [ ] Fix failures; freeze scope; no new features after the freeze.
-- [ ] Write `CHANGELOG.md` against v1.1; contribution record; limitations; iOS gap (All).
+- [ ] Write `CHANGELOG.md` against v1.2; contribution record; limitations; iOS gap (All).
 - [ ] Rehearse 6–8 min demo: three nights, Father fake/recheck, Shadow, pause/resume, offline/online, failure cases (All).
 - [ ] Final clean build, install, submission pack and oral-defence notes (All).
 
@@ -362,9 +375,9 @@ Per frame: pause/terminal guard → enemy safety/deadline → minigame collision
 ### 6.1 Local files
 
 - `preferences.json`: schemaVersion 1, music/effect volume [0,1], haptics, reduced flash/vibration, tutorial seen.
-- `progress.json`: schemaVersion 1, completed nights, unlocked night, best times per night/version, badge IDs, latest 20 results, pending submissions.
+- `progress.json`: schemaVersion 1, completed nights, legacy unlocked-night field (read compatibility only; no access gate), best times per night/version, badge IDs, latest 20 results, pending submissions.
 - Each file uses a primary, temporary and last-valid backup; validate temp before atomic replace.
-- Result + unlock + badge + pending changes commit together; failed write keeps old file and reports session-only/unsaved values with Retry.
+- Result + completion + badge + pending changes commit together; failed write keeps old file and reports session-only/unsaved values with Retry.
 - Corrupt primary → backup + notice; both corrupt → defaults + notice; unknown future schema preserved and session uses defaults.
 - No unfinished night is persisted; process death returns to Menu.
 
@@ -469,7 +482,7 @@ Asset generation follow-ups come from the device review. The existing eight resu
 | AT-08 | C5 lifecycle pause/resume/preparation |
 | AT-09 | Comfort settings |
 | AT-10 | NFR measurements and device build |
-| AT-11 | Campaign mapping/unlocks/retry |
+| AT-11 | Campaign mapping/free selection/completion/retry |
 | AT-12 | Threat schedules, grace, Shadow beam |
 | AT-13 | Local save atomicity/migration |
 | AT-14 | Results/causes/bests/badges/history |

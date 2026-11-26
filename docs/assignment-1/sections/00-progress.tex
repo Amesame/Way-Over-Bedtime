@@ -1,0 +1,30 @@
+\section{Implementation status and approved revision}
+\textbf{Snapshot date: 26 November 2026.} This report combines the Assignment 1 specification with the progress now present in the repository. The implementation and the latest approved requirement have different completion states.
+
+\subsection{Free night selection -- approved, implementation pending}
+The player may choose Night 1, Night 2 or Night 3 immediately, without completing another night. Completion, badges and best times remain records of achievement. They do not grant access. A fresh or recovered profile exposes all three nights; winning Night 3 first does not mark Nights 1/2 complete.
+
+This is report revision 1.2. The three per-night objectives, eligible threats, authored courses and score validation retain \texttt{standard-v4}. The current Unity selector still reads \texttt{unlockedNight}, disables later-night actions and rejects starts above that value. The legacy browser walkthrough also retains sequential gating. This report update precedes the requested implementation of that access-policy change. FR-01/10/12, UC-01/06, S7 and AT-01/11/13 below define the requested follow-up and legacy-save compatibility.
+
+\subsection{Delivered source and recorded evidence}
+\begin{longtable}{L{31mm}L{69mm}L{47mm}}
+\toprule Area & Current progress & Evidence and limitation\\\midrule\endhead
+Unity gameplay & Six build scenes include the title, three night scenes and win/defeat. Fight Panda, Jumping Panda, Lane Runner, Father recheck, Shadow defence and lifecycle/input handling are implemented. & Recorded Editor runs cover minigames and distinct failure flows; physical playthrough acceptance remains open.\\
+UI and artwork & Illustrated Under the Covers navigation, paper chapter/briefing pages, Tutorial/Help, Pause, Settings, Records, Rankings and outcomes. The artwork inventory includes 61 sprites, four A/B clips and 11 original UI prefabs. & Later production UI and review captures are separate from the earlier pixel plates retained in this report.\\
+Local data and online & Local save/recovery, guest identity, explicit submissions, cached boards, deletion receipts and Android Keystore integration. FastAPI/PostgreSQL runs behind Caddy HTTPS. & Earlier API smoke evidence is recorded in the repository; API/database health returned OK on 26 November. iOS Keychain and physical-device acceptance remain gaps.\\
+Automated checks & Accepted illustrated-UI revision records 65/65 EditMode and 47/47 PlayMode passes on 20 November. A focused audio-mix suite records 10/10 passes on 21 November. The current source was rechecked on 26 November: 65/65 EditMode passed; PlayMode passed 40/49 with nine UI pointer-hit assertion failures at 640 by 480. The same nine failures reproduced with graphics enabled under Xvfb. Their cause remains unresolved; this is not a full PlayMode pass. & Test applicability is limited to the source revisions and assertions recorded in their XML; the complete handset acceptance catalogue is still open.\\
+Latest Mix work & Working source adds four stored Phone/Mother/Father/Shadow levels, slider previews, Help/gameplay level consistency and related tests. & The delivered Android artifact predates these source changes. A matching APK must be rebuilt before claiming source-to-device parity.\\
+Android artifact & Unity 6000.3.8f1, ARM64/IL2CPP, minSdk 26, target 36, landscape, debug-signed local-installation APK. Size 60,730,338 bytes. & SHA-256 \texttt{5cff6c5a20b05e83}\allowbreak{}\texttt{d37b94ea1de2564e}\allowbreak{}\texttt{0d7196c27ed8cdee}\allowbreak{}\texttt{a141859ec4f11f32}. No new APK was built for this report update.\\\bottomrule
+\end{longtable}
+
+\textbf{Evidence locations.} The repository contains the current Unity/API source, the artwork inventory, delivery notes, accepted production inventory and test XML. The delivery review documents viewport/text-scale sweeps and simulated touch/keyboard routes. These are Editor measurements and fixtures; physical-device comfort, listening studies, accessibility and performance gates require their own sessions.
+
+\begin{itemize}
+\item \href{https://github.com/Amesame/BTL-Mobile}{Repository and current source}.
+\item \href{https://github.com/Amesame/BTL-Mobile/blob/main/docs/ui-redesign/under-the-covers/quality/evidence/final/review/README.md}{Illustrated UI review and accepted evidence}.
+\item \href{https://github.com/Amesame/BTL-Mobile/blob/main/docs/ui-redesign/under-the-covers/delivery/README.md}{Android delivery, artifact identity and remaining device checks}.
+\item \href{https://github.com/Amesame/BTL-Mobile/blob/main/api/README.md}{Service contract, deployment and recorded smoke checks}.
+\end{itemize}
+
+\subsection{Next work}
+Implement the approved independent-night access policy, including fresh profiles, legacy saves and completion shown separately from playability. Then rebuild an APK from the same committed source, repeat affected tests and run the handset acceptance scenarios. Participant usability sessions and device performance measurements remain separate evidence tasks. The static art inventory already covers the three nights; further drawing should address a concrete defect found during integration or playtesting.

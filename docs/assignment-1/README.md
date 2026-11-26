@@ -1,34 +1,36 @@
-# Assignment 1 - Way Over Bedtime
+# Assignment 1 — Way Over Bedtime
 
-Version 1.1 defines three minigames in one bedroom. Implementation progress is tracked in the [development plan](../development-plan.md).
+Report revision **1.2, 26 November 2026** defines three independently selectable nights. No earlier win is required; completion, badges and bests are separate records. Per-night objectives and leaderboard rules remain `standard-v4`.
+
+**Implementation boundary:** Unity and the legacy browser walkthrough still apply sequential unlock checks. This report edit approves the new access policy; it does not implement it. The three minigames, illustrated UI, local storage and guest API already have implementation evidence. See the [development plan](../development-plan.md).
 
 | Night | Minigame | Enemies |
 |---|---|---|
-| 1 | Fight Panda: reduce 60 HP to zero. | Mother |
-| 2 | Jumping Panda: pass 100 obstacles for 100 points. | Mother + Father |
-| 3 | Panda Lane Runner: tap left/right, pass 50 obstacle rows at fixed speed. | Mother + Father + Shadow |
+| 1 | Fight Panda: reduce 60 HP to zero | Mother |
+| 2 | Jumping Panda: pass 100 obstacles | Mother + Father |
+| 3 | Panda Lane Runner: pass 50 rows | Mother + Father + Shadow |
 
-Father pretends to leave and immediately rechecks; Shadow appears only on Night 3. Music alone signals danger and whole-encounter completion, without threat banners or countdowns. Sound is required. Hiding freezes the minigame, not the enemy soundtrack. The baseline is `standard-v4`; old records remain separate.
+Father pretends to leave and immediately rechecks. Music alone signals danger and encounter completion; sound is required. Hiding freezes the minigame, not the enemy soundtrack.
 
-## Build and view
+## Report source and build
+
+The current report is maintained in [Aldine](https://aldine.sliderboo.io.vn/p/qeffo354eb). This directory mirrors its HCMUT class, cover, bibliography and LaTeX source. `report.pdf` is the compiled Aldine revision. Avoid replacing the live report with an older local template.
 
 ```sh
 ./build.sh
 ```
 
-The script uses XeLaTeX/latexmk or Tectonic. Install Carlito (with Liberation Sans for Vietnamese names). For Overleaf, upload the directory, select `report.tex` and use XeLaTeX. All report figures are local; no BibTeX step is needed.
+Use pdfLaTeX, latexmk and BibTeX with the class dependencies, including Vietnamese/T5 support, TikZ, natbib and minted. The code style loads minted, so local builds enable shell escape. On Aldine/Overleaf select `report.tex` and pdfLaTeX. The report uses local figures and `refs/reference.bib`. Aldine compiled the current revision successfully with no reported errors or warnings. This workstation's local build is blocked by missing `vntex.sty`; install the Vietnamese language package before building here.
 
-- `report.pdf`: consolidated specification with an index of pixel UI mockups.
-- `sections/`: requirements, quality, architecture/data, UI, traceability, delivery and credits; all sections use numeric numbering.
-- `diagrams/`: architecture, state, sequence, campaign, data and navigation figures.
-- `prototype/index.html`: local clickable screen walkthrough with simulated gameplay/reviewer events, not Unity or network integration.
-- [Figma workspace](figma/README.md): 15 editable landscape screens and a clickable prototype developed from Hoang's hand-drawn assets; a separate visual iteration from the pixel mockups below.
-- [Presentation](presentation/README.md): editable slides, PDF and Vietnamese speaker notes.
-- [Current artwork](../../artwork/README.md): selected game sprites, source references and Unity import package.
-- `interviews.md`: five anonymised genre-interview summaries, not mockup findings.
-- `CHECKLIST.md`: missing evidence and submission work.
-- `CHANGELOG.md`: design revisions; `SOURCES.md`: formatting and logo provenance.
+- `sections/00-progress.tex`: dated implementation snapshot and remaining work.
+- `sections/`, `diagrams/`: requirements, architecture, UI, data/API, acceptance and credits.
+- [Production UI review](../ui-redesign/under-the-covers/quality/evidence/final/review/README.md): current illustrated UI and recorded Editor evidence. Older pixel plates retained in the report are labelled historical concepts.
+- [Delivery](../ui-redesign/under-the-covers/delivery/README.md): APK identity and limitations. The delivered APK predates current audio Mix source changes.
+- [Artwork](../../artwork/README.md): selected sprites, sources and Unity package.
+- [Figma](figma/README.md), [presentation](presentation/README.md) and `prototype/index.html`: earlier design artifacts; their visuals and sequential-access behavior need reconciliation before using them to demonstrate revision 1.2.
+- `interviews.md`: five anonymised genre-interview summaries, separate from prototype usability results.
+- `CHECKLIST.md`, `CHANGELOG.md`, `SOURCES.md`: remaining submission work, revisions and provenance.
 
 ## Evidence limits
 
-Android is the primary target; no device build or measurement is claimed. The API is specified, not deployed. iOS installation, prototype usability sessions and all application acceptance tests remain unperformed. Interview dates, recruitment and consent details still need confirmation. Keep real asset authorship/licences and the AI declaration accurate; removing an earlier reference does not change ownership.
+Android is the primary target. The Unity client, Android build and deployed API have recorded evidence; this does not complete every acceptance subcase. Physical-device input/audio, accessibility and performance checks, participant usability sessions and iOS Keychain/build verification remain open. Interview dates, recruitment and consent details still need confirmation. Keep actual authorship, licences and the AI declaration accurate.

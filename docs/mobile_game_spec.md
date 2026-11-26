@@ -1,10 +1,10 @@
 # Way Over Bedtime - Game Specification
 
-Version 1.1, 5 November 2026. Current design baseline; the report adds UI, architecture, API and acceptance detail. Earlier illustrations are superseded. Gameplay, backend and device results are not claimed as implemented.
+Version 1.2, 26 November 2026. The report adds UI, architecture, API and acceptance detail. The three minigames retain `standard-v4` rules. Unity gameplay, the illustrated UI, local storage and the guest API are implemented; device acceptance remains pending. **Free selection of all three nights is approved here but is not yet implemented in the Unity selector or legacy browser walkthrough.** See the [development plan](development-plan.md) for recorded progress.
 
 ## 1. Campaign
 
-A child secretly plays on a phone after bedtime. Complete the minigame while responding to bedroom threats. Victory unlocks the next night; defeat unlocks nothing. Replay unlocked nights; Retry resets the selected night and run ID.
+A child secretly plays on a phone after bedtime. Complete the minigame while responding to bedroom threats. Night 1, Night 2 and Night 3 are all selectable from first launch, including offline. No earlier victory is required. Wins record completion and best times without controlling access; winning Night 3 first does not complete Nights 1/2. The campaign is complete after winning all three distinct nights in any order. Next Night is an optional shortcut; Retry resets the selected night and run ID.
 
 | Night | Minigame and victory | Enemies |
 |---|---|---|
@@ -48,7 +48,9 @@ Evaluate pause/ended guards, enemy safety/deadlines, collision, then minigame vi
 
 Backgrounding, lock or audio-focus loss freezes every simulation timer, cue playback position and clears contacts. Return to Pause, require Resume and give 3 s of frozen preparation. Resume cue and phase together without replaying or skipping the lead-in. Old contacts cannot become game actions. Shadow retains earned beam progress and remaining defence time but needs a fresh press. OS process death discards an unfinished night.
 
-Elapsed time includes music lead-ins, inspections, false departure/recheck and defence; it excludes loading, pause and preparation. Save completed-night unlocks, best times, badges and results locally with validated JSON and a last-valid backup. Keep the latest 20 visible results and selected pending submissions independently. A failed write reports unsaved progress and offers Retry; never claim it is durable.
+Elapsed time includes music lead-ins, inspections, false departure/recheck and defence; it excludes loading, pause and preparation. Save completed-night IDs, best times, badges and results locally with validated JSON and a last-valid backup. Keep the latest 20 visible results and selected pending submissions independently. A failed write reports unsaved progress and offers Retry; never claim it is durable.
+
+Fresh, recovered and legacy profiles must allow all three valid night IDs. The legacy `unlockedNight` field may remain readable for compatibility but must not gate access in the revised implementation. Resetting progress must not lock a night.
 
 The campaign works offline. A guest nickname and explicit Submit action can upload a Standard victory. Rank active elapsed time within one night and rules version; older results cannot enter `standard-v4` boards. Retry uses the same run ID. Validate the matching minigame and objective, not a global 60-hit rule. Client-reported results are not cheat-proof. Guest deletion affects remote scores, not campaign progress.
 

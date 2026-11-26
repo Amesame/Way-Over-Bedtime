@@ -34,7 +34,7 @@ Build settings written by `Assets/Editor/BuildAndroid.cs`:
 
 ## Tests
 
-EditMode and PlayMode tests run headless:
+Run the suites sequentially against one checkout. The current 26 November recheck passed 65/65 EditMode and 40/49 PlayMode tests. Nine UI pointer-hit assertions failed at 640×480, both with `-nographics` and with an active llvmpipe graphics device under Xvfb. Their cause remains unresolved; Xvfb alone did not resolve them. The commands below show EditMode and the graphical PlayMode variant:
 
 ```sh
 UNITY="$HOME/Unity/Hub/Editor-Android/6000.3.8f1/Editor/Unity"
@@ -43,7 +43,8 @@ mkdir -p TestResults
   -runTests -testPlatform EditMode \
   -testResults "$PWD/TestResults/editmode.xml" -logFile "$PWD/TestResults/editmode.log"
 
-"$UNITY" -batchmode -nographics -projectPath "$PWD" \
+xvfb-run -a -s "-screen 0 1920x1080x24" \
+  "$UNITY" -batchmode -projectPath "$PWD" \
   -runTests -testPlatform PlayMode \
   -testResults "$PWD/TestResults/playmode.xml" -logFile "$PWD/TestResults/playmode.log"
 ```
@@ -54,7 +55,9 @@ Open `WayOverBedtime` from Unity Hub. The current build scenes are `TitleScene`,
 
 ## Current scope
 
-Night 1 (Fight Panda + Mother check) is composed and playable in the editor. Night 2 and Night 3 scenes carry the Jumping Panda and Lane Runner rule hosts; Father recheck and the Shadow flashlight hold are implemented. PlayMode tests cover tap routing, hidden-phone/eyes freeze, cooldown, lane edges, threat phases and pause-screen settings. Choose Night, title/pause Settings and local Records overlays are present; device playthrough and the guest API remain.
+All three night scenes contain their minigames and eligible threats, including Father's recheck and Shadow defence. The illustrated Under the Covers UI provides chapter briefings, Help, Pause, Settings/Mix, Records, Rankings and outcome flows. Local save/recovery, guest submission/cache/deletion and Android Keystore are implemented. Physical-device acceptance and iOS Keychain remain open.
+
+Report revision 1.2 approves selecting any night from first launch. **The current Unity selector still gates later nights through `unlockedNight`; that code change is pending.** Completion and best records must remain independent of access when it is implemented. The delivered APK also predates current Mix source changes.
 
 ## Artwork
 
