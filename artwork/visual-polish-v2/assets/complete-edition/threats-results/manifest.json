@@ -1,0 +1,1043 @@
+{
+  "slice": "threats-results",
+  "scope": "Artwork only. Original files preserved. No runtime/game code changed.",
+  "completed_inventory": {
+    "full_body_keys": 18,
+    "new_closeup_expression_paintings": 18,
+    "first_person_same_bedroom_jumpscare_paintings": 3,
+    "new_minigame_win_paintings": 3,
+    "new_minigame_miss_paintings": 3,
+    "landscape_text_safe_variants": 9,
+    "portrait_layout_variants": 9,
+    "pose_strips": 3,
+    "pose_sheets": 3,
+    "expression_strips": 3,
+    "expression_sheets": 3,
+    "gif_art_previews": 3,
+    "apng_art_previews": 3,
+    "intact_raw_webp_masters": 15,
+    "layered_ora_documents": 24
+  },
+  "authority": [
+    "../../../references/production-lock/art-direction.json",
+    "../../../references/production-lock/character-identities.png",
+    "../../../sources/masters/cast-night.png",
+    "../../../sources/play/fight-poses.png",
+    "../../../sources/play/run-poses.png",
+    "../../base/Room.png"
+  ],
+  "timing_file": "acting-timing.json",
+  "source_provenance": "../../../sources/complete-edition/threats-results/provenance.json",
+  "visual_review": "../../../reviews/complete-edition/threats-results/visual-review.json",
+  "pose_sequences": [
+    {
+      "actor": "mother",
+      "canvas_px": [
+        640,
+        640
+      ],
+      "ground_y": 572,
+      "source_scale": 1,
+      "frames": [
+        {
+          "key": "lean",
+          "file": "poses/mother/01-lean.png",
+          "source_cell": [
+            0,
+            0
+          ],
+          "translation_px": [
+            64,
+            78
+          ],
+          "alpha_method": "measured neutral matte including enclosed hair/finger gaps; 2px edge alpha and fringe decontamination"
+        },
+        {
+          "key": "listen",
+          "file": "poses/mother/02-listen.png",
+          "source_cell": [
+            1,
+            0
+          ],
+          "translation_px": [
+            64,
+            78
+          ],
+          "alpha_method": "measured neutral matte including enclosed hair/finger gaps; 2px edge alpha and fringe decontamination"
+        },
+        {
+          "key": "turn",
+          "file": "poses/mother/03-turn.png",
+          "source_cell": [
+            2,
+            0
+          ],
+          "translation_px": [
+            64,
+            78
+          ],
+          "alpha_method": "measured neutral matte including enclosed hair/finger gaps; 2px edge alpha and fringe decontamination"
+        },
+        {
+          "key": "depart",
+          "file": "poses/mother/04-depart.png",
+          "source_cell": [
+            0,
+            1
+          ],
+          "translation_px": [
+            64,
+            77
+          ],
+          "alpha_method": "measured neutral matte including enclosed hair/finger gaps; 2px edge alpha and fringe decontamination"
+        },
+        {
+          "key": "hair-follow",
+          "file": "poses/mother/05-hair-follow.png",
+          "source_cell": [
+            1,
+            1
+          ],
+          "translation_px": [
+            64,
+            79
+          ],
+          "alpha_method": "measured neutral matte including enclosed hair/finger gaps; 2px edge alpha and fringe decontamination"
+        },
+        {
+          "key": "settle",
+          "file": "poses/mother/06-settle.png",
+          "source_cell": [
+            2,
+            1
+          ],
+          "translation_px": [
+            64,
+            79
+          ],
+          "alpha_method": "measured neutral matte including enclosed hair/finger gaps; 2px edge alpha and fringe decontamination"
+        }
+      ],
+      "durations_ms": [
+        280,
+        420,
+        220,
+        300,
+        240,
+        480
+      ],
+      "loop_intent": "acting-key review sequence, not smooth in-betweened gameplay animation"
+    },
+    {
+      "actor": "father",
+      "canvas_px": [
+        640,
+        640
+      ],
+      "ground_y": 572,
+      "source_scale": 1,
+      "frames": [
+        {
+          "key": "inspect",
+          "file": "poses/father/01-inspect.png",
+          "source_cell": [
+            0,
+            0
+          ],
+          "translation_px": [
+            64,
+            73
+          ],
+          "alpha_method": "generated native-alpha master; isolated speck cleanup"
+        },
+        {
+          "key": "turn-away",
+          "file": "poses/father/02-turn-away.png",
+          "source_cell": [
+            1,
+            0
+          ],
+          "translation_px": [
+            64,
+            74
+          ],
+          "alpha_method": "generated native-alpha master; isolated speck cleanup"
+        },
+        {
+          "key": "false-exit",
+          "file": "poses/father/03-false-exit.png",
+          "source_cell": [
+            2,
+            0
+          ],
+          "translation_px": [
+            64,
+            74
+          ],
+          "alpha_method": "generated native-alpha master; isolated speck cleanup"
+        },
+        {
+          "key": "pause",
+          "file": "poses/father/04-pause.png",
+          "source_cell": [
+            0,
+            1
+          ],
+          "translation_px": [
+            64,
+            73
+          ],
+          "alpha_method": "generated native-alpha master; isolated speck cleanup"
+        },
+        {
+          "key": "head-recheck",
+          "file": "poses/father/05-head-recheck.png",
+          "source_cell": [
+            1,
+            1
+          ],
+          "translation_px": [
+            64,
+            73
+          ],
+          "alpha_method": "generated native-alpha master; isolated speck cleanup"
+        },
+        {
+          "key": "full-recheck",
+          "file": "poses/father/06-full-recheck.png",
+          "source_cell": [
+            2,
+            1
+          ],
+          "translation_px": [
+            64,
+            73
+          ],
+          "alpha_method": "generated native-alpha master; isolated speck cleanup"
+        }
+      ],
+      "durations_ms": [
+        360,
+        220,
+        260,
+        420,
+        220,
+        480
+      ],
+      "loop_intent": "acting-key review sequence, not smooth in-betweened gameplay animation"
+    },
+    {
+      "actor": "shadow",
+      "canvas_px": [
+        640,
+        640
+      ],
+      "ground_y": 572,
+      "source_scale": 1,
+      "frames": [
+        {
+          "key": "advance",
+          "file": "poses/shadow/01-advance.png",
+          "source_cell": [
+            0,
+            0
+          ],
+          "translation_px": [
+            64,
+            104
+          ],
+          "alpha_method": "exterior-connected neutral matte extraction with lossy matte-ringing cleanup; enclosed pale eyes protected"
+        },
+        {
+          "key": "reach",
+          "file": "poses/shadow/02-reach.png",
+          "source_cell": [
+            1,
+            0
+          ],
+          "translation_px": [
+            64,
+            98
+          ],
+          "alpha_method": "exterior-connected neutral matte extraction with lossy matte-ringing cleanup; enclosed pale eyes protected"
+        },
+        {
+          "key": "light-recoil",
+          "file": "poses/shadow/03-light-recoil.png",
+          "source_cell": [
+            2,
+            0
+          ],
+          "translation_px": [
+            64,
+            98
+          ],
+          "alpha_method": "exterior-connected neutral matte extraction with lossy matte-ringing cleanup; enclosed pale eyes protected"
+        },
+        {
+          "key": "shield-face",
+          "file": "poses/shadow/04-shield-face.png",
+          "source_cell": [
+            0,
+            1
+          ],
+          "translation_px": [
+            64,
+            96
+          ],
+          "alpha_method": "exterior-connected neutral matte extraction with lossy matte-ringing cleanup; enclosed pale eyes protected"
+        },
+        {
+          "key": "cower",
+          "file": "poses/shadow/05-cower.png",
+          "source_cell": [
+            1,
+            1
+          ],
+          "translation_px": [
+            64,
+            101
+          ],
+          "alpha_method": "exterior-connected neutral matte extraction with lossy matte-ringing cleanup; enclosed pale eyes protected"
+        },
+        {
+          "key": "retreat",
+          "file": "poses/shadow/06-retreat.png",
+          "source_cell": [
+            2,
+            1
+          ],
+          "translation_px": [
+            64,
+            101
+          ],
+          "alpha_method": "exterior-connected neutral matte extraction with lossy matte-ringing cleanup; enclosed pale eyes protected"
+        }
+      ],
+      "durations_ms": [
+        240,
+        220,
+        160,
+        260,
+        360,
+        320
+      ],
+      "loop_intent": "acting-key review sequence, not smooth in-betweened gameplay animation"
+    }
+  ],
+  "expression_paintings": {
+    "mother": {
+      "expressions": [
+        "watchful",
+        "suspicious",
+        "alarmed"
+      ],
+      "angles": [
+        "front",
+        "three-quarter"
+      ],
+      "method": "Six separate newly painted chest-up portraits per actor, not crops from full-body poses.",
+      "canvas_px": [
+        640,
+        640
+      ],
+      "files": [
+        "expressions/mother/watchful-front.png",
+        "expressions/mother/suspicious-front.png",
+        "expressions/mother/alarmed-front.png",
+        "expressions/mother/watchful-three-quarter.png",
+        "expressions/mother/suspicious-three-quarter.png",
+        "expressions/mother/alarmed-three-quarter.png"
+      ]
+    },
+    "father": {
+      "expressions": [
+        "suspicious",
+        "surprised",
+        "puzzled"
+      ],
+      "angles": [
+        "front",
+        "three-quarter"
+      ],
+      "method": "Six separate newly painted chest-up portraits per actor, not crops from full-body poses.",
+      "canvas_px": [
+        640,
+        640
+      ],
+      "files": [
+        "expressions/father/suspicious-front.png",
+        "expressions/father/surprised-front.png",
+        "expressions/father/puzzled-front.png",
+        "expressions/father/suspicious-three-quarter.png",
+        "expressions/father/surprised-three-quarter.png",
+        "expressions/father/puzzled-three-quarter.png"
+      ]
+    },
+    "shadow": {
+      "expressions": [
+        "confident",
+        "startled",
+        "frightened"
+      ],
+      "angles": [
+        "front",
+        "three-quarter"
+      ],
+      "method": "Six separate newly painted chest-up portraits per actor, not crops from full-body poses.",
+      "canvas_px": [
+        640,
+        640
+      ],
+      "files": [
+        "expressions/shadow/confident-front.png",
+        "expressions/shadow/startled-front.png",
+        "expressions/shadow/frightened-front.png",
+        "expressions/shadow/confident-three-quarter.png",
+        "expressions/shadow/startled-three-quarter.png",
+        "expressions/shadow/frightened-three-quarter.png"
+      ]
+    }
+  },
+  "scene_compositions": [
+    {
+      "name": "mother-pillow-jumpscare",
+      "painting": "jumpscares/mother-pillow-jumpscare-painting.png",
+      "landscape": {
+        "file": "jumpscares/mother-pillow-jumpscare-landscape-safe.png",
+        "canvas_px": [
+          1536,
+          1024
+        ],
+        "safe_rectangles_xyxy": [
+          [
+            900,
+            760,
+            1470,
+            960
+          ]
+        ]
+      },
+      "portrait": {
+        "file": "jumpscares/mother-pillow-jumpscare-portrait-safe.png",
+        "canvas_px": [
+          1024,
+          1536
+        ],
+        "source_crop_xyxy": [
+          0,
+          0,
+          1100,
+          1024
+        ],
+        "safe_rectangles_xyxy": [
+          [
+            80,
+            1030,
+            944,
+            1190
+          ],
+          [
+            80,
+            1220,
+            944,
+            1450
+          ]
+        ],
+        "method": "art-directed landscape crop above sampled-paper texture field and editable seam glaze; not a separately painted portrait"
+      },
+      "source": "../../../sources/complete-edition/threats-results/mother-pillow-jumpscare-master.webp"
+    },
+    {
+      "name": "father-pillow-jumpscare",
+      "painting": "jumpscares/father-pillow-jumpscare-painting.png",
+      "landscape": {
+        "file": "jumpscares/father-pillow-jumpscare-landscape-safe.png",
+        "canvas_px": [
+          1536,
+          1024
+        ],
+        "safe_rectangles_xyxy": [
+          [
+            900,
+            760,
+            1470,
+            960
+          ]
+        ]
+      },
+      "portrait": {
+        "file": "jumpscares/father-pillow-jumpscare-portrait-safe.png",
+        "canvas_px": [
+          1024,
+          1536
+        ],
+        "source_crop_xyxy": [
+          0,
+          0,
+          1152,
+          1024
+        ],
+        "safe_rectangles_xyxy": [
+          [
+            80,
+            1030,
+            944,
+            1190
+          ],
+          [
+            80,
+            1220,
+            944,
+            1450
+          ]
+        ],
+        "method": "art-directed landscape crop above sampled-paper texture field and editable seam glaze; not a separately painted portrait"
+      },
+      "source": "../../../sources/complete-edition/threats-results/father-pillow-jumpscare-master.webp"
+    },
+    {
+      "name": "shadow-pillow-jumpscare",
+      "painting": "jumpscares/shadow-pillow-jumpscare-painting.png",
+      "landscape": {
+        "file": "jumpscares/shadow-pillow-jumpscare-landscape-safe.png",
+        "canvas_px": [
+          1536,
+          1024
+        ],
+        "safe_rectangles_xyxy": [
+          [
+            900,
+            760,
+            1470,
+            960
+          ]
+        ]
+      },
+      "portrait": {
+        "file": "jumpscares/shadow-pillow-jumpscare-portrait-safe.png",
+        "canvas_px": [
+          1024,
+          1536
+        ],
+        "source_crop_xyxy": [
+          80,
+          0,
+          1232,
+          1024
+        ],
+        "safe_rectangles_xyxy": [
+          [
+            80,
+            1030,
+            944,
+            1190
+          ],
+          [
+            80,
+            1220,
+            944,
+            1450
+          ]
+        ],
+        "method": "art-directed landscape crop above sampled-paper texture field and editable seam glaze; not a separately painted portrait"
+      },
+      "source": "../../../sources/complete-edition/threats-results/shadow-pillow-jumpscare-master.webp"
+    },
+    {
+      "name": "fight-win",
+      "painting": "results/fight-win-painting.png",
+      "landscape": {
+        "file": "results/fight-win-landscape-safe.png",
+        "canvas_px": [
+          1536,
+          1024
+        ],
+        "safe_rectangles_xyxy": [
+          [
+            890,
+            190,
+            1460,
+            780
+          ],
+          [
+            890,
+            820,
+            1460,
+            960
+          ]
+        ]
+      },
+      "portrait": {
+        "file": "results/fight-win-portrait-safe.png",
+        "canvas_px": [
+          1024,
+          1536
+        ],
+        "source_crop_xyxy": [
+          0,
+          0,
+          1120,
+          1024
+        ],
+        "safe_rectangles_xyxy": [
+          [
+            80,
+            1030,
+            944,
+            1190
+          ],
+          [
+            80,
+            1220,
+            944,
+            1450
+          ]
+        ],
+        "method": "art-directed landscape crop above sampled-paper texture field and editable seam glaze; not a separately painted portrait"
+      },
+      "source": "../../../sources/complete-edition/threats-results/fight-win-master.webp"
+    },
+    {
+      "name": "jump-win",
+      "painting": "results/jump-win-painting.png",
+      "landscape": {
+        "file": "results/jump-win-landscape-safe.png",
+        "canvas_px": [
+          1536,
+          1024
+        ],
+        "safe_rectangles_xyxy": [
+          [
+            890,
+            190,
+            1460,
+            780
+          ],
+          [
+            890,
+            820,
+            1460,
+            960
+          ]
+        ]
+      },
+      "portrait": {
+        "file": "results/jump-win-portrait-safe.png",
+        "canvas_px": [
+          1024,
+          1536
+        ],
+        "source_crop_xyxy": [
+          0,
+          0,
+          1120,
+          1024
+        ],
+        "safe_rectangles_xyxy": [
+          [
+            80,
+            1030,
+            944,
+            1190
+          ],
+          [
+            80,
+            1220,
+            944,
+            1450
+          ]
+        ],
+        "method": "art-directed landscape crop above sampled-paper texture field and editable seam glaze; not a separately painted portrait"
+      },
+      "source": "../../../sources/complete-edition/threats-results/jump-win-master.webp"
+    },
+    {
+      "name": "lane-win",
+      "painting": "results/lane-win-painting.png",
+      "landscape": {
+        "file": "results/lane-win-landscape-safe.png",
+        "canvas_px": [
+          1536,
+          1024
+        ],
+        "safe_rectangles_xyxy": [
+          [
+            890,
+            190,
+            1460,
+            780
+          ],
+          [
+            890,
+            820,
+            1460,
+            960
+          ]
+        ]
+      },
+      "portrait": {
+        "file": "results/lane-win-portrait-safe.png",
+        "canvas_px": [
+          1024,
+          1536
+        ],
+        "source_crop_xyxy": [
+          0,
+          0,
+          1120,
+          1024
+        ],
+        "safe_rectangles_xyxy": [
+          [
+            80,
+            1030,
+            944,
+            1190
+          ],
+          [
+            80,
+            1220,
+            944,
+            1450
+          ]
+        ],
+        "method": "art-directed landscape crop above sampled-paper texture field and editable seam glaze; not a separately painted portrait"
+      },
+      "source": "../../../sources/complete-edition/threats-results/lane-win-master.webp"
+    },
+    {
+      "name": "fight-miss",
+      "painting": "results/fight-miss-painting.png",
+      "landscape": {
+        "file": "results/fight-miss-landscape-safe.png",
+        "canvas_px": [
+          1536,
+          1024
+        ],
+        "safe_rectangles_xyxy": [
+          [
+            890,
+            190,
+            1460,
+            780
+          ],
+          [
+            890,
+            820,
+            1460,
+            960
+          ]
+        ]
+      },
+      "portrait": {
+        "file": "results/fight-miss-portrait-safe.png",
+        "canvas_px": [
+          1024,
+          1536
+        ],
+        "source_crop_xyxy": [
+          0,
+          0,
+          1120,
+          1024
+        ],
+        "safe_rectangles_xyxy": [
+          [
+            80,
+            1030,
+            944,
+            1190
+          ],
+          [
+            80,
+            1220,
+            944,
+            1450
+          ]
+        ],
+        "method": "art-directed landscape crop above sampled-paper texture field and editable seam glaze; not a separately painted portrait"
+      },
+      "source": "../../../sources/complete-edition/threats-results/fight-miss-master.webp"
+    },
+    {
+      "name": "jump-miss",
+      "painting": "results/jump-miss-painting.png",
+      "landscape": {
+        "file": "results/jump-miss-landscape-safe.png",
+        "canvas_px": [
+          1536,
+          1024
+        ],
+        "safe_rectangles_xyxy": [
+          [
+            890,
+            190,
+            1460,
+            780
+          ],
+          [
+            890,
+            820,
+            1460,
+            960
+          ]
+        ]
+      },
+      "portrait": {
+        "file": "results/jump-miss-portrait-safe.png",
+        "canvas_px": [
+          1024,
+          1536
+        ],
+        "source_crop_xyxy": [
+          0,
+          0,
+          1120,
+          1024
+        ],
+        "safe_rectangles_xyxy": [
+          [
+            80,
+            1030,
+            944,
+            1190
+          ],
+          [
+            80,
+            1220,
+            944,
+            1450
+          ]
+        ],
+        "method": "art-directed landscape crop above sampled-paper texture field and editable seam glaze; not a separately painted portrait"
+      },
+      "source": "../../../sources/complete-edition/threats-results/jump-miss-master.webp"
+    },
+    {
+      "name": "lane-miss",
+      "painting": "results/lane-miss-painting.png",
+      "landscape": {
+        "file": "results/lane-miss-landscape-safe.png",
+        "canvas_px": [
+          1536,
+          1024
+        ],
+        "safe_rectangles_xyxy": [
+          [
+            890,
+            190,
+            1460,
+            780
+          ],
+          [
+            890,
+            820,
+            1460,
+            960
+          ]
+        ]
+      },
+      "portrait": {
+        "file": "results/lane-miss-portrait-safe.png",
+        "canvas_px": [
+          1024,
+          1536
+        ],
+        "source_crop_xyxy": [
+          0,
+          0,
+          1120,
+          1024
+        ],
+        "safe_rectangles_xyxy": [
+          [
+            80,
+            1030,
+            944,
+            1190
+          ],
+          [
+            80,
+            1220,
+            944,
+            1450
+          ]
+        ],
+        "method": "art-directed landscape crop above sampled-paper texture field and editable seam glaze; not a separately painted portrait"
+      },
+      "source": "../../../sources/complete-edition/threats-results/lane-miss-master.webp"
+    }
+  ],
+  "source_layer_claims": {
+    "pose_ORA": "One complete painted pose per separately named layer; no recovered limb rig. First pose visible; other keys hidden for selection.",
+    "expression_ORA": "One complete newly painted portrait per separately named layer, not crops.",
+    "result_ORA": "Full flattened scene painting, separate editable lower/side readability glazes, hidden placement-guide layer. Portrait ORA includes scene crop, sampled texture field and seam glaze. No claim of separated characters inside original painting."
+  },
+  "limitations": [
+    "Six authored acting keys per threat, not smooth drawn in-between animation. GIF and APNG are art-review loops only.",
+    "All sheets generated at 1536x1024. RGB pose/expression sheets use measured-matte extraction; Father acting master supplied native alpha. Pale eyes explicitly protected in Shadow exports.",
+    "Pose ORA layers each hold a complete newly painted pose, not recovered limb rigs.",
+    "Landscape ORA separates original flattened painting, side/lower readability glazes and hidden safe guides; character and environment inside painting are not separated.",
+    "Portrait variants are honest landscape-crop/layout compositions with sampled quiet paper field, not additional new paintings.",
+    "Mother face remains veiled by hair by design. Her three-quarter watchful and suspicious eye acting is intentionally subtle."
+  ],
+  "files": {
+    "assets": [
+      "acting-timing.json",
+      "expressions/father/puzzled-front.png",
+      "expressions/father/puzzled-three-quarter.png",
+      "expressions/father/surprised-front.png",
+      "expressions/father/surprised-three-quarter.png",
+      "expressions/father/suspicious-front.png",
+      "expressions/father/suspicious-three-quarter.png",
+      "expressions/father-expression-sheet.png",
+      "expressions/father-expression-strip.png",
+      "expressions/mother/alarmed-front.png",
+      "expressions/mother/alarmed-three-quarter.png",
+      "expressions/mother/suspicious-front.png",
+      "expressions/mother/suspicious-three-quarter.png",
+      "expressions/mother/watchful-front.png",
+      "expressions/mother/watchful-three-quarter.png",
+      "expressions/mother-expression-sheet.png",
+      "expressions/mother-expression-strip.png",
+      "expressions/shadow/confident-front.png",
+      "expressions/shadow/confident-three-quarter.png",
+      "expressions/shadow/frightened-front.png",
+      "expressions/shadow/frightened-three-quarter.png",
+      "expressions/shadow/startled-front.png",
+      "expressions/shadow/startled-three-quarter.png",
+      "expressions/shadow-expression-sheet.png",
+      "expressions/shadow-expression-strip.png",
+      "jumpscares/father-pillow-jumpscare-landscape-safe.png",
+      "jumpscares/father-pillow-jumpscare-painting.png",
+      "jumpscares/father-pillow-jumpscare-portrait-safe.png",
+      "jumpscares/mother-pillow-jumpscare-landscape-safe.png",
+      "jumpscares/mother-pillow-jumpscare-painting.png",
+      "jumpscares/mother-pillow-jumpscare-portrait-safe.png",
+      "jumpscares/shadow-pillow-jumpscare-landscape-safe.png",
+      "jumpscares/shadow-pillow-jumpscare-painting.png",
+      "jumpscares/shadow-pillow-jumpscare-portrait-safe.png",
+      "poses/father/01-inspect.png",
+      "poses/father/02-turn-away.png",
+      "poses/father/03-false-exit.png",
+      "poses/father/04-pause.png",
+      "poses/father/05-head-recheck.png",
+      "poses/father/06-full-recheck.png",
+      "poses/father-sheet.png",
+      "poses/father-strip.png",
+      "poses/mother/01-lean.png",
+      "poses/mother/02-listen.png",
+      "poses/mother/03-turn.png",
+      "poses/mother/04-depart.png",
+      "poses/mother/05-hair-follow.png",
+      "poses/mother/06-settle.png",
+      "poses/mother-sheet.png",
+      "poses/mother-strip.png",
+      "poses/shadow/01-advance.png",
+      "poses/shadow/02-reach.png",
+      "poses/shadow/03-light-recoil.png",
+      "poses/shadow/04-shield-face.png",
+      "poses/shadow/05-cower.png",
+      "poses/shadow/06-retreat.png",
+      "poses/shadow-sheet.png",
+      "poses/shadow-strip.png",
+      "results/fight-miss-landscape-safe.png",
+      "results/fight-miss-painting.png",
+      "results/fight-miss-portrait-safe.png",
+      "results/fight-win-landscape-safe.png",
+      "results/fight-win-painting.png",
+      "results/fight-win-portrait-safe.png",
+      "results/jump-miss-landscape-safe.png",
+      "results/jump-miss-painting.png",
+      "results/jump-miss-portrait-safe.png",
+      "results/jump-win-landscape-safe.png",
+      "results/jump-win-painting.png",
+      "results/jump-win-portrait-safe.png",
+      "results/lane-miss-landscape-safe.png",
+      "results/lane-miss-painting.png",
+      "results/lane-miss-portrait-safe.png",
+      "results/lane-win-landscape-safe.png",
+      "results/lane-win-painting.png",
+      "results/lane-win-portrait-safe.png",
+      "manifest.json"
+    ],
+    "sources": [
+      "../../../sources/complete-edition/threats-results/father-acting-master.webp",
+      "../../../sources/complete-edition/threats-results/father-complete-poses.ora",
+      "../../../sources/complete-edition/threats-results/father-expression-paintings.ora",
+      "../../../sources/complete-edition/threats-results/father-expressions-master.webp",
+      "../../../sources/complete-edition/threats-results/father-pillow-jumpscare-landscape-composition.ora",
+      "../../../sources/complete-edition/threats-results/father-pillow-jumpscare-master.webp",
+      "../../../sources/complete-edition/threats-results/father-pillow-jumpscare-portrait-composition.ora",
+      "../../../sources/complete-edition/threats-results/fight-miss-landscape-composition.ora",
+      "../../../sources/complete-edition/threats-results/fight-miss-master.webp",
+      "../../../sources/complete-edition/threats-results/fight-miss-portrait-composition.ora",
+      "../../../sources/complete-edition/threats-results/fight-win-landscape-composition.ora",
+      "../../../sources/complete-edition/threats-results/fight-win-master.webp",
+      "../../../sources/complete-edition/threats-results/fight-win-portrait-composition.ora",
+      "../../../sources/complete-edition/threats-results/jump-miss-landscape-composition.ora",
+      "../../../sources/complete-edition/threats-results/jump-miss-master.webp",
+      "../../../sources/complete-edition/threats-results/jump-miss-portrait-composition.ora",
+      "../../../sources/complete-edition/threats-results/jump-win-landscape-composition.ora",
+      "../../../sources/complete-edition/threats-results/jump-win-master.webp",
+      "../../../sources/complete-edition/threats-results/jump-win-portrait-composition.ora",
+      "../../../sources/complete-edition/threats-results/lane-miss-landscape-composition.ora",
+      "../../../sources/complete-edition/threats-results/lane-miss-master.webp",
+      "../../../sources/complete-edition/threats-results/lane-miss-portrait-composition.ora",
+      "../../../sources/complete-edition/threats-results/lane-win-landscape-composition.ora",
+      "../../../sources/complete-edition/threats-results/lane-win-master.webp",
+      "../../../sources/complete-edition/threats-results/lane-win-portrait-composition.ora",
+      "../../../sources/complete-edition/threats-results/mother-acting-master.webp",
+      "../../../sources/complete-edition/threats-results/mother-complete-poses.ora",
+      "../../../sources/complete-edition/threats-results/mother-expression-paintings.ora",
+      "../../../sources/complete-edition/threats-results/mother-expressions-master.webp",
+      "../../../sources/complete-edition/threats-results/mother-pillow-jumpscare-landscape-composition.ora",
+      "../../../sources/complete-edition/threats-results/mother-pillow-jumpscare-master.webp",
+      "../../../sources/complete-edition/threats-results/mother-pillow-jumpscare-portrait-composition.ora",
+      "../../../sources/complete-edition/threats-results/provenance.json",
+      "../../../sources/complete-edition/threats-results/shadow-acting-master.webp",
+      "../../../sources/complete-edition/threats-results/shadow-complete-poses.ora",
+      "../../../sources/complete-edition/threats-results/shadow-expression-paintings.ora",
+      "../../../sources/complete-edition/threats-results/shadow-expressions-master.webp",
+      "../../../sources/complete-edition/threats-results/shadow-pillow-jumpscare-landscape-composition.ora",
+      "../../../sources/complete-edition/threats-results/shadow-pillow-jumpscare-master.webp",
+      "../../../sources/complete-edition/threats-results/shadow-pillow-jumpscare-portrait-composition.ora"
+    ],
+    "reviews": [
+      "../../../reviews/complete-edition/threats-results/all-expression-paintings-contact.png",
+      "../../../reviews/complete-edition/threats-results/all-portrait-compositions.png",
+      "../../../reviews/complete-edition/threats-results/all-result-and-scare-compositions.png",
+      "../../../reviews/complete-edition/threats-results/corrected-alpha-edge-review.png",
+      "../../../reviews/complete-edition/threats-results/expressions-final-dark-matte-review.png",
+      "../../../reviews/complete-edition/threats-results/father-acting-contact.png",
+      "../../../reviews/complete-edition/threats-results/father-acting-preview.apng",
+      "../../../reviews/complete-edition/threats-results/father-acting-preview.gif",
+      "../../../reviews/complete-edition/threats-results/father-pillow-jumpscare-landscape-safe-guide.png",
+      "../../../reviews/complete-edition/threats-results/father-pillow-jumpscare-portrait-safe-guide.png",
+      "../../../reviews/complete-edition/threats-results/fight-miss-landscape-safe-guide.png",
+      "../../../reviews/complete-edition/threats-results/fight-miss-portrait-safe-guide.png",
+      "../../../reviews/complete-edition/threats-results/fight-win-landscape-safe-guide.png",
+      "../../../reviews/complete-edition/threats-results/fight-win-portrait-safe-guide.png",
+      "../../../reviews/complete-edition/threats-results/jump-miss-landscape-safe-guide.png",
+      "../../../reviews/complete-edition/threats-results/jump-miss-portrait-safe-guide.png",
+      "../../../reviews/complete-edition/threats-results/jump-win-landscape-safe-guide.png",
+      "../../../reviews/complete-edition/threats-results/jump-win-portrait-safe-guide.png",
+      "../../../reviews/complete-edition/threats-results/lane-miss-landscape-safe-guide.png",
+      "../../../reviews/complete-edition/threats-results/lane-miss-portrait-safe-guide.png",
+      "../../../reviews/complete-edition/threats-results/lane-win-landscape-safe-guide.png",
+      "../../../reviews/complete-edition/threats-results/lane-win-portrait-safe-guide.png",
+      "../../../reviews/complete-edition/threats-results/mother-acting-contact.png",
+      "../../../reviews/complete-edition/threats-results/mother-acting-preview.apng",
+      "../../../reviews/complete-edition/threats-results/mother-acting-preview.gif",
+      "../../../reviews/complete-edition/threats-results/mother-pillow-jumpscare-landscape-safe-guide.png",
+      "../../../reviews/complete-edition/threats-results/mother-pillow-jumpscare-portrait-safe-guide.png",
+      "../../../reviews/complete-edition/threats-results/shadow-acting-contact.png",
+      "../../../reviews/complete-edition/threats-results/shadow-acting-preview.apng",
+      "../../../reviews/complete-edition/threats-results/shadow-acting-preview.gif",
+      "../../../reviews/complete-edition/threats-results/shadow-pillow-jumpscare-landscape-safe-guide.png",
+      "../../../reviews/complete-edition/threats-results/shadow-pillow-jumpscare-portrait-safe-guide.png",
+      "../../../reviews/complete-edition/threats-results/visual-review.json"
+    ]
+  }
+}

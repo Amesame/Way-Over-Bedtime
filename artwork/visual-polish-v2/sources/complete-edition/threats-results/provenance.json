@@ -1,0 +1,58 @@
+{
+  "identity_authority": [
+    "../../masters/cast-night.png",
+    "../../play/fight-poses.png",
+    "../../play/run-poses.png"
+  ],
+  "bedroom_reference": "../../../assets/base/Room.png",
+  "art_direction": "../../../references/production-lock/art-direction.json",
+  "generation_method": "Reference-conditioned genuinely new painted six-key sheets, new close-up expression paintings, nine new scene paintings; model gpt-image-2-codex. Original returned WEBP bytes preserved intact in this directory. Output PNGs separately encoded with Pillow.",
+  "actor_prompt_briefs": {
+    "mother": [
+      "Mother is the tall slim woman, long navy/plum dress with lace hem/collar, very long straight black-plum hair hiding most face, pale narrow eyes, delicate long hands.",
+      "1 LEAN: bending torso toward left, arms dangling; 2 LISTEN: slight lean right, one hand cupped near hidden ear; 3 TURN: torso rotates three-quarter away, head glances backward; 4 DEPART: full-body walking away showing back, one foot forward under gown; 5 HAIR FOLLOW: body has stopped in three-quarter view but long hair sweeps sideways after turn; 6 SETTLE: straight quiet frontal body, hands relaxed down. Tall standing height consistent; leaning naturally shorter."
+    ],
+    "father": [
+      "Father is the broad angular hunched man with blocky shoulders, navy pajamas with pale piping and buttons, scruffy pointed dark hair, tiny pale eyes/visible small square teeth, enormous hands.",
+      "1 INSPECT: bends forward, both huge hands low, eyes searching; 2 TURN AWAY: three-quarter back body pivot, shoulders turning away; 3 FALSE EXIT: back view taking a clear step out, one foot lifted, glancing sideways; 4 PAUSE: side view, arrested weight shift, hands still; 5 HEAD RECHECK: body still facing away, only neck/head turns back sharply toward viewer; 6 FULL RECHECK: whole broad body turned back forward, shoulders squared, large hands raised slightly. Preserve size; bending naturally shorter."
+    ],
+    "shadow": [
+      "Shadow is the extremely thin torn angular dark-plum being with pointed asymmetrical head, pale almond eyes, spidery long sharp fingers, long thin legs and torn angular cloth-body; not furry or muscular.",
+      "1 ADVANCE: stepping forward, torso pitched menacingly; 2 REACH: long arm extends toward viewer at diagonal, fingers spread; 3 LIGHT RECOIL: body jerks away from implied light to left, head tilts back; 4 SHIELD FACE: one forearm shields almond eyes, other arm low; 5 COWER: genuinely low bent-knee crouch, head tucked, both hands guarding; 6 RETREAT: stepping away to right/back, looking back frightened. Cower must be naturally much shorter than standing, same body dimensions."
+    ]
+  },
+  "plate_prompt_briefs": {
+    "fight-win": "Handmade toy-theatre boxing stage: amber footlights, walnut boards, plum curtains at outside edges, parchment stitch details. Left third: Panda stands proudly smiling with one plush fist raised, original Rabbit beside him offering a friendly congratulatory fist-bump, no injury. Handmade small laurel and stitched pennant above, celebratory sparse amber confetti only at left. The whole right 43% is calm dark low-detail plum curtain with subtle painted paper texture, intentional empty space for live title and score/buttons.",
+    "jump-win": "Side-view moonlit cut-paper woodland, layered indigo hills, paper pines and scattered warm hanging lanterns. LEFT third: joyful original Panda at the finish on a mossy low wooden stump, holding up a little warm lantern, scarf trailing. Small stitched star pennant at far left. Moonlit path along low foreground, painterly indigo distant hills. RIGHT 43% soft quiet low-detail deep-blue night opening with no trees, no bright stars or subjects, intentional empty space for live result title and buttons.",
+    "lane-win": "Rear-view haunted TOY-ATTIC causeway: EXACTLY three clear converging timber lanes, moonlit rafters, side shelves of old toys, distant warm amber doorway. Original Panda, seen mostly from rear with stitched head seam, little cream tail, rust scarf and plum limbs, has reached warm doorway in upper-left/middle, turns head happily back in three-quarter view and raises one hand. Amber paper firefly motes outside lanes, handmade celebratory stitched star near doorway. RIGHT lower 43% intentionally calm deep-plum side wall/shadow and very low-detail walnut floor for live title/buttons. Read as attic, no forest.",
+    "fight-miss": "Handmade toy-theatre boxing stage: amber footlights, walnut boards, plum curtains, parchment stitch details. Original Panda seated safely on a small stool at LEFT third, shoulders tired but determined, one glove-like plush paw lifting his rust scarf, face wistful but reassuring, no injury, no stars around head. Rabbit in orange waistcoat stands back left offering a small cream towel with sympathetic kind face. Not violent. Right 43% calm low-detail plum curtain, lower floor calm walnut shadow, intentional live retry title/button area.",
+    "jump-miss": "Moonlit paper woodland side-view: layered indigo hills, cut-paper pines at outer edges, a warm lantern. Original Panda has missed a hop but lands safely seated on a soft pile of leaves at LEFT third, complete body, paws slightly raised, a rueful little surprised smile, scarf draped softly; no injury or torn seams. A low paper log at far left suggests obstacle, no falling abyss. RIGHT 43% quiet softly textured indigo hillside/night, no dense objects or bright lights, intentional empty live retry title/button region.",
+    "lane-miss": "Rear-view haunted TOY-ATTIC causeway with EXACTLY three timber lanes converging into warm doorway, moonlit rafters, old toys kept at side. Original Panda sits safely in LEFT foreground beside a toppled little toy block that interrupted his run, rear three-quarter view with face turned back ruefully and hopefully, plush body and rust scarf intact, no injury. Pale moon rim at left, little warm distant doorway. RIGHT lower 43% calm deep plum wall and walnut shadow floor, low detail intentional empty live retry title/button area. No forest."
+  },
+  "raw_masters": {
+    "mother-acting": "mother-acting-master.webp",
+    "father-acting": "father-acting-master.webp",
+    "shadow-acting": "shadow-acting-master.webp",
+    "mother-expressions": "mother-expressions-master.webp",
+    "shadow-expressions": "shadow-expressions-master.webp",
+    "mother-pillow-jumpscare": "mother-pillow-jumpscare-master.webp",
+    "shadow-pillow-jumpscare": "shadow-pillow-jumpscare-master.webp",
+    "father-expressions": "father-expressions-master.webp",
+    "father-pillow-jumpscare": "father-pillow-jumpscare-master.webp",
+    "jump-win": "jump-win-master.webp",
+    "jump-miss": "jump-miss-master.webp",
+    "lane-miss": "lane-miss-master.webp",
+    "fight-miss": "fight-miss-master.webp",
+    "fight-win": "fight-win-master.webp",
+    "lane-win": "lane-win-master.webp"
+  },
+  "candid_limitations": [
+    "Six authored acting keys per threat, not smooth drawn in-between animation. GIF and APNG are art-review loops only.",
+    "All sheets generated at 1536x1024. RGB pose/expression sheets use measured-matte extraction; Father acting master supplied native alpha. Pale eyes explicitly protected in Shadow exports.",
+    "Pose ORA layers each hold a complete newly painted pose, not recovered limb rigs.",
+    "Landscape ORA separates original flattened painting, side/lower readability glazes and hidden safe guides; character and environment inside painting are not separated.",
+    "Portrait variants are honest landscape-crop/layout compositions with sampled quiet paper field, not additional new paintings.",
+    "Mother face remains veiled by hair by design. Her three-quarter watchful and suspicious eye acting is intentionally subtle."
+  ],
+  "alpha_corrections": "Mother enclosed hair-gap matte removed; Shadow uses exterior-connected extraction to preserve pale almond eyes; Father acting uses native master alpha. Thin cream rim highlights remain intentional."
+}

@@ -1,0 +1,2552 @@
+{
+  "scope": "Final art lock. Existing preferred assets corrected in place; previous packages and raw masters retained. No code/runtime changes.",
+  "paintings": [
+    {
+      "path": "assets/minigame-polish/living/rabbit-idle/01.png",
+      "source": "sources/minigame-polish/living/raw/rabbit-idle.webp",
+      "source_crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        0,
+        85
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/rabbit-idle/02.png",
+      "source": "sources/minigame-polish/living/raw/rabbit-idle.webp",
+      "source_crop": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        0,
+        85
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/rabbit-idle/03.png",
+      "source": "sources/minigame-polish/living/raw/rabbit-idle.webp",
+      "source_crop": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        0,
+        85
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/rabbit-idle/04.png",
+      "source": "sources/minigame-polish/living/raw/rabbit-idle.webp",
+      "source_crop": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        0,
+        85
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/rabbit-idle/05.png",
+      "source": "sources/minigame-polish/living/raw/rabbit-idle.webp",
+      "source_crop": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        0,
+        85
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/rabbit-idle/06.png",
+      "source": "sources/minigame-polish/living/raw/rabbit-idle.webp",
+      "source_crop": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        0,
+        85
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-fight-idle/01.png",
+      "source": "sources/minigame-polish/living/raw/panda-fight-idle.webp",
+      "source_crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        0,
+        106
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-fight-idle/02.png",
+      "source": "sources/minigame-polish/living/raw/panda-fight-idle.webp",
+      "source_crop": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        0,
+        106
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-fight-idle/03.png",
+      "source": "sources/minigame-polish/living/raw/panda-fight-idle.webp",
+      "source_crop": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        0,
+        106
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-fight-idle/04.png",
+      "source": "sources/minigame-polish/living/raw/panda-fight-idle.webp",
+      "source_crop": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        0,
+        107
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-fight-idle/05.png",
+      "source": "sources/minigame-polish/living/raw/panda-fight-idle.webp",
+      "source_crop": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        0,
+        107
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-fight-idle/06.png",
+      "source": "sources/minigame-polish/living/raw/panda-fight-idle.webp",
+      "source_crop": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        0,
+        107
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-side-idle/01.png",
+      "source": "sources/minigame-polish/living/raw/panda-side-idle.webp",
+      "source_crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "scale": 1.060546875,
+      "method": "Existing six painted idle keys; one uniform group scale matching profile flight/landing proportions, measured row-ground registration",
+      "translation": [
+        -16,
+        -3
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-side-idle/02.png",
+      "source": "sources/minigame-polish/living/raw/panda-side-idle.webp",
+      "source_crop": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "scale": 1.060546875,
+      "method": "Existing six painted idle keys; one uniform group scale matching profile flight/landing proportions, measured row-ground registration",
+      "translation": [
+        -16,
+        -3
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-side-idle/03.png",
+      "source": "sources/minigame-polish/living/raw/panda-side-idle.webp",
+      "source_crop": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "scale": 1.060546875,
+      "method": "Existing six painted idle keys; one uniform group scale matching profile flight/landing proportions, measured row-ground registration",
+      "translation": [
+        -16,
+        -3
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-side-idle/04.png",
+      "source": "sources/minigame-polish/living/raw/panda-side-idle.webp",
+      "source_crop": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "scale": 1.060546875,
+      "method": "Existing six painted idle keys; one uniform group scale matching profile flight/landing proportions, measured row-ground registration",
+      "translation": [
+        -16,
+        -1
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-side-idle/05.png",
+      "source": "sources/minigame-polish/living/raw/panda-side-idle.webp",
+      "source_crop": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "scale": 1.060546875,
+      "method": "Existing six painted idle keys; one uniform group scale matching profile flight/landing proportions, measured row-ground registration",
+      "translation": [
+        -16,
+        -1
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-side-idle/06.png",
+      "source": "sources/minigame-polish/living/raw/panda-side-idle.webp",
+      "source_crop": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "scale": 1.060546875,
+      "method": "Existing six painted idle keys; one uniform group scale matching profile flight/landing proportions, measured row-ground registration",
+      "translation": [
+        -16,
+        -1
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-rear-idle/01.png",
+      "source": "sources/minigame-polish/living/raw/panda-rear-idle.png",
+      "source_crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        -64,
+        8
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-rear-idle/02.png",
+      "source": "sources/minigame-polish/living/raw/panda-rear-idle.png",
+      "source_crop": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        -64,
+        8
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-rear-idle/03.png",
+      "source": "sources/minigame-polish/living/raw/panda-rear-idle.png",
+      "source_crop": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        -64,
+        8
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-rear-idle/04.png",
+      "source": "sources/minigame-polish/living/raw/panda-rear-idle.png",
+      "source_crop": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        -64,
+        8
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-bank/01.png",
+      "source": "sources/minigame-polish/living/raw/panda-bank.webp",
+      "source_crop": [
+        0,
+        0,
+        384,
+        512
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        0,
+        22
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-bank/02.png",
+      "source": "sources/minigame-polish/living/raw/panda-bank.webp",
+      "source_crop": [
+        384,
+        0,
+        768,
+        512
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        0,
+        22
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-bank/03.png",
+      "source": "sources/minigame-polish/living/raw/panda-bank.webp",
+      "source_crop": [
+        768,
+        0,
+        1152,
+        512
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        0,
+        22
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-bank/04.png",
+      "source": "sources/minigame-polish/living/raw/panda-bank.webp",
+      "source_crop": [
+        1152,
+        0,
+        1536,
+        512
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        0,
+        22
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-bank/05.png",
+      "source": "sources/minigame-polish/living/raw/panda-bank.webp",
+      "source_crop": [
+        0,
+        512,
+        384,
+        1024
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        0,
+        24
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-bank/06.png",
+      "source": "sources/minigame-polish/living/raw/panda-bank.webp",
+      "source_crop": [
+        384,
+        512,
+        768,
+        1024
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        0,
+        24
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-bank/07.png",
+      "source": "sources/minigame-polish/living/raw/panda-bank.webp",
+      "source_crop": [
+        768,
+        512,
+        1152,
+        1024
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        0,
+        24
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-bank/08.png",
+      "source": "sources/minigame-polish/living/raw/panda-bank.webp",
+      "source_crop": [
+        1152,
+        512,
+        1536,
+        1024
+      ],
+      "scale": 1.0,
+      "method": "New painted key; fixed common group scale with measured shared row-ground registration",
+      "translation": [
+        0,
+        24
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/fight/rabbit-impact/01.png",
+      "source": "sources/minigame-polish/fight/raw/rabbit-impact.webp",
+      "source_crop": [
+        0,
+        0,
+        512,
+        768
+      ],
+      "scale": 0.7,
+      "method": "Existing painted key; one fixed group translation corrects sole registration without changing pose or scale",
+      "translation": [
+        77,
+        82
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/fight/rabbit-impact/02.png",
+      "source": "sources/minigame-polish/fight/raw/rabbit-impact.webp",
+      "source_crop": [
+        512,
+        0,
+        1024,
+        768
+      ],
+      "scale": 0.7,
+      "method": "Existing painted key; one fixed group translation corrects sole registration without changing pose or scale",
+      "translation": [
+        77,
+        82
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/fight/rabbit-impact/03.png",
+      "source": "sources/minigame-polish/fight/raw/rabbit-impact.webp",
+      "source_crop": [
+        0,
+        768,
+        512,
+        1536
+      ],
+      "scale": 0.7,
+      "method": "Existing painted key; one fixed group translation corrects sole registration without changing pose or scale",
+      "translation": [
+        77,
+        84
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/fight/rabbit-impact/04.png",
+      "source": "sources/minigame-polish/fight/raw/rabbit-impact.webp",
+      "source_crop": [
+        512,
+        768,
+        1024,
+        1536
+      ],
+      "scale": 0.7,
+      "method": "Existing painted key; one fixed group translation corrects sole registration without changing pose or scale",
+      "translation": [
+        77,
+        84
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/fight/panda-impact/01.png",
+      "source": "sources/minigame-polish/fight/raw/panda-impact.webp",
+      "source_crop": [
+        0,
+        0,
+        512,
+        768
+      ],
+      "scale": 0.7,
+      "method": "Existing painted key; one fixed group translation corrects sole registration without changing pose or scale; one fixed uniform full-group normalization to match locked head/body view dimensions",
+      "translation": [
+        77,
+        77
+      ],
+      "post_registration_group_scale": 1.08,
+      "post_registration_scale_anchor": [
+        256,
+        560
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/fight/panda-impact/02.png",
+      "source": "sources/minigame-polish/fight/raw/panda-impact.webp",
+      "source_crop": [
+        512,
+        0,
+        1024,
+        768
+      ],
+      "scale": 0.7,
+      "method": "Existing painted key; one fixed group translation corrects sole registration without changing pose or scale; one fixed uniform full-group normalization to match locked head/body view dimensions",
+      "translation": [
+        77,
+        77
+      ],
+      "post_registration_group_scale": 1.08,
+      "post_registration_scale_anchor": [
+        256,
+        560
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/fight/panda-impact/03.png",
+      "source": "sources/minigame-polish/fight/raw/panda-impact.webp",
+      "source_crop": [
+        0,
+        768,
+        512,
+        1536
+      ],
+      "scale": 0.7,
+      "method": "Existing painted key; one fixed group translation corrects sole registration without changing pose or scale; one fixed uniform full-group normalization to match locked head/body view dimensions",
+      "translation": [
+        77,
+        101
+      ],
+      "post_registration_group_scale": 1.08,
+      "post_registration_scale_anchor": [
+        256,
+        560
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/fight/panda-impact/04.png",
+      "source": "sources/minigame-polish/fight/raw/panda-impact.webp",
+      "source_crop": [
+        512,
+        768,
+        1024,
+        1536
+      ],
+      "scale": 0.7,
+      "method": "Existing painted key; one fixed group translation corrects sole registration without changing pose or scale; one fixed uniform full-group normalization to match locked head/body view dimensions",
+      "translation": [
+        77,
+        101
+      ],
+      "post_registration_group_scale": 1.08,
+      "post_registration_scale_anchor": [
+        256,
+        560
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/fight/stage-personality/emblem.png",
+      "source": "sources/minigame-polish/fight/raw/stage-personality.webp",
+      "source_crop": [
+        0,
+        0,
+        768,
+        512
+      ],
+      "scale": 1.0,
+      "method": "New painted component, extracted alpha"
+    },
+    {
+      "path": "assets/minigame-polish/fight/stage-personality/audience-left.png",
+      "source": "sources/minigame-polish/fight/raw/stage-personality.webp",
+      "source_crop": [
+        768,
+        0,
+        1536,
+        512
+      ],
+      "scale": 1.0,
+      "method": "New painted component, extracted alpha"
+    },
+    {
+      "path": "assets/minigame-polish/fight/stage-personality/audience-right.png",
+      "source": "sources/minigame-polish/fight/raw/stage-personality.webp",
+      "source_crop": [
+        0,
+        512,
+        768,
+        1024
+      ],
+      "scale": 1.0,
+      "method": "New painted component, extracted alpha"
+    },
+    {
+      "path": "assets/minigame-polish/fight/stage-personality/paper-fan.png",
+      "source": "sources/minigame-polish/fight/raw/stage-personality.webp",
+      "source_crop": [
+        768,
+        512,
+        1536,
+        1024
+      ],
+      "scale": 1.0,
+      "method": "New painted component, extracted alpha"
+    },
+    {
+      "path": "assets/minigame-polish/living/curtain-sway/01.png",
+      "source": "sources/minigame-polish/living/raw/curtain-sway.webp",
+      "source_crop": [
+        0,
+        0,
+        512,
+        768
+      ],
+      "scale": 1.0,
+      "method": "New painted key, measured matte/primary-spill cleanup; common scale and fixed anchor"
+    },
+    {
+      "path": "assets/minigame-polish/living/curtain-sway/02.png",
+      "source": "sources/minigame-polish/living/raw/curtain-sway.webp",
+      "source_crop": [
+        512,
+        0,
+        1024,
+        768
+      ],
+      "scale": 1.0,
+      "method": "New painted key, measured matte/primary-spill cleanup; common scale and fixed anchor"
+    },
+    {
+      "path": "assets/minigame-polish/living/curtain-sway/03.png",
+      "source": "sources/minigame-polish/living/raw/curtain-sway.webp",
+      "source_crop": [
+        0,
+        768,
+        512,
+        1536
+      ],
+      "scale": 1.0,
+      "method": "New painted key, measured matte/primary-spill cleanup; common scale and fixed anchor"
+    },
+    {
+      "path": "assets/minigame-polish/living/curtain-sway/04.png",
+      "source": "sources/minigame-polish/living/raw/curtain-sway.webp",
+      "source_crop": [
+        512,
+        768,
+        1024,
+        1536
+      ],
+      "scale": 1.0,
+      "method": "New painted key, measured matte/primary-spill cleanup; common scale and fixed anchor"
+    },
+    {
+      "path": "assets/minigame-polish/living/lantern-swing/01.png",
+      "source": "sources/minigame-polish/living/raw/lantern-swing.webp",
+      "source_crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "scale": 1.0,
+      "method": "New painted key, measured matte/primary-spill cleanup; common scale and fixed anchor"
+    },
+    {
+      "path": "assets/minigame-polish/living/lantern-swing/02.png",
+      "source": "sources/minigame-polish/living/raw/lantern-swing.webp",
+      "source_crop": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "scale": 1.0,
+      "method": "New painted key, measured matte/primary-spill cleanup; common scale and fixed anchor"
+    },
+    {
+      "path": "assets/minigame-polish/living/lantern-swing/03.png",
+      "source": "sources/minigame-polish/living/raw/lantern-swing.webp",
+      "source_crop": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "scale": 1.0,
+      "method": "New painted key, measured matte/primary-spill cleanup; common scale and fixed anchor"
+    },
+    {
+      "path": "assets/minigame-polish/living/lantern-swing/04.png",
+      "source": "sources/minigame-polish/living/raw/lantern-swing.webp",
+      "source_crop": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "scale": 1.0,
+      "method": "New painted key, measured matte/primary-spill cleanup; common scale and fixed anchor"
+    },
+    {
+      "path": "assets/minigame-polish/living/lantern-swing/05.png",
+      "source": "sources/minigame-polish/living/raw/lantern-swing.webp",
+      "source_crop": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "scale": 1.0,
+      "method": "New painted key, measured matte/primary-spill cleanup; common scale and fixed anchor"
+    },
+    {
+      "path": "assets/minigame-polish/living/lantern-swing/06.png",
+      "source": "sources/minigame-polish/living/raw/lantern-swing.webp",
+      "source_crop": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "scale": 1.0,
+      "method": "New painted key, measured matte/primary-spill cleanup; common scale and fixed anchor"
+    },
+    {
+      "path": "assets/minigame-polish/living/follow-through-parts/panda-ears.png",
+      "source": "sources/minigame-polish/living/raw/follow-through-parts.webp",
+      "source_crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "scale": 1.0,
+      "method": "New painted component, extracted alpha"
+    },
+    {
+      "path": "assets/minigame-polish/living/follow-through-parts/scarf-up.png",
+      "source": "sources/minigame-polish/living/raw/follow-through-parts.webp",
+      "source_crop": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "scale": 1.0,
+      "method": "New painted component, extracted alpha"
+    },
+    {
+      "path": "assets/minigame-polish/living/follow-through-parts/scarf-down.png",
+      "source": "sources/minigame-polish/living/raw/follow-through-parts.webp",
+      "source_crop": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "scale": 1.0,
+      "method": "New painted component, extracted alpha"
+    },
+    {
+      "path": "assets/minigame-polish/living/follow-through-parts/rabbit-ear-back.png",
+      "source": "sources/minigame-polish/living/raw/follow-through-parts.webp",
+      "source_crop": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "scale": 1.0,
+      "method": "New painted component, extracted alpha"
+    },
+    {
+      "path": "assets/minigame-polish/living/follow-through-parts/rabbit-ear-forward.png",
+      "source": "sources/minigame-polish/living/raw/follow-through-parts.webp",
+      "source_crop": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "scale": 1.0,
+      "method": "New painted component, extracted alpha"
+    },
+    {
+      "path": "assets/minigame-polish/living/follow-through-parts/panda-paw.png",
+      "source": "sources/minigame-polish/living/raw/follow-through-parts.webp",
+      "source_crop": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "scale": 1.0,
+      "method": "New painted component, extracted alpha"
+    },
+    {
+      "path": "assets/minigame-polish/living/landing-transition/01.png",
+      "source": "sources/minigame-polish/living/raw/landing-transition.png",
+      "source_crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "scale": 1,
+      "method": "Existing painted key; same fixed -4px group translation registers soles without changing pose",
+      "translation": [
+        0,
+        6
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/landing-transition/02.png",
+      "source": "sources/minigame-polish/living/raw/landing-transition.png",
+      "source_crop": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "scale": 1,
+      "method": "Existing painted key; same fixed -4px group translation registers soles without changing pose",
+      "translation": [
+        0,
+        6
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/landing-transition/03.png",
+      "source": "sources/minigame-polish/living/raw/landing-transition.png",
+      "source_crop": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "scale": 1,
+      "method": "Existing painted key; same fixed -4px group translation registers soles without changing pose",
+      "translation": [
+        0,
+        6
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/landing-transition/04.png",
+      "source": "sources/minigame-polish/living/raw/landing-transition.png",
+      "source_crop": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "scale": 1,
+      "method": "Existing painted key; same fixed -4px group translation registers soles without changing pose",
+      "translation": [
+        0,
+        6
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/profile-jump-flight/01.png",
+      "source": "sources/minigame-polish/living/raw/profile-jump-flight.png",
+      "source_crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "scale": 1,
+      "method": "New painted fixed-profile flight; same common translation; airborne displacement retained",
+      "translation": [
+        0,
+        -9
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/profile-jump-flight/02.png",
+      "source": "sources/minigame-polish/living/raw/profile-jump-flight.png",
+      "source_crop": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "scale": 1,
+      "method": "New painted fixed-profile flight; same common translation; airborne displacement retained",
+      "translation": [
+        0,
+        -9
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/profile-jump-flight/03.png",
+      "source": "sources/minigame-polish/living/raw/profile-jump-flight.png",
+      "source_crop": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "scale": 1,
+      "method": "New painted fixed-profile flight; same common translation; airborne displacement retained",
+      "translation": [
+        0,
+        -9
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/profile-jump-flight/04.png",
+      "source": "sources/minigame-polish/living/raw/profile-jump-flight.png",
+      "source_crop": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "scale": 1,
+      "method": "New painted fixed-profile flight; same common translation; airborne displacement retained",
+      "translation": [
+        0,
+        -9
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-side-run/01.png",
+      "source": "sources/complete-edition/panda-motion/side-run-fixed-profile-master.webp",
+      "source_crop": [
+        0,
+        0,
+        384,
+        512
+      ],
+      "scale": 1,
+      "translation": [
+        64,
+        15
+      ],
+      "method": "Reused existing painted fixed-view run key; same per-row sole registration correction, not a new painting"
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-side-run/02.png",
+      "source": "sources/complete-edition/panda-motion/side-run-fixed-profile-master.webp",
+      "source_crop": [
+        384,
+        0,
+        768,
+        512
+      ],
+      "scale": 1,
+      "translation": [
+        64,
+        15
+      ],
+      "method": "Reused existing painted fixed-view run key; same per-row sole registration correction, not a new painting"
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-side-run/03.png",
+      "source": "sources/complete-edition/panda-motion/side-run-fixed-profile-master.webp",
+      "source_crop": [
+        768,
+        0,
+        1152,
+        512
+      ],
+      "scale": 1,
+      "translation": [
+        64,
+        15
+      ],
+      "method": "Reused existing painted fixed-view run key; same per-row sole registration correction, not a new painting"
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-side-run/04.png",
+      "source": "sources/complete-edition/panda-motion/side-run-fixed-profile-master.webp",
+      "source_crop": [
+        1152,
+        0,
+        1536,
+        512
+      ],
+      "scale": 1,
+      "translation": [
+        64,
+        15
+      ],
+      "method": "Reused existing painted fixed-view run key; same per-row sole registration correction, not a new painting"
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-side-run/05.png",
+      "source": "sources/complete-edition/panda-motion/side-run-fixed-profile-master.webp",
+      "source_crop": [
+        0,
+        512,
+        384,
+        1024
+      ],
+      "scale": 1,
+      "translation": [
+        64,
+        12
+      ],
+      "method": "Reused existing painted fixed-view run key; same per-row sole registration correction, not a new painting"
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-side-run/06.png",
+      "source": "sources/complete-edition/panda-motion/side-run-fixed-profile-master.webp",
+      "source_crop": [
+        384,
+        512,
+        768,
+        1024
+      ],
+      "scale": 1,
+      "translation": [
+        64,
+        12
+      ],
+      "method": "Reused existing painted fixed-view run key; same per-row sole registration correction, not a new painting"
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-side-run/07.png",
+      "source": "sources/complete-edition/panda-motion/side-run-fixed-profile-master.webp",
+      "source_crop": [
+        768,
+        512,
+        1152,
+        1024
+      ],
+      "scale": 1,
+      "translation": [
+        64,
+        12
+      ],
+      "method": "Reused existing painted fixed-view run key; same per-row sole registration correction, not a new painting"
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-side-run/08.png",
+      "source": "sources/complete-edition/panda-motion/side-run-fixed-profile-master.webp",
+      "source_crop": [
+        1152,
+        512,
+        1536,
+        1024
+      ],
+      "scale": 1,
+      "translation": [
+        64,
+        12
+      ],
+      "method": "Reused existing painted fixed-view run key; same per-row sole registration correction, not a new painting"
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-rear-run/01.png",
+      "source": "sources/complete-edition/panda-motion/rear-run-master-continuity-corrected.webp",
+      "source_crop": [
+        0,
+        0,
+        384,
+        512
+      ],
+      "scale": 1,
+      "translation": [
+        0,
+        15
+      ],
+      "method": "Reused existing painted fixed-view run key; same per-row sole registration correction, not a new painting; one fixed uniform full-group normalization to match locked head/body view dimensions",
+      "post_registration_group_scale": 1.1,
+      "post_registration_scale_anchor": [
+        192,
+        480
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-rear-run/02.png",
+      "source": "sources/complete-edition/panda-motion/rear-run-master-continuity-corrected.webp",
+      "source_crop": [
+        384,
+        0,
+        768,
+        512
+      ],
+      "scale": 1,
+      "translation": [
+        0,
+        15
+      ],
+      "method": "Reused existing painted fixed-view run key; same per-row sole registration correction, not a new painting; one fixed uniform full-group normalization to match locked head/body view dimensions",
+      "post_registration_group_scale": 1.1,
+      "post_registration_scale_anchor": [
+        192,
+        480
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-rear-run/03.png",
+      "source": "sources/complete-edition/panda-motion/rear-run-master-continuity-corrected.webp",
+      "source_crop": [
+        768,
+        0,
+        1152,
+        512
+      ],
+      "scale": 1,
+      "translation": [
+        0,
+        15
+      ],
+      "method": "Reused existing painted fixed-view run key; same per-row sole registration correction, not a new painting; one fixed uniform full-group normalization to match locked head/body view dimensions",
+      "post_registration_group_scale": 1.1,
+      "post_registration_scale_anchor": [
+        192,
+        480
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-rear-run/04.png",
+      "source": "sources/complete-edition/panda-motion/rear-run-master-continuity-corrected.webp",
+      "source_crop": [
+        1152,
+        0,
+        1536,
+        512
+      ],
+      "scale": 1,
+      "translation": [
+        0,
+        15
+      ],
+      "method": "Reused existing painted fixed-view run key; same per-row sole registration correction, not a new painting; one fixed uniform full-group normalization to match locked head/body view dimensions",
+      "post_registration_group_scale": 1.1,
+      "post_registration_scale_anchor": [
+        192,
+        480
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-rear-run/05.png",
+      "source": "sources/complete-edition/panda-motion/rear-run-master-continuity-corrected.webp",
+      "source_crop": [
+        0,
+        512,
+        384,
+        1024
+      ],
+      "scale": 1,
+      "translation": [
+        0,
+        15
+      ],
+      "method": "Reused existing painted fixed-view run key; same per-row sole registration correction, not a new painting; one fixed uniform full-group normalization to match locked head/body view dimensions",
+      "post_registration_group_scale": 1.1,
+      "post_registration_scale_anchor": [
+        192,
+        480
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-rear-run/06.png",
+      "source": "sources/complete-edition/panda-motion/rear-run-master-continuity-corrected.webp",
+      "source_crop": [
+        384,
+        512,
+        768,
+        1024
+      ],
+      "scale": 1,
+      "translation": [
+        0,
+        15
+      ],
+      "method": "Reused existing painted fixed-view run key; same per-row sole registration correction, not a new painting; one fixed uniform full-group normalization to match locked head/body view dimensions",
+      "post_registration_group_scale": 1.1,
+      "post_registration_scale_anchor": [
+        192,
+        480
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-rear-run/07.png",
+      "source": "sources/complete-edition/panda-motion/rear-run-master-continuity-corrected.webp",
+      "source_crop": [
+        768,
+        512,
+        1152,
+        1024
+      ],
+      "scale": 1,
+      "translation": [
+        0,
+        15
+      ],
+      "method": "Reused existing painted fixed-view run key; same per-row sole registration correction, not a new painting; one fixed uniform full-group normalization to match locked head/body view dimensions",
+      "post_registration_group_scale": 1.1,
+      "post_registration_scale_anchor": [
+        192,
+        480
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/living/panda-rear-run/08.png",
+      "source": "sources/complete-edition/panda-motion/rear-run-master-continuity-corrected.webp",
+      "source_crop": [
+        1152,
+        512,
+        1536,
+        1024
+      ],
+      "scale": 1,
+      "translation": [
+        0,
+        15
+      ],
+      "method": "Reused existing painted fixed-view run key; same per-row sole registration correction, not a new painting; one fixed uniform full-group normalization to match locked head/body view dimensions",
+      "post_registration_group_scale": 1.1,
+      "post_registration_scale_anchor": [
+        192,
+        480
+      ]
+    }
+  ],
+  "registration": {
+    "rabbit-idle": {
+      "row_source_ground": [
+        475.0,
+        475.0
+      ],
+      "scale": 1.0,
+      "translations": [
+        [
+          0,
+          85
+        ],
+        [
+          0,
+          85
+        ],
+        [
+          0,
+          85
+        ],
+        [
+          0,
+          85
+        ],
+        [
+          0,
+          85
+        ],
+        [
+          0,
+          85
+        ]
+      ],
+      "anchor": [
+        256,
+        560
+      ]
+    },
+    "panda-fight-idle": {
+      "row_source_ground": [
+        454.0,
+        453.0
+      ],
+      "scale": 1.0,
+      "translations": [
+        [
+          0,
+          106
+        ],
+        [
+          0,
+          106
+        ],
+        [
+          0,
+          106
+        ],
+        [
+          0,
+          107
+        ],
+        [
+          0,
+          107
+        ],
+        [
+          0,
+          107
+        ]
+      ],
+      "anchor": [
+        256,
+        560
+      ]
+    },
+    "panda-side-idle": {
+      "row_source_ground": [
+        455.0,
+        454.0
+      ],
+      "scale": 1.060546875,
+      "translations": [
+        [
+          -16,
+          -3
+        ],
+        [
+          -16,
+          -3
+        ],
+        [
+          -16,
+          -3
+        ],
+        [
+          -16,
+          -1
+        ],
+        [
+          -16,
+          -1
+        ],
+        [
+          -16,
+          -1
+        ]
+      ],
+      "anchor": [
+        256,
+        480
+      ]
+    },
+    "panda-rear-idle": {
+      "row_source_ground": [
+        472,
+        472
+      ],
+      "scale": 1.0,
+      "translations": [
+        [
+          -64,
+          8
+        ],
+        [
+          -64,
+          8
+        ],
+        [
+          -64,
+          8
+        ],
+        [
+          -64,
+          8
+        ]
+      ],
+      "anchor": [
+        192,
+        480
+      ],
+      "reason": "One group-scale correction to match full bank head/body dimensions, not per-frame fitting"
+    },
+    "panda-bank": {
+      "row_source_ground": [
+        458.0,
+        456.5
+      ],
+      "scale": 1.0,
+      "translations": [
+        [
+          0,
+          22
+        ],
+        [
+          0,
+          22
+        ],
+        [
+          0,
+          22
+        ],
+        [
+          0,
+          22
+        ],
+        [
+          0,
+          24
+        ],
+        [
+          0,
+          24
+        ],
+        [
+          0,
+          24
+        ],
+        [
+          0,
+          24
+        ]
+      ],
+      "anchor": [
+        192,
+        480
+      ]
+    },
+    "rabbit-impact": {
+      "row_source_ground": [
+        679.0,
+        676.0
+      ],
+      "scale": 0.7,
+      "translations": [
+        [
+          77,
+          82
+        ],
+        [
+          77,
+          82
+        ],
+        [
+          77,
+          84
+        ],
+        [
+          77,
+          84
+        ]
+      ],
+      "anchor": [
+        256,
+        560
+      ]
+    },
+    "panda-impact": {
+      "row_source_ground": [
+        685.5,
+        651.0
+      ],
+      "scale": 0.7,
+      "translations": [
+        [
+          77,
+          77
+        ],
+        [
+          77,
+          77
+        ],
+        [
+          77,
+          101
+        ],
+        [
+          77,
+          101
+        ]
+      ],
+      "anchor": [
+        256,
+        560
+      ],
+      "final_uniform_group_scale": 1.08,
+      "final_scale_anchor": [
+        256,
+        560
+      ]
+    },
+    "landing-transition": {
+      "scale": 1,
+      "translations": [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "reason": "Same group correction; preserve actual crouch and first run step"
+    },
+    "panda-rear-run": {
+      "anchor": [
+        192,
+        480
+      ],
+      "canvas": [
+        384,
+        512
+      ],
+      "final_uniform_group_scale": 1.1,
+      "final_scale_anchor": [
+        192,
+        480
+      ]
+    }
+  },
+  "contact": {
+    "rabbit_root_x": 390,
+    "panda_root_x": 575,
+    "actor_scale": 0.75,
+    "ground_y": 401,
+    "fist_contact": [
+      512,
+      235.75
+    ]
+  },
+  "playback_notes": [
+    "All body keys are actually painted source drawings, not mirrored/warped frame substitutes.",
+    "Right curtain is a declared mirrored scenery derivative of the painted left curtain; not an additional independent drawing.",
+    "Lantern keys also receive a 1.25-degree anchored staging swing; those transforms are not additional paintings.",
+    "Leaf scene playback ping-pongs the four actual paintings to avoid the source reset.",
+    "Jump root lift and log scroll, and Lane horizontal positions, are artwork staging only; no gameplay integration or timing change."
+  ],
+  "timelines": {
+    "fight": [
+      {
+        "mode": "idle",
+        "rabbit_sequence": "rabbit-idle",
+        "rabbit_key": 1,
+        "panda_sequence": "panda-fight-idle",
+        "panda_key": 1,
+        "ms": 220,
+        "ambient_phase": 0
+      },
+      {
+        "mode": "idle",
+        "rabbit_sequence": "rabbit-idle",
+        "rabbit_key": 2,
+        "panda_sequence": "panda-fight-idle",
+        "panda_key": 2,
+        "ms": 160,
+        "ambient_phase": 0
+      },
+      {
+        "mode": "idle",
+        "rabbit_sequence": "rabbit-idle",
+        "rabbit_key": 3,
+        "panda_sequence": "panda-fight-idle",
+        "panda_key": 3,
+        "ms": 85,
+        "ambient_phase": 1
+      },
+      {
+        "mode": "idle",
+        "rabbit_sequence": "rabbit-idle",
+        "rabbit_key": 4,
+        "panda_sequence": "panda-fight-idle",
+        "panda_key": 4,
+        "ms": 140,
+        "ambient_phase": 1
+      },
+      {
+        "mode": "idle",
+        "rabbit_sequence": "rabbit-idle",
+        "rabbit_key": 5,
+        "panda_sequence": "panda-fight-idle",
+        "panda_key": 5,
+        "ms": 200,
+        "ambient_phase": 2
+      },
+      {
+        "mode": "idle",
+        "rabbit_sequence": "rabbit-idle",
+        "rabbit_key": 6,
+        "panda_sequence": "panda-fight-idle",
+        "panda_key": 6,
+        "ms": 300,
+        "ambient_phase": 3
+      },
+      {
+        "mode": "idle",
+        "rabbit_sequence": "rabbit-idle",
+        "rabbit_key": 1,
+        "panda_sequence": "panda-fight-idle",
+        "panda_key": 1,
+        "ms": 220,
+        "ambient_phase": 4
+      },
+      {
+        "mode": "idle",
+        "rabbit_sequence": "rabbit-idle",
+        "rabbit_key": 2,
+        "panda_sequence": "panda-fight-idle",
+        "panda_key": 2,
+        "ms": 160,
+        "ambient_phase": 5
+      },
+      {
+        "mode": "idle",
+        "rabbit_sequence": "rabbit-idle",
+        "rabbit_key": 3,
+        "panda_sequence": "panda-fight-idle",
+        "panda_key": 3,
+        "ms": 85,
+        "ambient_phase": 5
+      },
+      {
+        "mode": "idle",
+        "rabbit_sequence": "rabbit-idle",
+        "rabbit_key": 4,
+        "panda_sequence": "panda-fight-idle",
+        "panda_key": 4,
+        "ms": 140,
+        "ambient_phase": 6
+      },
+      {
+        "mode": "idle",
+        "rabbit_sequence": "rabbit-idle",
+        "rabbit_key": 5,
+        "panda_sequence": "panda-fight-idle",
+        "panda_key": 5,
+        "ms": 200,
+        "ambient_phase": 6
+      },
+      {
+        "mode": "idle",
+        "rabbit_sequence": "rabbit-idle",
+        "rabbit_key": 6,
+        "panda_sequence": "panda-fight-idle",
+        "panda_key": 6,
+        "ms": 300,
+        "ambient_phase": 7
+      },
+      {
+        "mode": "attack",
+        "rabbit_sequence": "rabbit-impact",
+        "rabbit_key": 1,
+        "panda_sequence": "panda-fight-idle",
+        "panda_key": 1,
+        "ms": 110,
+        "ambient_phase": 8
+      },
+      {
+        "mode": "attack",
+        "rabbit_sequence": "rabbit-impact",
+        "rabbit_key": 2,
+        "panda_sequence": "panda-impact",
+        "panda_key": 1,
+        "ms": 75,
+        "ambient_phase": 9
+      },
+      {
+        "mode": "attack",
+        "rabbit_sequence": "rabbit-impact",
+        "rabbit_key": 3,
+        "panda_sequence": "panda-impact",
+        "panda_key": 2,
+        "ms": 140,
+        "ambient_phase": 9
+      },
+      {
+        "mode": "attack",
+        "rabbit_sequence": "rabbit-impact",
+        "rabbit_key": 4,
+        "panda_sequence": "panda-impact",
+        "panda_key": 3,
+        "ms": 220,
+        "ambient_phase": 10
+      },
+      {
+        "mode": "recovered guard",
+        "rabbit_key": 1,
+        "panda_key": 4,
+        "ms": 180,
+        "ambient_phase": 10
+      },
+      {
+        "mode": "blink into idle",
+        "rabbit_key": 3,
+        "panda_key": 3,
+        "ms": 85,
+        "ambient_phase": 11
+      }
+    ],
+    "jump": [
+      {
+        "mode": "idle",
+        "sequence": "panda-side-idle",
+        "key": 1,
+        "ms": 220,
+        "root_lift": 0,
+        "log_x": 1072,
+        "ambient_phase": 0
+      },
+      {
+        "mode": "idle",
+        "sequence": "panda-side-idle",
+        "key": 2,
+        "ms": 160,
+        "root_lift": 0,
+        "log_x": 1072,
+        "ambient_phase": 0
+      },
+      {
+        "mode": "idle",
+        "sequence": "panda-side-idle",
+        "key": 3,
+        "ms": 85,
+        "root_lift": 0,
+        "log_x": 1072,
+        "ambient_phase": 1
+      },
+      {
+        "mode": "idle",
+        "sequence": "panda-side-idle",
+        "key": 4,
+        "ms": 140,
+        "root_lift": 0,
+        "log_x": 1072,
+        "ambient_phase": 1
+      },
+      {
+        "mode": "idle",
+        "sequence": "panda-side-idle",
+        "key": 5,
+        "ms": 200,
+        "root_lift": 0,
+        "log_x": 1072,
+        "ambient_phase": 2
+      },
+      {
+        "mode": "idle",
+        "sequence": "panda-side-idle",
+        "key": 6,
+        "ms": 300,
+        "root_lift": 0,
+        "log_x": 1072,
+        "ambient_phase": 3
+      },
+      {
+        "mode": "run into jump",
+        "sequence": "panda-side-run",
+        "key": 1,
+        "ms": 85,
+        "root_lift": 0,
+        "log_x": 1016,
+        "ambient_phase": 4
+      },
+      {
+        "mode": "run into jump",
+        "sequence": "panda-side-run",
+        "key": 2,
+        "ms": 70,
+        "root_lift": 0,
+        "log_x": 964,
+        "ambient_phase": 4
+      },
+      {
+        "mode": "run into jump",
+        "sequence": "panda-side-run",
+        "key": 3,
+        "ms": 70,
+        "root_lift": 0,
+        "log_x": 912,
+        "ambient_phase": 4
+      },
+      {
+        "mode": "run into jump",
+        "sequence": "panda-side-run",
+        "key": 4,
+        "ms": 85,
+        "root_lift": 0,
+        "log_x": 860,
+        "ambient_phase": 4
+      },
+      {
+        "mode": "run into jump",
+        "sequence": "panda-side-run",
+        "key": 5,
+        "ms": 85,
+        "root_lift": 0,
+        "log_x": 808,
+        "ambient_phase": 5
+      },
+      {
+        "mode": "run into jump",
+        "sequence": "panda-side-run",
+        "key": 6,
+        "ms": 70,
+        "root_lift": 0,
+        "log_x": 756,
+        "ambient_phase": 5
+      },
+      {
+        "mode": "run into jump",
+        "sequence": "panda-side-run",
+        "key": 7,
+        "ms": 70,
+        "root_lift": 0,
+        "log_x": 704,
+        "ambient_phase": 5
+      },
+      {
+        "mode": "run into jump",
+        "sequence": "panda-side-run",
+        "key": 8,
+        "ms": 85,
+        "root_lift": 0,
+        "log_x": 657,
+        "ambient_phase": 6
+      },
+      {
+        "mode": "flight over log",
+        "sequence": "profile-jump-flight",
+        "key": 1,
+        "ms": 90,
+        "root_lift": 0,
+        "log_x": 560,
+        "ambient_phase": 6
+      },
+      {
+        "mode": "flight over log",
+        "sequence": "profile-jump-flight",
+        "key": 2,
+        "ms": 110,
+        "root_lift": 24,
+        "log_x": 430,
+        "ambient_phase": 6
+      },
+      {
+        "mode": "flight over log",
+        "sequence": "profile-jump-flight",
+        "key": 3,
+        "ms": 150,
+        "root_lift": 40,
+        "log_x": 323,
+        "ambient_phase": 7
+      },
+      {
+        "mode": "flight over log",
+        "sequence": "profile-jump-flight",
+        "key": 4,
+        "ms": 120,
+        "root_lift": 20,
+        "log_x": 230,
+        "ambient_phase": 7
+      },
+      {
+        "mode": "landing into run",
+        "sequence": "landing-transition",
+        "key": 1,
+        "ms": 100,
+        "root_lift": 0,
+        "log_x": 150,
+        "ambient_phase": 8
+      },
+      {
+        "mode": "landing into run",
+        "sequence": "landing-transition",
+        "key": 2,
+        "ms": 120,
+        "root_lift": 0,
+        "log_x": 90,
+        "ambient_phase": 8
+      },
+      {
+        "mode": "landing into run",
+        "sequence": "landing-transition",
+        "key": 3,
+        "ms": 160,
+        "root_lift": 0,
+        "log_x": 20,
+        "ambient_phase": 9
+      },
+      {
+        "mode": "landing into run",
+        "sequence": "landing-transition",
+        "key": 4,
+        "ms": 160,
+        "root_lift": 0,
+        "log_x": -60,
+        "ambient_phase": 9
+      },
+      {
+        "mode": "run after landing",
+        "sequence": "panda-side-run",
+        "key": 1,
+        "ms": 85,
+        "root_lift": 0,
+        "log_x": -60,
+        "ambient_phase": 10
+      },
+      {
+        "mode": "run after landing",
+        "sequence": "panda-side-run",
+        "key": 2,
+        "ms": 70,
+        "root_lift": 0,
+        "log_x": -60,
+        "ambient_phase": 10
+      },
+      {
+        "mode": "run after landing",
+        "sequence": "panda-side-run",
+        "key": 3,
+        "ms": 70,
+        "root_lift": 0,
+        "log_x": -60,
+        "ambient_phase": 10
+      },
+      {
+        "mode": "run after landing",
+        "sequence": "panda-side-run",
+        "key": 4,
+        "ms": 85,
+        "root_lift": 0,
+        "log_x": -60,
+        "ambient_phase": 11
+      },
+      {
+        "mode": "run after landing",
+        "sequence": "panda-side-run",
+        "key": 5,
+        "ms": 85,
+        "root_lift": 0,
+        "log_x": -60,
+        "ambient_phase": 11
+      },
+      {
+        "mode": "run after landing",
+        "sequence": "panda-side-run",
+        "key": 6,
+        "ms": 70,
+        "root_lift": 0,
+        "log_x": -60,
+        "ambient_phase": 11
+      },
+      {
+        "mode": "run after landing",
+        "sequence": "panda-side-run",
+        "key": 7,
+        "ms": 70,
+        "root_lift": 0,
+        "log_x": -60,
+        "ambient_phase": 11
+      },
+      {
+        "mode": "run after landing",
+        "sequence": "panda-side-run",
+        "key": 8,
+        "ms": 85,
+        "root_lift": 0,
+        "log_x": -60,
+        "ambient_phase": 12
+      },
+      {
+        "mode": "settle to idle",
+        "sequence": "landing-transition",
+        "key": 1,
+        "ms": 90,
+        "root_lift": 0,
+        "log_x": -60,
+        "ambient_phase": 12
+      },
+      {
+        "mode": "settle to idle",
+        "sequence": "landing-transition",
+        "key": 2,
+        "ms": 110,
+        "root_lift": 0,
+        "log_x": -60,
+        "ambient_phase": 12
+      },
+      {
+        "mode": "settle to idle",
+        "sequence": "landing-transition",
+        "key": 3,
+        "ms": 160,
+        "root_lift": 0,
+        "log_x": -60,
+        "ambient_phase": 13
+      },
+      {
+        "mode": "idle tail",
+        "sequence": "panda-side-idle",
+        "key": 1,
+        "ms": 220,
+        "root_lift": 0,
+        "log_x": -60,
+        "ambient_phase": 13
+      },
+      {
+        "mode": "idle tail",
+        "sequence": "panda-side-idle",
+        "key": 2,
+        "ms": 160,
+        "root_lift": 0,
+        "log_x": -60,
+        "ambient_phase": 14
+      },
+      {
+        "mode": "idle tail",
+        "sequence": "panda-side-idle",
+        "key": 3,
+        "ms": 85,
+        "root_lift": 0,
+        "log_x": -60,
+        "ambient_phase": 15
+      },
+      {
+        "mode": "idle tail",
+        "sequence": "panda-side-idle",
+        "key": 4,
+        "ms": 140,
+        "root_lift": 0,
+        "log_x": -60,
+        "ambient_phase": 15
+      },
+      {
+        "mode": "idle tail",
+        "sequence": "panda-side-idle",
+        "key": 5,
+        "ms": 200,
+        "root_lift": 0,
+        "log_x": -60,
+        "ambient_phase": 16
+      },
+      {
+        "mode": "idle tail",
+        "sequence": "panda-side-idle",
+        "key": 6,
+        "ms": 300,
+        "root_lift": 0,
+        "log_x": -60,
+        "ambient_phase": 16
+      }
+    ],
+    "lane": [
+      {
+        "mode": "rear breathing",
+        "sequence": "panda-rear-idle",
+        "key": 1,
+        "ms": 280,
+        "x": 508
+      },
+      {
+        "mode": "rear breathing",
+        "sequence": "panda-rear-idle",
+        "key": 2,
+        "ms": 230,
+        "x": 508
+      },
+      {
+        "mode": "rear breathing",
+        "sequence": "panda-rear-idle",
+        "key": 3,
+        "ms": 250,
+        "x": 508
+      },
+      {
+        "mode": "rear breathing",
+        "sequence": "panda-rear-idle",
+        "key": 4,
+        "ms": 350,
+        "x": 508
+      },
+      {
+        "mode": "run into bank",
+        "sequence": "panda-rear-run",
+        "key": 1,
+        "ms": 85,
+        "x": 508
+      },
+      {
+        "mode": "run into bank",
+        "sequence": "panda-rear-run",
+        "key": 2,
+        "ms": 70,
+        "x": 508
+      },
+      {
+        "mode": "run into bank",
+        "sequence": "panda-rear-run",
+        "key": 3,
+        "ms": 70,
+        "x": 508
+      },
+      {
+        "mode": "run into bank",
+        "sequence": "panda-rear-run",
+        "key": 4,
+        "ms": 85,
+        "x": 508
+      },
+      {
+        "mode": "run into bank",
+        "sequence": "panda-rear-run",
+        "key": 5,
+        "ms": 85,
+        "x": 508
+      },
+      {
+        "mode": "run into bank",
+        "sequence": "panda-rear-run",
+        "key": 6,
+        "ms": 70,
+        "x": 508
+      },
+      {
+        "mode": "run into bank",
+        "sequence": "panda-rear-run",
+        "key": 7,
+        "ms": 70,
+        "x": 508
+      },
+      {
+        "mode": "run into bank",
+        "sequence": "panda-rear-run",
+        "key": 8,
+        "ms": 85,
+        "x": 508
+      },
+      {
+        "mode": "right bank",
+        "sequence": "panda-bank",
+        "key": 5,
+        "ms": 90,
+        "x": 508
+      },
+      {
+        "mode": "right bank",
+        "sequence": "panda-bank",
+        "key": 6,
+        "ms": 110,
+        "x": 610
+      },
+      {
+        "mode": "right bank",
+        "sequence": "panda-bank",
+        "key": 7,
+        "ms": 110,
+        "x": 770
+      },
+      {
+        "mode": "right bank",
+        "sequence": "panda-bank",
+        "key": 8,
+        "ms": 160,
+        "x": 871
+      },
+      {
+        "mode": "right lane run",
+        "sequence": "panda-rear-run",
+        "key": 1,
+        "ms": 85,
+        "x": 871
+      },
+      {
+        "mode": "right lane run",
+        "sequence": "panda-rear-run",
+        "key": 2,
+        "ms": 70,
+        "x": 871
+      },
+      {
+        "mode": "right lane run",
+        "sequence": "panda-rear-run",
+        "key": 3,
+        "ms": 70,
+        "x": 871
+      },
+      {
+        "mode": "right lane run",
+        "sequence": "panda-rear-run",
+        "key": 4,
+        "ms": 85,
+        "x": 871
+      },
+      {
+        "mode": "right lane run",
+        "sequence": "panda-rear-run",
+        "key": 5,
+        "ms": 85,
+        "x": 871
+      },
+      {
+        "mode": "right lane run",
+        "sequence": "panda-rear-run",
+        "key": 6,
+        "ms": 70,
+        "x": 871
+      },
+      {
+        "mode": "right lane run",
+        "sequence": "panda-rear-run",
+        "key": 7,
+        "ms": 70,
+        "x": 871
+      },
+      {
+        "mode": "right lane run",
+        "sequence": "panda-rear-run",
+        "key": 8,
+        "ms": 85,
+        "x": 871
+      },
+      {
+        "mode": "left return bank",
+        "sequence": "panda-bank",
+        "key": 1,
+        "ms": 90,
+        "x": 871
+      },
+      {
+        "mode": "left return bank",
+        "sequence": "panda-bank",
+        "key": 2,
+        "ms": 110,
+        "x": 770
+      },
+      {
+        "mode": "left return bank",
+        "sequence": "panda-bank",
+        "key": 3,
+        "ms": 110,
+        "x": 610
+      },
+      {
+        "mode": "left return bank",
+        "sequence": "panda-bank",
+        "key": 4,
+        "ms": 160,
+        "x": 508
+      },
+      {
+        "mode": "center lane run",
+        "sequence": "panda-rear-run",
+        "key": 1,
+        "ms": 85,
+        "x": 508
+      },
+      {
+        "mode": "center lane run",
+        "sequence": "panda-rear-run",
+        "key": 2,
+        "ms": 70,
+        "x": 508
+      },
+      {
+        "mode": "center lane run",
+        "sequence": "panda-rear-run",
+        "key": 3,
+        "ms": 70,
+        "x": 508
+      },
+      {
+        "mode": "center lane run",
+        "sequence": "panda-rear-run",
+        "key": 4,
+        "ms": 85,
+        "x": 508
+      },
+      {
+        "mode": "center lane run",
+        "sequence": "panda-rear-run",
+        "key": 5,
+        "ms": 85,
+        "x": 508
+      },
+      {
+        "mode": "center lane run",
+        "sequence": "panda-rear-run",
+        "key": 6,
+        "ms": 70,
+        "x": 508
+      },
+      {
+        "mode": "center lane run",
+        "sequence": "panda-rear-run",
+        "key": 7,
+        "ms": 70,
+        "x": 508
+      },
+      {
+        "mode": "center lane run",
+        "sequence": "panda-rear-run",
+        "key": 8,
+        "ms": 85,
+        "x": 508
+      },
+      {
+        "mode": "rear idle tail",
+        "sequence": "panda-rear-idle",
+        "key": 1,
+        "ms": 280,
+        "x": 508
+      },
+      {
+        "mode": "rear idle tail",
+        "sequence": "panda-rear-idle",
+        "key": 2,
+        "ms": 230,
+        "x": 508
+      },
+      {
+        "mode": "rear idle tail",
+        "sequence": "panda-rear-idle",
+        "key": 3,
+        "ms": 250,
+        "x": 508
+      },
+      {
+        "mode": "rear idle tail",
+        "sequence": "panda-rear-idle",
+        "key": 4,
+        "ms": 350,
+        "x": 508
+      }
+    ]
+  },
+  "status": "art-locked",
+  "final_corrections": {
+    "pose_registration": [
+      {
+        "sequence": "rabbit-impact",
+        "correction": "Whole group sole registration",
+        "dy": -3
+      },
+      {
+        "sequence": "panda-impact",
+        "correction": "Whole group sole registration",
+        "dy": -3
+      },
+      {
+        "sequence": "landing-transition",
+        "correction": "Whole group sole registration",
+        "dy": -4
+      },
+      {
+        "sequence": "panda-side-idle",
+        "correction": "Uniform whole-group profile size normalization",
+        "scale": 1.060546875
+      },
+      {
+        "sequence": "panda-rear-run",
+        "correction": "One fixed whole-group head/body size normalization observed during actual browser playback",
+        "scale": 1.1,
+        "anchor": [
+          192,
+          480
+        ]
+      },
+      {
+        "sequence": "panda-impact",
+        "correction": "One fixed whole-group head/body size normalization observed during actual browser playback",
+        "scale": 1.08,
+        "anchor": [
+          256,
+          560
+        ]
+      }
+    ],
+    "run_registration": [
+      {
+        "old": "assets/complete-edition/panda-motion/side-run/01-left-contact.png",
+        "preferred": "assets/minigame-polish/living/panda-side-run/01.png",
+        "dy": -1,
+        "frame_role": "left-contact"
+      },
+      {
+        "old": "assets/complete-edition/panda-motion/side-run/02-left-down.png",
+        "preferred": "assets/minigame-polish/living/panda-side-run/02.png",
+        "dy": -1,
+        "frame_role": "left-down"
+      },
+      {
+        "old": "assets/complete-edition/panda-motion/side-run/03-right-passing.png",
+        "preferred": "assets/minigame-polish/living/panda-side-run/03.png",
+        "dy": -1,
+        "frame_role": "right-passing"
+      },
+      {
+        "old": "assets/complete-edition/panda-motion/side-run/04-right-flight.png",
+        "preferred": "assets/minigame-polish/living/panda-side-run/04.png",
+        "dy": -1,
+        "frame_role": "right-flight"
+      },
+      {
+        "old": "assets/complete-edition/panda-motion/side-run/05-right-contact.png",
+        "preferred": "assets/minigame-polish/living/panda-side-run/05.png",
+        "dy": 2,
+        "frame_role": "right-contact"
+      },
+      {
+        "old": "assets/complete-edition/panda-motion/side-run/06-right-down.png",
+        "preferred": "assets/minigame-polish/living/panda-side-run/06.png",
+        "dy": 2,
+        "frame_role": "right-down"
+      },
+      {
+        "old": "assets/complete-edition/panda-motion/side-run/07-left-passing.png",
+        "preferred": "assets/minigame-polish/living/panda-side-run/07.png",
+        "dy": 2,
+        "frame_role": "left-passing"
+      },
+      {
+        "old": "assets/complete-edition/panda-motion/side-run/08-left-flight.png",
+        "preferred": "assets/minigame-polish/living/panda-side-run/08.png",
+        "dy": 2,
+        "frame_role": "left-flight"
+      },
+      {
+        "old": "assets/complete-edition/panda-motion/rear-run/01-left-contact.png",
+        "preferred": "assets/minigame-polish/living/panda-rear-run/01.png",
+        "dy": -3,
+        "frame_role": "left-contact"
+      },
+      {
+        "old": "assets/complete-edition/panda-motion/rear-run/02-left-down.png",
+        "preferred": "assets/minigame-polish/living/panda-rear-run/02.png",
+        "dy": -3,
+        "frame_role": "left-down"
+      },
+      {
+        "old": "assets/complete-edition/panda-motion/rear-run/03-right-passing.png",
+        "preferred": "assets/minigame-polish/living/panda-rear-run/03.png",
+        "dy": -3,
+        "frame_role": "right-passing"
+      },
+      {
+        "old": "assets/complete-edition/panda-motion/rear-run/04-right-flight.png",
+        "preferred": "assets/minigame-polish/living/panda-rear-run/04.png",
+        "dy": -3,
+        "frame_role": "right-flight"
+      },
+      {
+        "old": "assets/complete-edition/panda-motion/rear-run/05-right-contact.png",
+        "preferred": "assets/minigame-polish/living/panda-rear-run/05.png",
+        "dy": -3,
+        "frame_role": "right-contact"
+      },
+      {
+        "old": "assets/complete-edition/panda-motion/rear-run/06-right-down.png",
+        "preferred": "assets/minigame-polish/living/panda-rear-run/06.png",
+        "dy": -3,
+        "frame_role": "right-down"
+      },
+      {
+        "old": "assets/complete-edition/panda-motion/rear-run/07-left-passing.png",
+        "preferred": "assets/minigame-polish/living/panda-rear-run/07.png",
+        "dy": -3,
+        "frame_role": "left-passing"
+      },
+      {
+        "old": "assets/complete-edition/panda-motion/rear-run/08-left-flight.png",
+        "preferred": "assets/minigame-polish/living/panda-rear-run/08.png",
+        "dy": -3,
+        "frame_role": "left-flight"
+      }
+    ],
+    "isolated_lane_alpha_cutoff": 18,
+    "lane_contact": "Actual visible bbox and floor anchors after clearing alpha ghosts; source-view-specific lower-edge shadow paint",
+    "quilt": "Only two detached extraction remnants removed from selected quilt 05",
+    "jump_log": "Organic silhouette correction; original master retained",
+    "secondary_loops": "Curtain ping-pong with real elapsed-time closed-cycle phase; leaf phase offset; log enters from offscreen, no loop-boundary spawn pop",
+    "source_layers": "Jump raw character paint and moon rim are separate scene layers; all lettering, phone and contact paint separate",
+    "gif_palette": "One global palette per full-scene/phone playback to prevent static background color shimmer",
+    "browser_review": "reviews/minigame-polish/compositions/browser-playback-review.json"
+  }
+}

@@ -28,6 +28,8 @@ public class MetaMenuTests
         Assert.IsNotNull(nightOne);
         Assert.IsNotNull(nightTwo);
         Assert.IsTrue(nightOne.interactable);
+        Assert.IsTrue(nightTwo.interactable);
+        Assert.IsTrue(menu.view.chapterActions[2].interactable);
 
         menu.ShowSettings();
         Assert.IsTrue(menu.SettingsVisible);

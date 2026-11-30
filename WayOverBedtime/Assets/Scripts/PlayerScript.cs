@@ -14,6 +14,7 @@ public class PlayerScript : MonoBehaviour
     private int pandaHealth = 60;
     private float attackCooldown = 1f;
     private bool canAttack = true;
+    private float cooldownRemaining;
 
     public bool IsFlashlightHeld => flashlightHeld;
     public bool AttackReady => canAttack;
@@ -47,6 +48,12 @@ public class PlayerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!canAttack && isHoldingPhone && isPhoneOn && eyesOpenValue > .1f
+            && NightController.Instance != null && NightController.Instance.CanAcceptMinigameTap)
+        {
+            cooldownRemaining = Mathf.Max(0, cooldownRemaining - Time.deltaTime);
+            if (cooldownRemaining <= 0) ResetAttackCooldown();
+        }
         playerVisual.SetPhone(isHoldingPhone);
         playerVisual.SetPhonePower(isPhoneOn);
     }
@@ -136,7 +143,7 @@ public class PlayerScript : MonoBehaviour
             playerVisual.SetGameUIToStabbed();
 
             canAttack = false;
-            Invoke("ResetAttackCooldown", attackCooldown);
+            cooldownRemaining = attackCooldown;
 
             AcceptedAttack?.Invoke();
         }

@@ -9,7 +9,7 @@ using UnityEngine.TestTools;
 
 public class UiResponsiveTests : UiPointerFixture
 {
-    [UnityTest] public IEnumerator EnlargedChaptersPageWithoutChangingUnlocks()
+    [UnityTest] public IEnumerator EnlargedChaptersKeepEveryNightPlayable()
     {
         SceneManager.LoadScene("TitleScene"); yield return null; yield return null;
         var menu=Object.FindFirstObjectByType<MetaMenuController>();
@@ -21,7 +21,7 @@ public class UiResponsiveTests : UiPointerFixture
         pager.next.onClick.Invoke(); yield return null;
         Assert.IsFalse(menu.view.chapterActions[0].gameObject.activeInHierarchy);
         Assert.IsTrue(menu.view.chapterActions[1].gameObject.activeInHierarchy);
-        Assert.IsFalse(menu.view.chapterActions[1].interactable,"Pagination must not unlock a night");
+        Assert.IsTrue(menu.view.chapterActions[1].interactable,"Every night remains playable while paging.");
         UiRoot.Apply(new WayOverBedtime.Data.PreferencesData()); yield return null; yield return null;
         Assert.AreEqual(3,pager.entries.Count(x=>x.activeSelf));
     }

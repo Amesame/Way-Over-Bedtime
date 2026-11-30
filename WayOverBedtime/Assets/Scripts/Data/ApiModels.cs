@@ -78,6 +78,8 @@ namespace WayOverBedtime.Data
         public string status = Pending;
         public string rejectionCode;
         public string updatedAtUtc;
+        public string guestId;
+        public string retryNotBeforeUtc;
     }
 
     [Serializable]

@@ -19,7 +19,7 @@ UNITY="$HOME/Unity/Hub/Editor-Android/6000.3.8f1/Editor/Unity"
   -executeMethod BuildAndroid.Build -quit -logFile "$PWD/build.log"
 ```
 
-Output: `Builds/Android/WayOverBedtime.apk` (ignored by Git).
+Output: `Builds/Android/WayOverBedtime.apk` (ignored by Git). The [delivery notes](../docs/ui-redesign/under-the-covers/delivery/README.md) identify the verified 29 November APK.
 
 Build settings written by `Assets/Editor/BuildAndroid.cs`:
 
@@ -34,7 +34,7 @@ Build settings written by `Assets/Editor/BuildAndroid.cs`:
 
 ## Tests
 
-Run the suites sequentially against one checkout. The current 26 November recheck passed 65/65 EditMode and 40/49 PlayMode tests. Nine UI pointer-hit assertions failed at 640×480, both with `-nographics` and with an active llvmpipe graphics device under Xvfb. Their cause remains unresolved; Xvfb alone did not resolve them. The commands below show EditMode and the graphical PlayMode variant:
+Run the suites sequentially against one checkout. The 29 November regression passed 74/74 EditMode and 52/52 PlayMode tests. An additional 26/26 focused UI and online checks passed after the final adjustments, including the new deletion-storage failure case. Run PlayMode in the graphical Editor without batch mode so UI tests have a rendered Game View. Test input waits for layout readiness and checks the actual raycast target before sending pointer events.
 
 ```sh
 UNITY="$HOME/Unity/Hub/Editor-Android/6000.3.8f1/Editor/Unity"
@@ -43,11 +43,14 @@ mkdir -p TestResults
   -runTests -testPlatform EditMode \
   -testResults "$PWD/TestResults/editmode.xml" -logFile "$PWD/TestResults/editmode.log"
 
-xvfb-run -a -s "-screen 0 1920x1080x24" \
-  "$UNITY" -batchmode -projectPath "$PWD" \
+DISPLAY=:0 "$UNITY" -projectPath "$PWD" \
   -runTests -testPlatform PlayMode \
   -testResults "$PWD/TestResults/playmode.xml" -logFile "$PWD/TestResults/playmode.log"
 ```
+
+Close the project's other Editor instance before using these commands. Set `DISPLAY` to the active graphical session. Unity exits after a command-line test run.
+
+For graphical acceptance in the open Editor, use **Tools → Way Over Bedtime → Run PlayMode acceptance**. This uses the normal domain-reload setting and writes `TestResults/android-acceptance-playmode.xml`. The corresponding EditMode command writes its own XML. These results are separate from batch-mode runs, whose UI raycasts need a correctly rendered Game View.
 
 ## Open in the editor
 
@@ -57,7 +60,7 @@ Open `WayOverBedtime` from Unity Hub. The current build scenes are `TitleScene`,
 
 All three night scenes contain their minigames and eligible threats, including Father's recheck and Shadow defence. The illustrated Under the Covers UI provides chapter briefings, Help, Pause, Settings/Mix, Records, Rankings and outcome flows. Local save/recovery, guest submission/cache/deletion and Android Keystore are implemented. Physical-device acceptance and iOS Keychain remain open.
 
-Report revision 1.2 approves selecting any night from first launch. **The current Unity selector still gates later nights through `unlockedNight`; that code change is pending.** Completion and best records must remain independent of access when it is implemented. The delivered APK also predates current Mix source changes.
+All three nights are available from first launch. Home Play opens the chapter chooser. Completion, bests and the all-three-night campaign badge are independent of access. Existing save files remain readable.
 
 ## Artwork
 

@@ -17,6 +17,8 @@ public sealed class MetaMenuController : MonoBehaviour
     private GuestSessionData guestSession;
     private LoadStatus progressLoad, preferencesLoad;
     private bool busy;
+    private DateTime nextRetryRefresh = DateTime.MaxValue;
+    private DateTime requestNotBefore = DateTime.MinValue;
     private float? mixSaveAt;
     private readonly string[] rankingMessages = new string[3];
     private string guestMessage, submissionMessage;
@@ -28,7 +30,7 @@ public sealed class MetaMenuController : MonoBehaviour
     public bool ChooseNightVisible => view.chooseNight.gameObject.activeSelf;
     public bool SettingsVisible => view.settings.gameObject.activeSelf;
     public bool RecordsVisible => view.records.gameObject.activeSelf;
-    public bool LeaderboardVisible => view.leaderboard.gameObject.activeSelf;
+    public bool LeaderboardVisible => view != null && view.leaderboard != null && view.leaderboard.gameObject.activeSelf;
     public float MusicVolume => preferences.musicVolume;
     public float EffectsVolume => preferences.effectsVolume;
     private bool Gameplay => NightController.Instance != null;
@@ -36,14 +38,17 @@ public sealed class MetaMenuController : MonoBehaviour
     {
         store = new LocalStore(); preferencesLoad = store.LoadPreferences(out preferences); ReloadProgress();
         leaderboardClient = new LeaderboardClient(); guestSession = GuestSession.Load();
+        bool migrated = false;
+        foreach (var item in progress.pendingSubmissions ?? Array.Empty<PendingSubmission>())
+            if (item != null && string.IsNullOrEmpty(item.guestId))
+            { item.guestId = guestSession.IsRegistered ? guestSession.guestId : "unknown-legacy-owner"; migrated = true; }
+        if (migrated) store.SaveProgress(progress);
         Bind(); HideAll();
         if (!Gameplay)
         {
             view.home.Show();
-            int night = Mathf.Clamp(progress.unlockedNight,1,3);
-            bool complete = Array.IndexOf(progress.completedNightIds ?? Array.Empty<int>(),3) >= 0;
-            view.play.GetComponentInChildren<TMP_Text>().text = (complete ? "Replay Night " : "Play Night ") + night;
-            view.play.onClick.AddListener(() => LoadNight(night));
+            view.play.GetComponentInChildren<TMP_Text>().text = "Choose a night";
+            view.play.onClick.AddListener(ShowChooseNight);
             string destination = UiSessionContext.TitleDestination; UiSessionContext.TitleDestination = null;
             if (destination == "ChooseNight") ShowChooseNight();
             if (destination == "Leaderboard")
@@ -119,21 +124,20 @@ public sealed class MetaMenuController : MonoBehaviour
     public void ShowChooseNight()
     {
         ReloadProgress(); Open(view.chooseNight);
-        int unlocked = Mathf.Clamp(progress.unlockedNight,1,3);
         for (int i=0;i<3;i++)
         {
             int night=i+1; bool cleared=Array.IndexOf(progress.completedNightIds ?? Array.Empty<int>(),night)>=0;
-            view.chapterActions[i].interactable=night<=unlocked;
-            view.chapterStatus[i].color=cleared ? UiTheme.Current.dawn : night<=unlocked ? UiTheme.Current.lamplight : UiTheme.Current.agedPaper;
-            view.chapterStatus[i].text = cleared ? "Replay night" : night <= unlocked ? "Play night" : "Locked";
+            view.chapterActions[i].interactable=true;
+            view.chapterStatus[i].color=cleared ? UiTheme.Current.dawn : UiTheme.Current.lamplight;
+            view.chapterStatus[i].text = cleared ? "Replay night" : "Play night";
             var best=Array.Find(progress.bestTimes ?? Array.Empty<NightBest>(),item=>item.nightId==night && item.rulesVersion=="standard-v4");
-            view.chapterBests[i].text = night > unlocked ? "Clear Night " + i : best == null ? "No best yet" : "Best " + RecordsSummary.FormatTime(best.elapsedMs);
-            view.chapterActions[i].GetComponentInParent<PaperChapter>()?.Present(night <= unlocked);
+            view.chapterBests[i].text = best == null ? "No best yet" : "Best " + RecordsSummary.FormatTime(best.elapsedMs);
+            view.chapterActions[i].GetComponentInParent<PaperChapter>()?.Present(true);
         }
     }
     private void LoadNight(int night)
     {
-        ReloadProgress(); if (night<1 || night>Mathf.Clamp(progress.unlockedNight,1,3)) return;
+        ReloadProgress(); if (night<1 || night>3) return;
         UiSessionContext.BriefingOrigin = ChooseNightVisible ? "ChooseNight" : null;
         UiSceneTransition.Load(UiSessionContext.SceneForNight(night));
     }
@@ -201,6 +205,7 @@ public sealed class MetaMenuController : MonoBehaviour
 
     private void Update()
     {
+        if (LeaderboardVisible && DateTime.UtcNow >= nextRetryRefresh) { nextRetryRefresh = DateTime.MaxValue; RenderBoard(); }
         if (mixSaveAt.HasValue && Time.unscaledTime >= mixSaveAt.Value) FlushMix();
     }
 
@@ -233,7 +238,7 @@ public sealed class MetaMenuController : MonoBehaviour
         {
             var best=Array.Find(progress.bestTimes ?? Array.Empty<NightBest>(),item=>item.nightId==night && item.rulesVersion=="standard-v4");
             bool cleared=Array.IndexOf(progress.completedNightIds ?? Array.Empty<int>(),night)>=0;
-            view.campaignViews[night-1].Present(NightBriefingPresenter.Titles[night-1],cleared,night<=progress.unlockedNight,
+            view.campaignViews[night-1].Present(NightBriefingPresenter.Titles[night-1],cleared,true,
                 best!=null ? RecordsSummary.FormatTime(best.elapsedMs) : null,night-1);
         }
         var badges = progress.badgeIds ?? Array.Empty<string>();
@@ -279,11 +284,11 @@ public sealed class MetaMenuController : MonoBehaviour
         view.nickname.gameObject.SetActive(!registered); view.register.gameObject.SetActive(!registered);
         UpdateGuestCopy();
         view.deleteGuest.gameObject.SetActive(registered);
-        view.deleteGuest.interactable=registered && !busy; view.register.interactable=!busy; view.refresh.interactable=!busy;
+        view.deleteGuest.interactable=registered && !busy && DateTime.UtcNow >= requestNotBefore; view.register.interactable=!busy && DateTime.UtcNow >= requestNotBefore; view.refresh.interactable=!busy && DateTime.UtcNow >= requestNotBefore;
         var candidate = selectedSubmission ?? progress.lastVictory;
         bool canOffer = candidate != null && FindPending(candidate.runId) == null;
         view.submit.gameObject.SetActive(canOffer);
-        view.submit.interactable = !busy && registered;
+        view.submit.interactable = !busy && registered && DateTime.UtcNow >= requestNotBefore;
         view.submit.GetComponentInChildren<TMP_Text>(true).text = canOffer ? "Submit Night " + candidate.nightId : "Submit time";
         ShowMessage(view.leaderboard.status,rankingMessages[boardNight-1]);
         string offer = canOffer ? "Night " + candidate.nightId + " · " + RecordsSummary.FormatTime(candidate.elapsedMs) +
@@ -295,7 +300,7 @@ public sealed class MetaMenuController : MonoBehaviour
             if(view.nightSelection!=null && i<view.nightSelection.Length) view.nightSelection[i].gameObject.SetActive(i+1==boardNight);
         }
         UiFactory.Clear(view.boardRows); UiFactory.Clear(view.pendingRows);
-        var cache=progress.leaderboardCache;
+        var cache=progress.GetBoard(boardNight,"standard-v4");
         if (view.emptyRankArtwork != null)
             view.emptyRankArtwork.SetActive(cache == null || cache.nightId != boardNight || cache.entries == null || cache.entries.Length == 0);
         if (view.emptySubmissionArtwork != null)
@@ -313,6 +318,7 @@ public sealed class MetaMenuController : MonoBehaviour
             timestamp.alignment = TextAlignmentOptions.MidlineRight;
             timestamp.color = UiTheme.Production.agedPaper;
         }
+        nextRetryRefresh = requestNotBefore > DateTime.UtcNow ? requestNotBefore : DateTime.MaxValue;
         var submissions=progress.pendingSubmissions ?? Array.Empty<PendingSubmission>();
         foreach (var pending in submissions)
         {
@@ -323,7 +329,22 @@ public sealed class MetaMenuController : MonoBehaviour
             if (pending.status==PendingSubmission.Pending)
             {
                 var action=UiFactory.Button(view.pendingRows,"RetrySubmission","Retry pending Night " + pending.submission.nightId);
-                action.interactable=registered && !busy; var captured=pending.submission; action.onClick.AddListener(()=>Submit(captured));
+                bool owned = string.IsNullOrEmpty(pending.guestId) || pending.guestId == guestSession.guestId;
+                DateTime.TryParse(pending.retryNotBeforeUtc, null, System.Globalization.DateTimeStyles.RoundtripKind, out var retryAt);
+                if (retryAt > DateTime.UtcNow && retryAt < nextRetryRefresh) nextRetryRefresh = retryAt;
+                action.interactable=registered && !busy && owned && DateTime.UtcNow >= retryAt && DateTime.UtcNow >= requestNotBefore;
+                if (!owned) action.GetComponentInChildren<TMP_Text>().text = "Belongs to an earlier guest";
+                else if (DateTime.UtcNow < retryAt) action.GetComponentInChildren<TMP_Text>().text = "Retry after " + retryAt.ToLocalTime().ToString("T");
+                var captured=pending.submission; action.onClick.AddListener(()=>Submit(captured));
+                var remove = UiFactory.Button(view.pendingRows,"RemovePending","Stop retrying Night " + captured.nightId);
+                remove.interactable = !busy;
+                remove.onClick.AddListener(() => UiDialog.Confirm(transform,"Stop retrying?",
+                    "This removes only the local pending item. It does not delete a score already accepted online or your local result.","Remove pending",() => {
+                        ReloadProgress(); var items = new List<PendingSubmission>(progress.pendingSubmissions ?? Array.Empty<PendingSubmission>());
+                        items.RemoveAll(item => item?.submission?.runId == captured.runId); progress.pendingSubmissions = items.ToArray();
+                        SubmissionFeedback(store.SaveProgress(progress)==SaveStatus.Saved ? "Pending item removed." : "Could not save the change. Try again.");
+                        ReloadProgress(); RenderBoard();
+                    }));
             }
         }
     }
@@ -366,7 +387,7 @@ public sealed class MetaMenuController : MonoBehaviour
 
     private void Register()
     {
-        if (busy) return;
+        if (busy || DateTime.UtcNow < requestNotBefore) return;
         string nickname=view.nickname.text.Trim();
         view.nickname.DeactivateInputField();
         if (!ValidNickname(nickname))
@@ -377,20 +398,21 @@ public sealed class MetaMenuController : MonoBehaviour
             SetBusy(false);
             if (result.Success && result.Value!=null && !string.IsNullOrEmpty(result.Value.bearerToken))
             {
-                guestSession=new GuestSessionData { guestId=result.Value.guestId, nickname=result.Value.nickname, bearerToken=result.Value.bearerToken };
-                GuestSession.Save(guestSession);
+                var created = new GuestSessionData { guestId=result.Value.guestId, nickname=result.Value.nickname, bearerToken=result.Value.bearerToken };
+                if (!GuestSession.TrySave(created, out var error)) { guestMessage=error; RenderBoard(); return; }
+                guestSession=created;
                 guestMessage = "Registration complete.";
                 if (registeringForSubmission && LeaderboardVisible && view.boardTabs.sections[1].activeSelf)
                     view.boardTabs.Select(2);
                 registeringForSubmission = false;
             }
-            else guestMessage = Describe(result);
+            else { ApplyRetryDelay(result); guestMessage = Describe(result); }
             RenderBoard();
         }));
     }
     private void RefreshBoard()
     {
-        if (busy) return;
+        if (busy || DateTime.UtcNow < requestNotBefore) return;
         int requestedNight=boardNight;
         rankingMessages[requestedNight-1] = "Fetching Night " + requestedNight + "…"; SetBusy(true);
         StartCoroutine(leaderboardClient.FetchLeaderboard(requestedNight,"standard-v4",20,result=>
@@ -398,10 +420,10 @@ public sealed class MetaMenuController : MonoBehaviour
             SetBusy(false); ReloadProgress();
             if (result.Success && result.Value!=null)
             {
-                progress.leaderboardCache=new LeaderboardCache { nightId=result.Value.nightId,rulesVersion=result.Value.rulesVersion,fetchedAtUtc=result.Value.fetchedAtUtc,entries=result.Value.entries ?? Array.Empty<LeaderboardEntry>() };
+                progress.PutBoard(new LeaderboardCache { nightId=result.Value.nightId,rulesVersion=result.Value.rulesVersion,fetchedAtUtc=result.Value.fetchedAtUtc,entries=result.Value.entries ?? Array.Empty<LeaderboardEntry>() });
                 rankingMessages[requestedNight-1] = store.SaveProgress(progress)==SaveStatus.Saved ? null : "Board loaded. Refresh to retry saving the cache.";
             }
-            else rankingMessages[requestedNight-1] = (progress.leaderboardCache?.nightId==requestedNight ? "Showing cached times. " : "Board unavailable. ") + Describe(result);
+            else { ApplyRetryDelay(result); rankingMessages[requestedNight-1] = (progress.GetBoard(requestedNight,"standard-v4")!=null ? "Showing cached times. " : "Board unavailable. ") + Describe(result); }
             RenderBoard();
         }));
     }
@@ -413,16 +435,23 @@ public sealed class MetaMenuController : MonoBehaviour
     }
     private void Submit(RunSubmission submission)
     {
-        if (busy || submission==null) return;
+        if (busy || submission==null || DateTime.UtcNow < requestNotBefore) return;
         if (!guestSession.IsRegistered) { SubmissionFeedback("Register a guest before submitting."); return; }
         ReloadProgress(); var pending=FindPending(submission.runId);
+        if (pending != null && !string.IsNullOrEmpty(pending.guestId) && pending.guestId != guestSession.guestId)
+        { SubmissionFeedback("This pending run belongs to an earlier guest. Play a new run to submit with this guest."); return; }
+        if (pending != null && DateTime.TryParse(pending.retryNotBeforeUtc, null, System.Globalization.DateTimeStyles.RoundtripKind, out var retryAt) && DateTime.UtcNow < retryAt)
+        { SubmissionFeedback("Please wait until " + retryAt.ToLocalTime().ToString("T") + " before retrying."); return; }
         if (pending?.status==PendingSubmission.Sent) { SubmissionFeedback("Sent\nThis run is already submitted."); return; }
         if (pending?.status==PendingSubmission.Rejected) { SubmissionFeedback("This result was not accepted"); return; }
         if (pending==null)
         {
-            pending=new PendingSubmission { submission=submission };
+            int count = Array.FindAll(progress.pendingSubmissions ?? Array.Empty<PendingSubmission>(), item => item != null && item.status == PendingSubmission.Pending).Length;
+            if (count >= 20) { SubmissionFeedback("Pending queue full. Retry or remove a pending item before adding another run."); RenderBoard(); return; }
+            pending=new PendingSubmission { submission=submission, guestId=guestSession.guestId };
             var list=new List<PendingSubmission>(progress.pendingSubmissions ?? Array.Empty<PendingSubmission>()); list.Add(pending); progress.pendingSubmissions=list.ToArray();
         }
+        if (string.IsNullOrEmpty(pending.guestId)) pending.guestId = guestSession.guestId;
         pending.status=PendingSubmission.Pending; pending.updatedAtUtc=UtcNow();
         if (store.SaveProgress(progress)!=SaveStatus.Saved) { SubmissionFeedback("Pending not saved. Nothing uploaded. Use Submit to retry."); return; }
         submissionMessage = "Submitting time…"; SetBusy(true);
@@ -432,10 +461,10 @@ public sealed class MetaMenuController : MonoBehaviour
             var current=FindPending(submission.runId);
             if (current==null) { SubmissionFeedback("Submission status could not be saved. Please retry."); RenderBoard(); return; }
             if (result.Success) { current.status=PendingSubmission.Sent; current.rejectionCode=null; SubmissionFeedback("Sent\nLocal progress stays saved."); }
-            else if (result.StatusCode==401) { SubmissionFeedback("Unauthorized\nGuest identity rejected. Delete the guest and register again."); }
+            else if (result.StatusCode==401) { SubmissionFeedback("Guest identity rejected."); OfferGuestReplacement(); }
             else if (result.StatusCode==400 || result.StatusCode==409 || result.StatusCode==422)
             { current.status=PendingSubmission.Rejected; current.rejectionCode=result.ErrorCode; SubmissionFeedback("Rejected\n" + Describe(result)); }
-            else { current.status=PendingSubmission.Pending; SubmissionFeedback("Pending\n" + Describe(result) + " Retry this result below."); }
+            else { ApplyRetryDelay(result); current.retryNotBeforeUtc = requestNotBefore > DateTime.UtcNow ? requestNotBefore.ToString("o") : null; current.status=PendingSubmission.Pending; SubmissionFeedback("Pending\n" + Describe(result) + " Retry this result below."); }
             current.updatedAtUtc=UtcNow();
             if (store.SaveProgress(progress)!=SaveStatus.Saved) SubmissionFeedback("Submission status not saved. Please retry.");
             RenderBoard();
@@ -443,16 +472,41 @@ public sealed class MetaMenuController : MonoBehaviour
     }
     private void DeleteGuest()
     {
-        if (busy || !guestSession.IsRegistered) return;
-        if (string.IsNullOrEmpty(guestSession.deletionId)) { guestSession.deletionId=Guid.NewGuid().ToString(); GuestSession.Save(guestSession); }
+        if (busy || !guestSession.IsRegistered || DateTime.UtcNow < requestNotBefore) return;
+        if (string.IsNullOrEmpty(guestSession.deletionId)) guestSession.deletionId=Guid.NewGuid().ToString();
+        if (!GuestSession.TrySave(guestSession,out var error)) { guestMessage=error; RenderBoard(); return; }
         guestMessage = "Deleting online guest…"; SetBusy(true);
         StartCoroutine(leaderboardClient.DeleteGuest(guestSession.deletionId,guestSession.bearerToken,result=>
         {
             SetBusy(false);
-            if (result.Success) { GuestSession.Clear(); guestSession=new GuestSessionData(); guestMessage = "Guest deleted. Your local campaign is saved."; }
-            else guestMessage = "Delete failed. " + Describe(result);
+            if (result.Success) {
+                if (!DetachGuestRuns(true)) { guestMessage="Guest deleted remotely. Retry deletion to finish local cleanup."; RenderBoard(); return; }
+                GuestSession.Clear(); guestSession=new GuestSessionData(); guestMessage = "Guest deleted. Your local campaign is saved.";
+            }
+            else { ApplyRetryDelay(result); guestMessage = "Delete failed. " + Describe(result); if (result.StatusCode==401) OfferGuestReplacement(); }
             RenderBoard();
         }));
+    }
+    private bool DetachGuestRuns(bool clearBoards)
+    {
+        ReloadProgress();
+        foreach (var item in progress.pendingSubmissions ?? Array.Empty<PendingSubmission>())
+            if (item != null && string.IsNullOrEmpty(item.guestId)) item.guestId = guestSession.guestId;
+        if (clearBoards) { progress.leaderboardCache=null; progress.leaderboardCaches=Array.Empty<LeaderboardCache>(); }
+        return store.SaveProgress(progress)==SaveStatus.Saved;
+    }
+    private void OfferGuestReplacement()
+    {
+        UiDialog.Confirm(transform,"Replace rejected guest?",
+            "A new guest cannot delete or retry the earlier guest's public scores. Local progress stays. Earlier pending runs remain attached to their owner.","Replace guest",() => {
+                if (!DetachGuestRuns(false)) { guestMessage="Could not preserve pending ownership. Retry later."; RenderBoard(); return; }
+                GuestSession.Clear(); guestSession=new GuestSessionData(); guestMessage="Register a new guest to submit new runs.";
+                registeringForSubmission=false; selectedSubmission=null; RenderBoard(); view.boardTabs.Select(1);
+            });
+    }
+    private void ApplyRetryDelay<T>(ApiResult<T> result)
+    {
+        if (result.StatusCode==429) requestNotBefore=DateTime.UtcNow.AddSeconds(Math.Max(1,result.RetryAfterSeconds));
     }
     private static string Describe<T>(ApiResult<T> result)
     {

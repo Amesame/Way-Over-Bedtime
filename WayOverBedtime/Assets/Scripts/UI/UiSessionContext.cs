@@ -16,6 +16,7 @@ public sealed class RunUiSummary
     public int unlockedNight;
     public int newlyUnlockedNight;
     public bool replayedClear;
+    public bool campaignComplete;
     public bool submissionEligible;
     public SaveStatus saveOutcome;
     public string saveError;

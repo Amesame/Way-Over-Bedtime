@@ -6,7 +6,6 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.TextCore.LowLevel;
 using UnityEngine.U2D;
 using UnityEditor.U2D;
 using UnityEngine.UI;
@@ -44,29 +43,13 @@ public static class UiRedesignBuilder
         AssetDatabase.Refresh();
         var theme=AssetDatabase.LoadAssetAtPath<UiTheme>(Ui+"UiTheme.asset");
         if (theme==null) { theme=ScriptableObject.CreateInstance<UiTheme>(); AssetDatabase.CreateAsset(theme,Ui+"UiTheme.asset"); }
-        theme.headingFont=Font("Bitter-SemiBold"); theme.bodyFont=Font("SourceSans3-Regular"); theme.semiboldFont=Font("SourceSans3-Semibold");
-        var fallback=AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
-        foreach(var font in new[]{theme.headingFont,theme.bodyFont,theme.semiboldFont})
-        { if(fallback!=null && !font.fallbackFontAssetTable.Contains(fallback)) font.fallbackFontAssetTable.Add(fallback); EditorUtility.SetDirty(font); }
+        theme.headingFont = theme.bodyFont = theme.semiboldFont = UnderTheCoversFonts.Schoolbell;
         theme.panelSlice=BuildSlice(); EditorUtility.SetDirty(theme); AssetDatabase.SaveAssets();
         BuildIcons();
         SavePage("Confirmation","Are you sure?","", "Confirm",null,"Cancel",true);
         BuildHelp(); BuildBriefing(); BuildPause(); BuildMeta(false); BuildMeta(true); BuildResults();
         BuildSharedControls();
         AssetDatabase.SaveAssets();
-    }
-    private static TMP_FontAsset Font(string name)
-    {
-        string path="Assets/UI/Fonts/"+name+" SDF.asset";
-        var existing=AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(path); if (existing!=null) return existing;
-        var source=AssetDatabase.LoadAssetAtPath<Font>("Assets/UI/Fonts/"+name+".ttf");
-        if (source==null) throw new InvalidOperationException("Missing font "+name);
-        var font=TMP_FontAsset.CreateFontAsset(source,64,8,GlyphRenderMode.SDFAA,1024,1024,AtlasPopulationMode.Dynamic,false);
-        font.name=name+" SDF"; AssetDatabase.CreateAsset(font,path);
-        string characters=new string(Enumerable.Range(32,95).Select(x=>(char)x).ToArray())+"·’‘“”–—…✓×←→↑↓";
-        font.TryAddCharacters(characters,out string missing); font.atlasPopulationMode=AtlasPopulationMode.Static;
-        AssetDatabase.AddObjectToAsset(font.atlasTexture,font); AssetDatabase.AddObjectToAsset(font.material,font);
-        EditorUtility.SetDirty(font); AssetDatabase.SaveAssets(); return font;
     }
     private static Sprite BuildSlice()
     {
@@ -228,7 +211,7 @@ public static class UiRedesignBuilder
             var title=Picture(view.home.content,"IllustratedTitle",Art("Hoang/Title"),180); title.transform.SetSiblingIndex(1);
             view.home.title.gameObject.SetActive(false); view.home.status.text="Sound required";
             view.home.content.GetComponent<VerticalLayoutGroup>().spacing=8;
-            view.play=UiFactory.Button(view.home.content,"PlayNightButton","Play Night 1",true);
+            view.play=UiFactory.Button(view.home.content,"PlayNightButton","Choose a night",true);
             view.choose=UiFactory.Button(view.home.content,"ChooseNightButton","Nights");
             var utility=UiFactory.Rect(view.home.content,"Utilities"); utility.gameObject.AddComponent<ResponsiveUtilities>();
             view.recordsAction=UiFactory.Button(utility,"RecordsButton","Records"); view.leaderboardAction=UiFactory.Button(utility,"LeaderboardButton","Leaderboard");
@@ -318,7 +301,7 @@ public static class UiRedesignBuilder
         var row=UiFactory.Row(null,"ListRow"); UiFactory.Text(row,"Label","Label"); UiFactory.Text(row,"Value","Value"); Save(row.gameObject,"Assets/UI/Prefabs/ListRow.prefab");
         var status=UiFactory.Text(null,"Status","Pending",24); Save(status.gameObject,"Assets/UI/Prefabs/Status.prefab");
         var badge=UiFactory.Row(null,"NightStateBadges");
-        foreach(var word in new[]{"✓ Cleared","Available","Locked","Pending"}) UiFactory.Text(badge,word,word,24);
+        foreach(var word in new[]{"Cleared","Available","Locked","Pending"}) UiFactory.Text(badge,word,word,24);
         Save(badge.gameObject,"Assets/Artwork/Prefabs/NightStateBadges.prefab");
     }
     public static void MigrateCurrentScene()

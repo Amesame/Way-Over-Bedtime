@@ -19,6 +19,20 @@ public sealed class JumpingPandaHost : MonoBehaviour
     [SerializeField] private Vector3 obstacleStartPosition;
     [SerializeField] private Vector3 obstacleEndPosition;
 
+    [SerializeField] private Sprite[] runFrames;
+    [SerializeField] private Sprite risingSprite, fallingSprite, landingSprite;
+    [SerializeField] private SpriteRenderer groundShadow;
+    private PandaVisualRig visual;
+    private float landingRemaining;
+    private Vector3 shadowScale;
+
+    private void Start()
+    {
+        if (panda != null) visual = new PandaVisualRig(panda);
+        if (groundShadow != null) shadowScale = groundShadow.transform.localScale;
+        UpdateView();
+    }
+
     public JumpingPandaModel Model { get; private set; }
     public bool Won => Model != null && Model.Won;
 
@@ -51,17 +65,18 @@ public sealed class JumpingPandaHost : MonoBehaviour
             return;
         }
 
-        bool acceptsSimulation = !night.IsTerminal
-            && (night.Phase == NightPhase.Playing || night.Phase == NightPhase.MusicLeadIn)
-            && player.IsPhoneOn()
-            && player.GetEyesOpenValue() > 0.1f;
-
+        bool acceptsSimulation = PandaPresentation.CanAdvance(night, player) && !Model.IsTerminal;
         if (acceptsSimulation)
         {
+            bool wasJumping = Model.IsJumping;
+            float before = Model.SimulationTime;
             Model.Tick(Time.deltaTime);
+            float elapsed = Model.SimulationTime - before;
+            landingRemaining = Mathf.Max(0, landingRemaining - elapsed);
+            if (wasJumping && !Model.IsJumping) landingRemaining = .14f;
+            UpdateView();
         }
 
-        UpdateView();
         if (Model.Lost && !night.IsTerminal)
         {
             night.ReportMinigameCollision();
@@ -75,18 +90,42 @@ public sealed class JumpingPandaHost : MonoBehaviour
 
     private void UpdateView()
     {
-        if (panda != null)
+        if (panda != null && visual != null)
         {
-            panda.sprite = Model.IsJumping ? airborneSprite : groundedSprite;
             float t = Model.IsJumping ? Mathf.Clamp01(Model.JumpElapsed / JumpingPandaModel.JumpDuration) : 0;
-            panda.transform.localPosition = Vector3.Lerp(pandaGroundPosition, pandaAirPosition, 4 * t * (1 - t));
+            float arc = 4f * t * (1f - t);
+            Sprite pose = PandaPresentation.Frame(runFrames, Model.SimulationTime, .105f, groundedSprite);
+            if (Model.IsJumping)
+                pose = t < .5f ? (risingSprite != null ? risingSprite : airborneSprite)
+                    : (fallingSprite != null ? fallingSprite : airborneSprite);
+            else if (landingRemaining > 0 && landingSprite != null) pose = landingSprite;
+            if (pose != null) panda.sprite = pose;
+            visual.Anchor.localPosition = Vector3.Lerp(pandaGroundPosition, pandaAirPosition, arc);
+            float step = Mathf.Sin(Model.SimulationTime * Mathf.PI * 2f / .42f);
+            float squash = landingRemaining / .14f;
+            float stretch = Model.IsJumping ? Mathf.Sin(t * Mathf.PI * 2f) * .055f : -squash * .12f;
+            float bob = Model.IsJumping || landingRemaining > 0 ? 0 : Mathf.Abs(step) * visual.Height * .018f;
+            visual.Pose(UiRoot.ReducedMotion ? Vector3.zero : Vector3.up * bob,
+                UiRoot.ReducedMotion ? 1 : 1 - stretch * .5f,
+                UiRoot.ReducedMotion ? 1 : 1 + stretch,
+                UiRoot.ReducedMotion ? 0 : (Model.IsJumping ? -Mathf.Sin(t * Mathf.PI * 2f) * 3f : step * 1.5f));
+            if (groundShadow != null)
+            {
+                groundShadow.transform.localScale = shadowScale * Mathf.Lerp(1f, .65f, arc);
+                Color color = groundShadow.color;
+                color.a = Mathf.Lerp(.32f, .13f, arc);
+                groundShadow.color = color;
+            }
         }
 
         if (obstacle != null)
         {
             float interval = JumpingPandaModel.ObstacleInterval;
             float t = 1 - Mathf.Clamp01((Model.NextObstacleTime - Model.SimulationTime) / interval);
-            obstacle.transform.localPosition = Vector3.Lerp(obstacleStartPosition, obstacleEndPosition, t);
+            // The scheduled rule crossing is at Panda, not beyond the left edge.
+            Vector3 crossing = obstacleEndPosition;
+            crossing.x = pandaGroundPosition.x;
+            obstacle.transform.localPosition = Vector3.Lerp(obstacleStartPosition, crossing, t);
         }
     }
 }

@@ -58,8 +58,7 @@ public sealed class RunResultPresenter : MonoBehaviour
         string outcome = "Progress saved";
         if (saved && run.victory)
         {
-            outcome = run.newlyUnlockedNight > 0 ? "Night " + run.newlyUnlockedNight + " unlocked"
-                : run.replayedClear ? "Replay saved" : run.night == 3 ? "Campaign complete" : "Chapter cleared";
+            outcome = run.campaignComplete ? "Campaign complete" : run.replayedClear ? "Replay saved" : "Chapter cleared";
         }
         view.status.text = !valid ? "" : saved ? outcome
             : run.saveOutcome == SaveStatus.FutureSchemaPreserved ? "Newer save preserved" : "Progress not saved";
@@ -104,7 +103,7 @@ public sealed class RunResultPresenter : MonoBehaviour
         {
             string message = run.saveOutcome == SaveStatus.FutureSchemaPreserved
                 ? "Your newer campaign save is protected. Leaving discards this run’s unsaved result."
-                : "This result and its unlocks have not been saved. Cancel to retry saving, or discard this run.";
+                : "This result has not been saved. Cancel to retry saving, or discard this run.";
             UiDialog.Confirm(transform, "Leave without saving?", message, "Discard run",
                 () => { UiSessionContext.Result = null; action(); });
         }

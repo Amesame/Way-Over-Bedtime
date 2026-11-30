@@ -1,0 +1,161 @@
+{
+  "canvas": [
+    1672,
+    941
+  ],
+  "registration": {
+    "origin_xy": [
+      0,
+      0
+    ],
+    "scale": 1,
+    "rotation_degrees": 0,
+    "coordinates": "native approved-painting pixels; all RGBA layers full canvas"
+  },
+  "source": {
+    "path_relative_to_device": "../source/approved-phone.png",
+    "sha256": "d9d458c1cc677b79cb679f0a90d4b1e05a29feaaef65eb078981f1025be053b5",
+    "status": "immutable approved painting; not cleaned, redrawn, reconstructed, or decomposed"
+  },
+  "registered_base": {
+    "filename": "registered-base.png",
+    "only_change": "Clear RGBA to zero inside protected aperture [311,250,1324,560]; every source pixel outside that rectangle stays exact. Raw source stays unchanged.",
+    "reason": "Raw source contains near-transparent alpha debris in the clear gameplay aperture."
+  },
+  "overlay_order_top_to_bottom": [
+    "parts/front-camera-and-earpiece.png",
+    "parts/shell-controls.png",
+    "parts/glass-rim.png"
+  ],
+  "underlay_filename": "shell-back-edge.png",
+  "underlay_bounds_xyxy_half_open": [
+    345,
+    754,
+    1267,
+    769
+  ],
+  "composition_bottom_to_top": [
+    "shell-back-edge.png",
+    "registered-base.png",
+    "device-overlays.png"
+  ],
+  "parts": [
+    {
+      "path": "parts/front-camera-and-earpiece.png",
+      "bounds_xyxy_half_open": [
+        257,
+        344,
+        277,
+        477
+      ],
+      "role": "New front camera and vertical portrait earpiece",
+      "new_or_original": "new hardware overlay only"
+    },
+    {
+      "path": "parts/shell-controls.png",
+      "bounds_xyxy_half_open": [
+        571,
+        149,
+        1191,
+        166
+      ],
+      "role": "New restrained outer-shell volume and power controls",
+      "new_or_original": "new hardware overlay only"
+    },
+    {
+      "path": "parts/glass-rim.png",
+      "bounds_xyxy_half_open": [
+        301,
+        238,
+        1336,
+        682
+      ],
+      "role": "New fine glass and painted-rim separation accents",
+      "new_or_original": "new hardware overlay only"
+    }
+  ],
+  "protected_aperture_xyxy_half_open": [
+    311,
+    250,
+    1324,
+    560
+  ],
+  "native_glass_xyxy_half_open": [
+    309,
+    248,
+    1325,
+    675
+  ],
+  "scopes": {
+    "new": [
+      "small front lens",
+      "vertical landscape-oriented portrait receiver with restrained mesh",
+      "volume and power cap relief on upper outer shell",
+      "fine broken rim accents outside aperture",
+      "optional narrow lower shell back edge"
+    ],
+    "retained_original_exact": [
+      "both complete painted hands and thumbs",
+      "cuffs",
+      "asymmetric original painted bronze/chamfered casing",
+      "physical Home ring and inset",
+      "original surface paint and texture",
+      "source transparency outside explicitly registered protected aperture; raw source exact in hidden reference"
+    ],
+    "excluded": [
+      "screen content",
+      "new hand art",
+      "hand recoloring or smoothing",
+      "game buttons",
+      "logos",
+      "LEDs",
+      "glare",
+      "runtime or Unity assets"
+    ]
+  },
+  "source_files": {
+    "new_hardware": "device-hardware.svg",
+    "layered_resting_source": "phone-rest.ora",
+    "generator": "../../../../docs/visual-polish-v2/tools/detail_original_phone.py"
+  },
+  "svg_groups_bottom_to_top": [
+    "shell-back-edge",
+    "fine-glass-separation",
+    "outer-shell-controls",
+    "front-camera-and-receiver"
+  ],
+  "ora_truth": "One visible approved-painting layer with only protected aperture registration, three separately editable new hardware raster layers, one new shell underlay, and an exact immutable approved-original hidden reference layer. Not a reconstructed hand/phone rig.",
+  "preview_truth": "Art-only transparent rest and light/dark native 1:1 before/after studies; no screen content and no runtime changes. Enlarged closeup comparisons explicitly state scale; *-native.png crops are unscaled.",
+  "native_closeup_bounds_xyxy_half_open": {
+    "left-camera-earpiece": [
+      225,
+      315,
+      310,
+      505
+    ],
+    "top-controls": [
+      550,
+      139,
+      1210,
+      182
+    ],
+    "physical-home-original": [
+      1335,
+      408,
+      1450,
+      543
+    ],
+    "lower-shell-thickness": [
+      340,
+      738,
+      1275,
+      778
+    ],
+    "upper-glass-separation": [
+      292,
+      225,
+      671,
+      267
+    ]
+  }
+}

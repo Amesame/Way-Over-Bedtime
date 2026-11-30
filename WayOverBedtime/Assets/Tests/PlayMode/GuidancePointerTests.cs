@@ -18,6 +18,7 @@ public class GuidancePointerTests : UiPointerFixture
             SceneManager.LoadScene("TitleScene");
             yield return new WaitForSecondsRealtime(.5f);
             yield return Tap(Object.FindFirstObjectByType<MetaMenuController>().view.play, true);
+            yield return Tap(Object.FindFirstObjectByType<MetaMenuController>().view.chapterActions[0], true);
             yield return new WaitForSecondsRealtime(.8f);
             var guide = Object.FindFirstObjectByType<NightBriefingPresenter>();
             Assert.IsTrue(guide.help.gameObject.activeInHierarchy);

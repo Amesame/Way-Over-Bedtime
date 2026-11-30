@@ -50,7 +50,7 @@ public sealed class ResultNavigationTests : UiPointerFixture
             yield return Tap(result.retrySave,true);
             Assert.AreEqual(SaveStatus.Saved,run.saveOutcome);
             store.LoadProgress(out var recovered);
-            Assert.AreEqual(2,recovered.unlockedNight);
+            CollectionAssert.AreEqual(new[]{1},recovered.completedNightIds);
             Assert.AreEqual(1,recovered.recentResults.Length);
             Assert.IsFalse(result.retrySave.gameObject.activeInHierarchy);
             string future = "{\"schemaVersion\":999}";

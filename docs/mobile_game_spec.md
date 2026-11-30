@@ -1,6 +1,6 @@
 # Way Over Bedtime - Game Specification
 
-Version 1.2, 26 November 2026. The report adds UI, architecture, API and acceptance detail. The three minigames retain `standard-v4` rules. Unity gameplay, the illustrated UI, local storage and the guest API are implemented; device acceptance remains pending. **Free selection of all three nights is approved here but is not yet implemented in the Unity selector or legacy browser walkthrough.** See the [development plan](development-plan.md) for recorded progress.
+Version 1.2, 26 November 2026. The report adds UI, architecture, API and acceptance detail. The three minigames retain `standard-v4` rules. Unity gameplay, the illustrated UI, local storage and the guest API are implemented; device acceptance remains pending. **Unity implements free selection of all three nights. The legacy browser walkthrough remains a historical artifact.** See the [development plan](development-plan.md) for recorded progress.
 
 ## 1. Campaign
 

@@ -17,6 +17,22 @@ public sealed class LaneRunnerHost : MonoBehaviour
     [SerializeField] private float obstacleStartY = 3f;
     [SerializeField] private float obstacleEndY = -2f;
 
+    [SerializeField] private Sprite[] runFrames;
+    [SerializeField] private SpriteRenderer groundShadow;
+    private PandaVisualRig visual;
+    private PandaLaneTransition transition;
+    private Lane displayedLane;
+    private Vector3 obstacleScale;
+
+    private void Start()
+    {
+        if (panda != null) visual = new PandaVisualRig(panda);
+        if (obstacle != null) obstacleScale = obstacle.transform.localScale;
+        displayedLane = Model.CurrentLane;
+        transition = new PandaLaneTransition(LanePosition(displayedLane));
+        UpdateView();
+    }
+
     public LaneRunnerModel Model { get; private set; }
     public bool Won => Model != null && Model.Won;
 
@@ -49,17 +65,24 @@ public sealed class LaneRunnerHost : MonoBehaviour
             return;
         }
 
-        bool acceptsSimulation = !night.IsTerminal
-            && (night.Phase == NightPhase.Playing || night.Phase == NightPhase.MusicLeadIn)
-            && player.IsPhoneOn()
-            && player.GetEyesOpenValue() > 0.1f;
-
+        bool acceptsSimulation = PandaPresentation.CanAdvance(night, player) && !Model.IsTerminal;
         if (acceptsSimulation)
         {
+            if (transition != null)
+            {
+                if (displayedLane != Model.CurrentLane)
+                {
+                    displayedLane = Model.CurrentLane;
+                    transition.Begin(LanePosition(displayedLane));
+                }
+                // Snap the visible lane BEFORE Tick can evaluate this row.
+                transition.Advance(Time.deltaTime, Model.SimulationTime + Time.deltaTime >= Model.NextRowTime);
+                if (visual != null) visual.Anchor.localPosition = transition.Position;
+            }
             Model.Tick(Time.deltaTime);
+            UpdateView();
         }
 
-        UpdateView(acceptsSimulation);
         if (Model.Lost && !night.IsTerminal)
         {
             night.ReportMinigameCollision();
@@ -71,13 +94,20 @@ public sealed class LaneRunnerHost : MonoBehaviour
         return Model != null && Model.TryMove(direction);
     }
 
-    private void UpdateView(bool advancing)
+    private void UpdateView()
     {
-        if (panda != null)
+        if (panda != null && visual != null && transition != null)
         {
-            panda.transform.localPosition = Vector3.MoveTowards(panda.transform.localPosition, LanePosition(Model.CurrentLane),
-                advancing ? Time.deltaTime * Mathf.Abs(lanePositions[1].x-lanePositions[0].x) / .12f : 0);
-            panda.sprite = Mathf.FloorToInt(Model.SimulationTime / 0.21f) % 2 == 0 ? pandaFrameA : pandaFrameB;
+            visual.Anchor.localPosition = transition.Position;
+            Sprite fallback = Mathf.FloorToInt(Model.SimulationTime / .21f) % 2 == 0 ? pandaFrameA : pandaFrameB;
+            Sprite pose = PandaPresentation.Frame(runFrames, Model.SimulationTime, .105f, fallback);
+            if (pose != null) panda.sprite = pose;
+            float step = Mathf.Sin(Model.SimulationTime * Mathf.PI * 2f / .42f);
+            visual.Pose(UiRoot.ReducedMotion ? Vector3.zero : Vector3.up * Mathf.Abs(step) * visual.Height * .015f,
+                UiRoot.ReducedMotion ? 1 : 1 + Mathf.Abs(step) * .015f,
+                UiRoot.ReducedMotion ? 1 : 1 - Mathf.Abs(step) * .02f,
+                UiRoot.ReducedMotion ? 0 : transition.Lean + step * 1.5f);
+            if (groundShadow != null) groundShadow.transform.localPosition = transition.Position;
         }
 
         if (obstacle != null)
@@ -87,12 +117,14 @@ public sealed class LaneRunnerHost : MonoBehaviour
             Vector3 position = LanePosition(Model.BlockedLane);
             position.y = Mathf.Lerp(obstacleStartY, obstacleEndY, progress);
             obstacle.transform.localPosition = position;
+            obstacle.transform.localScale = obstacleScale * Mathf.Lerp(.55f, 1f, progress);
             obstacle.enabled = progress > 0.01f;
         }
     }
 
     private Vector3 LanePosition(Lane lane)
     {
+        if (lanePositions == null || lanePositions.Length == 0) return Vector3.zero;
         int index = Mathf.Clamp((int)lane, 0, lanePositions.Length - 1);
         return lanePositions.Length > index ? lanePositions[index] : Vector3.zero;
     }

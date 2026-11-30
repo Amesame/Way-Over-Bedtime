@@ -1,0 +1,56 @@
+{
+  "scope": "Static supporting-art final correction and selection only. Paths relative to artwork/visual-polish-v2.",
+  "replacement_map": [
+    {
+      "old_preferred": "assets/complete-edition/room/quilt-05.png",
+      "corrected": "assets/minigame-polish/supporting-art/room/quilt-05.png",
+      "defect": "Two detached horizontal cloth-extraction remnants floated above the otherwise resting quilt, visible on both light and dark grounds.",
+      "fix": "Clear alpha only in rows 0 through 484 inclusive. Detached remnants occupied rows 465 through 484; main quilt begins at row 703. No cloth painting, positioning, resizing or edge-color change.",
+      "canvas_px": [
+        1672,
+        941
+      ],
+      "registration": "Original full canvas and all remaining painted pixels preserved; use the existing quilt registration/pivot, not newly trimmed alpha bounds.",
+      "source": "sources/minigame-polish/supporting-art/room/quilt-05-cleanup.ora",
+      "mask": "sources/minigame-polish/supporting-art/room/quilt-05-retain-mask.png",
+      "comparison": "reviews/minigame-polish/supporting-art/quilt-05-before-after.jpg"
+    }
+  ],
+  "unchanged_selections": [
+    {
+      "group": "ui",
+      "manifest": "assets/complete-edition/ui/manifest.json",
+      "selection": "Existing controls, component decorations and earned/unearned badges retained. Blank name controls have no word lettering; invalid-state exclamation and pictorial progress symbols are intentional semantic marks."
+    },
+    {
+      "group": "tutorial",
+      "manifest": "assets/complete-edition/tutorial/manifest.json",
+      "selection": "All five existing landscape lessons retained. Flashlight shows one contact, visible open room and no phone; two-finger hold shows two contacts, eye-closure symbol and no phone. Swipe/tap paintings use landscape phones."
+    },
+    {
+      "group": "room",
+      "manifest": "assets/complete-edition/room/manifest.json",
+      "selection": "All existing room assets retained except explicit quilt-05 replacement. Quilt 00 through 04, transparent phone aperture, props, eyelid keys, lighting and shadows retain existing artwork."
+    },
+    {
+      "group": "threats-results",
+      "manifest": "assets/complete-edition/threats-results/manifest.json",
+      "selection": "Existing Mother/Father/Shadow acting and expression sets, three bedroom scares and six win/miss landscape/portrait layout pairs retained. No new threat or result illustration."
+    }
+  ],
+  "visually_inspected": [
+    "UI contact sheet: all 35 listed components, blank control surfaces, earned/unearned badge distinction and intact silhouettes.",
+    "Tutorial contact sheet: all five contextual landscape illustrations, finger count, phone visibility, bedroom context and eye-state cue.",
+    "Room contact and quilt sheets: all six quilt silhouettes, phone, props, eyelid states, lighting/contact overlays. Additional dark-ground views of quilt 00, 02, 04, 05 and phone exposed the detached quilt-05 remnants.",
+    "Threats-results: all three six-key acting sheets, all 18 expression portraits on light and dark review sheets, all nine landscape result/scare compositions and nine portrait layout compositions. Visible head/eye/cloth identity remains consistent enough for selection; no newly identified clipped anatomy requiring repaint.",
+    "Corrected quilt before/after proof and composed whole-game proof board visually reviewed after image creation."
+  ],
+  "proof_board": "reviews/minigame-polish/supporting-art/whole-game-proof.jpg",
+  "proof_board_note": "Actual final selected minigame bedroom compositions, tutorial, room including corrected quilt 05, UI and safe landscape results/scares. Static art selection proof, not runtime.",
+  "source_truth": "Quilt cleanup ORA contains the corrected full-canvas extracted raster as its visible layer and unchanged original preferred export as a hidden reference layer. The separate retain mask is the precise alpha operation. Underlying generated quilt painting remains at sources/complete-edition/room/raw/quilt-05-06.webp and existing sources/complete-edition/room/quilt-keys.ora. These originals were not changed. This is matte-extracted raster cleanup, not native transparent painting, a recovered cloth rig or newly separated hidden anatomy.",
+  "limits": [
+    "Contact-sheet review is a visual selection pass, not a pixel-perfect audit of every edge. Fine extracted hair/lace/cloth edges can retain small matte differences.",
+    "Portrait result/scare versions remain art-directed crops above quiet layout fields, not independently painted portraits. Use the existing safe rectangles; do not impose a new arbitrary cover crop.",
+    "No new generation was necessary. No game code, runtime, Unity, animation timing, performance, builds, tests or integrated package validation was changed or claimed. Parent performs final integrated checks."
+  ]
+}

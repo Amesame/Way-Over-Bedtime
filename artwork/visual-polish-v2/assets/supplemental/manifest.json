@@ -1,0 +1,1668 @@
+{
+  "package": "visual-polish-v2/assets/supplemental",
+  "artwork_only": true,
+  "reference_masters": [
+    "../../sources/masters/cast-night.png",
+    "../../sources/play/fight-poses.png",
+    "../../sources/play/run-poses.png",
+    "../../sources/play/phone.png",
+    "../../sources/masters/ui.png",
+    "../../assets/base/Room.png",
+    "../../assets/base/ChapterFight.png",
+    "../../assets/base/ChapterJump.png",
+    "../../assets/base/ChapterLane.png"
+  ],
+  "notes": {
+    "painting": "New reference-guided generated paintings; original approved artwork untouched.",
+    "transparency": "Threat/motion/UI/torch cutouts extracted from flat mattes; fine fringes can remain. Tutorials and chapter/result paintings are opaque.",
+    "animation": "Individual new pose drawings, not a proven seamless animation loop or runtime integration.",
+    "cards": "Narrative story-card variants, not gameplay-identifying vignettes. Native portrait 1024x1536 (2:3), landscape 1536x1024 (3:2).",
+    "lighting": "Use room-unlit-base with the new moonlight layers; do not stack them over the original already-lit Room. Light/cone/shadow overlays are procedurally authored raster effect art, not AI paintings. ORA sources use editable separate layers.",
+    "registration": "Motion fight canvas 512x576 ground y560; hop/side canvas 512x512 ground y480; rear canvas 384x512 ground y480. Airborne figures are intentionally above ground. Threat figures have 32px safety margins, not shared animation registration.",
+    "illustrations": "Tutorial diagrams use a landscape touch device to explain input; not screenshots. Loading/sync are static artwork.",
+    "expressions": "acting/expressions images are close crops, not additional independently painted poses."
+  },
+  "files": [
+    {
+      "path": "acting/contact-sheet.png",
+      "role": "preview",
+      "sha256": "0f24a56712a150b8a7d573ccefe73d07ec7a680f1ee76b7899cd87b2929e44fd",
+      "format": "PNG",
+      "width": 1600,
+      "height": 1250,
+      "mode": "RGB"
+    },
+    {
+      "path": "acting/father-fake-departure.png",
+      "role": "asset",
+      "sha256": "2b043129886284d2cbd5d1bda5d754b4544abd4387959e4ad9739a28578facf4",
+      "format": "PNG",
+      "width": 493,
+      "height": 749,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        32,
+        32,
+        461,
+        717
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "acting/father-sudden-recheck.png",
+      "role": "asset",
+      "sha256": "7324637e1b6dc438df6e99b063eeac1a53c584e1c1dca078c9b4a937548d75d9",
+      "format": "PNG",
+      "width": 536,
+      "height": 716,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        32,
+        32,
+        504,
+        684
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "acting/father-suspicious-expression-close.png",
+      "role": "asset",
+      "sha256": "0b3db50705382cd14bd2ed946b45d2978f2ffa1ea175ecfa9995ceb55c88b47e",
+      "format": "PNG",
+      "width": 347,
+      "height": 360,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        2,
+        315,
+        360
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "acting/father-suspicious-inspect.png",
+      "role": "asset",
+      "sha256": "d33abd2f10d39ec190ec660d15aea5095cccd7a8333e3bc8127a4b74de256ef7",
+      "format": "PNG",
+      "width": 547,
+      "height": 672,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        32,
+        32,
+        515,
+        640
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "acting/mother-alarmed-expression-close.png",
+      "role": "asset",
+      "sha256": "1bacbdd26ca454e30c015ca0e7c3272283cfaca6052f32f0180f3b2c81edc64c",
+      "format": "PNG",
+      "width": 402,
+      "height": 376,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        46,
+        8,
+        325,
+        376
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "acting/mother-alarmed.png",
+      "role": "asset",
+      "sha256": "61eaac6c3d2cfb8ebc60b66b1d7df00ad71eb1eac7d73d6ebddea9d25d2a2146",
+      "format": "PNG",
+      "width": 487,
+      "height": 815,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        32,
+        32,
+        455,
+        783
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "acting/mother-departing.png",
+      "role": "asset",
+      "sha256": "dfa49297e0142d3b813d4448b4181e9a38300fd7c3c5e4184afcc581da9bfb6f",
+      "format": "PNG",
+      "width": 472,
+      "height": 748,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        32,
+        32,
+        440,
+        716
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "acting/mother-glance-back.png",
+      "role": "asset",
+      "sha256": "5bcf0bff96f221956775883f325e5bc3786c8dfa2d2babc3e2ddb5afdda7fe6a",
+      "format": "PNG",
+      "width": 481,
+      "height": 738,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        32,
+        32,
+        449,
+        706
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "acting/raw/threat-acting-01.png",
+      "role": "raw-source",
+      "sha256": "58bb75935ad6ddc038cb9f563b53aecf407062d5797b06b065564ad823bb46f7",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "acting/raw/threat-acting-02.png",
+      "role": "raw-source",
+      "sha256": "99625081a5af6cd1eab43d4abb696c197078bd1241817487f974da8eeabbb569",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "acting/shadow-recoil-light.png",
+      "role": "asset",
+      "sha256": "73f8b6126de5fe26e57111f13577c0fa89afc20af7e8d21a4244bf589d28b098",
+      "format": "PNG",
+      "width": 535,
+      "height": 740,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        32,
+        32,
+        503,
+        708
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "acting/shadow-retreat-cower.png",
+      "role": "asset",
+      "sha256": "5e2cfb6f3b0a40bbd5c12220f3f9e93a21d9e61a0a5e4b269aeacdbacaf5f422",
+      "format": "PNG",
+      "width": 483,
+      "height": 572,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        32,
+        32,
+        451,
+        540
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "cards/contact-sheet.png",
+      "role": "preview",
+      "sha256": "ac48177b54b05bdc5218cb47bb0418ab3fcc9230d9245d6bdc3a293bb5316fd0",
+      "format": "PNG",
+      "width": 1080,
+      "height": 920,
+      "mode": "RGB"
+    },
+    {
+      "path": "cards/fight-landscape.png",
+      "role": "asset",
+      "sha256": "4add12c556b443ba3863fd8564e89236a24047d92e0232bc084263d69e8727f0",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB"
+    },
+    {
+      "path": "cards/fight-portrait.png",
+      "role": "asset",
+      "sha256": "79df1b488695560967b94780da10ef9b4e37fb8c8ff6cf225d9efae7df1e03ca",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGB"
+    },
+    {
+      "path": "cards/jump-landscape.png",
+      "role": "asset",
+      "sha256": "796a4e73361778981e07f663e042e2958b70a539d86faa74f7399b0d4f7355a8",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB"
+    },
+    {
+      "path": "cards/jump-portrait.png",
+      "role": "asset",
+      "sha256": "d9fc6399ffdb6ed538163cd1925b87bc8f9aca29e893a9e54a61ad89d6a305a5",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGB"
+    },
+    {
+      "path": "cards/lane-landscape.png",
+      "role": "asset",
+      "sha256": "c8f0558fb0cc9b40a275adee483f9547307ad4a663f962880851d5efaeb09142",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB"
+    },
+    {
+      "path": "cards/lane-portrait.png",
+      "role": "asset",
+      "sha256": "775b8e868c86eef6e0fab341efee559461ab96e3bf401a41cfb58212b8d38576",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGB"
+    },
+    {
+      "path": "effects/contact-sheet.png",
+      "role": "preview",
+      "sha256": "046b0055225b29c841d50d29569aee5b9f0dea1aaa7b79fd9c8aedf8b5045d8d",
+      "format": "PNG",
+      "width": 1200,
+      "height": 1360,
+      "mode": "RGB"
+    },
+    {
+      "path": "effects/flashlight-beam.png",
+      "role": "asset",
+      "sha256": "efacf00009eb6ba4081dace9f9e017656298bd425267b4058384bd74147881b6",
+      "format": "PNG",
+      "width": 1536,
+      "height": 768,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        73,
+        26,
+        1420,
+        743
+      ],
+      "alpha_range": [
+        0,
+        128
+      ]
+    },
+    {
+      "path": "effects/flashlight-body.png",
+      "role": "asset",
+      "sha256": "84c138a69bd6eac34a969a0786b8e8ca864987266a1a2183c288c54e521661f6",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        104,
+        237,
+        1407,
+        844
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "effects/flashlight-layered-preview.png",
+      "role": "preview",
+      "sha256": "2ef4535100fdf0754832afe6e1f73992bd44455e520b084017d34d1227ee1e7c",
+      "format": "PNG",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB"
+    },
+    {
+      "path": "effects/flashlight-lens-glow.png",
+      "role": "asset",
+      "sha256": "3dae816f3fa6dc85165906bedba857046710c2cf403f8c402639321b9eddfcc6",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        82,
+        19,
+        431,
+        494
+      ],
+      "alpha_range": [
+        0,
+        153
+      ]
+    },
+    {
+      "path": "effects/flashlight-lighting.ora",
+      "role": "layered-source",
+      "sha256": "59b899187262c8025dd7b167cbc83e5864b51274233002c53a2e7ddafbdb8409"
+    },
+    {
+      "path": "effects/moonlight-floor-panes.png",
+      "role": "asset",
+      "sha256": "46d47a377d4e654693648733f6fa391bdc80b3b5ed65c776403d1261bbb3aeae",
+      "format": "PNG",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        893,
+        660,
+        1196,
+        738
+      ],
+      "alpha_range": [
+        0,
+        113
+      ]
+    },
+    {
+      "path": "effects/moonlight-shaft.png",
+      "role": "asset",
+      "sha256": "7526ea0565fc3520a65c248bc6f7de166a075f10bb9f3664086efd330497d615",
+      "format": "PNG",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        310,
+        153,
+        1171,
+        718
+      ],
+      "alpha_range": [
+        0,
+        38
+      ]
+    },
+    {
+      "path": "effects/raw/flashlight-body.png",
+      "role": "raw-source",
+      "sha256": "4d632e596a5015e63637673e60bed20855df3856f175a1d5b6a21011fa8aa2b6",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB"
+    },
+    {
+      "path": "effects/raw/room-unlit-generated.webp",
+      "role": "raw-source",
+      "sha256": "b88bc6b3afea06f82f908e3855e232ff258c045e2605ccf6b324916601ad6b0f",
+      "format": "WEBP",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "effects/room-layered-preview.png",
+      "role": "preview",
+      "sha256": "cb352b1bee2bd2740a8a144541fd4e4a194d3bcbd917f24921068496a0dd5b8e",
+      "format": "PNG",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "alpha_range": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "effects/room-lighting.ora",
+      "role": "layered-source",
+      "sha256": "b9b7e777ed8a0bf5503fbddcd6a58a1d93ac8bdba0b21f6abc9accccfa26e3d7"
+    },
+    {
+      "path": "effects/room-table-contact-shadow.png",
+      "role": "asset",
+      "sha256": "2582a05604b88498da76080fa1cf732ecc08ccdd025b1590bf5407b9ff4b9672",
+      "format": "PNG",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        30,
+        613,
+        289,
+        808
+      ],
+      "alpha_range": [
+        0,
+        121
+      ]
+    },
+    {
+      "path": "effects/room-unlit-base.png",
+      "role": "asset",
+      "sha256": "5613e3d08f52159e9581313a538c0e5591fba3dda5c279d42bd6ea14754f360e",
+      "format": "PNG",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "alpha_range": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "effects/shadow-character-feet.png",
+      "role": "asset",
+      "sha256": "fb03374b57ba1b321c440afadca2a0c7c74d1eebdf50944052c4964b31f9ce28",
+      "format": "PNG",
+      "width": 512,
+      "height": 128,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        52,
+        34,
+        465,
+        117
+      ],
+      "alpha_range": [
+        0,
+        139
+      ]
+    },
+    {
+      "path": "effects/shadow-flashlight.png",
+      "role": "asset",
+      "sha256": "ecb3914a0ae5d38e8973d5ec969e89d6924dc0674920c04f367811fe3656e2a6",
+      "format": "PNG",
+      "width": 768,
+      "height": 192,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        33,
+        38,
+        737,
+        177
+      ],
+      "alpha_range": [
+        0,
+        156
+      ]
+    },
+    {
+      "path": "effects/shadow-phone.png",
+      "role": "asset",
+      "sha256": "0c79a713ff60ccd92efce6c1160648ee1eb57bd77607fb3fe7f5cb11e5e50355",
+      "format": "PNG",
+      "width": 1024,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        50,
+        62,
+        975,
+        236
+      ],
+      "alpha_range": [
+        0,
+        168
+      ]
+    },
+    {
+      "path": "effects/shadow-quilt-contact.png",
+      "role": "asset",
+      "sha256": "354963cbdbd7e79ef1507b1d522feed41b778a714a742c356dde3c6334e52721",
+      "format": "PNG",
+      "width": 1024,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        26,
+        56,
+        998,
+        232
+      ],
+      "alpha_range": [
+        0,
+        135
+      ]
+    },
+    {
+      "path": "effects/shadow-table-legs.png",
+      "role": "asset",
+      "sha256": "1d867a3712340379b5e7e0d76c3b7aca0c618c8153c02786fb16ccd298ec770c",
+      "format": "PNG",
+      "width": 384,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        1,
+        33,
+        367,
+        256
+      ],
+      "alpha_range": [
+        0,
+        131
+      ]
+    },
+    {
+      "path": "motion/contact-sheet.jpg",
+      "role": "preview",
+      "sha256": "9b1d7b6f71f6c41bb4c5558c6c8f4467a8169d2c5b1afe390986c31f8e43ee42",
+      "format": "JPEG",
+      "width": 1080,
+      "height": 1280,
+      "mode": "RGB"
+    },
+    {
+      "path": "motion/panda-fight-defeated-collapsed.png",
+      "role": "asset",
+      "sha256": "1d10bac76b8c7d0b335207d981afb6a9e515a7c46468145fd02ecdcd7f19325f",
+      "format": "PNG",
+      "width": 512,
+      "height": 576,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        31,
+        339,
+        481,
+        560
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "motion/panda-hop-apex.png",
+      "role": "asset",
+      "sha256": "78287876359809664b1fce8c71b67934f100c178b629943543fb65ff07693d87",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        114,
+        73,
+        398,
+        452
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "motion/panda-hop-compress.png",
+      "role": "asset",
+      "sha256": "1567249afda3d1b63b85929b3b0ae9acee3111faa62e814dc8f267d364b20934",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        90,
+        111,
+        422,
+        480
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "motion/panda-hop-settle.png",
+      "role": "asset",
+      "sha256": "b83b8bb649d8a3880556071f7c83fdb6dae8fcb59c755278debce1ecfd41d358",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        110,
+        88,
+        401,
+        480
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "motion/panda-hop-tiny-lift.png",
+      "role": "asset",
+      "sha256": "163e3ab923118fc94e18ab91d24d7a4ccca1a7326d03bd2d512034a9bfb234f7",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        107,
+        79,
+        404,
+        471
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "motion/panda-rear-collision-braced.png",
+      "role": "asset",
+      "sha256": "857c2d9027f34fbab11a0f93c9bc5823196c0c8040feae1190028a69bf7361c7",
+      "format": "PNG",
+      "width": 384,
+      "height": 512,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        20,
+        144,
+        364,
+        480
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "motion/panda-rear-run-airborne-passing.png",
+      "role": "asset",
+      "sha256": "8683e5beea71d0c6e5669a57908f17d703801ee1c1727065c58573b3bf423261",
+      "format": "PNG",
+      "width": 384,
+      "height": 512,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        78,
+        79,
+        305,
+        442
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "motion/panda-rear-run-opposite-passing.png",
+      "role": "asset",
+      "sha256": "7eb1ce18902ad95937a8ed77106a27922d7a9a78a4ffc6e072176b2e703196de",
+      "format": "PNG",
+      "width": 384,
+      "height": 512,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        79,
+        65,
+        305,
+        480
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "motion/panda-side-run-contact-opposite-leg.png",
+      "role": "asset",
+      "sha256": "a835183bc831693fcdec6cc566babee54f98661e35e1c1f94ecddcfa8fac561e",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        111,
+        95,
+        400,
+        480
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "motion/panda-side-run-down.png",
+      "role": "asset",
+      "sha256": "8491671b03111e172d2ecc9fe9a1d207e6515481fd7689c6ad8131db7150d7f4",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        106,
+        130,
+        405,
+        480
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "motion/panda-side-run-passing.png",
+      "role": "asset",
+      "sha256": "99ca40e3e75487e3e195d8c7c69053ad0108212c25beda60128cec8a5f9ca26e",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        113,
+        96,
+        398,
+        480
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "motion/panda-side-run-up.png",
+      "role": "asset",
+      "sha256": "9ac1e5f9e26ea9449865c55c74674bc1181ddfd119e5770e3c60ad7000d1c8a8",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        112,
+        72,
+        400,
+        472
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "motion/rabbit-fight-victory.png",
+      "role": "asset",
+      "sha256": "7b4785f83ebdfa3144a296bac764fb5e2d9f27b70422302c7e793471688fe41f",
+      "format": "PNG",
+      "width": 512,
+      "height": 576,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        119,
+        48,
+        392,
+        560
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "motion/raw/fight-rear-painted-sheet.png",
+      "role": "raw-source",
+      "sha256": "a72d4402484653e36090dcf67644cde03d1ca2ada4fc2d12f79c1949582af4e7",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "alpha_range": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "motion/raw/panda-hop-painted-sheet.png",
+      "role": "raw-source",
+      "sha256": "ff36642dd112805b2ccb76eb7ad3f66070d5c4bbee8e87021c45599cc3501704",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "alpha_range": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "motion/raw/panda-rear-additional-painted-sheet.png",
+      "role": "raw-source",
+      "sha256": "b9bb0653f9908798038cf6035b497bf137129ea34fba8cf53110492a2ddfd99e",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "alpha_range": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "motion/raw/panda-side-run-painted-sheet.png",
+      "role": "raw-source",
+      "sha256": "c8d5e7924d8bd4f1c613cba22fbb0322312d8e9c226eb748ac46a31dae3c77ca",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "alpha_range": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "overview.jpg",
+      "role": "preview",
+      "sha256": "67d2c99f01c0352acf88053cf860a3ab2595c8988589bb0b2f628af9d9dc9233",
+      "format": "JPEG",
+      "width": 1600,
+      "height": 2600,
+      "mode": "RGB"
+    },
+    {
+      "path": "results/contact-sheet.png",
+      "role": "preview",
+      "sha256": "d7cd69b748e1c6a080442e04a0523fbbb957cc08ccb8dfae3fadff89ee79e5ef",
+      "format": "PNG",
+      "width": 1260,
+      "height": 900,
+      "mode": "RGB"
+    },
+    {
+      "path": "results/father-defeat.png",
+      "role": "asset",
+      "sha256": "97f8bb5eb1e5c7c510d7dc8afa23415b1d13c27826ec6ab024024f9978b4f0e5",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "alpha_range": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "results/jump-miss.png",
+      "role": "asset",
+      "sha256": "e9bdd7349db210b5d475446d5e28df2259d334924e9e3c8a6af13723cdeb8340",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "alpha_range": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "results/lane-miss.png",
+      "role": "asset",
+      "sha256": "fad324ccdf322608f069db93b323b72094e3a7cb92e3d4bf638fda1fcb110a91",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "alpha_range": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "results/mother-defeat.png",
+      "role": "asset",
+      "sha256": "8491b4a890ef9242195038bd2183e3c8e680831664ddd84df7e9b16164e6f338",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "alpha_range": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "results/raw/father-defeat.png",
+      "role": "raw-source",
+      "sha256": "97f8bb5eb1e5c7c510d7dc8afa23415b1d13c27826ec6ab024024f9978b4f0e5",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "alpha_range": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "results/raw/jump-miss.png",
+      "role": "raw-source",
+      "sha256": "e9bdd7349db210b5d475446d5e28df2259d334924e9e3c8a6af13723cdeb8340",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "alpha_range": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "results/raw/lane-miss.png",
+      "role": "raw-source",
+      "sha256": "fad324ccdf322608f069db93b323b72094e3a7cb92e3d4bf638fda1fcb110a91",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "alpha_range": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "results/raw/mother-defeat.png",
+      "role": "raw-source",
+      "sha256": "8491b4a890ef9242195038bd2183e3c8e680831664ddd84df7e9b16164e6f338",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "alpha_range": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "results/raw/shadow-defeat.png",
+      "role": "raw-source",
+      "sha256": "62f63998628daf800d8f9f2d799194b3735188864a7ba318c78d63ba234dcec4",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "alpha_range": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "results/shadow-defeat.png",
+      "role": "asset",
+      "sha256": "62f63998628daf800d8f9f2d799194b3735188864a7ba318c78d63ba234dcec4",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "alpha_range": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "tutorial/contact-sheet.png",
+      "role": "preview",
+      "sha256": "cbe656cf44e83db1492655a27d1cf3241c33c2611c153520d214038b20808c6e",
+      "format": "PNG",
+      "width": 1200,
+      "height": 880,
+      "mode": "RGB"
+    },
+    {
+      "path": "tutorial/flashlight-hold.png",
+      "role": "asset",
+      "sha256": "a258998405e22cfbdc66f81812cce9ece62a6222b8575d0add8e00f40667ea12",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGB"
+    },
+    {
+      "path": "tutorial/raw/flashlight-hold.png",
+      "role": "raw-source",
+      "sha256": "f2eeb85a91bc3a8e4eaecaaccae30236ed10ddb9719c1be220d727bea67cdc39",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "alpha_range": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "tutorial/raw/swipe-down.png",
+      "role": "raw-source",
+      "sha256": "03df1e4617149ce021f28faabe626231741fce4d89942d4532424217f8a8d9de",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "alpha_range": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "tutorial/raw/swipe-up.png",
+      "role": "raw-source",
+      "sha256": "f06a380bb8bd5e9ff1081656dfae9f993c28ad14af2a13dbaa780be53df957ad",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "alpha_range": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "tutorial/raw/tap.png",
+      "role": "raw-source",
+      "sha256": "efbd3f70516a2704b4c102508a6105ddce1a85383da8af35555b3fbf80661121",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "alpha_range": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "tutorial/raw/two-finger-hold.png",
+      "role": "raw-source",
+      "sha256": "8d796bd618f1f34ced23967380b18ede71b02ce62d1be2474f812ef734e8885a",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "alpha_range": [
+        255,
+        255
+      ]
+    },
+    {
+      "path": "tutorial/swipe-down.png",
+      "role": "asset",
+      "sha256": "d8d5608cfe79e718ed4a584e8d3d0c7bc697e085639cecea70ca1a2c9ebbc626",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGB"
+    },
+    {
+      "path": "tutorial/swipe-up.png",
+      "role": "asset",
+      "sha256": "225d08d686f86792324f92694adb7c91d1bb7a08389281a90eb8bc89559f9dc3",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGB"
+    },
+    {
+      "path": "tutorial/tap.png",
+      "role": "asset",
+      "sha256": "212e23c3b3457ca73abe429f04abb905ffde8e537003ab1e6523854231d4aab0",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGB"
+    },
+    {
+      "path": "tutorial/two-finger-hold.png",
+      "role": "asset",
+      "sha256": "80d0b1b67195afb1e487d66ff3814a4532461dfad94711abce5fdabc54ebc9f4",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGB"
+    },
+    {
+      "path": "ui/contact-sheet.png",
+      "role": "preview",
+      "sha256": "efcc9c90755c903f717221c8d5dcb3cce19a22fa10b5e8d38997ec4726731de6",
+      "format": "PNG",
+      "width": 1440,
+      "height": 1200,
+      "mode": "RGB"
+    },
+    {
+      "path": "ui/individual/badge-defeat.png",
+      "role": "asset",
+      "sha256": "46a19cb316eb0be84b588d42a69db921fda184eddc1cc0077bd7c1ccfa6c366d",
+      "format": "PNG",
+      "width": 443,
+      "height": 443,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        20,
+        20,
+        423,
+        423
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "ui/individual/badge-flawless.png",
+      "role": "asset",
+      "sha256": "63015e14908e8aa3971c1c9f3dff2bf2bc12c2bdb7691d857df4b9b14bba6d63",
+      "format": "PNG",
+      "width": 459,
+      "height": 450,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        20,
+        20,
+        439,
+        430
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "ui/individual/badge-night-complete.png",
+      "role": "asset",
+      "sha256": "fb1d2825798bae0730b64dcf30f2dacab02ea48e475e462464a67c256b05bed9",
+      "format": "PNG",
+      "width": 445,
+      "height": 435,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        20,
+        20,
+        425,
+        415
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "ui/individual/badge-personal-best.png",
+      "role": "asset",
+      "sha256": "60d142e790ac9dcf7f06486c012b744a04ff48785387f5c55061171e9cdfd7ac",
+      "format": "PNG",
+      "width": 482,
+      "height": 401,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        20,
+        20,
+        462,
+        381
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "ui/individual/empty-history.png",
+      "role": "asset",
+      "sha256": "9e9f1f727075696ab543edb6ff0a7fa90b4628b1b6ceeee9ba5e3685b093b691",
+      "format": "PNG",
+      "width": 676,
+      "height": 383,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        20,
+        20,
+        656,
+        363
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "ui/individual/empty-rankings.png",
+      "role": "asset",
+      "sha256": "b5d8e979aaa99c21c15fb53ba1de699158132d0b4c6a7d360ec6855d7167ec85",
+      "format": "PNG",
+      "width": 602,
+      "height": 347,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        20,
+        20,
+        582,
+        327
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "ui/individual/empty-submissions.png",
+      "role": "asset",
+      "sha256": "4b928441b67e41081faf9abc99567502ccbbd773dd5f94a12b6799112f234584",
+      "format": "PNG",
+      "width": 509,
+      "height": 363,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        20,
+        20,
+        489,
+        343
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "ui/individual/loading-moon-spinner.png",
+      "role": "asset",
+      "sha256": "ee88182d45c31d6fec56a8d4b821ce8fc210cff3814bd9be17c080c70fd45120",
+      "format": "PNG",
+      "width": 399,
+      "height": 435,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        20,
+        20,
+        379,
+        415
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "ui/individual/offline-error-panda.png",
+      "role": "asset",
+      "sha256": "f3166ab5f7710f1b841898a3617f04ae5daf6d78319b0c9f9175a1204ee9ecbe",
+      "format": "PNG",
+      "width": 564,
+      "height": 458,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        20,
+        20,
+        544,
+        438
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "ui/individual/player-name-entry.png",
+      "role": "asset",
+      "sha256": "dfdf9e89f126b62d0f1db80cc96a5e0afc5fc9b5f206912a136b37f558d7b66d",
+      "format": "PNG",
+      "width": 1497,
+      "height": 442,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        20,
+        20,
+        1477,
+        422
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "ui/individual/sync-ink-arrows.png",
+      "role": "asset",
+      "sha256": "83df651642ac0a765fd6419f32362199e7991e6fb9520bdc81f4d0dde6d91fdb",
+      "format": "PNG",
+      "width": 424,
+      "height": 412,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        20,
+        20,
+        404,
+        392
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "ui/individual/tally-01.png",
+      "role": "asset",
+      "sha256": "6d4a4631d06e0a35a7c77112ed18df62884fc54e935ef6660a604626d1bf798f",
+      "format": "PNG",
+      "width": 300,
+      "height": 300,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        63,
+        70,
+        84,
+        227
+      ],
+      "alpha_range": [
+        0,
+        236
+      ]
+    },
+    {
+      "path": "ui/individual/tally-02.png",
+      "role": "asset",
+      "sha256": "4cad395283431e14917bc0c041d371a681789be88850c01bb7bc3738c14b8b0f",
+      "format": "PNG",
+      "width": 300,
+      "height": 300,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        63,
+        70,
+        129,
+        227
+      ],
+      "alpha_range": [
+        0,
+        239
+      ]
+    },
+    {
+      "path": "ui/individual/tally-03.png",
+      "role": "asset",
+      "sha256": "628566593728def6c69f44ffac71b51303074686f429b616f42691e96da5b559",
+      "format": "PNG",
+      "width": 300,
+      "height": 300,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        63,
+        70,
+        174,
+        227
+      ],
+      "alpha_range": [
+        0,
+        239
+      ]
+    },
+    {
+      "path": "ui/individual/tally-04.png",
+      "role": "asset",
+      "sha256": "d0f5b4b5f1bf9fa4eb5c9afdf36237fa2e83fbe7a3c10288a3ed6d2b1f26acb4",
+      "format": "PNG",
+      "width": 300,
+      "height": 300,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        63,
+        70,
+        219,
+        227
+      ],
+      "alpha_range": [
+        0,
+        239
+      ]
+    },
+    {
+      "path": "ui/individual/tally-05.png",
+      "role": "asset",
+      "sha256": "1fa849269847d496ce93d6bc477e0ead80c6ce5cdc44c9fa8c3c84d7ec44a741",
+      "format": "PNG",
+      "width": 300,
+      "height": 300,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        42,
+        70,
+        245,
+        227
+      ],
+      "alpha_range": [
+        0,
+        239
+      ]
+    },
+    {
+      "path": "ui/sheets/badges-loading-painted.png",
+      "role": "raw-source",
+      "sha256": "84a56e17250c6a8b360b4c3d25da6b3afc3677c31560349e53299f502e62c664",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB"
+    },
+    {
+      "path": "ui/sheets/empty-states-painted.png",
+      "role": "raw-source",
+      "sha256": "a8e4cea0cd98d543f6ae44ae3099f47a51a84d1aa3eb1c6262c90c31c34a8ed3",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB"
+    },
+    {
+      "path": "ui/sheets/player-name-entry-painted.png",
+      "role": "raw-source",
+      "sha256": "3600df988d2bdf1379e69cc43531aa00bb81379320d9d65e9fed34b65207c77e",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB"
+    },
+    {
+      "path": "ui/sheets/tally-stamps-native.png",
+      "role": "raw-source",
+      "sha256": "37a14a2298a1ece7543d70690f7d474c47e85c4716a966ebee9323cd089497af",
+      "format": "PNG",
+      "width": 1500,
+      "height": 300,
+      "mode": "RGBA",
+      "alpha_bounds": [
+        63,
+        70,
+        1445,
+        227
+      ],
+      "alpha_range": [
+        0,
+        239
+      ]
+    }
+  ]
+}

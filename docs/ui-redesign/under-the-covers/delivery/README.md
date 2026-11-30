@@ -1,6 +1,6 @@
 # WayOverBedtime Android delivery
 
-The local delivery is `WayOverBedtime/Builds/Android/WayOverBedtime.apk`. The build directory is Git-ignored. From a source checkout, Unity’s `BuildAndroid.VerifyUiRedesign` batch entry point writes the APK there. Install it on a 64-bit ARM Android device running Android 8.0 or later. Open **WayOverBedtime** in landscape with sound on. **Play Night 1** starts the first chapter. **Help** demonstrates the phone gestures and plays the threat motifs. To install over USB, run the command below from the repository root with a connected device.
+The local delivery is `WayOverBedtime/Builds/Android/WayOverBedtime.apk`. The build directory is Git-ignored. From a source checkout, Unity’s `BuildAndroid.VerifyUiRedesign` batch entry point writes the APK there. Install it on a 64-bit ARM Android device running Android 8.0 or later. Open **WayOverBedtime** in landscape with sound on. **Choose a night** opens the chapter chooser. All three nights are available immediately. **Help** demonstrates the phone gestures and plays the threat motifs. To install over USB, run the command below from the repository root with a connected device.
 
 ```sh
 adb install -r WayOverBedtime/Builds/Android/WayOverBedtime.apk
@@ -10,18 +10,22 @@ adb install -r WayOverBedtime/Builds/Android/WayOverBedtime.apk
 | --- | --- |
 | Application ID | `com.smaicao.wayoverbedtime` |
 | Version | 1.0 (code 1) |
-| Actual APK size | 60,730,338 bytes |
-| SHA-256 | `5cff6c5a20b05e83d37b94ea1de2564e0d7196c27ed8cdeea141859ec4f11f32` |
+| Actual APK size | 60,003,220 bytes |
+| SHA-256 | `4a78013cdfed1863517d2c99549715abd791a6eb2e4c29ec1d6003830f487a6e` |
 | Player | Unity 6000.3.8f1, IL2CPP, ARM64 |
 | Android API | Minimum 26, target 36 |
 | Orientation | User landscape, both landscape rotations enabled |
 | Signing | APK Signature Scheme v2, Android Debug certificate for local installation |
 
-The APK identified above uses the audio mix from [the illustrated UI release](https://github.com/Amesame/BTL-Mobile/commit/8e87c905d2fa195f82e5dc24d797b36e545e84a7). The current source also offers four independent levels under **Settings → Mix**, available from Home and Pause. The quieter phone track and stronger threat cues are the defaults. [Audio levels](../../../../WayOverBedtime/Assets/UI/Audio/README.md)
+The 29 November APK includes free night selection, independent completion and bests, continuous Father music, active-only Fight Panda cooldown, per-night board caches, pending ownership and capacity checks, Retry-After handling and secure guest-storage failure handling. Settings → Mix provides independent Phone, Mother, Father and Shadow levels from Home and Pause. [Audio levels](../../../../WayOverBedtime/Assets/UI/Audio/README.md)
 
-The Android SDK verified the signature and ZIP alignment. The ZIP integrity test passed. The player package contains all six scene files, the two typefaces, authored UI resources, illustrated assets and native libraries. The staging APK and delivered file match byte for byte. [Final package verification](../quality/evidence/final/review/package/package-final.txt) · [Build and source parity](../quality/evidence/final/review/package/parity-final.txt)
+The Android SDK verified the APK signature and 16 KiB ZIP alignment. ZIP integrity passed. The package contains all six scene files and only ARM64 native libraries, including IL2CPP. Its signing certificate matches the preceding APK. [Package verification](../quality/evidence/android-2026-11-29/package-verification.txt) · [Machine-readable identity](../quality/evidence/android-2026-11-29/package.json)
 
-## Illustrated landscape release
+Regression passed [74/74 EditMode](../quality/evidence/android-2026-11-29/editmode.xml) and [52/52 PlayMode](../quality/evidence/android-2026-11-29/playmode.xml). After the final UI readiness and deletion-receipt adjustments, [26/26 focused checks](../quality/evidence/android-2026-11-29/ui-final.xml) passed, including the additional deletion-storage failure case. PlayMode used the graphical Editor without batch mode. Physical installation and acceptance remain open because ADB lists no connected devices.
+
+## Archived illustrated landscape release
+
+The remaining review sections describe the preceding illustrated releases. Their screenshots, measurements, test totals, source-parity statements and CPU observations belong to those builds. The package table and 29 November evidence above identify the current APK.
 
 At 1280×576 and normal text, the chapter cards, illustrated briefings and tutorial navigation now use the measured space. Help returns to the briefing that opened it. The final result footer also works at 200% on the tablet. The accepted production inventory includes the enlarged ranking and encounter corrections. [Android-to-Editor comparison](../quality/evidence/final/review/android-editor-comparison.jpg) · [Final review and test evidence](../quality/evidence/final/review/README.md) · [Two critique passes](../quality/evidence/final/review/critique.md)
 
@@ -29,7 +33,7 @@ The final build ran alone in its verification checkout. The systemd user service
 
 ## Earlier release evidence
 
-The following captures, timing figures and 1,560-case results document the preceding release. The illustrated landscape review above contains the current source, targeted replacement evidence and latest regression counts.
+The following captures, timing figures and 1,560-case results document the preceding release. The dated evidence above identifies the current source checks and APK.
 
 ## Visual and interaction evidence
 

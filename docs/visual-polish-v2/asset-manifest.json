@@ -1,0 +1,2338 @@
+{
+  "schema": 2,
+  "generator": "docs/visual-polish-v2/tools/prepare_artwork.py",
+  "output_directory": "artwork/visual-polish-v2/assets/base",
+  "coordinates": "top-left half-open pixels; normalized coordinates divide by original source dimensions",
+  "pixels_per_unit_reference": 100,
+  "character_pivot": "per-asset authored baseline; see pivot_normalized_bottom_left",
+  "other_pivot": "center",
+  "processing": {
+    "low_alpha_cutoff": 32,
+    "colored_edge_spill": "saturation span >150, max channel >220, only immediately adjacent to transparency",
+    "normalization": "One constant scale per character/view group, fixed source baseline, shared output canvas; airborne displacement retained.",
+    "requirements": [
+      "Python 3",
+      "Pillow",
+      "numpy"
+    ]
+  },
+  "frame_counts": {
+    "side_run": 2,
+    "side_airborne": 1,
+    "side_landing": 1,
+    "rear_run": 4
+  },
+  "warnings": [
+    "No PandaRun2, PandaRun3 or PandaJumpFall: source does not contain those distinct drawings.",
+    "Friendly Mother/Father threat-poses omitted: revised cast-night identities take precedence.",
+    "No tutorial gesture artwork in source UI sheet.",
+    "Source Rabbit ear tips already touch sheet top; extraction cannot restore unprovided content."
+  ],
+  "phone": {
+    "source_size": [
+      1672,
+      941
+    ],
+    "glass_rect_pixels": [
+      309,
+      248,
+      1325,
+      675
+    ],
+    "glass_rect_normalized_ltrb": [
+      0.1848086124401914,
+      0.2635494155154091,
+      0.7924641148325359,
+      0.7173219978746015
+    ],
+    "glass_rect_unity_xywh": [
+      0.1848086124401914,
+      0.2826780021253985,
+      0.6076555023923444,
+      0.4537725823591923
+    ],
+    "unoccluded_glass_rect_pixels": [
+      311,
+      250,
+      1324,
+      560
+    ],
+    "note": "Full original geometry preserved; thumb silhouettes intentionally overlap lower glass. Glass remains transparent; no fill or reshape.",
+    "silhouette_bounds": [
+      0,
+      161,
+      1672,
+      941
+    ]
+  },
+  "sources": {
+    "sources/masters/home.png": {
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "ca8a419642e2715a5646ef18aaa913ad36642d0d6fa9001962380342aab0c1bd"
+    },
+    "sources/masters/room.png": {
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "a2c39ffa75a7ce3f5f0879078524a2d8257e7b92a63592199b109baae9f1e150"
+    },
+    "sources/play/bedroom-dawn.png": {
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "a463faad0121338ae9caf622c04d8598695c6b14e4809f3fa2d61c499cdc4b26"
+    },
+    "sources/illustrations/journal.png": {
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "667d4eefa950cc14fbe0975806e40b780a23e0b5093931d323cb7fc123a9e44e"
+    },
+    "sources/play/quilt.png": {
+      "size": [
+        2172,
+        724
+      ],
+      "sha256": "960f741043b69ec775c6b935fbf5085b1baf9a548833da0895944d72bd409e17"
+    },
+    "sources/play/phone.png": {
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "d9d458c1cc677b79cb679f0a90d4b1e05a29feaaef65eb078981f1025be053b5"
+    },
+    "sources/illustrations/chapters.png": {
+      "size": [
+        2172,
+        724
+      ],
+      "sha256": "adfb5b33f03071cae41f8e622777ce2b98946f31b8f9c8ad713ff20411dbbda2"
+    },
+    "sources/play/play-worlds.png": {
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "8699a51024b90c740d01093967abf11c882cb1321c70e7c31480f6773ee1cffd"
+    },
+    "sources/masters/ui.png": {
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "0d31d2e0ad852362aa805e66d442bbeaa93d13debbe21edf20355c41ed27241e"
+    },
+    "sources/play/fight-poses.png": {
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "503d2197885dceba859058d874b7fa7cbac718e0d22c01de5fec51c81eda8a74"
+    },
+    "sources/play/run-poses.png": {
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "9d26aa42d0cab3f542bbd5a377b39e58b93d2a10c4bdcc4acf8301ae9f385300"
+    },
+    "sources/illustrations/room-props.png": {
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "371e717ce83bcb8784fa1154e9e64ab8dcab4da4d425053544cf098ec2356ae4"
+    },
+    "sources/masters/cast-night.png": {
+      "size": [
+        1920,
+        819
+      ],
+      "sha256": "e147aeee19c1fb5f8c0fb68dc9da7e1459aa8ac5195ee32fcb2b3d2e9f8f1108"
+    },
+    "sources/illustrations/threat-poses.png": {
+      "size": [
+        1269,
+        1240
+      ],
+      "sha256": "96c3af74cd150063eb615972f52bc42db16d6ded67bdd507b284ea50c84aca9f"
+    }
+  },
+  "assets": {
+    "Home": {
+      "source": "sources/masters/home.png",
+      "crop": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "source_silhouette_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "scale": 1.0,
+      "canvas": [
+        1672,
+        941
+      ],
+      "placement": [
+        0,
+        0
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/Home.png",
+      "anchor_pixels_top_left": [
+        836.0,
+        470.5
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "warnings": []
+    },
+    "Room": {
+      "source": "sources/masters/room.png",
+      "crop": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "source_silhouette_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "scale": 1.0,
+      "canvas": [
+        1672,
+        941
+      ],
+      "placement": [
+        0,
+        0
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/Room.png",
+      "anchor_pixels_top_left": [
+        836.0,
+        470.5
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "warnings": []
+    },
+    "Dawn": {
+      "source": "sources/play/bedroom-dawn.png",
+      "crop": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "source_silhouette_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "scale": 1.0,
+      "canvas": [
+        1672,
+        941
+      ],
+      "placement": [
+        0,
+        0
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/Dawn.png",
+      "anchor_pixels_top_left": [
+        836.0,
+        470.5
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "warnings": []
+    },
+    "Journal": {
+      "source": "sources/illustrations/journal.png",
+      "crop": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "source_silhouette_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "scale": 1.0,
+      "canvas": [
+        1672,
+        941
+      ],
+      "placement": [
+        0,
+        0
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/Journal.png",
+      "anchor_pixels_top_left": [
+        836.0,
+        470.5
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "warnings": []
+    },
+    "Quilt": {
+      "source": "sources/play/quilt.png",
+      "crop": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "source_silhouette_bounds": [
+        0,
+        459,
+        2172,
+        724
+      ],
+      "scale": 1.0,
+      "canvas": [
+        2172,
+        724
+      ],
+      "placement": [
+        0,
+        0
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/Quilt.png",
+      "anchor_pixels_top_left": [
+        1086.0,
+        362.0
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        0,
+        459,
+        2172,
+        724
+      ],
+      "warnings": []
+    },
+    "Phone": {
+      "source": "sources/play/phone.png",
+      "crop": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "source_silhouette_bounds": [
+        0,
+        161,
+        1672,
+        941
+      ],
+      "scale": 1.0,
+      "canvas": [
+        1672,
+        941
+      ],
+      "placement": [
+        0,
+        0
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/Phone.png",
+      "anchor_pixels_top_left": [
+        836.0,
+        470.5
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        0,
+        161,
+        1672,
+        941
+      ],
+      "warnings": []
+    },
+    "ChapterFight": {
+      "source": "sources/illustrations/chapters.png",
+      "crop": [
+        0,
+        0,
+        724,
+        724
+      ],
+      "source_silhouette_bounds": [
+        0,
+        0,
+        724,
+        724
+      ],
+      "scale": 1.0,
+      "canvas": [
+        724,
+        724
+      ],
+      "placement": [
+        0,
+        0
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/ChapterFight.png",
+      "anchor_pixels_top_left": [
+        362.0,
+        362.0
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        0,
+        0,
+        724,
+        724
+      ],
+      "warnings": []
+    },
+    "ChapterJump": {
+      "source": "sources/illustrations/chapters.png",
+      "crop": [
+        724,
+        0,
+        1448,
+        724
+      ],
+      "source_silhouette_bounds": [
+        724,
+        0,
+        1448,
+        724
+      ],
+      "scale": 1.0,
+      "canvas": [
+        724,
+        724
+      ],
+      "placement": [
+        0,
+        0
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/ChapterJump.png",
+      "anchor_pixels_top_left": [
+        362.0,
+        362.0
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        0,
+        0,
+        724,
+        724
+      ],
+      "warnings": []
+    },
+    "ChapterLane": {
+      "source": "sources/illustrations/chapters.png",
+      "crop": [
+        1448,
+        0,
+        2172,
+        724
+      ],
+      "source_silhouette_bounds": [
+        1448,
+        0,
+        2172,
+        724
+      ],
+      "scale": 1.0,
+      "canvas": [
+        724,
+        724
+      ],
+      "placement": [
+        0,
+        0
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/ChapterLane.png",
+      "anchor_pixels_top_left": [
+        362.0,
+        362.0
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        0,
+        0,
+        724,
+        724
+      ],
+      "warnings": []
+    },
+    "FightArena": {
+      "source": "sources/play/play-worlds.png",
+      "crop": [
+        0,
+        0,
+        1536,
+        341
+      ],
+      "source_silhouette_bounds": [
+        0,
+        0,
+        1536,
+        341
+      ],
+      "scale": 1.0,
+      "canvas": [
+        1536,
+        341
+      ],
+      "placement": [
+        0,
+        0
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/FightArena.png",
+      "anchor_pixels_top_left": [
+        768.0,
+        170.5
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        0,
+        0,
+        1536,
+        341
+      ],
+      "warnings": []
+    },
+    "JumpTrack": {
+      "source": "sources/play/play-worlds.png",
+      "crop": [
+        0,
+        341,
+        1536,
+        682
+      ],
+      "source_silhouette_bounds": [
+        0,
+        341,
+        1536,
+        682
+      ],
+      "scale": 1.0,
+      "canvas": [
+        1536,
+        341
+      ],
+      "placement": [
+        0,
+        0
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/JumpTrack.png",
+      "anchor_pixels_top_left": [
+        768.0,
+        170.5
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        0,
+        0,
+        1536,
+        341
+      ],
+      "warnings": []
+    },
+    "LaneTrack": {
+      "source": "sources/play/play-worlds.png",
+      "crop": [
+        0,
+        682,
+        1536,
+        1024
+      ],
+      "source_silhouette_bounds": [
+        0,
+        682,
+        1536,
+        1024
+      ],
+      "scale": 1.0,
+      "canvas": [
+        1536,
+        342
+      ],
+      "placement": [
+        0,
+        0
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/LaneTrack.png",
+      "anchor_pixels_top_left": [
+        768.0,
+        171.0
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        0,
+        0,
+        1536,
+        342
+      ],
+      "warnings": []
+    },
+    "UiPanel": {
+      "source": "sources/masters/ui.png",
+      "crop": [
+        30,
+        105,
+        375,
+        375
+      ],
+      "source_silhouette_bounds": [
+        47,
+        119,
+        360,
+        362
+      ],
+      "scale": 1.0,
+      "canvas": [
+        321,
+        251
+      ],
+      "placement": [
+        4,
+        4
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/UiPanel.png",
+      "anchor_pixels_top_left": [
+        160.5,
+        125.5
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        4,
+        4,
+        317,
+        247
+      ],
+      "warnings": []
+    },
+    "UiPrimary": {
+      "source": "sources/masters/ui.png",
+      "crop": [
+        380,
+        160,
+        720,
+        320
+      ],
+      "source_silhouette_bounds": [
+        392,
+        173,
+        707,
+        305
+      ],
+      "scale": 1.0,
+      "canvas": [
+        323,
+        140
+      ],
+      "placement": [
+        4,
+        4
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/UiPrimary.png",
+      "anchor_pixels_top_left": [
+        161.5,
+        70.0
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        4,
+        4,
+        319,
+        136
+      ],
+      "warnings": []
+    },
+    "UiSecondary": {
+      "source": "sources/masters/ui.png",
+      "crop": [
+        730,
+        160,
+        1070,
+        320
+      ],
+      "source_silhouette_bounds": [
+        741,
+        177,
+        1054,
+        303
+      ],
+      "scale": 1.0,
+      "canvas": [
+        321,
+        134
+      ],
+      "placement": [
+        4,
+        4
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/UiSecondary.png",
+      "anchor_pixels_top_left": [
+        160.5,
+        67.0
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        4,
+        4,
+        317,
+        130
+      ],
+      "warnings": []
+    },
+    "UiPressed": {
+      "source": "sources/masters/ui.png",
+      "crop": [
+        1080,
+        160,
+        1425,
+        320
+      ],
+      "source_silhouette_bounds": [
+        1092,
+        179,
+        1411,
+        303
+      ],
+      "scale": 1.0,
+      "canvas": [
+        327,
+        132
+      ],
+      "placement": [
+        4,
+        4
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/UiPressed.png",
+      "anchor_pixels_top_left": [
+        163.5,
+        66.0
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        4,
+        4,
+        323,
+        128
+      ],
+      "warnings": []
+    },
+    "UiTabActive": {
+      "source": "sources/masters/ui.png",
+      "crop": [
+        30,
+        475,
+        375,
+        640
+      ],
+      "source_silhouette_bounds": [
+        47,
+        486,
+        359,
+        630
+      ],
+      "scale": 1.0,
+      "canvas": [
+        320,
+        152
+      ],
+      "placement": [
+        4,
+        4
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/UiTabActive.png",
+      "anchor_pixels_top_left": [
+        160.0,
+        76.0
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        4,
+        4,
+        316,
+        148
+      ],
+      "warnings": []
+    },
+    "UiTabInactive": {
+      "source": "sources/masters/ui.png",
+      "crop": [
+        380,
+        475,
+        720,
+        640
+      ],
+      "source_silhouette_bounds": [
+        392,
+        487,
+        706,
+        629
+      ],
+      "scale": 1.0,
+      "canvas": [
+        322,
+        150
+      ],
+      "placement": [
+        4,
+        4
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/UiTabInactive.png",
+      "anchor_pixels_top_left": [
+        161.0,
+        75.0
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        4,
+        4,
+        318,
+        146
+      ],
+      "warnings": []
+    },
+    "UiSliderRail": {
+      "source": "sources/masters/ui.png",
+      "crop": [
+        730,
+        505,
+        1075,
+        615
+      ],
+      "source_silhouette_bounds": [
+        738,
+        518,
+        1059,
+        602
+      ],
+      "scale": 1.0,
+      "canvas": [
+        329,
+        92
+      ],
+      "placement": [
+        4,
+        4
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/UiSliderRail.png",
+      "anchor_pixels_top_left": [
+        164.5,
+        46.0
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        4,
+        4,
+        325,
+        88
+      ],
+      "warnings": []
+    },
+    "UiSliderFill": {
+      "source": "sources/masters/ui.png",
+      "crop": [
+        1085,
+        530,
+        1420,
+        590
+      ],
+      "source_silhouette_bounds": [
+        1098,
+        544,
+        1404,
+        580
+      ],
+      "scale": 1.0,
+      "canvas": [
+        314,
+        44
+      ],
+      "placement": [
+        4,
+        4
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/UiSliderFill.png",
+      "anchor_pixels_top_left": [
+        157.0,
+        22.0
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        4,
+        4,
+        310,
+        40
+      ],
+      "warnings": []
+    },
+    "UiSliderThumb": {
+      "source": "sources/masters/ui.png",
+      "crop": [
+        100,
+        765,
+        295,
+        980
+      ],
+      "source_silhouette_bounds": [
+        116,
+        783,
+        286,
+        963
+      ],
+      "scale": 1.0,
+      "canvas": [
+        178,
+        188
+      ],
+      "placement": [
+        4,
+        4
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/UiSliderThumb.png",
+      "anchor_pixels_top_left": [
+        89.0,
+        94.0
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        4,
+        4,
+        174,
+        184
+      ],
+      "warnings": []
+    },
+    "UiCheckbox": {
+      "source": "sources/masters/ui.png",
+      "crop": [
+        440,
+        765,
+        660,
+        985
+      ],
+      "source_silhouette_bounds": [
+        453,
+        775,
+        647,
+        968
+      ],
+      "scale": 1.0,
+      "canvas": [
+        202,
+        201
+      ],
+      "placement": [
+        4,
+        4
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/UiCheckbox.png",
+      "anchor_pixels_top_left": [
+        101.0,
+        100.5
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        4,
+        4,
+        198,
+        197
+      ],
+      "warnings": []
+    },
+    "UiRule": {
+      "source": "sources/masters/ui.png",
+      "crop": [
+        1080,
+        850,
+        1420,
+        895
+      ],
+      "source_silhouette_bounds": [
+        1091,
+        863,
+        1411,
+        879
+      ],
+      "scale": 1.0,
+      "canvas": [
+        328,
+        24
+      ],
+      "placement": [
+        4,
+        4
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/UiRule.png",
+      "anchor_pixels_top_left": [
+        164.0,
+        12.0
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        4,
+        4,
+        324,
+        20
+      ],
+      "warnings": []
+    },
+    "UiCheck": {
+      "source": "sources/masters/ui.png",
+      "crop": [
+        820,
+        805,
+        970,
+        940
+      ],
+      "source_silhouette_bounds": [
+        831,
+        813,
+        960,
+        930
+      ],
+      "scale": 1,
+      "canvas": [
+        137,
+        125
+      ],
+      "placement": [
+        4,
+        4
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "alpha_bounds": [
+        4,
+        4,
+        133,
+        121
+      ],
+      "warnings": [],
+      "output": "artwork/visual-polish-v2/assets/base/UiCheck.png",
+      "anchor_pixels_top_left": [
+        68.5,
+        62.5
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "extraction": "Authored pale tick separated from dark purple checked-button stock by ink color."
+    },
+    "RabbitIdle": {
+      "source": "sources/play/fight-poses.png",
+      "crop": [
+        0,
+        0,
+        512,
+        540
+      ],
+      "source_silhouette_bounds": [
+        102,
+        8,
+        385,
+        497
+      ],
+      "scale": 0.92,
+      "canvas": [
+        512,
+        576
+      ],
+      "placement": [
+        126,
+        111
+      ],
+      "baseline": 560,
+      "source_baseline": 496,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/RabbitIdle.png",
+      "anchor_pixels_top_left": [
+        256.0,
+        560
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.02777777777777779
+      ],
+      "alpha_bounds": [
+        127,
+        111,
+        386,
+        561
+      ],
+      "warnings": [
+        "Rabbit ears touch original source top edge; no missing pixels fabricated."
+      ]
+    },
+    "RabbitStrike": {
+      "source": "sources/play/fight-poses.png",
+      "crop": [
+        512,
+        0,
+        1024,
+        540
+      ],
+      "source_silhouette_bounds": [
+        518,
+        51,
+        972,
+        496
+      ],
+      "scale": 0.92,
+      "canvas": [
+        512,
+        576
+      ],
+      "placement": [
+        47,
+        151
+      ],
+      "baseline": 560,
+      "source_baseline": 496,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/RabbitStrike.png",
+      "anchor_pixels_top_left": [
+        256.0,
+        560
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.02777777777777779
+      ],
+      "alpha_bounds": [
+        47,
+        151,
+        465,
+        560
+      ],
+      "warnings": []
+    },
+    "RabbitRecovery": {
+      "source": "sources/play/fight-poses.png",
+      "crop": [
+        1024,
+        0,
+        1536,
+        540
+      ],
+      "source_silhouette_bounds": [
+        1147,
+        9,
+        1446,
+        497
+      ],
+      "scale": 0.92,
+      "canvas": [
+        512,
+        576
+      ],
+      "placement": [
+        118,
+        112
+      ],
+      "baseline": 560,
+      "source_baseline": 496,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/RabbitRecovery.png",
+      "anchor_pixels_top_left": [
+        256.0,
+        560
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.02777777777777779
+      ],
+      "alpha_bounds": [
+        118,
+        112,
+        392,
+        561
+      ],
+      "warnings": [
+        "Rabbit ears touch original source top edge; no missing pixels fabricated."
+      ]
+    },
+    "PandaFightIdle": {
+      "source": "sources/play/fight-poses.png",
+      "crop": [
+        0,
+        540,
+        512,
+        1024
+      ],
+      "source_silhouette_bounds": [
+        105,
+        577,
+        402,
+        985
+      ],
+      "scale": 1.0,
+      "canvas": [
+        512,
+        576
+      ],
+      "placement": [
+        107,
+        155
+      ],
+      "baseline": 560,
+      "source_baseline": 982,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/PandaFightIdle.png",
+      "anchor_pixels_top_left": [
+        256.0,
+        560
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.02777777777777779
+      ],
+      "alpha_bounds": [
+        107,
+        155,
+        404,
+        563
+      ],
+      "warnings": []
+    },
+    "PandaFightHurt": {
+      "source": "sources/play/fight-poses.png",
+      "crop": [
+        512,
+        540,
+        1024,
+        1024
+      ],
+      "source_silhouette_bounds": [
+        539,
+        571,
+        981,
+        987
+      ],
+      "scale": 1.0,
+      "canvas": [
+        512,
+        576
+      ],
+      "placement": [
+        35,
+        149
+      ],
+      "baseline": 560,
+      "source_baseline": 982,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/PandaFightHurt.png",
+      "anchor_pixels_top_left": [
+        256.0,
+        560
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.02777777777777779
+      ],
+      "alpha_bounds": [
+        35,
+        149,
+        477,
+        565
+      ],
+      "warnings": []
+    },
+    "PandaFightRecovery": {
+      "source": "sources/play/fight-poses.png",
+      "crop": [
+        1024,
+        540,
+        1536,
+        1024
+      ],
+      "source_silhouette_bounds": [
+        1090,
+        583,
+        1470,
+        985
+      ],
+      "scale": 1.0,
+      "canvas": [
+        512,
+        576
+      ],
+      "placement": [
+        66,
+        161
+      ],
+      "baseline": 560,
+      "source_baseline": 982,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/PandaFightRecovery.png",
+      "anchor_pixels_top_left": [
+        256.0,
+        560
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.02777777777777779
+      ],
+      "alpha_bounds": [
+        66,
+        161,
+        446,
+        563
+      ],
+      "warnings": []
+    },
+    "PandaRun0": {
+      "source": "sources/play/run-poses.png",
+      "crop": [
+        0,
+        0,
+        443,
+        443
+      ],
+      "source_silhouette_bounds": [
+        97,
+        43,
+        356,
+        406
+      ],
+      "scale": 1.0,
+      "canvas": [
+        512,
+        512
+      ],
+      "placement": [
+        126,
+        113
+      ],
+      "baseline": 480,
+      "source_baseline": 410,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/PandaRun0.png",
+      "anchor_pixels_top_left": [
+        256.0,
+        480
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.0625
+      ],
+      "alpha_bounds": [
+        126,
+        113,
+        385,
+        476
+      ],
+      "warnings": []
+    },
+    "PandaRun1": {
+      "source": "sources/play/run-poses.png",
+      "crop": [
+        443,
+        0,
+        886,
+        443
+      ],
+      "source_silhouette_bounds": [
+        553,
+        41,
+        801,
+        409
+      ],
+      "scale": 1.0,
+      "canvas": [
+        512,
+        512
+      ],
+      "placement": [
+        132,
+        111
+      ],
+      "baseline": 480,
+      "source_baseline": 410,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/PandaRun1.png",
+      "anchor_pixels_top_left": [
+        256.0,
+        480
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.0625
+      ],
+      "alpha_bounds": [
+        132,
+        111,
+        380,
+        479
+      ],
+      "warnings": []
+    },
+    "PandaJumpRise": {
+      "source": "sources/play/run-poses.png",
+      "crop": [
+        886,
+        0,
+        1329,
+        443
+      ],
+      "source_silhouette_bounds": [
+        980,
+        14,
+        1247,
+        333
+      ],
+      "scale": 1.0,
+      "canvas": [
+        512,
+        512
+      ],
+      "placement": [
+        122,
+        84
+      ],
+      "baseline": 480,
+      "source_baseline": 410,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/PandaJumpRise.png",
+      "anchor_pixels_top_left": [
+        256.0,
+        480
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.0625
+      ],
+      "alpha_bounds": [
+        122,
+        84,
+        389,
+        403
+      ],
+      "warnings": [
+        "Only one airborne source pose; no separate descent drawing."
+      ]
+    },
+    "PandaLanding": {
+      "source": "sources/play/run-poses.png",
+      "crop": [
+        1329,
+        0,
+        1774,
+        443
+      ],
+      "source_silhouette_bounds": [
+        1422,
+        113,
+        1683,
+        409
+      ],
+      "scale": 1.0,
+      "canvas": [
+        512,
+        512
+      ],
+      "placement": [
+        125,
+        183
+      ],
+      "baseline": 480,
+      "source_baseline": 410,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/PandaLanding.png",
+      "anchor_pixels_top_left": [
+        256.0,
+        480
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.0625
+      ],
+      "alpha_bounds": [
+        125,
+        183,
+        386,
+        479
+      ],
+      "warnings": []
+    },
+    "PandaLane0": {
+      "source": "sources/play/run-poses.png",
+      "crop": [
+        0,
+        443,
+        443,
+        887
+      ],
+      "source_silhouette_bounds": [
+        122,
+        493,
+        325,
+        848
+      ],
+      "scale": 1.0,
+      "canvas": [
+        384,
+        512
+      ],
+      "placement": [
+        90,
+        123
+      ],
+      "baseline": 480,
+      "source_baseline": 850,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/PandaLane0.png",
+      "anchor_pixels_top_left": [
+        192.0,
+        480
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.0625
+      ],
+      "alpha_bounds": [
+        90,
+        123,
+        293,
+        478
+      ],
+      "warnings": []
+    },
+    "PandaLane1": {
+      "source": "sources/play/run-poses.png",
+      "crop": [
+        443,
+        443,
+        886,
+        887
+      ],
+      "source_silhouette_bounds": [
+        567,
+        466,
+        766,
+        848
+      ],
+      "scale": 1.0,
+      "canvas": [
+        384,
+        512
+      ],
+      "placement": [
+        92,
+        96
+      ],
+      "baseline": 480,
+      "source_baseline": 850,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/PandaLane1.png",
+      "anchor_pixels_top_left": [
+        192.0,
+        480
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.0625
+      ],
+      "alpha_bounds": [
+        92,
+        96,
+        291,
+        478
+      ],
+      "warnings": []
+    },
+    "PandaLane2": {
+      "source": "sources/play/run-poses.png",
+      "crop": [
+        886,
+        443,
+        1329,
+        887
+      ],
+      "source_silhouette_bounds": [
+        1005,
+        494,
+        1210,
+        848
+      ],
+      "scale": 1.0,
+      "canvas": [
+        384,
+        512
+      ],
+      "placement": [
+        89,
+        124
+      ],
+      "baseline": 480,
+      "source_baseline": 850,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/PandaLane2.png",
+      "anchor_pixels_top_left": [
+        192.0,
+        480
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.0625
+      ],
+      "alpha_bounds": [
+        89,
+        124,
+        294,
+        478
+      ],
+      "warnings": []
+    },
+    "PandaLane3": {
+      "source": "sources/play/run-poses.png",
+      "crop": [
+        1329,
+        443,
+        1774,
+        887
+      ],
+      "source_silhouette_bounds": [
+        1451,
+        473,
+        1654,
+        847
+      ],
+      "scale": 1.0,
+      "canvas": [
+        384,
+        512
+      ],
+      "placement": [
+        90,
+        103
+      ],
+      "baseline": 480,
+      "source_baseline": 850,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/PandaLane3.png",
+      "anchor_pixels_top_left": [
+        192.0,
+        480
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.0625
+      ],
+      "alpha_bounds": [
+        90,
+        103,
+        293,
+        477
+      ],
+      "warnings": []
+    },
+    "DoorClosed": {
+      "source": "sources/illustrations/room-props.png",
+      "crop": [
+        90,
+        0,
+        480,
+        520
+      ],
+      "source_silhouette_bounds": [
+        130,
+        24,
+        440,
+        496
+      ],
+      "scale": 1.0,
+      "canvas": [
+        448,
+        528
+      ],
+      "placement": [
+        70,
+        36
+      ],
+      "baseline": 512,
+      "source_baseline": 500,
+      "source_anchor_x": 284,
+      "output": "artwork/visual-polish-v2/assets/base/DoorClosed.png",
+      "anchor_pixels_top_left": [
+        224.0,
+        512
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.030303030303030276
+      ],
+      "alpha_bounds": [
+        70,
+        36,
+        380,
+        508
+      ],
+      "warnings": []
+    },
+    "DoorAjar": {
+      "source": "sources/illustrations/room-props.png",
+      "crop": [
+        570,
+        0,
+        950,
+        520
+      ],
+      "source_silhouette_bounds": [
+        609,
+        24,
+        919,
+        506
+      ],
+      "scale": 1.0,
+      "canvas": [
+        448,
+        528
+      ],
+      "placement": [
+        69,
+        36
+      ],
+      "baseline": 512,
+      "source_baseline": 500,
+      "source_anchor_x": 764,
+      "output": "artwork/visual-polish-v2/assets/base/DoorAjar.png",
+      "anchor_pixels_top_left": [
+        224.0,
+        512
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.030303030303030276
+      ],
+      "alpha_bounds": [
+        69,
+        36,
+        379,
+        518
+      ],
+      "warnings": []
+    },
+    "DoorOpen": {
+      "source": "sources/illustrations/room-props.png",
+      "crop": [
+        1030,
+        0,
+        1450,
+        520
+      ],
+      "source_silhouette_bounds": [
+        1064,
+        24,
+        1409,
+        510
+      ],
+      "scale": 1.0,
+      "canvas": [
+        448,
+        528
+      ],
+      "placement": [
+        32,
+        36
+      ],
+      "baseline": 512,
+      "source_baseline": 500,
+      "source_anchor_x": 1256,
+      "output": "artwork/visual-polish-v2/assets/base/DoorOpen.png",
+      "anchor_pixels_top_left": [
+        224.0,
+        512
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.030303030303030276
+      ],
+      "alpha_bounds": [
+        32,
+        36,
+        377,
+        522
+      ],
+      "warnings": []
+    },
+    "RoomWindow": {
+      "source": "sources/illustrations/room-props.png",
+      "crop": [
+        50,
+        520,
+        490,
+        1024
+      ],
+      "source_silhouette_bounds": [
+        81,
+        536,
+        466,
+        1008
+      ],
+      "scale": 1.0,
+      "canvas": [
+        393,
+        480
+      ],
+      "placement": [
+        4,
+        4
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/RoomWindow.png",
+      "anchor_pixels_top_left": [
+        196.5,
+        240.0
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        4,
+        4,
+        389,
+        476
+      ],
+      "warnings": []
+    },
+    "BedsideClock": {
+      "source": "sources/illustrations/room-props.png",
+      "crop": [
+        580,
+        540,
+        940,
+        1024
+      ],
+      "source_silhouette_bounds": [
+        610,
+        562,
+        908,
+        999
+      ],
+      "scale": 1.0,
+      "canvas": [
+        306,
+        445
+      ],
+      "placement": [
+        4,
+        4
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/BedsideClock.png",
+      "anchor_pixels_top_left": [
+        153.0,
+        222.5
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.5
+      ],
+      "alpha_bounds": [
+        4,
+        4,
+        302,
+        441
+      ],
+      "warnings": []
+    },
+    "ObstacleLog": {
+      "source": "sources/illustrations/room-props.png",
+      "crop": [
+        990,
+        640,
+        1536,
+        970
+      ],
+      "source_silhouette_bounds": [
+        1021,
+        671,
+        1471,
+        934
+      ],
+      "scale": 1.0,
+      "canvas": [
+        458,
+        271
+      ],
+      "placement": [
+        4,
+        4
+      ],
+      "baseline": 267,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/ObstacleLog.png",
+      "anchor_pixels_top_left": [
+        229.0,
+        267
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.014760147601476037
+      ],
+      "alpha_bounds": [
+        4,
+        4,
+        454,
+        267
+      ],
+      "warnings": []
+    },
+    "Mother": {
+      "source": "sources/masters/cast-night.png",
+      "crop": [
+        660,
+        0,
+        1035,
+        807
+      ],
+      "source_silhouette_bounds": [
+        675,
+        20,
+        1035,
+        790
+      ],
+      "scale": 1.0,
+      "canvas": [
+        376,
+        786
+      ],
+      "placement": [
+        8,
+        8
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/Mother.png",
+      "anchor_pixels_top_left": [
+        188.0,
+        778
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.010178117048346057
+      ],
+      "alpha_bounds": [
+        9,
+        9,
+        368,
+        777
+      ],
+      "warnings": [
+        "Extracted from opaque grey night lineup using measured-grey connected components and subpixel alpha feather; includes authored ground shadow."
+      ]
+    },
+    "Father": {
+      "source": "sources/masters/cast-night.png",
+      "crop": [
+        1040,
+        0,
+        1510,
+        807
+      ],
+      "source_silhouette_bounds": [
+        1048,
+        24,
+        1499,
+        790
+      ],
+      "scale": 1.0,
+      "canvas": [
+        467,
+        782
+      ],
+      "placement": [
+        8,
+        8
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/Father.png",
+      "anchor_pixels_top_left": [
+        233.5,
+        774
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.010230179028132993
+      ],
+      "alpha_bounds": [
+        9,
+        9,
+        458,
+        773
+      ],
+      "warnings": [
+        "Extracted from opaque grey night lineup using measured-grey connected components and subpixel alpha feather; includes authored ground shadow."
+      ]
+    },
+    "Shadow": {
+      "source": "sources/masters/cast-night.png",
+      "crop": [
+        1515,
+        0,
+        1920,
+        807
+      ],
+      "source_silhouette_bounds": [
+        1515,
+        34,
+        1896,
+        787
+      ],
+      "scale": 1.0,
+      "canvas": [
+        397,
+        769
+      ],
+      "placement": [
+        8,
+        8
+      ],
+      "baseline": null,
+      "source_baseline": null,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/Shadow.png",
+      "anchor_pixels_top_left": [
+        198.5,
+        761
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.010403120936280884
+      ],
+      "alpha_bounds": [
+        9,
+        9,
+        388,
+        760
+      ],
+      "warnings": [
+        "Extracted from opaque grey night lineup using measured-grey connected components and subpixel alpha feather; includes authored ground shadow."
+      ]
+    },
+    "ShadowIdle": {
+      "source": "sources/illustrations/threat-poses.png",
+      "crop": [
+        0,
+        820,
+        423,
+        1240
+      ],
+      "source_silhouette_bounds": [
+        80,
+        827,
+        316,
+        1226
+      ],
+      "scale": 1.0,
+      "canvas": [
+        448,
+        448
+      ],
+      "placement": [
+        106,
+        39
+      ],
+      "baseline": 432,
+      "source_baseline": 1220,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/ShadowIdle.png",
+      "anchor_pixels_top_left": [
+        224.0,
+        432
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.0357142857142857
+      ],
+      "alpha_bounds": [
+        106,
+        39,
+        342,
+        438
+      ],
+      "warnings": [
+        "Authored alternate shadow pose; not used for Mother/Father identity."
+      ]
+    },
+    "ShadowStalk": {
+      "source": "sources/illustrations/threat-poses.png",
+      "crop": [
+        423,
+        820,
+        846,
+        1240
+      ],
+      "source_silhouette_bounds": [
+        439,
+        903,
+        782,
+        1227
+      ],
+      "scale": 1.0,
+      "canvas": [
+        448,
+        448
+      ],
+      "placement": [
+        52,
+        115
+      ],
+      "baseline": 432,
+      "source_baseline": 1220,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/ShadowStalk.png",
+      "anchor_pixels_top_left": [
+        224.0,
+        432
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.0357142857142857
+      ],
+      "alpha_bounds": [
+        52,
+        115,
+        395,
+        439
+      ],
+      "warnings": [
+        "Authored alternate shadow pose; not used for Mother/Father identity."
+      ]
+    },
+    "ShadowStrike": {
+      "source": "sources/illustrations/threat-poses.png",
+      "crop": [
+        846,
+        820,
+        1269,
+        1240
+      ],
+      "source_silhouette_bounds": [
+        928,
+        848,
+        1226,
+        1224
+      ],
+      "scale": 1.0,
+      "canvas": [
+        448,
+        448
+      ],
+      "placement": [
+        75,
+        60
+      ],
+      "baseline": 432,
+      "source_baseline": 1220,
+      "source_anchor_x": null,
+      "output": "artwork/visual-polish-v2/assets/base/ShadowStrike.png",
+      "anchor_pixels_top_left": [
+        224.0,
+        432
+      ],
+      "pivot_normalized_bottom_left": [
+        0.5,
+        0.0357142857142857
+      ],
+      "alpha_bounds": [
+        75,
+        60,
+        373,
+        436
+      ],
+      "warnings": [
+        "Authored alternate shadow pose; not used for Mother/Father identity."
+      ]
+    }
+  }
+}
