@@ -7,6 +7,11 @@ public static class RunResultStore
 {
     public static SaveStatus Save(RunUiSummary run, LocalStore store = null)
     {
+        if (run.mode != WayOverBedtime.Core.RunMode.Standard)
+        {
+            run.saveError = "Practice does not create campaign results.";
+            return run.saveOutcome = SaveStatus.Failed;
+        }
         try
         {
             store = store ?? new LocalStore();

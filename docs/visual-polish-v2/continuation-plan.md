@@ -1,5 +1,7 @@
 # Artwork-only production plan
 
+Historical artwork handoff. The later request to implement the artwork and UX authorizes the runtime integration documented in [integration.md](integration.md); the constraints below describe the earlier artwork-only phase.
+
 The preserved full objective is [goal-objective.md](goal-objective.md). The user's later direction takes priority: concentrate on detailed, coherent artwork; the user will integrate it into the game. Do not modify runtime code, prefabs, scenes or gameplay rules.
 
 ## Art target

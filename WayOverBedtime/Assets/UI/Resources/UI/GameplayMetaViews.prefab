@@ -438,7 +438,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 58435c4dc1d1abb9cb52a7d2af35bdfa, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5252a2636efc31dacb8ad8de9c8f60b4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -525,7 +525,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 917914b6ba5007d0d980fb1b149b6e5e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 18ff26c24196d3f1788e77f90db8bc3e, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -600,7 +600,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 78e2f8379d9a513138dd6aafcbb1098f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b3b75e6adff091871b588d8a7d2880c0, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -697,6 +697,7 @@ GameObject:
   - component: {fileID: 2452025249850713850}
   - component: {fileID: 1898163000717772204}
   - component: {fileID: 3400961229539509010}
+  - component: {fileID: 6624543827269454259}
   m_Layer: 0
   m_Name: EffectsValueCaption
   m_TagString: Untagged
@@ -838,6 +839,59 @@ MonoBehaviour:
   baseSize: 34
   enlargedBaseSize: 25
   menuText: 1
+--- !u!114 &6624543827269454259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 878313007004382813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &1088165126378545614
 GameObject:
   m_ObjectHideFlags: 0
@@ -903,7 +957,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: bb30872820318af0a8d0e16493892e69, type: 3}
+  m_Sprite: {fileID: 21300000, guid: fdefe68df095fec2589bafc014620d3b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -979,7 +1033,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 58435c4dc1d1abb9cb52a7d2af35bdfa, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5252a2636efc31dacb8ad8de9c8f60b4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1066,7 +1120,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: b210255d11e35f5c4a1f6c204ed3cb69, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 36c39d519fb9df5c4829f5964da271ee, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1356,7 +1410,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: f39e162fbcdc48c4d9940008a1fe538f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2eea7ec105ba69a46910d73969fdda1a, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -1842,7 +1896,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 0733cb0525edd6f24bebc0c22c4da470, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 19dd6db90b8aa76b2ae37773deb15701, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -2081,6 +2135,7 @@ GameObject:
   - component: {fileID: 6347034427881309735}
   - component: {fileID: 107826088959501080}
   - component: {fileID: 4649609562579334666}
+  - component: {fileID: 7442924040033874993}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -2222,6 +2277,59 @@ MonoBehaviour:
   baseSize: 29
   enlargedBaseSize: 22
   menuText: 1
+--- !u!114 &7442924040033874993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1722189078431830801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &1785700211661470274
 GameObject:
   m_ObjectHideFlags: 0
@@ -2287,7 +2395,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: f39e162fbcdc48c4d9940008a1fe538f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2eea7ec105ba69a46910d73969fdda1a, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -2399,7 +2507,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 58435c4dc1d1abb9cb52a7d2af35bdfa, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5252a2636efc31dacb8ad8de9c8f60b4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2469,6 +2577,7 @@ GameObject:
   - component: {fileID: 4815823270148143131}
   - component: {fileID: 7763745784874268568}
   - component: {fileID: 3066391529316571699}
+  - component: {fileID: 573529263625900279}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -2607,9 +2716,62 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4037b0c3b591f4bba8edc85d081a6c0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiText
-  baseSize: 76
-  enlargedBaseSize: 50
+  baseSize: 48
+  enlargedBaseSize: 30
   menuText: 1
+--- !u!114 &573529263625900279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1968881040186751295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &2015511997469203136
 GameObject:
   m_ObjectHideFlags: 0
@@ -2622,6 +2784,7 @@ GameObject:
   - component: {fileID: 5381696052726613252}
   - component: {fileID: 4552900922118238000}
   - component: {fileID: 540360277690287937}
+  - component: {fileID: 1700038980886464157}
   m_Layer: 0
   m_Name: FatherValue
   m_TagString: Untagged
@@ -2763,6 +2926,59 @@ MonoBehaviour:
   baseSize: 34
   enlargedBaseSize: 23
   menuText: 1
+--- !u!114 &1700038980886464157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2015511997469203136}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &2077025530074198962
 GameObject:
   m_ObjectHideFlags: 0
@@ -2828,7 +3044,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: f39e162fbcdc48c4d9940008a1fe538f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2eea7ec105ba69a46910d73969fdda1a, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -2903,7 +3119,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1c31c67cc539064649c883d26cddad4d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 340f05fc80b3f98d395cd544ae072d73, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2978,7 +3194,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 58435c4dc1d1abb9cb52a7d2af35bdfa, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5252a2636efc31dacb8ad8de9c8f60b4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3000,6 +3216,7 @@ GameObject:
   - component: {fileID: 8622150872258981620}
   - component: {fileID: 8135562452146004949}
   - component: {fileID: 1148567549600899741}
+  - component: {fileID: 3807958734553256711}
   m_Layer: 0
   m_Name: SettingsNote
   m_TagString: Untagged
@@ -3145,6 +3362,59 @@ MonoBehaviour:
   baseSize: 24
   enlargedBaseSize: 0
   menuText: 1
+--- !u!114 &3807958734553256711
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2336552815688034793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &2341196111017694726
 GameObject:
   m_ObjectHideFlags: 0
@@ -3157,6 +3427,7 @@ GameObject:
   - component: {fileID: 3810080800452140209}
   - component: {fileID: 7194698485632830142}
   - component: {fileID: 8896906686039030644}
+  - component: {fileID: 8310083788751246837}
   m_Layer: 0
   m_Name: FatherCaption
   m_TagString: Untagged
@@ -3298,6 +3569,59 @@ MonoBehaviour:
   baseSize: 34
   enlargedBaseSize: 25
   menuText: 1
+--- !u!114 &8310083788751246837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2341196111017694726}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &2544035426023457438
 GameObject:
   m_ObjectHideFlags: 0
@@ -3363,7 +3687,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 917914b6ba5007d0d980fb1b149b6e5e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 18ff26c24196d3f1788e77f90db8bc3e, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3438,7 +3762,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: e6898fb9c9a4587609eaeb57e512f5e3, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d249408a1b6e39137966fef17ab0df9b, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -3551,7 +3875,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 315fb31620287ac28a36decaa32ff7b6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 4ac97d8ea61a61e39a54494649adf74b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3574,7 +3898,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.AspectRatioFitter
   m_AspectMode: 4
-  m_AspectRatio: 1.7777778
+  m_AspectRatio: 1.7768332
 --- !u!114 &8966248550412976533
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3727,7 +4051,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 917914b6ba5007d0d980fb1b149b6e5e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 18ff26c24196d3f1788e77f90db8bc3e, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3785,6 +4109,7 @@ GameObject:
   - component: {fileID: 7001487383339948633}
   - component: {fileID: 3781619697914184950}
   - component: {fileID: 7129117178175136219}
+  - component: {fileID: 4007904169157998682}
   m_Layer: 0
   m_Name: MotherCaption
   m_TagString: Untagged
@@ -3926,6 +4251,59 @@ MonoBehaviour:
   baseSize: 34
   enlargedBaseSize: 25
   menuText: 1
+--- !u!114 &4007904169157998682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2969321308260566575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &2971953983476248749
 GameObject:
   m_ObjectHideFlags: 0
@@ -3992,7 +4370,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 58435c4dc1d1abb9cb52a7d2af35bdfa, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5252a2636efc31dacb8ad8de9c8f60b4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4080,7 +4458,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 58435c4dc1d1abb9cb52a7d2af35bdfa, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5252a2636efc31dacb8ad8de9c8f60b4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4168,7 +4546,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 58435c4dc1d1abb9cb52a7d2af35bdfa, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5252a2636efc31dacb8ad8de9c8f60b4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4202,6 +4580,7 @@ GameObject:
   - component: {fileID: 3148092299518902481}
   - component: {fileID: 2360875617091569795}
   - component: {fileID: 3074876428324559709}
+  - component: {fileID: 1871980167047514863}
   m_Layer: 0
   m_Name: MotherValue
   m_TagString: Untagged
@@ -4343,6 +4722,59 @@ MonoBehaviour:
   baseSize: 34
   enlargedBaseSize: 23
   menuText: 1
+--- !u!114 &1871980167047514863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3119984658166428719}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &3150016391496841498
 GameObject:
   m_ObjectHideFlags: 0
@@ -4408,7 +4840,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 664d249f3c711f31ea49aa8d9884954a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 96545ecc5548b5a65b47c62f91a37059, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -4430,6 +4862,7 @@ GameObject:
   - component: {fileID: 3111349683110401702}
   - component: {fileID: 4502308126670283633}
   - component: {fileID: 5260902939566927929}
+  - component: {fileID: 6902207420442932865}
   m_Layer: 0
   m_Name: SettingCaption
   m_TagString: Untagged
@@ -4571,6 +5004,59 @@ MonoBehaviour:
   baseSize: 32
   enlargedBaseSize: 22
   menuText: 1
+--- !u!114 &6902207420442932865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3184477462545799471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &3201693515441939310
 GameObject:
   m_ObjectHideFlags: 0
@@ -4636,7 +5122,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: f39e162fbcdc48c4d9940008a1fe538f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2eea7ec105ba69a46910d73969fdda1a, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -4658,6 +5144,7 @@ GameObject:
   - component: {fileID: 2738280505756610907}
   - component: {fileID: 6733524773459876185}
   - component: {fileID: 3775833421629374083}
+  - component: {fileID: 8362965736977618187}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -4799,6 +5286,59 @@ MonoBehaviour:
   baseSize: 29
   enlargedBaseSize: 22
   menuText: 1
+--- !u!114 &8362965736977618187
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3258668418488551232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &3404855076102847770
 GameObject:
   m_ObjectHideFlags: 0
@@ -4864,7 +5404,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1c31c67cc539064649c883d26cddad4d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 340f05fc80b3f98d395cd544ae072d73, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5067,6 +5607,7 @@ GameObject:
   - component: {fileID: 2128991415282443701}
   - component: {fileID: 6952941757114114334}
   - component: {fileID: 6349108548409622446}
+  - component: {fileID: 3671900154548971409}
   m_Layer: 0
   m_Name: ShadowValue
   m_TagString: Untagged
@@ -5208,6 +5749,59 @@ MonoBehaviour:
   baseSize: 34
   enlargedBaseSize: 23
   menuText: 1
+--- !u!114 &3671900154548971409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3481660189957057462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &3566120148375399514
 GameObject:
   m_ObjectHideFlags: 0
@@ -5220,6 +5814,7 @@ GameObject:
   - component: {fileID: 735646848807932489}
   - component: {fileID: 9047875901629121368}
   - component: {fileID: 5093429885432490680}
+  - component: {fileID: 7648090750823091311}
   m_Layer: 0
   m_Name: PhoneValue
   m_TagString: Untagged
@@ -5361,6 +5956,59 @@ MonoBehaviour:
   baseSize: 34
   enlargedBaseSize: 23
   menuText: 1
+--- !u!114 &7648090750823091311
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3566120148375399514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &3572482164857098644
 GameObject:
   m_ObjectHideFlags: 0
@@ -5373,6 +6021,7 @@ GameObject:
   - component: {fileID: 5760169436219274894}
   - component: {fileID: 8908231179896142528}
   - component: {fileID: 2316547985557899154}
+  - component: {fileID: 4982365619508796931}
   m_Layer: 0
   m_Name: MusicValue
   m_TagString: Untagged
@@ -5514,6 +6163,59 @@ MonoBehaviour:
   baseSize: 34
   enlargedBaseSize: 23
   menuText: 1
+--- !u!114 &4982365619508796931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3572482164857098644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &3693013756599027345
 GameObject:
   m_ObjectHideFlags: 0
@@ -5526,6 +6228,7 @@ GameObject:
   - component: {fileID: 2363747034093911585}
   - component: {fileID: 4827251417880222446}
   - component: {fileID: 8753789926451159414}
+  - component: {fileID: 7829975759178303418}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -5550,7 +6253,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -32, y: -8}
+  m_SizeDelta: {x: -32, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2363747034093911585
 CanvasRenderer:
@@ -5667,6 +6370,59 @@ MonoBehaviour:
   baseSize: 50
   enlargedBaseSize: 31
   menuText: 1
+--- !u!114 &7829975759178303418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3693013756599027345}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &4190784148801146445
 GameObject:
   m_ObjectHideFlags: 0
@@ -5739,6 +6495,7 @@ GameObject:
   - component: {fileID: 6446291920743648709}
   - component: {fileID: 4874524283839285645}
   - component: {fileID: 8422103628677259932}
+  - component: {fileID: 5307535352787318690}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -5763,7 +6520,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -32, y: -8}
+  m_SizeDelta: {x: -32, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6446291920743648709
 CanvasRenderer:
@@ -5880,6 +6637,59 @@ MonoBehaviour:
   baseSize: 50
   enlargedBaseSize: 31
   menuText: 1
+--- !u!114 &5307535352787318690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4240334621829506543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &4252554380624728922
 GameObject:
   m_ObjectHideFlags: 0
@@ -5892,6 +6702,7 @@ GameObject:
   - component: {fileID: 1639744867065527045}
   - component: {fileID: 2606697057414168422}
   - component: {fileID: 3079082871515427343}
+  - component: {fileID: 5034881980619729889}
   m_Layer: 0
   m_Name: TextScaleValue
   m_TagString: Untagged
@@ -6033,6 +6844,59 @@ MonoBehaviour:
   baseSize: 34
   enlargedBaseSize: 23
   menuText: 1
+--- !u!114 &5034881980619729889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4252554380624728922}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &4293040506672531771
 GameObject:
   m_ObjectHideFlags: 0
@@ -6157,7 +7021,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 548bb1c0805c17462810e9b3ab89a482, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 94544d53c2b8cdb9e99976ff6e5169ea, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -6268,7 +7132,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 917914b6ba5007d0d980fb1b149b6e5e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 18ff26c24196d3f1788e77f90db8bc3e, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6343,7 +7207,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 2253f13c74f05db068235806a7f90edf, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 609ac9ec5be95060b9e369af46342c92, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -6418,7 +7282,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: bb30872820318af0a8d0e16493892e69, type: 3}
+  m_Sprite: {fileID: 21300000, guid: fdefe68df095fec2589bafc014620d3b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6621,6 +7485,7 @@ GameObject:
   - component: {fileID: 7155043638480032722}
   - component: {fileID: 6302621899942795905}
   - component: {fileID: 1645006123370899089}
+  - component: {fileID: 4229775170795826464}
   m_Layer: 0
   m_Name: EffectsValue
   m_TagString: Untagged
@@ -6762,6 +7627,59 @@ MonoBehaviour:
   baseSize: 34
   enlargedBaseSize: 23
   menuText: 1
+--- !u!114 &4229775170795826464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4982305012393060468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &5029860047150195872
 GameObject:
   m_ObjectHideFlags: 0
@@ -7119,7 +8037,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 78e2f8379d9a513138dd6aafcbb1098f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b3b75e6adff091871b588d8a7d2880c0, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -7195,7 +8113,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 58435c4dc1d1abb9cb52a7d2af35bdfa, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5252a2636efc31dacb8ad8de9c8f60b4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -7488,6 +8406,7 @@ GameObject:
   - component: {fileID: 4336950745457359607}
   - component: {fileID: 7378340996660571814}
   - component: {fileID: 1893268941905129967}
+  - component: {fileID: 3213217136082254872}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -7629,6 +8548,59 @@ MonoBehaviour:
   baseSize: 44
   enlargedBaseSize: 29
   menuText: 1
+--- !u!114 &3213217136082254872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5461893472897063170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &5551350550099107887
 GameObject:
   m_ObjectHideFlags: 0
@@ -7694,7 +8666,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: bb30872820318af0a8d0e16493892e69, type: 3}
+  m_Sprite: {fileID: 21300000, guid: fdefe68df095fec2589bafc014620d3b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -7770,7 +8742,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 58435c4dc1d1abb9cb52a7d2af35bdfa, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5252a2636efc31dacb8ad8de9c8f60b4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -7879,6 +8851,7 @@ GameObject:
   - component: {fileID: 1043280072355422954}
   - component: {fileID: 4565417800994033687}
   - component: {fileID: 8832907571990257001}
+  - component: {fileID: 8602995088896168995}
   m_Layer: 0
   m_Name: Status
   m_TagString: Untagged
@@ -8020,6 +8993,59 @@ MonoBehaviour:
   baseSize: 22
   enlargedBaseSize: 0
   menuText: 1
+--- !u!114 &8602995088896168995
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5822542575505517077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &5961910525075844411
 GameObject:
   m_ObjectHideFlags: 0
@@ -8032,6 +9058,7 @@ GameObject:
   - component: {fileID: 1383593220425253596}
   - component: {fileID: 589129149180156012}
   - component: {fileID: 8115208404982497057}
+  - component: {fileID: 8579228782613477466}
   m_Layer: 0
   m_Name: PhoneCaption
   m_TagString: Untagged
@@ -8173,6 +9200,59 @@ MonoBehaviour:
   baseSize: 34
   enlargedBaseSize: 25
   menuText: 1
+--- !u!114 &8579228782613477466
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5961910525075844411}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &6002914774706956747
 GameObject:
   m_ObjectHideFlags: 0
@@ -8238,7 +9318,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: bb30872820318af0a8d0e16493892e69, type: 3}
+  m_Sprite: {fileID: 21300000, guid: fdefe68df095fec2589bafc014620d3b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -8314,7 +9394,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 58435c4dc1d1abb9cb52a7d2af35bdfa, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5252a2636efc31dacb8ad8de9c8f60b4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -8402,7 +9482,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 58435c4dc1d1abb9cb52a7d2af35bdfa, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5252a2636efc31dacb8ad8de9c8f60b4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -8436,6 +9516,7 @@ GameObject:
   - component: {fileID: 4933620341372057808}
   - component: {fileID: 6211663811286106320}
   - component: {fileID: 3330926914469359758}
+  - component: {fileID: 6232308838333785939}
   m_Layer: 0
   m_Name: SettingCaption
   m_TagString: Untagged
@@ -8577,6 +9658,59 @@ MonoBehaviour:
   baseSize: 32
   enlargedBaseSize: 22
   menuText: 1
+--- !u!114 &6232308838333785939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6289102290318315776}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &6412981506501772791
 GameObject:
   m_ObjectHideFlags: 0
@@ -8913,6 +10047,10 @@ MonoBehaviour:
   ledgerRow: {fileID: 0}
   badgeStamps: []
   badgeStates: []
+  onlineArtwork: {fileID: 0}
+  loadingArtwork: {fileID: 0}
+  offlineArtwork: {fileID: 0}
+  syncedArtwork: {fileID: 0}
 --- !u!1 &6675319475131507885
 GameObject:
   m_ObjectHideFlags: 0
@@ -8979,7 +10117,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 58435c4dc1d1abb9cb52a7d2af35bdfa, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5252a2636efc31dacb8ad8de9c8f60b4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -9066,7 +10204,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: bb30872820318af0a8d0e16493892e69, type: 3}
+  m_Sprite: {fileID: 21300000, guid: fdefe68df095fec2589bafc014620d3b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -9088,6 +10226,7 @@ GameObject:
   - component: {fileID: 3698548370542034138}
   - component: {fileID: 852143390322075562}
   - component: {fileID: 2429321457578058046}
+  - component: {fileID: 7319188429090009455}
   m_Layer: 0
   m_Name: MusicValueCaption
   m_TagString: Untagged
@@ -9229,6 +10368,59 @@ MonoBehaviour:
   baseSize: 34
   enlargedBaseSize: 25
   menuText: 1
+--- !u!114 &7319188429090009455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7080797026963417870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &7086827129565260107
 GameObject:
   m_ObjectHideFlags: 0
@@ -9330,7 +10522,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 78e2f8379d9a513138dd6aafcbb1098f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b3b75e6adff091871b588d8a7d2880c0, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -9406,7 +10598,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 58435c4dc1d1abb9cb52a7d2af35bdfa, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5252a2636efc31dacb8ad8de9c8f60b4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -9493,7 +10685,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 548bb1c0805c17462810e9b3ab89a482, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 94544d53c2b8cdb9e99976ff6e5169ea, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -9551,6 +10743,7 @@ GameObject:
   - component: {fileID: 4126792513596386384}
   - component: {fileID: 423371469382948335}
   - component: {fileID: 3112584610243294188}
+  - component: {fileID: 6402493820638188584}
   m_Layer: 0
   m_Name: TextScaleValueCaption
   m_TagString: Untagged
@@ -9692,6 +10885,59 @@ MonoBehaviour:
   baseSize: 34
   enlargedBaseSize: 25
   menuText: 1
+--- !u!114 &6402493820638188584
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7458694694023710160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &7520835356349648940
 GameObject:
   m_ObjectHideFlags: 0
@@ -10197,12 +11443,12 @@ MonoBehaviour:
     large: {x: 0.53, y: 0.23599994, z: 0.288, w: 0.1}
     movesForKeyboard: 0
     keyboard: {x: 0, y: 0, z: 0, w: 0}
-  shortLandscape:
-  - rect: {fileID: 7527385357470181033}
-    normal: {x: 0.175, y: 0.795, z: 0.25, w: 0.17}
-    large: {x: 0.175, y: 0.795, z: 0.25, w: 0.17}
+  - rect: {fileID: 4896894986338278684}
+    normal: {x: 0.23, y: 0, z: 0.77, w: 1}
+    large: {x: 0.23, y: -0.19999993, z: 0.77, w: 1.4}
     movesForKeyboard: 0
     keyboard: {x: 0, y: 0, z: 0, w: 0}
+  shortLandscape:
   - rect: {fileID: 8774625585240720310}
     normal: {x: 0.443, y: 0.796, z: 0.416, w: 0.16}
     large: {x: 0.408, y: 0.796, z: 0.487, w: 0.166}
@@ -10348,11 +11594,17 @@ MonoBehaviour:
     large: {x: 0.23, y: 0.16599995, z: 0.58, w: 0.165}
     movesForKeyboard: 0
     keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 7527385357470181033}
+    normal: {x: 0.175, y: 0.745, z: 0.25, w: 0.23}
+    large: {x: 0.175, y: 0.74, z: 0.25, w: 0.245}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
   keyboardField: {fileID: 0}
   hideWithKeyboard: []
   largeOnly: []
   normalOnly: []
   footer: {fileID: 0}
+  footerColumns: 3
   width: {fileID: 0}
   normalMaximum: 1120
   useTextScaleOnly: 1
@@ -10514,7 +11766,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 917914b6ba5007d0d980fb1b149b6e5e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 18ff26c24196d3f1788e77f90db8bc3e, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -10589,7 +11841,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 917914b6ba5007d0d980fb1b149b6e5e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 18ff26c24196d3f1788e77f90db8bc3e, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -10664,7 +11916,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1c31c67cc539064649c883d26cddad4d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 340f05fc80b3f98d395cd544ae072d73, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -10739,7 +11991,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: bb30872820318af0a8d0e16493892e69, type: 3}
+  m_Sprite: {fileID: 21300000, guid: fdefe68df095fec2589bafc014620d3b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -10814,7 +12066,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: bb30872820318af0a8d0e16493892e69, type: 3}
+  m_Sprite: {fileID: 21300000, guid: fdefe68df095fec2589bafc014620d3b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -10889,7 +12141,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: f39e162fbcdc48c4d9940008a1fe538f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2eea7ec105ba69a46910d73969fdda1a, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -10911,6 +12163,7 @@ GameObject:
   - component: {fileID: 5902533739662240725}
   - component: {fileID: 1851252684607729787}
   - component: {fileID: 2232250397331248673}
+  - component: {fileID: 447459320792535809}
   m_Layer: 0
   m_Name: Description
   m_TagString: Untagged
@@ -11052,6 +12305,59 @@ MonoBehaviour:
   baseSize: 24
   enlargedBaseSize: 0
   menuText: 1
+--- !u!114 &447459320792535809
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7990540652442767632}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &7997416820589644885
 GameObject:
   m_ObjectHideFlags: 0
@@ -11117,7 +12423,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: f39e162fbcdc48c4d9940008a1fe538f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2eea7ec105ba69a46910d73969fdda1a, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -11379,7 +12685,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 664d249f3c711f31ea49aa8d9884954a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 96545ecc5548b5a65b47c62f91a37059, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -11455,7 +12761,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 58435c4dc1d1abb9cb52a7d2af35bdfa, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5252a2636efc31dacb8ad8de9c8f60b4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -11489,6 +12795,7 @@ GameObject:
   - component: {fileID: 9047831624987116897}
   - component: {fileID: 4830444961813271193}
   - component: {fileID: 7551689612831367620}
+  - component: {fileID: 4755142049740157687}
   m_Layer: 0
   m_Name: ShadowCaption
   m_TagString: Untagged
@@ -11630,6 +12937,59 @@ MonoBehaviour:
   baseSize: 34
   enlargedBaseSize: 25
   menuText: 1
+--- !u!114 &4755142049740157687
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8568501563027413023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &8571402039166211277
 GameObject:
   m_ObjectHideFlags: 0
@@ -11695,7 +13055,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: f39e162fbcdc48c4d9940008a1fe538f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2eea7ec105ba69a46910d73969fdda1a, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -11940,6 +13300,7 @@ GameObject:
   - component: {fileID: 3079348911132311765}
   - component: {fileID: 7176328441482585292}
   - component: {fileID: 5778369190612883282}
+  - component: {fileID: 7686561703384346077}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -11964,7 +13325,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -32, y: -8}
+  m_SizeDelta: {x: -32, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3079348911132311765
 CanvasRenderer:
@@ -12081,6 +13442,59 @@ MonoBehaviour:
   baseSize: 50
   enlargedBaseSize: 31
   menuText: 1
+--- !u!114 &7686561703384346077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8927439572073366555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off
 --- !u!1 &8953382767918653294
 GameObject:
   m_ObjectHideFlags: 0
@@ -12146,7 +13560,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 917914b6ba5007d0d980fb1b149b6e5e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 18ff26c24196d3f1788e77f90db8bc3e, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -12214,15 +13628,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.58, g: 0.52, b: 0.66, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 89b3742513e9e5913ab01f5e420d0c09, type: 3}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 0f5681258d9f961fab6b3cbef3a53961, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4

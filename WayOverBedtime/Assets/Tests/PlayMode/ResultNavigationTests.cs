@@ -78,7 +78,7 @@ public sealed class ResultNavigationTests : UiPointerFixture
         }
     }
 #endif
-    [UnityTest] public IEnumerator NextNightAndRetryKeepTheirLabeledDestinations()
+    [UnityTest] public IEnumerator NextUnclearedNightAndRetryKeepTheirLabeledDestinations()
     {
         for(int i=0;i<4;i++)
         {
@@ -95,7 +95,14 @@ public sealed class ResultNavigationTests : UiPointerFixture
             Assert.IsTrue(UiSceneTransition.IsLoading);
             Assert.IsFalse(UiSceneTransition.Load("TitleScene"),"A second transition must be rejected.");
             while(UiSceneTransition.IsLoading) yield return null;
-            Assert.AreEqual(UiSessionContext.SceneForNight(victory ? night+1 : night),SceneManager.GetActiveScene().name);
+            int expectedNight = night;
+            if (victory)
+            {
+                new LocalStore().LoadProgress(out var progress);
+                for (int n = 1; n <= 3; n++)
+                    if (System.Array.IndexOf(progress.completedNightIds ?? System.Array.Empty<int>(), n) < 0) { expectedNight = n; break; }
+            }
+            Assert.AreEqual(UiSessionContext.SceneForNight(expectedNight),SceneManager.GetActiveScene().name);
             Assert.AreEqual(NightPhase.Menu,NightController.Instance.Phase);
         }
         UiSessionContext.Result=null;

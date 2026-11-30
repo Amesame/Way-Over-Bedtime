@@ -8,6 +8,8 @@ public sealed class FightPandaFeedback : MonoBehaviour
     public SpriteRenderer impact;
     public Sprite rabbitRecovery, pandaRecovery;
     public Sprite[] rabbitIdleFrames, pandaIdleFrames;
+    public SpriteSequence rabbitIdleSequence = new SpriteSequence(), pandaIdleSequence = new SpriteSequence();
+    public SpriteSequence rabbitAttackSequence = new SpriteSequence(), pandaHitSequence = new SpriteSequence();
 
     private const float StrikeEnd = .09f;
     private const float ImpactEnd = .16f;
@@ -68,12 +70,16 @@ public sealed class FightPandaFeedback : MonoBehaviour
         {
             Sprite pose = attacking ? (contact ? strike : (rabbitRecovery != null ? rabbitRecovery : idle))
                 : PandaPresentation.Frame(rabbitIdleFrames, activeTime, .22f, idle);
+            pose = attacking ? rabbitAttackSequence.Sample(attackTime / RecoveryEnd * rabbitAttackSequence.Duration, pose, false)
+                : rabbitIdleSequence.Sample(activeTime, pose);
             if (pose != null) rabbit.sprite = pose;
         }
         if (panda != null)
         {
             Sprite pose = attacking ? (contact ? hurt : (pandaRecovery != null ? pandaRecovery : normal))
                 : PandaPresentation.Frame(pandaIdleFrames, activeTime, .24f, normal);
+            pose = attacking ? pandaHitSequence.Sample(attackTime / RecoveryEnd * pandaHitSequence.Duration, pose, false)
+                : pandaIdleSequence.Sample(activeTime, pose);
             if (pose != null) panda.sprite = pose;
         }
         if (rabbitVisual != null)

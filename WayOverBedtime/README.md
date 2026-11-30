@@ -15,11 +15,12 @@ The build script configures the bundle identifier, API level, architecture and o
 ```sh
 cd WayOverBedtime
 UNITY="$HOME/Unity/Hub/Editor-Android/6000.3.8f1/Editor/Unity"
-"$UNITY" -batchmode -nographics -projectPath "$PWD" \
-  -executeMethod BuildAndroid.Build -quit -logFile "$PWD/build.log"
+DOTNET_PROCESSOR_COUNT=2 "$UNITY" -batchmode -nographics -projectPath "$PWD" \
+  -job-worker-count 2 -executeMethod BuildAndroid.VerifyUiRedesign \
+  -quit -logFile "$PWD/build.log"
 ```
 
-Output: `Builds/Android/WayOverBedtime.apk` (ignored by Git). The [delivery notes](../docs/ui-redesign/under-the-covers/delivery/README.md) identify the verified 29 November APK.
+Output: `Builds/Android/WayOverBedtime.apk` (ignored by Git). This command limits managed and native compilation parallelism. Current artwork integration and verification are recorded in the [Visual Polish V2 notes](../docs/visual-polish-v2/integration.md).
 
 Build settings written by `Assets/Editor/BuildAndroid.cs`:
 
@@ -64,7 +65,11 @@ All three nights are available from first launch. Home Play opens the chapter ch
 
 ## Artwork
 
-The five artwork batches are installed in `Assets/Artwork`. The collection contains 61 sprites and 11 editable UI prefabs. Eight replacements in `Hoang` preserve the original GUIDs and sprite local IDs used by existing scenes. Original source drawings and prompts are recorded in the artwork documentation. [Artwork documentation](../artwork/README.md)
+Visual Polish V2 is installed in `Assets/Artwork/VisualPolishV2`. Prepare the locked exports with `python3 docs/visual-polish-v2/tools/prepare_runtime_artwork.py` from the repository root, then run **Tools → Way Over Bedtime → Visual Polish V2 → Build and verify**. Run this final pass after legacy UI generators. [Integration notes and native review workflow](../docs/visual-polish-v2/integration.md)
+
+Briefings offer optional guided Practice. Its short exercises and isolated threat lessons use the same inputs as Standard; Practice cannot award campaign progress or submit scores. All three Standard nights remain freely selectable.
+
+The earlier five artwork batches remain in `Assets/Artwork`. That legacy collection contains 61 sprites and 11 editable UI prefabs, alongside the new Visual Polish V2 collection. Eight replacements in `Hoang` preserve the original GUIDs and sprite local IDs used by existing scenes. Original source drawings and prompts are recorded in the artwork documentation. [Artwork documentation](../artwork/README.md)
 
 Import [the artwork package](../dist/WayOverBedtime-Artwork.unitypackage) through **Assets → Import Package → Custom Package**. Result layouts are in `Assets/Artwork/Prefabs/Results`. The remaining prefabs provide Tutorial, Pause and night-state badges. Connect the Button events to gameplay controllers when using these layouts.
 

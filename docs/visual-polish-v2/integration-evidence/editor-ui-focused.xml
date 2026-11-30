@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="22" result="Passed" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-30 13:38:17Z" end-time="2026-11-30 13:39:31Z" duration="74.4146695">
+  <test-suite type="TestSuite" id="1080" name="WayOverBedtime" fullname="WayOverBedtime" runstate="Runnable" testcasecount="56" result="Passed" start-time="2026-11-30 13:38:17Z" end-time="2026-11-30 13:39:31Z" duration="74.414670" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1078" name="WayOverBedtime.Tests.PlayMode.dll" fullname="UiTestStorage" classname="UiTestStorage" runstate="Runnable" testcasecount="56" result="Passed" start-time="2026-11-30 13:38:17Z" end-time="2026-11-30 13:39:31Z" duration="74.399051" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="92042" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1017" name="GuidancePointerTests" fullname="GuidancePointerTests" classname="GuidancePointerTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-30 13:38:17Z" end-time="2026-11-30 13:38:42Z" duration="24.538175" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1019" name="EveryChapterRestoresItsBriefingAndChapterSelection" fullname="GuidancePointerTests.EveryChapterRestoresItsBriefingAndChapterSelection" methodname="EveryChapterRestoresItsBriefingAndChapterSelection" classname="GuidancePointerTests" runstate="Runnable" seed="960466261" result="Passed" start-time="2026-11-30 13:38:17Z" end-time="2026-11-30 13:38:30Z" duration="12.687680" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene PlayNightButton (326.40, 392.40) → PlayNightButton
+Pointer route TitleScene Night1Button (277.87, 360.00) → Night1Button
+Pointer route GameScene SecondaryAction (424.18, 108.14) → SecondaryAction
+Pointer route GameScene PrimaryAction (1027.07, 108.14) → PrimaryAction
+Pointer route GameScene Back (236.80, 108.14) → Back
+Pointer route GameScene Back (236.80, 108.14) → Back
+Pointer route GameScene Back (208.35, 108.14) → Back
+Pointer route TitleScene Night2Button (640.00, 360.00) → Night2Button
+Pointer route Night2Scene SecondaryAction (424.18, 108.14) → SecondaryAction
+Pointer route Night2Scene PrimaryAction (1027.07, 108.14) → PrimaryAction
+Pointer route Night2Scene Back (236.80, 108.14) → Back
+Pointer route Night2Scene Back (236.80, 108.14) → Back
+Pointer route Night2Scene Back (208.35, 108.14) → Back
+Pointer route TitleScene Night3Button (1002.13, 360.00) → Night3Button
+Pointer route Night3Scene SecondaryAction (424.18, 108.14) → SecondaryAction
+Pointer route Night3Scene PrimaryAction (1027.07, 108.14) → PrimaryAction
+Pointer route Night3Scene Back (236.80, 108.14) → Back
+Pointer route Night3Scene Back (236.80, 108.14) → Back
+Pointer route Night3Scene Back (208.35, 108.14) → Back
+]]></output>
+        </test-case>
+        <test-case id="1018" name="FirstRunBriefingPauseAndManualHelp" fullname="GuidancePointerTests.FirstRunBriefingPauseAndManualHelp" methodname="FirstRunBriefingPauseAndManualHelp" classname="GuidancePointerTests" runstate="Runnable" seed="1337691817" result="Passed" start-time="2026-11-30 13:38:30Z" end-time="2026-11-30 13:38:39Z" duration="9.531757" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene PlayNightButton (326.40, 392.40) → PlayNightButton
+Pointer route TitleScene Night1Button (277.87, 360.00) → Night1Button
+Pointer route GameScene SecondaryAction (424.18, 108.14) → SecondaryAction
+Pointer route GameScene PrimaryAction (1027.07, 108.14) → PrimaryAction
+Pointer route GameScene MotherMusicExample (741.56, 241.07) → MotherMusicExample
+Pointer route GameScene MotherMusicExample (741.56, 241.07) → MotherMusicExample
+Pointer route GameScene FatherMusicExample (1022.79, 241.07) → FatherMusicExample
+Pointer route GameScene Back (236.80, 108.14) → Back
+Pointer route GameScene PrimaryAction (1027.07, 108.14) → PrimaryAction
+Pointer route GameScene PrimaryAction (1027.07, 108.14) → PrimaryAction
+Pointer route GameScene PrimaryAction (1027.07, 108.14) → PrimaryAction
+Pointer route GameScene PrimaryAction (1008.48, 108.14) → PrimaryAction
+Pointer route GameScene PauseHud (96.00, 648.00) → PauseHud
+Pointer route GameScene Help (499.16, 317.48) → Help
+Pointer route GameScene Back (236.80, 108.14) → Back
+Pointer route GameScene PrimaryAction (640.00, 458.43) → PrimaryAction
+]]></output>
+        </test-case>
+        <test-case id="1020" name="HomeAndDefeatRestoreTheirOwningPage" fullname="GuidancePointerTests.HomeAndDefeatRestoreTheirOwningPage" methodname="HomeAndDefeatRestoreTheirOwningPage" classname="GuidancePointerTests" runstate="Runnable" seed="955239375" result="Passed" start-time="2026-11-30 13:38:39Z" end-time="2026-11-30 13:38:42Z" duration="2.283457" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene HelpButton (1077.12, 73.44) → HelpButton
+Pointer route TitleScene Back (236.80, 108.14) → Back
+Pointer route DeathScene Help (758.74, 79.03) → Help
+]]></output>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1027" name="LedgerJourneyTests" fullname="LedgerJourneyTests" classname="LedgerJourneyTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-30 13:38:42Z" end-time="2026-11-30 13:38:53Z" duration="11.299113" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1029" name="CachedRankingsSurviveOfflineReplyWhileReadingAnotherSection" fullname="LedgerJourneyTests.CachedRankingsSurviveOfflineReplyWhileReadingAnotherSection" methodname="CachedRankingsSurviveOfflineReplyWhileReadingAnotherSection" classname="LedgerJourneyTests" runstate="Runnable" seed="1402923166" result="Passed" start-time="2026-11-30 13:38:42Z" end-time="2026-11-30 13:38:45Z" duration="3.303706" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene LeaderboardButton (549.76, 73.44) → LeaderboardButton
+Pointer route TitleScene RefreshButton (1087.06, 76.35) → RefreshButton
+Pointer route TitleScene RefreshButton (1087.06, 76.35) → RefreshButton
+Pointer route TitleScene Tab1 (807.20, 634.82) → Tab1
+Pointer route TitleScene Tab0 (529.55, 634.82) → Tab0
+Pointer route TitleScene BoardNight2Button (458.69, 354.67) → BoardNight2Button
+Tween is started on GameObject that is not active in hierarchy: ActionSlip. To disable this warning, set 'PrimeTweenConfig.warnTweenOnDisabledTarget = false;'.
+Tween is started on GameObject that is not active in hierarchy: ActionSlip. To disable this warning, set 'PrimeTweenConfig.warnTweenOnDisabledTarget = false;'.
+Tween is started on GameObject that is not active in hierarchy: ActionSlip. To disable this warning, set 'PrimeTweenConfig.warnTweenOnDisabledTarget = false;'.
+Pointer route TitleScene RefreshButton (1087.06, 76.35) → RefreshButton
+]]></output>
+        </test-case>
+        <test-case id="1033" name="DeletionWaitsForDurableReceiptEvenAfterPersistenceRetry" fullname="LedgerJourneyTests.DeletionWaitsForDurableReceiptEvenAfterPersistenceRetry" methodname="DeletionWaitsForDurableReceiptEvenAfterPersistenceRetry" classname="LedgerJourneyTests" runstate="Runnable" seed="112618832" result="Passed" start-time="2026-11-30 13:38:45Z" end-time="2026-11-30 13:38:46Z" duration="0.799005" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1032" name="EarlierGuestCannotSubmitAnotherOwnersPendingRun" fullname="LedgerJourneyTests.EarlierGuestCannotSubmitAnotherOwnersPendingRun" methodname="EarlierGuestCannotSubmitAnotherOwnersPendingRun" classname="LedgerJourneyTests" runstate="Runnable" seed="1807348636" result="Passed" start-time="2026-11-30 13:38:46Z" end-time="2026-11-30 13:38:46Z" duration="0.539164" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1028" name="OfferedVictoryCanRegisterSubmitAndRetryWithoutLosingItsRunId" fullname="LedgerJourneyTests.OfferedVictoryCanRegisterSubmitAndRetryWithoutLosingItsRunId" methodname="OfferedVictoryCanRegisterSubmitAndRetryWithoutLosingItsRunId" classname="LedgerJourneyTests" runstate="Runnable" seed="98571147" result="Passed" start-time="2026-11-30 13:38:46Z" end-time="2026-11-30 13:38:50Z" duration="3.352299" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route WinScene Submit (1052.77, 79.03) → Submit
+Pointer route TitleScene NicknameInput (635.31, 274.59) → Caret
+Pointer route TitleScene RegisterButton (1007.64, 274.59) → RegisterButton
+Pointer route TitleScene SubmitButton (1087.06, 76.35) → SubmitButton
+Pointer route TitleScene RetrySubmission (775.82, 363.33) → RetrySubmission
+]]></output>
+        </test-case>
+        <test-case id="1031" name="QueueCapacityAndRetryDelayDoNotUploadEarly" fullname="LedgerJourneyTests.QueueCapacityAndRetryDelayDoNotUploadEarly" methodname="QueueCapacityAndRetryDelayDoNotUploadEarly" classname="LedgerJourneyTests" runstate="Runnable" seed="373982430" result="Passed" start-time="2026-11-30 13:38:50Z" end-time="2026-11-30 13:38:50Z" duration="0.834731" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1030" name="RejectedSubmissionRemainsReadableWhenTheLedgerReopens" fullname="LedgerJourneyTests.RejectedSubmissionRemainsReadableWhenTheLedgerReopens" methodname="RejectedSubmissionRemainsReadableWhenTheLedgerReopens" classname="LedgerJourneyTests" runstate="Runnable" seed="1554646966" result="Passed" start-time="2026-11-30 13:38:50Z" end-time="2026-11-30 13:38:53Z" duration="2.462311" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene LeaderboardButton (549.76, 73.44) → LeaderboardButton
+Pointer route TitleScene Tab2 (1084.85, 634.82) → Tab2
+Pointer route TitleScene SubmitButton (1087.06, 76.35) → SubmitButton
+Pointer route TitleScene Back (198.96, 77.15) → Back
+Pointer route TitleScene LeaderboardButton (549.76, 73.44) → LeaderboardButton
+]]></output>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1036" name="MetaMenuTests" fullname="MetaMenuTests" classname="MetaMenuTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-30 13:38:53Z" end-time="2026-11-30 13:38:57Z" duration="3.947985" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1038" name="GameplaySettingsPausesAndResumesRun" fullname="MetaMenuTests.GameplaySettingsPausesAndResumesRun" methodname="GameplaySettingsPausesAndResumesRun" classname="MetaMenuTests" runstate="Runnable" seed="1630141579" result="Passed" start-time="2026-11-30 13:38:53Z" end-time="2026-11-30 13:38:56Z" duration="3.540272" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1037" name="TitleSceneBuildsSettingsAndRecordsPanels" fullname="MetaMenuTests.TitleSceneBuildsSettingsAndRecordsPanels" methodname="TitleSceneBuildsSettingsAndRecordsPanels" classname="MetaMenuTests" runstate="Runnable" seed="1790712788" result="Passed" start-time="2026-11-30 13:38:56Z" end-time="2026-11-30 13:38:57Z" duration="0.396981" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1050" name="PracticeJourneyTests" fullname="PracticeJourneyTests" classname="PracticeJourneyTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-30 13:38:57Z" end-time="2026-11-30 13:39:13Z" duration="16.400796" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1051" name="GuidedThreatsCompleteWithoutCampaignWritesAndKeepFatherRecheck" fullname="PracticeJourneyTests.GuidedThreatsCompleteWithoutCampaignWritesAndKeepFatherRecheck" methodname="GuidedThreatsCompleteWithoutCampaignWritesAndKeepFatherRecheck" classname="PracticeJourneyTests" runstate="Runnable" seed="236488411" result="Passed" start-time="2026-11-30 13:38:57Z" end-time="2026-11-30 13:39:08Z" duration="11.066018" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route Night3Scene Continue (1004.80, 93.60) → Continue
+Pointer route Night3Scene Continue (1004.80, 93.60) → Continue
+Pointer route Night3Scene Nights (275.20, 93.60) → Nights
+]]></output>
+        </test-case>
+        <test-case id="1052" name="PracticeButtonOpensAnUnrankedLessonAndRetryNeverWritesCampaignResults" fullname="PracticeJourneyTests.PracticeButtonOpensAnUnrankedLessonAndRetryNeverWritesCampaignResults" methodname="PracticeButtonOpensAnUnrankedLessonAndRetryNeverWritesCampaignResults" classname="PracticeJourneyTests" runstate="Runnable" seed="220900768" result="Passed" start-time="2026-11-30 13:39:08Z" end-time="2026-11-30 13:39:13Z" duration="4.811001" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route Night2Scene Practice (682.11, 108.14) → Practice
+Pointer route Night2Scene Nights (275.20, 93.60) → Nights
+]]></output>
+        </test-case>
+        <test-case id="1053" name="StandardStartsWithoutPracticeCoachingOrAnAutomaticHelpModal" fullname="PracticeJourneyTests.StandardStartsWithoutPracticeCoachingOrAnAutomaticHelpModal" methodname="StandardStartsWithoutPracticeCoachingOrAnAutomaticHelpModal" classname="PracticeJourneyTests" runstate="Runnable" seed="1278591183" result="Passed" start-time="2026-11-30 13:39:13Z" end-time="2026-11-30 13:39:13Z" duration="0.516657" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1054" name="ResultNavigationTests" fullname="ResultNavigationTests" classname="ResultNavigationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-30 13:39:13Z" end-time="2026-11-30 13:39:25Z" duration="11.335649" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1057" name="NextUnclearedNightAndRetryKeepTheirLabeledDestinations" fullname="ResultNavigationTests.NextUnclearedNightAndRetryKeepTheirLabeledDestinations" methodname="NextUnclearedNightAndRetryKeepTheirLabeledDestinations" classname="ResultNavigationTests" runstate="Runnable" seed="1797428202" result="Passed" start-time="2026-11-30 13:39:13Z" end-time="2026-11-30 13:39:19Z" duration="5.756999" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route WinScene PrimaryAction (215.35, 79.03) → PrimaryAction
+Pointer route WinScene PrimaryAction (215.35, 79.03) → PrimaryAction
+Pointer route DeathScene PrimaryAction (215.35, 79.03) → PrimaryAction
+Pointer route DeathScene PrimaryAction (215.35, 79.03) → PrimaryAction
+]]></output>
+        </test-case>
+        <test-case id="1056" name="RetrySaveAfterWriteFailureAndDiscardWithNewerSchema" fullname="ResultNavigationTests.RetrySaveAfterWriteFailureAndDiscardWithNewerSchema" methodname="RetrySaveAfterWriteFailureAndDiscardWithNewerSchema" classname="ResultNavigationTests" runstate="Runnable" seed="905266823" result="Passed" start-time="2026-11-30 13:39:19Z" end-time="2026-11-30 13:39:22Z" duration="2.692381" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route WinScene RetrySave (1052.77, 79.03) → RetrySave
+Pointer route WinScene PrimaryAction (215.35, 79.03) → PrimaryAction
+Pointer route WinScene PrimaryAction (823.29, 191.09) → PrimaryAction
+]]></output>
+        </test-case>
+        <test-case id="1055" name="SimultaneousConfirmationCommitsOnceAndRestoresInput" fullname="ResultNavigationTests.SimultaneousConfirmationCommitsOnceAndRestoresInput" methodname="SimultaneousConfirmationCommitsOnceAndRestoresInput" classname="ResultNavigationTests" runstate="Runnable" seed="447287096" result="Passed" start-time="2026-11-30 13:39:22Z" end-time="2026-11-30 13:39:23Z" duration="1.051912" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene HelpButton (1077.12, 73.44) → HelpButton
+]]></output>
+        </test-case>
+        <test-case id="1058" name="UnsavedResultDialogCoversAndRestoresTheResult" fullname="ResultNavigationTests.UnsavedResultDialogCoversAndRestoresTheResult" methodname="UnsavedResultDialogCoversAndRestoresTheResult" classname="ResultNavigationTests" runstate="Runnable" seed="959397729" result="Passed" start-time="2026-11-30 13:39:23Z" end-time="2026-11-30 13:39:25Z" duration="1.827881" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route WinScene PrimaryAction (215.35, 79.03) → PrimaryAction
+Pointer route WinScene Back (446.34, 191.09) → Back
+]]></output>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1073" name="UiResponsiveTests" fullname="UiResponsiveTests" classname="UiResponsiveTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-30 13:39:25Z" end-time="2026-11-30 13:39:31Z" duration="6.862212" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1077" name="CancellingGuestDeletionRestoresTheFormAndInputOwner" fullname="UiResponsiveTests.CancellingGuestDeletionRestoresTheFormAndInputOwner" methodname="CancellingGuestDeletionRestoresTheFormAndInputOwner" classname="UiResponsiveTests" runstate="Runnable" seed="964597201" result="Passed" start-time="2026-11-30 13:39:25Z" end-time="2026-11-30 13:39:27Z" duration="2.034401" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene LeaderboardButton (549.76, 73.44) → LeaderboardButton
+Pointer route TitleScene Tab1 (807.20, 634.82) → Tab1
+Pointer route TitleScene DeleteButton (616.88, 274.59) → DeleteButton
+Pointer route TitleScene Back (446.34, 191.09) → Back
+Pointer route TitleScene Back (198.96, 77.15) → Back
+]]></output>
+        </test-case>
+        <test-case id="1074" name="EnlargedChaptersKeepEveryNightPlayable" fullname="UiResponsiveTests.EnlargedChaptersKeepEveryNightPlayable" methodname="EnlargedChaptersKeepEveryNightPlayable" classname="UiResponsiveTests" runstate="Runnable" seed="1532928746" result="Passed" start-time="2026-11-30 13:39:27Z" end-time="2026-11-30 13:39:27Z" duration="0.440237" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1075" name="GuestValidationIsVisibleFromTheGuestTab" fullname="UiResponsiveTests.GuestValidationIsVisibleFromTheGuestTab" methodname="GuestValidationIsVisibleFromTheGuestTab" classname="UiResponsiveTests" runstate="Runnable" seed="721540028" result="Passed" start-time="2026-11-30 13:39:27Z" end-time="2026-11-30 13:39:30Z" duration="2.635045" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene LeaderboardButton (549.76, 73.44) → LeaderboardButton
+Pointer route TitleScene Tab1 (807.20, 634.82) → Tab1
+Pointer route TitleScene NicknameInput (635.31, 274.59) → Caret
+Pointer route TitleScene RegisterButton (1007.64, 274.59) → RegisterButton
+Pointer route TitleScene Tab2 (1084.85, 634.82) → Tab2
+Pointer route TitleScene Tab1 (807.20, 634.82) → Tab1
+Pointer route TitleScene Back (198.96, 77.15) → Back
+]]></output>
+        </test-case>
+        <test-case id="1076" name="NewerCampaignNoticeRestoresRecordsAndPreservesTheSave" fullname="UiResponsiveTests.NewerCampaignNoticeRestoresRecordsAndPreservesTheSave" methodname="NewerCampaignNoticeRestoresRecordsAndPreservesTheSave" classname="UiResponsiveTests" runstate="Runnable" seed="533206466" result="Passed" start-time="2026-11-30 13:39:30Z" end-time="2026-11-30 13:39:31Z" duration="1.744028" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Pointer route TitleScene RecordsButton (263.04, 73.44) → RecordsButton
+Pointer route TitleScene PrimaryAction (640.00, 243.58) → PrimaryAction
+Pointer route TitleScene Tab1 (807.20, 634.82) → Tab1
+Pointer route TitleScene Back (198.96, 77.15) → Back
+Saving results to: TestResults/android-acceptance-ui-focused.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -74,6 +74,8 @@ namespace WayOverBedtime.Data
         public IEnumerator SubmitRun(RunSubmission submission, string bearerToken,
             Action<ApiResult<RunSubmitResponse>> completed)
         {
+            if (submission == null || submission.mode != "Standard")
+                return RejectPractice(completed);
             return SendJson(
                 ApiHttpMethod.Post,
                 "/v1/runs",
@@ -81,6 +83,12 @@ namespace WayOverBedtime.Data
                 bearerToken,
                 false,
                 completed);
+        }
+
+        private static IEnumerator RejectPractice(Action<ApiResult<RunSubmitResponse>> completed)
+        {
+            completed(ApiResult<RunSubmitResponse>.Failure(0, "PRACTICE_NOT_RANKED", "Only Standard victories can be submitted.", false));
+            yield break;
         }
 
         public IEnumerator FetchLeaderboard(int nightId, string rulesVersion, int limit,

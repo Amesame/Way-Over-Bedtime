@@ -5,6 +5,7 @@ public sealed class NightBriefingView : MonoBehaviour
 {
     public TMP_Text controls;
     public Image[] threatPortraits;
+    public Button practice;
 
     public void ShowThreats(int nightIndex)
     {

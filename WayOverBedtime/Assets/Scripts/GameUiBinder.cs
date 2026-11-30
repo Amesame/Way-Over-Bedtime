@@ -42,7 +42,11 @@ public sealed class GameUiBinder : MonoBehaviour
     }
     public void Resume() { guidance.StopExamples(); pause.Hide(); NightController.Instance?.SetPaused(false); }
     public void CloseTutorial() => guidance.CloseHelp();
-    public void Retry() => UiSceneTransition.Load(UiSessionContext.SceneForNight(NightController.Instance != null ? NightController.Instance.NightId : UiSessionContext.Result?.night ?? 1));
+    public void Retry()
+    {
+        UiSessionContext.NextMode = NightController.Instance != null ? NightController.Instance.Mode : RunMode.Standard;
+        UiSceneTransition.Load(UiSessionContext.SceneForNight(NightController.Instance != null ? NightController.Instance.NightId : UiSessionContext.Result?.night ?? 1));
+    }
     public void NightSelect() { UiSessionContext.TitleDestination = "ChooseNight"; UiSceneTransition.Load("TitleScene"); }
     public void PrimaryResult() => FindFirstObjectByType<RunResultPresenter>()?.Primary();
     public void SecondaryResult() => FindFirstObjectByType<RunResultPresenter>()?.Replay();

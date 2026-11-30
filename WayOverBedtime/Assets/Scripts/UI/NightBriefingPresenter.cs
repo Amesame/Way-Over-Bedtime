@@ -49,6 +49,12 @@ public sealed class NightBriefingPresenter : MonoBehaviour
             briefing.primary.onClick.AddListener(StartRun);
             if (briefing.back != null) briefing.back.onClick.AddListener(ReturnBeforeNight);
             briefing.secondary.onClick.AddListener(() => OpenHelpFrom(briefing));
+            var view = briefing.GetComponent<NightBriefingView>();
+            if (view != null && view.practice != null) view.practice.onClick.AddListener(() =>
+            {
+                StopExamples(); briefing.Hide(); UiInputGate.CancelContacts();
+                NightController.Instance?.StartPractice();
+            });
         }
     }
     private void Start()
@@ -68,7 +74,12 @@ public sealed class NightBriefingPresenter : MonoBehaviour
             ? objectivePlates[night] : gameArt[night];
         briefing.Show();
         new LocalStore().LoadPreferences(out var preferences);
-        if (!preferences.tutorialSeen) OpenHelpFrom(briefing);
+        if (NightController.Instance.IsPractice)
+        {
+            briefing.Hide(); return;
+        }
+        if (!preferences.tutorialSeen && view.practice != null)
+            view.practice.GetComponentInChildren<TMP_Text>().text = "Practice first";
     }
     public void ShowHelp(Action onReturn)
     {

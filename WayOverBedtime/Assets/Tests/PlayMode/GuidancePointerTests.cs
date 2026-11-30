@@ -21,10 +21,9 @@ public class GuidancePointerTests : UiPointerFixture
             yield return Tap(Object.FindFirstObjectByType<MetaMenuController>().view.chapterActions[0], true);
             yield return new WaitForSecondsRealtime(.8f);
             var guide = Object.FindFirstObjectByType<NightBriefingPresenter>();
-            Assert.IsTrue(guide.help.gameObject.activeInHierarchy);
-            Assert.IsFalse(guide.briefing.gameObject.activeInHierarchy);
-            yield return Tap(guide.help.back, true);
+            Assert.IsFalse(guide.help.gameObject.activeInHierarchy);
             Assert.IsTrue(guide.briefing.gameObject.activeInHierarchy);
+            Assert.IsTrue(guide.briefing.GetComponent<NightBriefingView>().practice.gameObject.activeInHierarchy);
             store.LoadPreferences(out var prefs);
             Assert.IsFalse(prefs.tutorialSeen);
             yield return Tap(guide.briefing.secondary, true);
@@ -72,7 +71,7 @@ public class GuidancePointerTests : UiPointerFixture
             SceneManager.LoadScene("TitleScene");
             yield return new WaitForSecondsRealtime(.5f);
             var menu = Object.FindFirstObjectByType<MetaMenuController>();
-            yield return Tap(menu.view.choose, true);
+            yield return Tap(menu.view.play, true);
             for (int night = 1; night <= 3; night++)
             {
                 menu = Object.FindFirstObjectByType<MetaMenuController>();
@@ -116,11 +115,10 @@ public class GuidancePointerTests : UiPointerFixture
             yield return new WaitForSecondsRealtime(.4f);
             var result = Object.FindFirstObjectByType<RunResultPresenter>();
             yield return Tap(result.help);
-            yield return Tap(result.guidance.help.back);
-            Assert.IsTrue(result.view.gameObject.activeInHierarchy);
-            yield return Tap(result.view.primary);
-            yield return new WaitForSecondsRealtime(.6f);
+            while (UiSceneTransition.IsLoading) yield return null;
             Assert.AreEqual("GameScene", SceneManager.GetActiveScene().name);
+            Assert.AreEqual(RunMode.Practice, NightController.Instance.Mode);
+            Assert.IsNull(UiSessionContext.PracticeFocus, "Practice consumes its launch context when the scene loads.");
         }
         finally { UiSessionContext.Result = prior; }
     }

@@ -25,4 +25,6 @@ The Unity project contains all three minigames, bedroom threats, illustrated nav
 
 Import the complete artwork collection through **Assets → Import Package → Custom Package**. The installed version lives in `WayOverBedtime/Assets/Artwork`. [Unity artwork package](dist/WayOverBedtime-Artwork.unitypackage)
 
+The locked Visual Polish V2 artwork is integrated through a repeatable Unity authoring pass, with painted minigames, refreshed navigation and guided Practice. Standard retains `standard-v4` rules. [Integration, rebuild and verification](docs/visual-polish-v2/integration.md)
+
 Build the report with `./docs/assignment-1/build.sh`. Rebuild the presentation with `python docs/assignment-1/presentation/generate_slides.py --pdf`. Unity build and test commands are in the project README. The deployed API health endpoint is `https://wayoverbedtime-api.sliderboo.io.vn/health`.

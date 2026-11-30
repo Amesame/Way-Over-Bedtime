@@ -7,6 +7,7 @@ public static class PandaPresentation
     public static bool CanAdvance(NightController night, PlayerScript player)
     {
         return night != null && player != null && !night.IsTerminal
+            && (!night.IsPractice || PracticeController.Instance == null || PracticeController.Instance.MinigameActive)
             && (night.Phase == NightPhase.Playing || night.Phase == NightPhase.MusicLeadIn)
             && player.IsHoldingPhone() && player.IsPhoneOn() && player.GetEyesOpenValue() > .1f;
     }
@@ -31,11 +32,13 @@ public sealed class PandaVisualRig
     private readonly Vector3 scale;
     private readonly Quaternion rotation;
     private readonly Vector3 foot;
+    private readonly bool registered;
     public float Height { get; }
 
     public PandaVisualRig(SpriteRenderer renderer)
     {
         this.renderer = renderer;
+        registered = renderer.GetComponent<RegisteredSpriteAnchor>() != null;
         visual = renderer.transform;
         var anchor = new GameObject(visual.name);
         visual.name = "VisualRoot";
@@ -47,7 +50,7 @@ public sealed class PandaVisualRig
         scale = visual.localScale;
         rotation = visual.localRotation;
         Height = renderer.sprite != null ? renderer.sprite.bounds.size.y * Mathf.Abs(scale.y) : 1f;
-        foot = renderer.sprite != null
+        foot = !registered && renderer.sprite != null
             ? rotation * Vector3.Scale(new Vector3(renderer.sprite.bounds.center.x, renderer.sprite.bounds.min.y, 0), scale)
             : Vector3.zero;
     }
@@ -56,7 +59,7 @@ public sealed class PandaVisualRig
     {
         visual.localScale = Vector3.Scale(scale, new Vector3(width, height, 1f));
         visual.localRotation = rotation * Quaternion.Euler(0, 0, roll);
-        Vector3 spriteFoot = renderer.sprite != null
+        Vector3 spriteFoot = !registered && renderer.sprite != null
             ? new Vector3(renderer.sprite.bounds.center.x, renderer.sprite.bounds.min.y, 0) : Vector3.zero;
         Vector3 posedFoot = visual.localRotation * Vector3.Scale(spriteFoot, visual.localScale);
         visual.localPosition = offset + foot - posedFoot;

@@ -1,0 +1,806 @@
+fileFormatVersion: 2
+guid: e4c60b59909b160d58f5b87456f184d6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2625099671077694676
+    second: landing-dust-spritesheet_0
+  - first:
+      213: -7087888599544582585
+    second: landing-dust-spritesheet_1
+  - first:
+      213: -6652650434501112732
+    second: landing-dust-spritesheet_2
+  - first:
+      213: 6002736829098193762
+    second: landing-dust-spritesheet_3
+  - first:
+      213: -1907025048606194086
+    second: landing-dust-spritesheet_4
+  - first:
+      213: 3469226378255092009
+    second: landing-dust-spritesheet_5
+  - first:
+      213: 8762111669496434997
+    second: landing-dust-spritesheet_6
+  - first:
+      213: -2437660241038415699
+    second: landing-dust-spritesheet_7
+  - first:
+      213: -6631152629767538479
+    second: landing-dust-spritesheet_8
+  - first:
+      213: 8370507070613458483
+    second: landing-dust-spritesheet_9
+  - first:
+      213: 4908794549642550583
+    second: landing-dust-spritesheet_10
+  - first:
+      213: -5197770339543760792
+    second: landing-dust-spritesheet_11
+  - first:
+      213: 4530897534761882577
+    second: landing-dust-spritesheet_12
+  - first:
+      213: -7689130200439758142
+    second: landing-dust-spritesheet_13
+  - first:
+      213: -7759284984878871552
+    second: landing-dust-spritesheet_14
+  - first:
+      213: -5069124505676241435
+    second: landing-dust-spritesheet_15
+  - first:
+      213: -3076858662654228635
+    second: landing-dust-spritesheet_16
+  - first:
+      213: 6315350704703121880
+    second: landing-dust-spritesheet_17
+  - first:
+      213: 289201245613491878
+    second: landing-dust-spritesheet_18
+  - first:
+      213: -4822490168795742774
+    second: landing-dust-spritesheet_19
+  - first:
+      213: 1891988648718066975
+    second: landing-dust-spritesheet_20
+  - first:
+      213: -1995706730370262669
+    second: landing-dust-spritesheet_21
+  - first:
+      213: 6472760660344565367
+    second: landing-dust-spritesheet_22
+  - first:
+      213: -6229648047818106141
+    second: landing-dust-spritesheet_23
+  - first:
+      213: 2791264765641190585
+    second: landing-dust-spritesheet_24
+  - first:
+      213: 5180278405965593470
+    second: landing-dust-spritesheet_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_0
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 92
+        width: 124
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c235b6de1c5c19bd0800000000000000
+      internalID: -2625099671077694676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_1
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 89
+        width: 315
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74eaa983fd2c2ad90800000000000000
+      internalID: -7087888599544582585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_2
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 162
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46c86b45da90da3a0800000000000000
+      internalID: -6652650434501112732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_3
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 130
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2637d8a97510e4350800000000000000
+      internalID: 6002736829098193762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_4
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 130
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a564e0872d2e885e0800000000000000
+      internalID: -1907025048606194086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_5
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 92
+        width: 257
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9294f41a20b252030800000000000000
+      internalID: 3469226378255092009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_6
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 131
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 531d3a6c326499970800000000000000
+      internalID: 8762111669496434997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_7
+      rect:
+        serializedVersion: 2
+        x: 1253
+        y: 129
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da8efc11de0bb2ed0800000000000000
+      internalID: -2437660241038415699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_8
+      rect:
+        serializedVersion: 2
+        x: 1405
+        y: 128
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d8fe4b01d969f3a0800000000000000
+      internalID: -6631152629767538479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_9
+      rect:
+        serializedVersion: 2
+        x: 1436
+        y: 127
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33e8fc5f4d30a2470800000000000000
+      internalID: 8370507070613458483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_10
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 118
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73d51de82aa8f1440800000000000000
+      internalID: 4908794549642550583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_11
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 120
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 860ce674a6fcdd7b0800000000000000
+      internalID: -5197770339543760792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_12
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 101
+        width: 47
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d3dc295d4bf0ee30800000000000000
+      internalID: 4530897534761882577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_13
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 91
+        width: 86
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c26f0b42d8ba4590800000000000000
+      internalID: -7689130200439758142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_14
+      rect:
+        serializedVersion: 2
+        x: 1325
+        y: 105
+        width: 31
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00cc54daa6b715490800000000000000
+      internalID: -7759284984878871552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_15
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 94
+        width: 74
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e5a0f49e1ad6a9b0800000000000000
+      internalID: -5069124505676241435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_16
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 109
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5674964295dcc45d0800000000000000
+      internalID: -3076858662654228635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_17
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 94
+        width: 48
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d9a7d97102a4a750800000000000000
+      internalID: 6315350704703121880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_18
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 102
+        width: 26
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a684692003730400800000000000000
+      internalID: 289201245613491878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_19
+      rect:
+        serializedVersion: 2
+        x: 1077
+        y: 99
+        width: 27
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acdbd1cfdb2131db0800000000000000
+      internalID: -4822490168795742774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_20
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 98
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1569edd6a1b14a10800000000000000
+      internalID: 1891988648718066975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_21
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 105
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3799c6c6d43dd44e0800000000000000
+      internalID: -1995706730370262669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_22
+      rect:
+        serializedVersion: 2
+        x: 1414
+        y: 98
+        width: 27
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77ee5f3c68dd3d950800000000000000
+      internalID: 6472760660344565367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_23
+      rect:
+        serializedVersion: 2
+        x: 1459
+        y: 109
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ea981a4b18db89a0800000000000000
+      internalID: -6229648047818106141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_24
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 94
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bc6b1ef3809cb620800000000000000
+      internalID: 2791264765641190585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: landing-dust-spritesheet_25
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 94
+        width: 19
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7bb43193cb04e740800000000000000
+      internalID: 5180278405965593470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      landing-dust-spritesheet_0: -2625099671077694676
+      landing-dust-spritesheet_1: -7087888599544582585
+      landing-dust-spritesheet_10: 4908794549642550583
+      landing-dust-spritesheet_11: -5197770339543760792
+      landing-dust-spritesheet_12: 4530897534761882577
+      landing-dust-spritesheet_13: -7689130200439758142
+      landing-dust-spritesheet_14: -7759284984878871552
+      landing-dust-spritesheet_15: -5069124505676241435
+      landing-dust-spritesheet_16: -3076858662654228635
+      landing-dust-spritesheet_17: 6315350704703121880
+      landing-dust-spritesheet_18: 289201245613491878
+      landing-dust-spritesheet_19: -4822490168795742774
+      landing-dust-spritesheet_2: -6652650434501112732
+      landing-dust-spritesheet_20: 1891988648718066975
+      landing-dust-spritesheet_21: -1995706730370262669
+      landing-dust-spritesheet_22: 6472760660344565367
+      landing-dust-spritesheet_23: -6229648047818106141
+      landing-dust-spritesheet_24: 2791264765641190585
+      landing-dust-spritesheet_25: 5180278405965593470
+      landing-dust-spritesheet_3: 6002736829098193762
+      landing-dust-spritesheet_4: -1907025048606194086
+      landing-dust-spritesheet_5: 3469226378255092009
+      landing-dust-spritesheet_6: 8762111669496434997
+      landing-dust-spritesheet_7: -2437660241038415699
+      landing-dust-spritesheet_8: -6631152629767538479
+      landing-dust-spritesheet_9: 8370507070613458483
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

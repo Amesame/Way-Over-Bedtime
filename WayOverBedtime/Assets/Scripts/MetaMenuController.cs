@@ -17,6 +17,7 @@ public sealed class MetaMenuController : MonoBehaviour
     private GuestSessionData guestSession;
     private LoadStatus progressLoad, preferencesLoad;
     private bool busy;
+    private int onlineState;
     private DateTime nextRetryRefresh = DateTime.MaxValue;
     private DateTime requestNotBefore = DateTime.MinValue;
     private float? mixSaveAt;
@@ -139,6 +140,7 @@ public sealed class MetaMenuController : MonoBehaviour
     {
         ReloadProgress(); if (night<1 || night>3) return;
         UiSessionContext.BriefingOrigin = ChooseNightVisible ? "ChooseNight" : null;
+        UiSessionContext.NextMode = WayOverBedtime.Core.RunMode.Standard;
         UiSceneTransition.Load(UiSessionContext.SceneForNight(night));
     }
     public void ShowSettings()
@@ -280,7 +282,13 @@ public sealed class MetaMenuController : MonoBehaviour
     }
     private void RenderBoard()
     {
+        if (view.onlineArtwork != null)
+        {
+            view.onlineArtwork.gameObject.SetActive(busy || onlineState != 0);
+            view.onlineArtwork.sprite = busy ? view.loadingArtwork : onlineState == 2 ? view.offlineArtwork : view.syncedArtwork;
+        }
         bool registered=guestSession.IsRegistered;
+        view.nickname.interactable = !busy;
         view.nickname.gameObject.SetActive(!registered); view.register.gameObject.SetActive(!registered);
         UpdateGuestCopy();
         view.deleteGuest.gameObject.SetActive(registered);
@@ -374,6 +382,8 @@ public sealed class MetaMenuController : MonoBehaviour
 
     private void NicknameChanged(string value)
     {
+        var field = view.nickname.GetComponent<PaintedNameField>();
+        if (field != null) field.invalid = guestMessage == NicknameHint && !ValidNickname(value.Trim());
         if (guestMessage != NicknameHint || !ValidNickname(value.Trim())) return;
         guestMessage = null;
         UpdateGuestCopy();
@@ -381,6 +391,8 @@ public sealed class MetaMenuController : MonoBehaviour
 
     private void UpdateGuestCopy()
     {
+        var field = view.nickname.GetComponent<PaintedNameField>();
+        if (field != null) field.invalid = guestMessage == NicknameHint;
         string detail = guestMessage ?? "Your nickname and times are public.";
         view.guest.text = guestSession.IsRegistered ? guestSession.nickname + " · Public guest\n" + detail : detail;
     }
@@ -418,6 +430,7 @@ public sealed class MetaMenuController : MonoBehaviour
         StartCoroutine(leaderboardClient.FetchLeaderboard(requestedNight,"standard-v4",20,result=>
         {
             SetBusy(false); ReloadProgress();
+            onlineState = result.Success ? 3 : result.Retryable || result.StatusCode == 0 ? 2 : 0;
             if (result.Success && result.Value!=null)
             {
                 progress.PutBoard(new LeaderboardCache { nightId=result.Value.nightId,rulesVersion=result.Value.rulesVersion,fetchedAtUtc=result.Value.fetchedAtUtc,entries=result.Value.entries ?? Array.Empty<LeaderboardEntry>() });
@@ -436,6 +449,7 @@ public sealed class MetaMenuController : MonoBehaviour
     private void Submit(RunSubmission submission)
     {
         if (busy || submission==null || DateTime.UtcNow < requestNotBefore) return;
+        if (submission.mode != "Standard") { SubmissionFeedback("Only Standard victories can be submitted."); return; }
         if (!guestSession.IsRegistered) { SubmissionFeedback("Register a guest before submitting."); return; }
         ReloadProgress(); var pending=FindPending(submission.runId);
         if (pending != null && !string.IsNullOrEmpty(pending.guestId) && pending.guestId != guestSession.guestId)
@@ -458,6 +472,7 @@ public sealed class MetaMenuController : MonoBehaviour
         StartCoroutine(leaderboardClient.SubmitRun(submission,guestSession.bearerToken,result=>
         {
             SetBusy(false); ReloadProgress();
+            onlineState = result.Success ? 3 : result.Retryable || result.StatusCode == 0 ? 2 : 0;
             var current=FindPending(submission.runId);
             if (current==null) { SubmissionFeedback("Submission status could not be saved. Please retry."); RenderBoard(); return; }
             if (result.Success) { current.status=PendingSubmission.Sent; current.rejectionCode=null; SubmissionFeedback("Sent\nLocal progress stays saved."); }

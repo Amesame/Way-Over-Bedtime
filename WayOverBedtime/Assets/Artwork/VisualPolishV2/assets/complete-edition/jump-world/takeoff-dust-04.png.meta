@@ -1,0 +1,624 @@
+fileFormatVersion: 2
+guid: bbf6e03486d3fcf3f83947b3e244140a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9075376940458211376
+    second: takeoff-dust-04_0
+  - first:
+      213: -6264433847102487564
+    second: takeoff-dust-04_1
+  - first:
+      213: 1561203673946427025
+    second: takeoff-dust-04_2
+  - first:
+      213: -874230155900528546
+    second: takeoff-dust-04_3
+  - first:
+      213: 2788701464064688192
+    second: takeoff-dust-04_4
+  - first:
+      213: 3934679761649783410
+    second: takeoff-dust-04_5
+  - first:
+      213: 6702650695377331211
+    second: takeoff-dust-04_6
+  - first:
+      213: -8341789582184875080
+    second: takeoff-dust-04_7
+  - first:
+      213: 1379781140695218720
+    second: takeoff-dust-04_8
+  - first:
+      213: 62750801941886370
+    second: takeoff-dust-04_9
+  - first:
+      213: 1813633147542217564
+    second: takeoff-dust-04_10
+  - first:
+      213: -176019430702452365
+    second: takeoff-dust-04_11
+  - first:
+      213: -5989413319930142583
+    second: takeoff-dust-04_12
+  - first:
+      213: -3918704238815060048
+    second: takeoff-dust-04_13
+  - first:
+      213: -3566743377454996432
+    second: takeoff-dust-04_14
+  - first:
+      213: -5329435334079134168
+    second: takeoff-dust-04_15
+  - first:
+      213: -2912847956971913054
+    second: takeoff-dust-04_16
+  - first:
+      213: -4763889445949970285
+    second: takeoff-dust-04_17
+  - first:
+      213: -1397335375107053160
+    second: takeoff-dust-04_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: takeoff-dust-04_0
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 128
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03878c27e3732fd70800000000000000
+      internalID: 9075376940458211376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takeoff-dust-04_1
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 112
+        width: 128
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f3c5804b924019a0800000000000000
+      internalID: -6264433847102487564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takeoff-dust-04_2
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 117
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19e8c9748728aa510800000000000000
+      internalID: 1561203673946427025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takeoff-dust-04_3
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 79
+        width: 50
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e585d991e4c1ed3f0800000000000000
+      internalID: -874230155900528546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takeoff-dust-04_4
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 109
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0400036d43573b620800000000000000
+      internalID: 2788701464064688192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takeoff-dust-04_5
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 102
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 272dd0a756aca9630800000000000000
+      internalID: 3934679761649783410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takeoff-dust-04_6
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 108
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b04ad779b49940d50800000000000000
+      internalID: 6702650695377331211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takeoff-dust-04_7
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 99
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bbf0da52920c3c80800000000000000
+      internalID: -8341789582184875080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takeoff-dust-04_8
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 64
+        width: 51
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02afbe613a7f52310800000000000000
+      internalID: 1379781140695218720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takeoff-dust-04_9
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 94
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a5fd1b958feed000800000000000000
+      internalID: 62750801941886370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takeoff-dust-04_10
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 65
+        width: 69
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c53a0281db15b2910800000000000000
+      internalID: 1813633147542217564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takeoff-dust-04_11
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 85
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 371f967a247ae8df0800000000000000
+      internalID: -176019430702452365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takeoff-dust-04_12
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 71
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 980229c915451eca0800000000000000
+      internalID: -5989413319930142583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takeoff-dust-04_13
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 59
+        width: 36
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bf5c99c147fd99c0800000000000000
+      internalID: -3918704238815060048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takeoff-dust-04_14
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 47
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03461ddabc1608ec0800000000000000
+      internalID: -3566743377454996432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takeoff-dust-04_15
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 39
+        width: 68
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8264ccadcca0a06b0800000000000000
+      internalID: -5329435334079134168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takeoff-dust-04_16
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 47
+        width: 26
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a087ff473c7397d0800000000000000
+      internalID: -2912847956971913054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takeoff-dust-04_17
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 45
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3986be00ac343edb0800000000000000
+      internalID: -4763889445949970285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takeoff-dust-04_18
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 35
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89928a631eaab9ce0800000000000000
+      internalID: -1397335375107053160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      takeoff-dust-04_0: 9075376940458211376
+      takeoff-dust-04_1: -6264433847102487564
+      takeoff-dust-04_10: 1813633147542217564
+      takeoff-dust-04_11: -176019430702452365
+      takeoff-dust-04_12: -5989413319930142583
+      takeoff-dust-04_13: -3918704238815060048
+      takeoff-dust-04_14: -3566743377454996432
+      takeoff-dust-04_15: -5329435334079134168
+      takeoff-dust-04_16: -2912847956971913054
+      takeoff-dust-04_17: -4763889445949970285
+      takeoff-dust-04_18: -1397335375107053160
+      takeoff-dust-04_2: 1561203673946427025
+      takeoff-dust-04_3: -874230155900528546
+      takeoff-dust-04_4: 2788701464064688192
+      takeoff-dust-04_5: 3934679761649783410
+      takeoff-dust-04_6: 6702650695377331211
+      takeoff-dust-04_7: -8341789582184875080
+      takeoff-dust-04_8: 1379781140695218720
+      takeoff-dust-04_9: 62750801941886370
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

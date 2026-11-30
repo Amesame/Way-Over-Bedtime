@@ -1,0 +1,780 @@
+fileFormatVersion: 2
+guid: f58523676427f5ea8914a170f020b297
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5203618667004638184
+    second: panda-side-idle-01_0
+  - first:
+      213: 5294469691913663126
+    second: panda-side-idle-01_1
+  - first:
+      213: 9207535864189217654
+    second: panda-side-idle-01_2
+  - first:
+      213: -4562391235413581349
+    second: panda-side-idle-01_3
+  - first:
+      213: -3921023869101695152
+    second: panda-side-idle-01_4
+  - first:
+      213: -3080110240966220865
+    second: panda-side-idle-01_5
+  - first:
+      213: -690922224624178240
+    second: panda-side-idle-01_6
+  - first:
+      213: -2802899790858220590
+    second: panda-side-idle-01_7
+  - first:
+      213: 6441408884998453623
+    second: panda-side-idle-01_8
+  - first:
+      213: -5039909436369732080
+    second: panda-side-idle-01_9
+  - first:
+      213: -8431254320331601865
+    second: panda-side-idle-01_10
+  - first:
+      213: -8814607868900418532
+    second: panda-side-idle-01_11
+  - first:
+      213: 7607248630270771337
+    second: panda-side-idle-01_12
+  - first:
+      213: -8944938842345874991
+    second: panda-side-idle-01_13
+  - first:
+      213: -2741605962411650611
+    second: panda-side-idle-01_14
+  - first:
+      213: 4472287472777335131
+    second: panda-side-idle-01_15
+  - first:
+      213: 8025402579719907415
+    second: panda-side-idle-01_16
+  - first:
+      213: -916621833529374315
+    second: panda-side-idle-01_17
+  - first:
+      213: 8685967121151046874
+    second: panda-side-idle-01_18
+  - first:
+      213: 5516024026663645128
+    second: panda-side-idle-01_19
+  - first:
+      213: -7742119998530845152
+    second: panda-side-idle-01_20
+  - first:
+      213: 8360606077369050392
+    second: panda-side-idle-01_21
+  - first:
+      213: -2500953149125741043
+    second: panda-side-idle-01_22
+  - first:
+      213: -644391187546583670
+    second: panda-side-idle-01_23
+  - first:
+      213: 149049723306389846
+    second: panda-side-idle-01_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: panda-side-idle-01_0
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 143
+        width: 206
+        height: 346
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81cc89e646809c7b0800000000000000
+      internalID: -5203618667004638184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_1
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 460
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 692f59c222cb97940800000000000000
+      internalID: 5294469691913663126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_2
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 426
+        width: 17
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67beaa9b51db7cf70800000000000000
+      internalID: 9207535864189217654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_3
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 448
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd161de08512fa0c0800000000000000
+      internalID: -4562391235413581349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_4
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 321
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05f9d56c099b599c0800000000000000
+      internalID: -3921023869101695152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_5
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 314
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb36a221e004145d0800000000000000
+      internalID: -3080110240966220865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_6
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 282
+        width: 85
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cb6ad9b5e95966f0800000000000000
+      internalID: -690922224624178240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_7
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 292
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2db01e89d791a19d0800000000000000
+      internalID: -2802899790858220590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_8
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 247
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 779b06bb04b746950800000000000000
+      internalID: 6441408884998453623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_9
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 262
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01efa09f115ae0ab0800000000000000
+      internalID: -5039909436369732080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_10
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 119
+        width: 32
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73848a9cdda2efa80800000000000000
+      internalID: -8431254320331601865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_11
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 233
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1cd3d358d83ca580800000000000000
+      internalID: -8814607868900418532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_12
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 219
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 980cd550350629960800000000000000
+      internalID: 7607248630270771337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_13
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 195
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d95164e3813dd380800000000000000
+      internalID: -8944938842345874991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_14
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 168
+        width: 32
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc15c5027ebd3f9d0800000000000000
+      internalID: -2741605962411650611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_15
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 130
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b519254e2c1c01e30800000000000000
+      internalID: 4472287472777335131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_16
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 132
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75865b73025ff5f60800000000000000
+      internalID: 8025402579719907415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_17
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 124
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5994d138c418743f0800000000000000
+      internalID: -916621833529374315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_18
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 128
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad43ee29311ca8870800000000000000
+      internalID: 8685967121151046874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_19
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 134
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cf6ec980aadc8c40800000000000000
+      internalID: 5516024026663645128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_20
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 126
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0260f1f71e67e8490800000000000000
+      internalID: -7742119998530845152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_21
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 121
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 815ed845ee6d60470800000000000000
+      internalID: 8360606077369050392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_22
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 114
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d06377a8c54da4dd0800000000000000
+      internalID: -2500953149125741043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_23
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 61
+        width: 7
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8dc4e901a9ae07f0800000000000000
+      internalID: -644391187546583670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panda-side-idle-01_24
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 34
+        width: 40
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6513c830fe7811200800000000000000
+      internalID: 149049723306389846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      panda-side-idle-01_0: -5203618667004638184
+      panda-side-idle-01_1: 5294469691913663126
+      panda-side-idle-01_10: -8431254320331601865
+      panda-side-idle-01_11: -8814607868900418532
+      panda-side-idle-01_12: 7607248630270771337
+      panda-side-idle-01_13: -8944938842345874991
+      panda-side-idle-01_14: -2741605962411650611
+      panda-side-idle-01_15: 4472287472777335131
+      panda-side-idle-01_16: 8025402579719907415
+      panda-side-idle-01_17: -916621833529374315
+      panda-side-idle-01_18: 8685967121151046874
+      panda-side-idle-01_19: 5516024026663645128
+      panda-side-idle-01_2: 9207535864189217654
+      panda-side-idle-01_20: -7742119998530845152
+      panda-side-idle-01_21: 8360606077369050392
+      panda-side-idle-01_22: -2500953149125741043
+      panda-side-idle-01_23: -644391187546583670
+      panda-side-idle-01_24: 149049723306389846
+      panda-side-idle-01_3: -4562391235413581349
+      panda-side-idle-01_4: -3921023869101695152
+      panda-side-idle-01_5: -3080110240966220865
+      panda-side-idle-01_6: -690922224624178240
+      panda-side-idle-01_7: -2802899790858220590
+      panda-side-idle-01_8: 6441408884998453623
+      panda-side-idle-01_9: -5039909436369732080
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

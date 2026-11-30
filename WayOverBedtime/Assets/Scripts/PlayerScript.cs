@@ -18,6 +18,7 @@ public class PlayerScript : MonoBehaviour
 
     public bool IsFlashlightHeld => flashlightHeld;
     public bool AttackReady => canAttack;
+    public float AttackProgress => canAttack ? 1f : 1f - cooldownRemaining / attackCooldown;
     public event System.Action AcceptedAttack;
 
     private void OnDestroy() { if (Instance == this) Instance = null; }
@@ -158,5 +159,15 @@ public class PlayerScript : MonoBehaviour
     public int ReturnPandaHealth()
     {
         return pandaHealth;
+    }
+
+    public void ResetPracticeExercise()
+    {
+        pandaHealth = 60;
+        cooldownRemaining = 0;
+        canAttack = true;
+        SetFlashlightHeld(false);
+        playerVisual.SetPandaHealth(1);
+        playerVisual.SetGameUIToNormal();
     }
 }

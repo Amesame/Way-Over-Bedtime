@@ -29,6 +29,7 @@ public sealed class ThreatDirector : MonoBehaviour
     public int FatherSurvivals { get; private set; }
     public int ShadowDefences { get; private set; }
     public float FlashlightProgress { get; private set; }
+    public event System.Action<ThreatKind, bool> EncounterCompleted;
 
     private void Awake()
     {
@@ -57,7 +58,7 @@ public sealed class ThreatDirector : MonoBehaviour
         }
 
         NightController night = NightController.Instance;
-        if (night.IsTerminal || night.Phase != NightPhase.Playing)
+        if (night.IsPractice || night.IsTerminal || night.Phase != NightPhase.Playing)
         {
             return;
         }
@@ -83,6 +84,14 @@ public sealed class ThreatDirector : MonoBehaviour
         encounterActive = true;
         scheduler.BeginEncounter(kind);
         StartCoroutine(RunEncounter(kind));
+    }
+
+    public bool BeginPracticeEncounter(ThreatKind kind)
+    {
+        var night = NightController.Instance;
+        if (night == null || !night.IsPractice || night.Phase != NightPhase.Playing || encounterActive) return false;
+        StartEncounter(kind);
+        return true;
     }
 
     private IEnumerator RunEncounter(ThreatKind kind)
@@ -319,6 +328,13 @@ public sealed class ThreatDirector : MonoBehaviour
         NightController night = NightController.Instance;
         if (night == null || night.IsTerminal)
         {
+            return;
+        }
+
+        if (night.IsPractice)
+        {
+            night.SetPhase(NightPhase.Playing);
+            EncounterCompleted?.Invoke(kind, survived);
             return;
         }
 

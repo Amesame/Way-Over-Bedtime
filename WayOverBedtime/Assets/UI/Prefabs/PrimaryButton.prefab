@@ -170,6 +170,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiTouchTarget
   baseHeight: 64
+  fitStandaloneCaption: 0
 --- !u!114 &7451653383893135642
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -182,6 +183,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84dcca1f25526536cb22c1af7dc182b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiMotion
+  paperArtwork: {fileID: 0}
 --- !u!1 &8981673104711790702
 GameObject:
   m_ObjectHideFlags: 0
@@ -194,6 +196,7 @@ GameObject:
   - component: {fileID: 1669080852414759802}
   - component: {fileID: 9174376432608288322}
   - component: {fileID: 3748199495910854460}
+  - component: {fileID: 8745869888806797557}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -218,7 +221,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -32, y: -8}
+  m_SizeDelta: {x: -32, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1669080852414759802
 CanvasRenderer:
@@ -333,4 +336,58 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiText
   baseSize: 28
+  enlargedBaseSize: 0
   menuText: 1
+--- !u!114 &8745869888806797557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8981673104711790702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Practice first
+    compact: Practice
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: Repeat practice
+    compact: Repeat
+  - full: Start Standard
+    compact: Standard
+  - full: 'Coaching: on'
+    compact: Hints on
+  - full: 'Coaching: off'
+    compact: Hints off

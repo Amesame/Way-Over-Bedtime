@@ -15,6 +15,7 @@ public sealed class UiAdaptivePage : MonoBehaviour
     public GameObject[] hideWithKeyboard = Array.Empty<GameObject>();
     public GameObject[] largeOnly, normalOnly;
     public GridLayoutGroup footer;
+    public int footerColumns = 3;
     public UiContentWidth width;
     public float normalMaximum=1120;
     public bool useTextScaleOnly;
@@ -131,8 +132,8 @@ public sealed class UiAdaptivePage : MonoBehaviour
         {
             float available=((RectTransform)footer.transform).rect.width;
             float height=Mathf.Max(84,48*UiRoot.PixelsPerDp/canvas.rootCanvas.scaleFactor);
-            footer.cellSize=new Vector2((available-32)/3,height);
-            footer.constraintCount=3;
+            footer.cellSize=new Vector2((available-(footerColumns-1)*16)/footerColumns,height);
+            footer.constraintCount=footerColumns;
         }
     }
 

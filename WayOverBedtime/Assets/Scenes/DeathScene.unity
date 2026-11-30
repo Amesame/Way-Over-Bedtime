@@ -493,6 +493,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7467347583069088186, guid: 75bb1be040fc69724abea71604cfe3f2, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7467347583069088186, guid: 75bb1be040fc69724abea71604cfe3f2, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7467347583069088186, guid: 75bb1be040fc69724abea71604cfe3f2, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7507082171683201783, guid: 75bb1be040fc69724abea71604cfe3f2, type: 3}
       propertyPath: guidance
       value: 

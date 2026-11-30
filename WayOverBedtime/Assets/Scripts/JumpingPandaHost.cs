@@ -22,6 +22,10 @@ public sealed class JumpingPandaHost : MonoBehaviour
     [SerializeField] private Sprite[] runFrames;
     [SerializeField] private Sprite risingSprite, fallingSprite, landingSprite;
     [SerializeField] private SpriteRenderer groundShadow;
+    public SpriteSequence runSequence = new SpriteSequence();
+    public SpriteSequence flightSequence = new SpriteSequence();
+    public SpriteSequence landingSequence = new SpriteSequence();
+    public Sprite[] obstacleVariants = System.Array.Empty<Sprite>();
     private PandaVisualRig visual;
     private float landingRemaining;
     private Vector3 shadowScale;
@@ -88,6 +92,11 @@ public sealed class JumpingPandaHost : MonoBehaviour
         return Model != null && Model.TryJump();
     }
 
+    public void ResetPracticeExercise()
+    {
+        Model.Reset(); landingRemaining = 0; UpdateView();
+    }
+
     private void UpdateView()
     {
         if (panda != null && visual != null)
@@ -95,10 +104,12 @@ public sealed class JumpingPandaHost : MonoBehaviour
             float t = Model.IsJumping ? Mathf.Clamp01(Model.JumpElapsed / JumpingPandaModel.JumpDuration) : 0;
             float arc = 4f * t * (1f - t);
             Sprite pose = PandaPresentation.Frame(runFrames, Model.SimulationTime, .105f, groundedSprite);
+            pose = runSequence.Sample(Model.SimulationTime, pose);
             if (Model.IsJumping)
-                pose = t < .5f ? (risingSprite != null ? risingSprite : airborneSprite)
-                    : (fallingSprite != null ? fallingSprite : airborneSprite);
-            else if (landingRemaining > 0 && landingSprite != null) pose = landingSprite;
+                pose = flightSequence.Sample(t * flightSequence.Duration,
+                    t < .5f ? (risingSprite != null ? risingSprite : airborneSprite) : (fallingSprite != null ? fallingSprite : airborneSprite), false);
+            else if (landingRemaining > 0 && landingSprite != null)
+                pose = landingSequence.Sample((1 - landingRemaining / .14f) * landingSequence.Duration, landingSprite, false);
             if (pose != null) panda.sprite = pose;
             visual.Anchor.localPosition = Vector3.Lerp(pandaGroundPosition, pandaAirPosition, arc);
             float step = Mathf.Sin(Model.SimulationTime * Mathf.PI * 2f / .42f);
@@ -120,6 +131,7 @@ public sealed class JumpingPandaHost : MonoBehaviour
 
         if (obstacle != null)
         {
+            if (obstacleVariants.Length > 0) obstacle.sprite = obstacleVariants[Model.Score % obstacleVariants.Length];
             float interval = JumpingPandaModel.ObstacleInterval;
             float t = 1 - Mathf.Clamp01((Model.NextObstacleTime - Model.SimulationTime) / interval);
             // The scheduled rule crossing is at Panda, not beyond the left edge.

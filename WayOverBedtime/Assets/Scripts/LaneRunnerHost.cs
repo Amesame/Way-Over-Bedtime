@@ -19,6 +19,13 @@ public sealed class LaneRunnerHost : MonoBehaviour
 
     [SerializeField] private Sprite[] runFrames;
     [SerializeField] private SpriteRenderer groundShadow;
+    public SpriteSequence runSequence = new SpriteSequence();
+    public SpriteSequence bankLeft = new SpriteSequence();
+    public SpriteSequence bankRight = new SpriteSequence();
+    public Sprite[] obstacleDepths = System.Array.Empty<Sprite>();
+    public bool perspectiveProjection;
+    private float bankTime = 1f;
+    private int bankDirection;
     private PandaVisualRig visual;
     private PandaLaneTransition transition;
     private Lane displayedLane;
@@ -72,14 +79,17 @@ public sealed class LaneRunnerHost : MonoBehaviour
             {
                 if (displayedLane != Model.CurrentLane)
                 {
+                    bankDirection = Model.CurrentLane > displayedLane ? 1 : -1;
                     displayedLane = Model.CurrentLane;
                     transition.Begin(LanePosition(displayedLane));
+                    bankTime = 0;
                 }
                 // Snap the visible lane BEFORE Tick can evaluate this row.
                 transition.Advance(Time.deltaTime, Model.SimulationTime + Time.deltaTime >= Model.NextRowTime);
                 if (visual != null) visual.Anchor.localPosition = transition.Position;
             }
             Model.Tick(Time.deltaTime);
+            bankTime += Time.deltaTime;
             UpdateView();
         }
 
@@ -94,6 +104,13 @@ public sealed class LaneRunnerHost : MonoBehaviour
         return Model != null && Model.TryMove(direction);
     }
 
+    public void ResetPracticeExercise()
+    {
+        Model.Reset(); displayedLane = Model.CurrentLane;
+        transition = new PandaLaneTransition(LanePosition(displayedLane));
+        bankTime = 1f; UpdateView();
+    }
+
     private void UpdateView()
     {
         if (panda != null && visual != null && transition != null)
@@ -101,6 +118,12 @@ public sealed class LaneRunnerHost : MonoBehaviour
             visual.Anchor.localPosition = transition.Position;
             Sprite fallback = Mathf.FloorToInt(Model.SimulationTime / .21f) % 2 == 0 ? pandaFrameA : pandaFrameB;
             Sprite pose = PandaPresentation.Frame(runFrames, Model.SimulationTime, .105f, fallback);
+            pose = runSequence.Sample(Model.SimulationTime, pose);
+            if (bankTime < PandaLaneTransition.Duration)
+            {
+                var bank = bankDirection < 0 ? bankLeft : bankRight;
+                pose = bank.Sample(bankTime / PandaLaneTransition.Duration * bank.Duration, pose, false);
+            }
             if (pose != null) panda.sprite = pose;
             float step = Mathf.Sin(Model.SimulationTime * Mathf.PI * 2f / .42f);
             visual.Pose(UiRoot.ReducedMotion ? Vector3.zero : Vector3.up * Mathf.Abs(step) * visual.Height * .015f,
@@ -115,9 +138,24 @@ public sealed class LaneRunnerHost : MonoBehaviour
             float timeToRow = Mathf.Max(0f, Model.NextRowTime - Model.SimulationTime);
             float progress = 1f - Mathf.Clamp01(timeToRow / LaneRunnerModel.RowInterval);
             Vector3 position = LanePosition(Model.BlockedLane);
+            if (perspectiveProjection)
+            {
+                float centre = LanePosition(Lane.Centre).x;
+                position.x = Mathf.Lerp(centre + (position.x - centre) * .08f, position.x, progress);
+            }
             position.y = Mathf.Lerp(obstacleStartY, obstacleEndY, progress);
             obstacle.transform.localPosition = position;
-            obstacle.transform.localScale = obstacleScale * Mathf.Lerp(.55f, 1f, progress);
+            if (obstacleDepths.Length >= 3)
+            {
+                int family = (Model.Score % (obstacleDepths.Length / 3)) * 3;
+                int depth = progress < .35f ? 0 : progress < .7f ? 1 : 2;
+                var sprite = obstacleDepths[family + depth];
+                obstacle.sprite = sprite;
+                // Depth views have independently painted canvases. Keep projected size continuous.
+                float target = obstacleScale.y * obstacleDepths[family + 2].bounds.size.y;
+                obstacle.transform.localScale = Vector3.one * (target * Mathf.Lerp(.22f, 1, progress) / sprite.bounds.size.y);
+            }
+            else obstacle.transform.localScale = obstacleScale * Mathf.Lerp(.55f, 1f, progress);
             obstacle.enabled = progress > 0.01f;
         }
     }

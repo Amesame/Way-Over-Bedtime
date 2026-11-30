@@ -1,0 +1,83 @@
+// Execute this C# method body through the Unity MCP execute_code tool, outside Play Mode.
+// Uses isolated local storage; restores editor overrides on returning to Edit Mode.
+
+if (EditorApplication.isPlaying) return "Exit Play Mode before profile review";
+var priorRoot = WayOverBedtime.Data.LocalStore.EditorRootOverride;
+var priorOptions = EditorSettings.enterPlayModeOptions;
+bool priorEnabled = EditorSettings.enterPlayModeOptionsEnabled;
+float priorDpi = UiRoot.EditorDpiOverride;
+var priorSafe = UiRoot.EditorSafeAreaOverride;
+bool priorFocus = LifecycleGuard.IgnoreEditorCallbacks;
+string folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../docs/visual-polish-v2/integration-evidence/practice-profiles"));
+System.IO.Directory.CreateDirectory(folder);
+WayOverBedtime.Data.LocalStore.EditorRootOverride = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "wob-v2-profiles-" + System.Guid.NewGuid().ToString("N"));
+EditorSettings.enterPlayModeOptionsEnabled = true;
+EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.DisableDomainReload;
+LifecycleGuard.IgnoreEditorCallbacks = true;
+System.Action<PlayModeStateChange> changed = null;
+changed = async state => {
+ if (state == PlayModeStateChange.EnteredEditMode) {
+  EditorApplication.playModeStateChanged -= changed;
+  WayOverBedtime.Data.LocalStore.EditorRootOverride = priorRoot;
+  UiRoot.EditorDpiOverride = priorDpi; UiRoot.EditorSafeAreaOverride = priorSafe;
+  LifecycleGuard.IgnoreEditorCallbacks = priorFocus;
+  EditorSettings.enterPlayModeOptionsEnabled = priorEnabled; EditorSettings.enterPlayModeOptions = priorOptions;
+  return;
+ }
+ if (state != PlayModeStateChange.EnteredPlayMode) return;
+ var lines = new System.Collections.Generic.List<string>(); lines.Add("profile\tstate\tdefects");
+ try {
+  int[,] sizes = {{1280,576,320},{1024,768,160},{691,389,160}};
+  for(int p=0;p<3;p++) for(int s=0;s<3;s++) {
+   int width=sizes[p,0],height=sizes[p,1]; float scale=1+s*.5f;
+   string profile=width+"x"+height+"-"+(int)(scale*100);
+   VisualPolishV2Review.SetSize(width,height); UiRoot.EditorDpiOverride=sizes[p,2];
+   UiRoot.EditorSafeAreaOverride=p==0?(Rect?)new Rect(65,0,width-65,height):null;
+   var preferences=new WayOverBedtime.Data.PreferencesData{tutorialSeen=false,reducedMotion=true,textScale=scale};
+   new WayOverBedtime.Data.LocalStore().SavePreferences(preferences);
+   System.Func<string,System.Threading.Tasks.Task> check = async name => {
+    await System.Threading.Tasks.Task.Delay(300);
+    UiRoot.Apply(preferences); Canvas.ForceUpdateCanvases();
+    await System.Threading.Tasks.Task.Delay(180);
+    var defects=UiLayoutAudit.Validate();
+    lines.Add(profile+"\t"+name+"\t"+string.Join(" | ",defects));
+    if(scale==2 || (p==2 && scale==1)) {
+     await Awaitable.EndOfFrameAsync();
+     var texture=ScreenCapture.CaptureScreenshotAsTexture();
+     System.IO.File.WriteAllBytes(System.IO.Path.Combine(folder,profile+"-"+name+".png"),texture.EncodeToPNG());
+     UnityEngine.Object.Destroy(texture);
+    }
+   };
+   UiSessionContext.NextMode=WayOverBedtime.Core.RunMode.Practice;
+   UiSessionContext.PracticeFocus="review";
+   UnityEngine.SceneManagement.SceneManager.LoadScene("Night3Scene");
+   await System.Threading.Tasks.Task.Delay(4300);
+   var practice=PracticeController.Instance;
+   await check("introduction");
+   practice.sheet.primary.onClick.Invoke();
+   await System.Threading.Tasks.Task.Delay(3600);
+   await check("warmup");
+   practice.Lesson.Observe(true,false,0);
+   practice.Lesson.Observe(false,false,0);
+   practice.Lesson.Observe(false,true,0);
+   practice.Lesson.Observe(true,false,8);
+   typeof(PracticeController).GetMethod("PrepareThreat",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).Invoke(practice,null);
+   await check("threat-lesson");
+   typeof(PracticeController).GetMethod("Complete",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).Invoke(practice,null);
+   await check("completion");
+   System.IO.File.WriteAllLines(System.IO.Path.Combine(folder,"layout.tsv"),lines.ToArray());
+  }
+ } catch(System.Exception ex) {
+  lines.Add("ERROR\t"+ex.ToString()); Debug.LogException(ex);
+ } finally {
+  System.IO.File.WriteAllLines(System.IO.Path.Combine(folder,"layout.tsv"),lines.ToArray());
+  System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"complete.txt"),"Profile review finished; inspect layout.tsv and native captures.");
+  VisualPolishV2Review.SetSize(1280,720);
+  UiSessionContext.Result=null; UiSessionContext.NextMode=WayOverBedtime.Core.RunMode.Standard;
+  EditorApplication.isPlaying=false;
+ }
+};
+EditorApplication.playModeStateChanged += changed;
+UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/TitleScene.unity");
+EditorApplication.isPlaying=true;
+return "Started compact, wide-inset, tablet profiles at 100/150/200%";
