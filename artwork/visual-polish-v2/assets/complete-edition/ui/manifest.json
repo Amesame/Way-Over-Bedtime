@@ -1,0 +1,62 @@
+{
+  "slice": "ui",
+  "artwork_only": true,
+  "notes": {
+    "direction": "Four name-entry states, minigame HP/progress/timer artwork, selected rows, earned/unearned badges and bedtime paper decorations.",
+    "editability": "Complete component layers plus separately movable painted timer face and native clock hands.",
+    "state_variants": "Unearned badges are desaturated state variants, not newly painted medal designs.",
+    "lettering": "Asset images contain no HUD lettering; composition proof lettering is isolated in named source layers."
+  },
+  "assets": [
+    "badge-defeat-unearned.png",
+    "badge-defeat.png",
+    "badge-flawless-unearned.png",
+    "badge-flawless.png",
+    "badge-night-complete-unearned.png",
+    "badge-night-complete.png",
+    "badge-personal-best-unearned.png",
+    "badge-personal-best.png",
+    "brass-lantern.png",
+    "chapter-paper-tabs.png",
+    "chapter-selected-ribbon.png",
+    "fight-hp-fill.png",
+    "fight-hp-rail.png",
+    "folded-scarf.png",
+    "journal-blank.png",
+    "jump-progress-ticket.png",
+    "lane-progress-ticket.png",
+    "leaderboard-row-normal.png",
+    "leaderboard-row-selected.png",
+    "moon-pillow.png",
+    "moon-sketch-note.png",
+    "name-disabled.png",
+    "name-focused.png",
+    "name-invalid.png",
+    "name-normal.png",
+    "panda-medallion.png",
+    "pause-ribbon.png",
+    "personal-best-rosette.png",
+    "rabbit-medallion.png",
+    "star-bookmark.png",
+    "star-mobile.png",
+    "timer-clock.png",
+    "timer-face-empty.png",
+    "timer-hour-hand.png",
+    "timer-minute-hand.png"
+  ],
+  "sources": [
+    "../../../sources/complete-edition/ui/interface-components.ora",
+    "../../../sources/complete-edition/ui/raw/badges.webp",
+    "../../../sources/complete-edition/ui/raw/decor-journal.webp",
+    "../../../sources/complete-edition/ui/raw/decor-night.webp",
+    "../../../sources/complete-edition/ui/raw/hud-fight.webp",
+    "../../../sources/complete-edition/ui/raw/hud-progress.webp",
+    "../../../sources/complete-edition/ui/raw/name-states.webp",
+    "../../../sources/complete-edition/ui/raw/selection.webp",
+    "../../../sources/complete-edition/ui/raw/timer-face-clean.png",
+    "../../../sources/complete-edition/ui/timer-components.ora"
+  ],
+  "reviews": [
+    "../../../reviews/complete-edition/ui/contact-sheet.png"
+  ]
+}

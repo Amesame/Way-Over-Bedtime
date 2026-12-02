@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-29",
+  "unity": "6000.3.8f1",
+  "connection": "Unity MCP over local HTTP",
+  "method": "Invoke the production Home and chapter button callbacks in Editor PlayMode with an isolated empty progress store. Inspect the active scene and NightController after each transition. This checks route wiring, not physical touch.",
+  "homeOpenedChooser": true,
+  "allNightActionsInteractable": true,
+  "observations": [
+    {
+      "selectedNight": 3,
+      "scene": "Night3Scene",
+      "nightId": 3,
+      "completedNightIds": []
+    },
+    {
+      "selectedNight": 2,
+      "scene": "Night2Scene",
+      "nightId": 2,
+      "completedNightIds": []
+    },
+    {
+      "selectedNight": 1,
+      "scene": "GameScene",
+      "nightId": 1,
+      "completedNightIds": []
+    }
+  ]
+}

@@ -1,0 +1,1132 @@
+{
+  "title": "Lane attic perspective polish — artwork only",
+  "scope": "assets/minigame-polish/lane; sources/minigame-polish/lane; reviews/minigame-polish/lane only. Original artwork and Unity/runtime unchanged.",
+  "authoritative_references": [
+    "references/production-lock/art-direction.json",
+    "sources/complete-edition/lane-world/attic-stage-wide-master.webp",
+    "assets/complete-edition/compositions/lane-mobile-scene.png",
+    "sources/masters/cast-night.png",
+    "sources/play/run-poses.png"
+  ],
+  "generation": [
+    {
+      "key": "stage",
+      "raw_master": "raw/stage-generated-master.webp",
+      "request": {
+        "subject": "Revise Image 1 preserving its exact haunted attic room architecture, same central distant warm amber doorway, same left drawers/chest/toy house and right drawers/toy train, same indigo/plum rafters and moonlight. Artwork only. REMOVE both thin blue technical diagonal lines completely. Replace with exactly TWO naturally worn dark timber seams/shallow shadow gaps converging toward the doorway, delineating exactly THREE broad floor lanes. These are uneven brown plank joints, not lines painted on floor, no blue/white road stripes, no extra lengthwise seams or traversable paths. Keep horizontal timber joints faint, low contrast broad warm rusty walnut ground, quiet central playable corridor. Detail clusters strictly outer edges. Preserve lovely angular colored pencil/gouache original style from Image 2, no photographic texture or glossy 3D. No actors, hazards, interface or writing. Full wide native plate 1536x1024, horizon/door foot around y420, vanishing point x768 y400, seams meet horizon near x695 and x841 and diverge to x445 and1091 at bottom. The whole central 60% must be clear and low noise. Retain all architecture and furniture inside image margins.",
+        "input": [
+          {
+            "path": "/mnt/D/bk/mobiledev/BTL-Mobile/artwork/visual-polish-v2/sources/complete-edition/lane-world/attic-stage-wide-master.webp"
+          },
+          {
+            "path": "/mnt/D/bk/mobiledev/BTL-Mobile/artwork/visual-polish-v2/sources/masters/cast-night.png"
+          }
+        ],
+        "image_size": "1536x1024",
+        "aspect_ratio": "3:2"
+      },
+      "provider": "openai-codex",
+      "model": "gpt-image-2-codex",
+      "delivered_mode": "RGB",
+      "delivered_format": "WEBP"
+    },
+    {
+      "key": "hazards-a",
+      "raw_master": "raw/hazards-a-generated-master.webp",
+      "request": {
+        "subject": "Production sprite source sheet for a rear-view haunted toy-attic game, matching Image 1 angular gouache/colored-pencil walnut/rust/plum/cream palette. Exactly six isolated complete objects on a perfectly flat solid bright magenta #FF00FF matte, no floor, no shadow extending from objects, no text, no grid. 3 columns x2 rows, each cell 512x512 with generous empty margins. TOP ROW: three freshly drawn perspective views of the SAME short chunky fallen walnut LOG with one cut cream end and a small snapped branch: far elevated camera showing MUCH top (left), mid-height camera showing moderate top (center), near lower camera showing LITTLE top, more front thickness (right). BOTTOM ROW: same three camera views of the SAME closed walnut TOY CHEST, aged rust brown panels, simple brass latch, rounded lid; far high-view left, middle center, near low-view right. Draw each at similar sheet size so angle change is obvious; NOT repeated copies, NOT simply resizes or mirrors. Consistent object design and same frontal orientation all columns, light upper left. Whole log/chest silhouette fully inside every cell; no cropping. These will later be scaled in one physical perspective system; vary visible top face and foreshortening genuinely. Quiet painted detail, no shiny treasure chest, no actors.",
+        "input": [
+          {
+            "path": "/mnt/D/bk/mobiledev/BTL-Mobile/artwork/visual-polish-v2/sources/complete-edition/lane-world/attic-stage-wide-master.webp"
+          }
+        ],
+        "image_size": "1536x1024",
+        "aspect_ratio": "3:2"
+      },
+      "provider": "openai-codex",
+      "model": "gpt-image-2-codex",
+      "delivered_mode": "RGBA",
+      "delivered_format": "WEBP"
+    },
+    {
+      "key": "hazards-b",
+      "raw_master": "raw/hazards-b-generated-master.webp",
+      "request": {
+        "subject": "Production sprite source sheet for a rear-view haunted toy-attic game, matching Image 1 angular gouache/colored-pencil walnut/rust/plum/cream palette. Exactly six isolated complete objects on a perfectly flat solid bright magenta #FF00FF matte, no floor, no cast shadow, no text, no grid. 3 columns x2 rows, each cell512x512 with generous margins. TOP ROW: three freshly drawn perspective views of the SAME small cluster of three worn wooden toy BLOCKS: one large rust cube, a small navy/plum cube, and cream triangular block. Left far elevated camera showing MUCH top, center middle camera moderate top, right near lower camera little top with front faces dominant. BOTTOM ROW: same three camera views of the SAME thick BROKEN WOODEN BEAM lying horizontally with jagged fractured right end and dark worn plum grain: far high-view left, middle center, near low-view right. Draw each at similar sheet size so camera change is obvious; NOT copies, NOT resizes, NOT mirrors. Consistent design and frontal orientation all columns, light upper left. Full silhouettes within margins every cell. No blue stripes, labels, letters, stars or interactive sparkles. Distinct visible top plane/foreshortening across views, hand-painted wooden toy props, not glossy 3D.",
+        "input": [
+          {
+            "path": "/mnt/D/bk/mobiledev/BTL-Mobile/artwork/visual-polish-v2/sources/complete-edition/lane-world/attic-stage-wide-master.webp"
+          }
+        ],
+        "image_size": "1536x1024",
+        "aspect_ratio": "3:2"
+      },
+      "provider": "openai-codex",
+      "model": "gpt-image-2-codex",
+      "delivered_mode": "RGBA",
+      "delivered_format": "WEBP"
+    },
+    {
+      "key": "edges",
+      "raw_master": "raw/edges-generated-master.webp",
+      "request": {
+        "subject": "Four quiet noninteractive decorative scenery clusters for the haunted toy attic in Image 1, same angular hand-painted colored pencil/gouache navy/plum/rust/cream. 2x2 sheet, one complete cluster in each quadrant, broad empty margins on perfectly flat bright magenta #FF00FF matte. Upper left: leaning stack of old muted plum and walnut books with no text. Upper right: small wooden rocking toy completely covered in a dull plum cloth, only wooden rocker peeks below, absolutely no eyes/faces/actor shapes. Lower left: plain wooden packing box draped with a rag of dusty mauve cloth, angular folds. Lower right: a group of three faded cream paper stars dangling from short dark strings under a small wood bracket; subdued, handmade paper, not glowing or collectible. No ground floor, no cast shadows, no actors, no interactive cues, no text, no bright rewards. Each complete cluster fully within its quadrant with 60px clear margin, all strings and bracket intact. Scene decoration stays outside gameplay lanes.",
+        "input": [
+          {
+            "path": "/mnt/D/bk/mobiledev/BTL-Mobile/artwork/visual-polish-v2/sources/complete-edition/lane-world/attic-stage-wide-master.webp"
+          }
+        ],
+        "image_size": "1536x1024",
+        "aspect_ratio": "3:2"
+      },
+      "provider": "openai-codex",
+      "model": "gpt-image-2-codex",
+      "delivered_mode": "RGBA",
+      "delivered_format": "WEBP"
+    }
+  ],
+  "stage": {
+    "native_size": [
+      1536,
+      1024
+    ],
+    "full_native_export": "assets/minigame-polish/lane/stage/attic-stage-native.png",
+    "phone_export": "assets/minigame-polish/lane/stage/attic-stage-phone-1016x427.png",
+    "phone_size": [
+      1016,
+      427
+    ],
+    "native_crop_extent": [
+      0.0,
+      300.0,
+      1536.0,
+      945.5433070866142
+    ],
+    "crop_method": "Pillow EXTENT uniform geometric scale 1016/1536; bicubic sampling; fractional crop boundary preserves exact phone aspect without anisotropic stretch",
+    "divider_art": "Two irregular dark worn timber seams only; thin blue technical dividers removed. No painted road stripes.",
+    "source_layer_method": "Complementary visible-region masks of the single revised plate. Ground and far room/furniture are separately movable raster regions, NOT independently reconstructed hidden full paintings. Mask cut boundary follows floor/furniture footprint approximately; furniture is not separately isolated from room.",
+    "ground_upper_boundary_native": [
+      [
+        0,
+        600
+      ],
+      [
+        44,
+        588
+      ],
+      [
+        44,
+        576
+      ],
+      [
+        171,
+        567
+      ],
+      [
+        172,
+        533
+      ],
+      [
+        263,
+        529
+      ],
+      [
+        263,
+        496
+      ],
+      [
+        340,
+        478
+      ],
+      [
+        401,
+        469
+      ],
+      [
+        446,
+        453
+      ],
+      [
+        566,
+        438
+      ],
+      [
+        650,
+        432
+      ],
+      [
+        704,
+        424
+      ],
+      [
+        830,
+        424
+      ],
+      [
+        900,
+        431
+      ],
+      [
+        1021,
+        439
+      ],
+      [
+        1101,
+        457
+      ],
+      [
+        1168,
+        480
+      ],
+      [
+        1247,
+        500
+      ],
+      [
+        1291,
+        523
+      ],
+      [
+        1415,
+        556
+      ],
+      [
+        1438,
+        590
+      ],
+      [
+        1511,
+        605
+      ],
+      [
+        1536,
+        602
+      ]
+    ],
+    "layered_document": "layered/attic-stage-regions.ora",
+    "optional_shadow_and_dust": "Separately authored by vector-raster drawing through Pillow, hidden by default in ORA; clean stage exports exclude optional overlays."
+  },
+  "camera": {
+    "composition": "Centered rear-view attic corridor; no Panda redrawn. Native room plate retains doorway/furniture/rafters and low-noise ground.",
+    "native_seam_vanishing_point_approx": [
+      768,
+      260
+    ],
+    "phone_seam_vanishing_point_approx": [
+      508,
+      -26.46
+    ],
+    "door_threshold_phone_y_approx": 82,
+    "recommended_player_ground_footline_phone_y": 390,
+    "lane_width_phone_formula": "0.872 * ((300 + phone_y / (1016/1536)) - 260) * (1016/1536)",
+    "lane_centers_at_player_footline_approx": [
+      145,
+      508,
+      871
+    ],
+    "hazard_depth_baselines_phone_y": [
+      150,
+      245,
+      350
+    ],
+    "hazard_camera_design": "Far/high-view, middle, near/lower-view are independently painted illustrated views, not physical 3D camera renders. Depth-scaled exports use a single lane-width system; top-face foreshortening follows the explicitly requested high-to-low view studies.",
+    "lane_number": 3,
+    "seam_number": 2
+  },
+  "hazard_sprites": [
+    {
+      "name": "log",
+      "view": "far-high",
+      "raw_sheet": "raw/hazards-a-generated-master.webp",
+      "source_cell": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "source_alpha_bbox_in_cell": [
+        0,
+        17,
+        512,
+        512
+      ],
+      "source_extracted": "hazards/log-far-high-extracted-native.png",
+      "export": "assets/minigame-polish/lane/hazards/log-far-high.png",
+      "export_size": [
+        132,
+        128
+      ],
+      "export_ground_anchor": [
+        67.5,
+        97
+      ],
+      "review_baseline_y": 150,
+      "painted_width": 108,
+      "lane_width_at_depth": 153.87,
+      "physical_lane_width_fraction": 0.7,
+      "final_alpha_bbox": [
+        23,
+        35,
+        112,
+        97
+      ],
+      "post_resampling_alpha_cutoff": 18
+    },
+    {
+      "name": "log",
+      "view": "middle",
+      "raw_sheet": "raw/hazards-a-generated-master.webp",
+      "source_cell": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "source_alpha_bbox_in_cell": [
+        0,
+        15,
+        512,
+        512
+      ],
+      "source_extracted": "hazards/log-middle-extracted-native.png",
+      "export": "assets/minigame-polish/lane/hazards/log-middle.png",
+      "export_size": [
+        190,
+        185
+      ],
+      "export_ground_anchor": [
+        94.5,
+        135
+      ],
+      "review_baseline_y": 245,
+      "painted_width": 166,
+      "lane_width_at_depth": 236.71,
+      "physical_lane_width_fraction": 0.7,
+      "final_alpha_bbox": [
+        27,
+        54,
+        162,
+        135
+      ],
+      "post_resampling_alpha_cutoff": 18
+    },
+    {
+      "name": "log",
+      "view": "near-low",
+      "raw_sheet": "raw/hazards-a-generated-master.webp",
+      "source_cell": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "source_alpha_bbox_in_cell": [
+        0,
+        8,
+        498,
+        512
+      ],
+      "source_extracted": "hazards/log-near-low-extracted-native.png",
+      "export": "assets/minigame-polish/lane/hazards/log-near-low.png",
+      "export_size": [
+        254,
+        257
+      ],
+      "export_ground_anchor": [
+        128.5,
+        185
+      ],
+      "review_baseline_y": 350,
+      "painted_width": 230,
+      "lane_width_at_depth": 328.27,
+      "physical_lane_width_fraction": 0.7,
+      "final_alpha_bbox": [
+        32,
+        76,
+        225,
+        185
+      ],
+      "post_resampling_alpha_cutoff": 18
+    },
+    {
+      "name": "toy-chest",
+      "view": "far-high",
+      "raw_sheet": "raw/hazards-a-generated-master.webp",
+      "source_cell": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "source_alpha_bbox_in_cell": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "source_extracted": "hazards/toy-chest-far-high-extracted-native.png",
+      "export": "assets/minigame-polish/lane/hazards/toy-chest-far-high.png",
+      "export_size": [
+        113,
+        113
+      ],
+      "export_ground_anchor": [
+        57.0,
+        90
+      ],
+      "review_baseline_y": 150,
+      "painted_width": 89,
+      "lane_width_at_depth": 153.87,
+      "physical_lane_width_fraction": 0.58,
+      "final_alpha_bbox": [
+        22,
+        29,
+        92,
+        90
+      ],
+      "post_resampling_alpha_cutoff": 18
+    },
+    {
+      "name": "toy-chest",
+      "view": "middle",
+      "raw_sheet": "raw/hazards-a-generated-master.webp",
+      "source_cell": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "source_alpha_bbox_in_cell": [
+        1,
+        0,
+        512,
+        490
+      ],
+      "source_extracted": "hazards/toy-chest-middle-extracted-native.png",
+      "export": "assets/minigame-polish/lane/hazards/toy-chest-middle.png",
+      "export_size": [
+        161,
+        155
+      ],
+      "export_ground_anchor": [
+        79.0,
+        125
+      ],
+      "review_baseline_y": 245,
+      "painted_width": 137,
+      "lane_width_at_depth": 236.71,
+      "physical_lane_width_fraction": 0.58,
+      "final_alpha_bbox": [
+        24,
+        44,
+        134,
+        125
+      ],
+      "post_resampling_alpha_cutoff": 18
+    },
+    {
+      "name": "toy-chest",
+      "view": "near-low",
+      "raw_sheet": "raw/hazards-a-generated-master.webp",
+      "source_cell": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "source_alpha_bbox_in_cell": [
+        1,
+        0,
+        498,
+        512
+      ],
+      "source_extracted": "hazards/toy-chest-near-low-extracted-native.png",
+      "export": "assets/minigame-polish/lane/hazards/toy-chest-near-low.png",
+      "export_size": [
+        214,
+        220
+      ],
+      "export_ground_anchor": [
+        107.5,
+        164
+      ],
+      "review_baseline_y": 350,
+      "painted_width": 190,
+      "lane_width_at_depth": 328.27,
+      "physical_lane_width_fraction": 0.58,
+      "final_alpha_bbox": [
+        29,
+        64,
+        186,
+        164
+      ],
+      "post_resampling_alpha_cutoff": 18
+    },
+    {
+      "name": "wood-blocks",
+      "view": "far-high",
+      "raw_sheet": "raw/hazards-b-generated-master.webp",
+      "source_cell": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "source_alpha_bbox_in_cell": [
+        0,
+        9,
+        512,
+        512
+      ],
+      "source_extracted": "hazards/wood-blocks-far-high-extracted-native.png",
+      "export": "assets/minigame-polish/lane/hazards/wood-blocks-far-high.png",
+      "export_size": [
+        101,
+        100
+      ],
+      "export_ground_anchor": [
+        50.5,
+        87
+      ],
+      "review_baseline_y": 150,
+      "painted_width": 77,
+      "lane_width_at_depth": 153.87,
+      "physical_lane_width_fraction": 0.5,
+      "final_alpha_bbox": [
+        22,
+        21,
+        79,
+        87
+      ],
+      "post_resampling_alpha_cutoff": 18
+    },
+    {
+      "name": "wood-blocks",
+      "view": "middle",
+      "raw_sheet": "raw/hazards-b-generated-master.webp",
+      "source_cell": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "source_alpha_bbox_in_cell": [
+        1,
+        9,
+        512,
+        512
+      ],
+      "source_extracted": "hazards/wood-blocks-middle-extracted-native.png",
+      "export": "assets/minigame-polish/lane/hazards/wood-blocks-middle.png",
+      "export_size": [
+        142,
+        140
+      ],
+      "export_ground_anchor": [
+        71.0,
+        119
+      ],
+      "review_baseline_y": 245,
+      "painted_width": 118,
+      "lane_width_at_depth": 236.71,
+      "physical_lane_width_fraction": 0.5,
+      "final_alpha_bbox": [
+        27,
+        37,
+        115,
+        119
+      ],
+      "post_resampling_alpha_cutoff": 18
+    },
+    {
+      "name": "wood-blocks",
+      "view": "near-low",
+      "raw_sheet": "raw/hazards-b-generated-master.webp",
+      "source_cell": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "source_alpha_bbox_in_cell": [
+        1,
+        8,
+        498,
+        512
+      ],
+      "source_extracted": "hazards/wood-blocks-near-low-extracted-native.png",
+      "export": "assets/minigame-polish/lane/hazards/wood-blocks-near-low.png",
+      "export_size": [
+        188,
+        190
+      ],
+      "export_ground_anchor": [
+        94.5,
+        159
+      ],
+      "review_baseline_y": 350,
+      "painted_width": 164,
+      "lane_width_at_depth": 328.27,
+      "physical_lane_width_fraction": 0.5,
+      "final_alpha_bbox": [
+        31,
+        64,
+        158,
+        159
+      ],
+      "post_resampling_alpha_cutoff": 18
+    },
+    {
+      "name": "broken-beam",
+      "view": "far-high",
+      "raw_sheet": "raw/hazards-b-generated-master.webp",
+      "source_cell": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "source_alpha_bbox_in_cell": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "source_extracted": "hazards/broken-beam-far-high-extracted-native.png",
+      "export": "assets/minigame-polish/lane/hazards/broken-beam-far-high.png",
+      "export_size": [
+        135,
+        135
+      ],
+      "export_ground_anchor": [
+        67.5,
+        91
+      ],
+      "review_baseline_y": 150,
+      "painted_width": 111,
+      "lane_width_at_depth": 153.87,
+      "physical_lane_width_fraction": 0.72,
+      "final_alpha_bbox": [
+        19,
+        48,
+        116,
+        91
+      ],
+      "post_resampling_alpha_cutoff": 18
+    },
+    {
+      "name": "broken-beam",
+      "view": "middle",
+      "raw_sheet": "raw/hazards-b-generated-master.webp",
+      "source_cell": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "source_alpha_bbox_in_cell": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "source_extracted": "hazards/broken-beam-middle-extracted-native.png",
+      "export": "assets/minigame-polish/lane/hazards/broken-beam-middle.png",
+      "export_size": [
+        194,
+        194
+      ],
+      "export_ground_anchor": [
+        97.0,
+        129
+      ],
+      "review_baseline_y": 245,
+      "painted_width": 170,
+      "lane_width_at_depth": 236.71,
+      "physical_lane_width_fraction": 0.72,
+      "final_alpha_bbox": [
+        24,
+        73,
+        170,
+        129
+      ],
+      "post_resampling_alpha_cutoff": 18
+    },
+    {
+      "name": "broken-beam",
+      "view": "near-low",
+      "raw_sheet": "raw/hazards-b-generated-master.webp",
+      "source_cell": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "source_alpha_bbox_in_cell": [
+        1,
+        0,
+        512,
+        512
+      ],
+      "source_extracted": "hazards/broken-beam-near-low-extracted-native.png",
+      "export": "assets/minigame-polish/lane/hazards/broken-beam-near-low.png",
+      "export_size": [
+        260,
+        260
+      ],
+      "export_ground_anchor": [
+        129.5,
+        173
+      ],
+      "review_baseline_y": 350,
+      "painted_width": 236,
+      "lane_width_at_depth": 328.27,
+      "physical_lane_width_fraction": 0.72,
+      "final_alpha_bbox": [
+        27,
+        103,
+        232,
+        173
+      ],
+      "post_resampling_alpha_cutoff": 18
+    }
+  ],
+  "scenery_sprites": [
+    {
+      "name": "book-stack",
+      "source_cell": [
+        0,
+        0,
+        768,
+        512
+      ],
+      "alpha_bbox_in_cell": [
+        0,
+        21,
+        766,
+        508
+      ],
+      "export": "assets/minigame-polish/lane/scenery/book-stack.png",
+      "source_sheet": "raw/edges-generated-master.webp",
+      "final_alpha_bbox": [
+        150,
+        68,
+        677,
+        456
+      ],
+      "export_ground_anchor": [
+        413.5,
+        456
+      ],
+      "post_resampling_alpha_cutoff": 18
+    },
+    {
+      "name": "covered-wooden-toy",
+      "source_cell": [
+        768,
+        0,
+        1536,
+        512
+      ],
+      "alpha_bbox_in_cell": [
+        9,
+        27,
+        714,
+        494
+      ],
+      "export": "assets/minigame-polish/lane/scenery/covered-wooden-toy.png",
+      "source_sheet": "raw/edges-generated-master.webp",
+      "final_alpha_bbox": [
+        111,
+        76,
+        616,
+        458
+      ],
+      "export_ground_anchor": [
+        363.5,
+        458
+      ],
+      "post_resampling_alpha_cutoff": 18
+    },
+    {
+      "name": "rag-draped-box",
+      "source_cell": [
+        0,
+        512,
+        768,
+        1024
+      ],
+      "alpha_bbox_in_cell": [
+        0,
+        13,
+        768,
+        512
+      ],
+      "export": "assets/minigame-polish/lane/scenery/rag-draped-box.png",
+      "source_sheet": "raw/edges-generated-master.webp",
+      "final_alpha_bbox": [
+        164,
+        74,
+        651,
+        447
+      ],
+      "export_ground_anchor": [
+        407.5,
+        447
+      ],
+      "post_resampling_alpha_cutoff": 18
+    },
+    {
+      "name": "hanging-paper-stars",
+      "source_cell": [
+        768,
+        512,
+        1536,
+        1024
+      ],
+      "alpha_bbox_in_cell": [
+        1,
+        3,
+        767,
+        512
+      ],
+      "export": "assets/minigame-polish/lane/scenery/hanging-paper-stars.png",
+      "source_sheet": "raw/edges-generated-master.webp",
+      "final_alpha_bbox": [
+        121,
+        53,
+        610,
+        437
+      ],
+      "export_ground_anchor": [
+        365.5,
+        437
+      ],
+      "post_resampling_alpha_cutoff": 18
+    }
+  ],
+  "alpha_provenance": "Isolated sprite requests used a flat magenta matte. The image tool returned RGBA WebP with the matte removed upstream. PNG files preserve that supplied extracted alpha. This is flat-matte extracted alpha, NOT claimed native-alpha painting. No original sheet is overwritten; all raw returned RGBA sheets retained. Stage region alpha is explicitly authored binary region masking, and optional overlay alpha is explicitly drawn. Final art lock clears supplied/resampled alpha below 18 in isolated props only. Previously invisible distant pixels enlarged alpha bounds and moved the visible object away from its floor anchor; final visible bboxes and anchors are explicit. Light/dust overlays are excluded.",
+  "layers": {
+    "format": "OpenRaster; individual PNG raster layers with names describing actual extraction; no invented brush history",
+    "documents": [
+      "layered/attic-stage-regions.ora",
+      "layered/log-perspective-views.ora",
+      "layered/toy-chest-perspective-views.ora",
+      "layered/wood-blocks-perspective-views.ora",
+      "layered/broken-beam-perspective-views.ora",
+      "layered/off-lane-scenery.ora"
+    ]
+  },
+  "animation": {
+    "asset": "assets/minigame-polish/lane/overlays/dust-in-light-loop.apng",
+    "frames": 12,
+    "duration_ms_per_frame": 125,
+    "loop": "periodic authored light-mote offsets; no character/hazard frames duplicated or mirrored to claim new drawings",
+    "review": "reviews/minigame-polish/lane/optional-rafter-dust-loop.gif"
+  },
+  "reviews": [
+    "reviews/minigame-polish/lane/obstacle-perspective-comparison.png",
+    "reviews/minigame-polish/lane/obstacle-depth-scale-phone-comparison.png",
+    "reviews/minigame-polish/lane/quiet-whole-stage-native.png",
+    "reviews/minigame-polish/lane/quiet-phone-crop-1016x427.png",
+    "reviews/minigame-polish/lane/native-to-phone-crop-proof.png",
+    "reviews/minigame-polish/lane/off-lane-clusters-contact.png"
+  ],
+  "limitations": [
+    "Ground/far-room are truthfully extracted visible regions, with no scenery hidden-area reconstruction and no separate furniture-object cutouts.",
+    "Native plate contains rafters; the phone crop intentionally removes most upper rafters to keep the three-lane floor readable.",
+    "Scenery clusters are supplied as separate off-lane decoration, not baked into the quiet stage or assigned interaction behavior.",
+    "Camera/footline values are artwork composition guidance, not runtime integration. Parent supplies all Panda poses and final compositions.",
+    "No build, runtime, full audit or integrated artwork QA run by this worker."
+  ],
+  "final_alpha_corrections": [
+    {
+      "path": "assets/minigame-polish/lane/hazards/log-far-high.png",
+      "cleared_faint_pixels": 461,
+      "canvas": [
+        132,
+        128
+      ],
+      "visible_bbox": [
+        23,
+        35,
+        112,
+        97
+      ],
+      "ground_anchor": [
+        67.5,
+        97
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/lane/hazards/log-middle.png",
+      "cleared_faint_pixels": 1760,
+      "canvas": [
+        190,
+        185
+      ],
+      "visible_bbox": [
+        27,
+        54,
+        162,
+        135
+      ],
+      "ground_anchor": [
+        94.5,
+        135
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/lane/hazards/log-near-low.png",
+      "cleared_faint_pixels": 3427,
+      "canvas": [
+        254,
+        257
+      ],
+      "visible_bbox": [
+        32,
+        76,
+        225,
+        185
+      ],
+      "ground_anchor": [
+        128.5,
+        185
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/lane/hazards/toy-chest-far-high.png",
+      "cleared_faint_pixels": 359,
+      "canvas": [
+        113,
+        113
+      ],
+      "visible_bbox": [
+        22,
+        29,
+        92,
+        90
+      ],
+      "ground_anchor": [
+        57.0,
+        90
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/lane/hazards/toy-chest-middle.png",
+      "cleared_faint_pixels": 491,
+      "canvas": [
+        161,
+        155
+      ],
+      "visible_bbox": [
+        24,
+        44,
+        134,
+        125
+      ],
+      "ground_anchor": [
+        79.0,
+        125
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/lane/hazards/toy-chest-near-low.png",
+      "cleared_faint_pixels": 1388,
+      "canvas": [
+        214,
+        220
+      ],
+      "visible_bbox": [
+        29,
+        64,
+        186,
+        164
+      ],
+      "ground_anchor": [
+        107.5,
+        164
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/lane/hazards/wood-blocks-far-high.png",
+      "cleared_faint_pixels": 456,
+      "canvas": [
+        101,
+        100
+      ],
+      "visible_bbox": [
+        22,
+        21,
+        79,
+        87
+      ],
+      "ground_anchor": [
+        50.5,
+        87
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/lane/hazards/wood-blocks-middle.png",
+      "cleared_faint_pixels": 763,
+      "canvas": [
+        142,
+        140
+      ],
+      "visible_bbox": [
+        27,
+        37,
+        115,
+        119
+      ],
+      "ground_anchor": [
+        71.0,
+        119
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/lane/hazards/wood-blocks-near-low.png",
+      "cleared_faint_pixels": 1288,
+      "canvas": [
+        188,
+        190
+      ],
+      "visible_bbox": [
+        31,
+        64,
+        158,
+        159
+      ],
+      "ground_anchor": [
+        94.5,
+        159
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/lane/hazards/broken-beam-far-high.png",
+      "cleared_faint_pixels": 564,
+      "canvas": [
+        135,
+        135
+      ],
+      "visible_bbox": [
+        19,
+        48,
+        116,
+        91
+      ],
+      "ground_anchor": [
+        67.5,
+        91
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/lane/hazards/broken-beam-middle.png",
+      "cleared_faint_pixels": 1251,
+      "canvas": [
+        194,
+        194
+      ],
+      "visible_bbox": [
+        24,
+        73,
+        170,
+        129
+      ],
+      "ground_anchor": [
+        97.0,
+        129
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/lane/hazards/broken-beam-near-low.png",
+      "cleared_faint_pixels": 2034,
+      "canvas": [
+        260,
+        260
+      ],
+      "visible_bbox": [
+        27,
+        103,
+        232,
+        173
+      ],
+      "ground_anchor": [
+        129.5,
+        173
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/lane/scenery/book-stack.png",
+      "alpha_cutoff": 18,
+      "canvas": [
+        790,
+        511
+      ],
+      "visible_bbox": [
+        150,
+        68,
+        677,
+        456
+      ],
+      "ground_anchor": [
+        413.5,
+        456
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/lane/scenery/covered-wooden-toy.png",
+      "alpha_cutoff": 18,
+      "canvas": [
+        729,
+        491
+      ],
+      "visible_bbox": [
+        111,
+        76,
+        616,
+        458
+      ],
+      "ground_anchor": [
+        363.5,
+        458
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/lane/scenery/rag-draped-box.png",
+      "alpha_cutoff": 18,
+      "canvas": [
+        792,
+        523
+      ],
+      "visible_bbox": [
+        164,
+        74,
+        651,
+        447
+      ],
+      "ground_anchor": [
+        407.5,
+        447
+      ]
+    },
+    {
+      "path": "assets/minigame-polish/lane/scenery/hanging-paper-stars.png",
+      "alpha_cutoff": 18,
+      "canvas": [
+        790,
+        533
+      ],
+      "visible_bbox": [
+        121,
+        53,
+        610,
+        437
+      ],
+      "ground_anchor": [
+        365.5,
+        437
+      ]
+    }
+  ]
+}

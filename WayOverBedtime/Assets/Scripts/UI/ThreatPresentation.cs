@@ -13,6 +13,9 @@ public sealed class ThreatPresentation : MonoBehaviour
     public Sprite motherDefeat;
     public Sprite fatherDefeat;
     public Sprite shadowDefeat;
+    public SpriteSequence motherActing = new SpriteSequence(), fatherActing = new SpriteSequence(), shadowActing = new SpriteSequence();
+    private float poseTime;
+    private NightPhase lastPhase;
     private ParentVisualScript parentVisual;
     private float parentHeight;
     private Vector3 parentScale;
@@ -21,12 +24,19 @@ public sealed class ThreatPresentation : MonoBehaviour
     {
         parentVisual=FindFirstObjectByType<ParentVisualScript>();
         var renderer=parentVisual!=null ? parentVisual.GetComponent<SpriteRenderer>() : null;
-        if(renderer!=null && renderer.sprite!=null) { parentHeight=renderer.sprite.bounds.size.y*renderer.transform.lossyScale.y; parentScale=renderer.transform.localScale; }
+        if(renderer!=null && renderer.sprite!=null)
+        {
+            // Measure in the room's local space: the shared room cover scales the whole parent group.
+            parentHeight=renderer.sprite.bounds.size.y*renderer.transform.localScale.y;
+            parentScale=renderer.transform.localScale;
+        }
     }
     private void LateUpdate()
     {
         var night=NightController.Instance; var threats=ThreatDirector.Instance;
         if(target==null || night==null || threats==null || night.IsPaused) return;
+        if (lastPhase != night.Phase) { poseTime = 0; lastPhase = night.Phase; }
+        poseTime += Time.deltaTime;
         bool parentThreat=threats.IsEncounterActive && (threats.ActiveThreat==ThreatKind.Mother || threats.ActiveThreat==ThreatKind.Father);
         if(parentThreat) { lastParentWasFather=threats.ActiveThreat==ThreatKind.Father; if(!lastParentWasFather && parentVisual!=null) parentVisual.transform.localScale=parentScale; }
         // Door animation owns parent visibility and sorting. Use that same renderer for
@@ -39,9 +49,20 @@ public sealed class ThreatPresentation : MonoBehaviour
                 : night.Phase==NightPhase.FakeDeparture || !threats.IsEncounterActive ? fatherDeparture : father;
             if(renderer.sprite!=null && parentHeight>0) renderer.transform.localScale=Vector3.one*(parentHeight/renderer.sprite.bounds.size.y);
         }
+        if (parentVisual != null && parentVisual.ParentRenderer != null && parentThreat && parentVisual.CurrentDoorState != ParentVisualScript.DoorState.Closed)
+        {
+            var renderer = parentVisual.ParentRenderer;
+            Sprite pose;
+            if (lastParentWasFather)
+                pose = night.Phase == NightPhase.FakeDeparture ? fatherActing.Sample(fatherActing.Duration * .4f, fatherDeparture, false)
+                    : night.Phase == NightPhase.Recheck ? fatherActing.Sample(fatherActing.Duration * .8f + poseTime, fatherRecheck, false)
+                    : fatherActing.Sample(Mathf.Min(poseTime, .6f), father, false);
+            else pose = motherActing.Sample(Mathf.Min(poseTime, .8f), mother, false);
+            if (pose != null) renderer.sprite = pose;
+        }
         // Shadow has no door animation, and never appears ahead of its revealed defence phase.
         target.enabled=threats.ActiveThreat==ThreatKind.Shadow && night.Phase==NightPhase.Defence;
-        if(target.enabled) target.sprite=shadow;
+        if(target.enabled) target.sprite=shadowActing.Sample(Mathf.Min(poseTime, 1f), shadow, false);
     }
     public static void ShowDefeat(GameObject jumpscare, DefeatCause cause)
     {

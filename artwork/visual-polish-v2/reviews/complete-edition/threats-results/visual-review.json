@@ -1,0 +1,30 @@
+{
+  "status": "Visually reviewed final exported artwork",
+  "reviewed_items": [
+    "All 18 full-body acting keys on light contact sheets",
+    "All 18 new expression portraits on dark plum contact board",
+    "Mother hair gaps and Shadow pale almond-eye alpha edge preservation",
+    "Three first-person pillow scares retain Room.png window/curtain/table/door/rabbit-picture geography, no Panda or forest",
+    "Three win and three miss scene paintings for fight/jump/lane with safe landscape area",
+    "All nine portrait-crop compositions with quiet lower layout field"
+  ],
+  "corrections": [
+    "Removed enclosed matte slivers between Mother hair strands.",
+    "Restored pale Shadow almond eye shapes by restricting matte extraction to exterior-connected background."
+  ],
+  "art_direction_observations": [
+    "Mother has lace, long veiling hair and narrow pale eyes; Father broad hunch, piped pajamas and huge hands; Shadow thin torn angular limbs and pointed face.",
+    "Shadow cower stays genuinely low, not independently height-normalized.",
+    "Panda and Rabbit retain stitched cream/tan fabric, plum anatomy, rust scarf/orange waistcoat and asymmetric Rabbit ears.",
+    "Portrait compositions are layout variants, not falsely presented as newly painted scenes."
+  ],
+  "limitations": [
+    "Six authored acting keys per threat, not smooth drawn in-between animation. GIF and APNG are art-review loops only.",
+    "All sheets generated at 1536x1024. RGB pose/expression sheets use measured-matte extraction; Father acting master supplied native alpha. Pale eyes explicitly protected in Shadow exports.",
+    "Pose ORA layers each hold a complete newly painted pose, not recovered limb rigs.",
+    "Landscape ORA separates original flattened painting, side/lower readability glazes and hidden safe guides; character and environment inside painting are not separated.",
+    "Portrait variants are honest landscape-crop/layout compositions with sampled quiet paper field, not additional new paintings.",
+    "Mother face remains veiled by hair by design. Her three-quarter watchful and suspicious eye acting is intentionally subtle."
+  ],
+  "verification_not_run": "No runtime, game-code, builds, tests or integrated format/hash verification. Parent performs final integrated verification."
+}

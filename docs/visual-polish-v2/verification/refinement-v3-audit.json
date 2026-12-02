@@ -1,0 +1,44 @@
+{
+  "result": "passed",
+  "phone_layers": 7,
+  "distinct_jump_keyposes": 10,
+  "decoded_pngs": 69,
+  "standalone_svgs": 26,
+  "editable_ora_documents": 21,
+  "editable_layers": 147,
+  "motion_previews": [
+    {
+      "path": "artwork/visual-polish-v2/refinement-v3/jump/previews/jump-study.gif",
+      "frames": 43,
+      "duration_ms": 1720
+    },
+    {
+      "path": "artwork/visual-polish-v2/refinement-v3/jump/previews/jump-study.mp4",
+      "width": 768,
+      "height": 720,
+      "r_frame_rate": "25/1",
+      "duration": "1.720000",
+      "nb_frames": "43"
+    }
+  ],
+  "baked_interpolated_flight_samples": 21,
+  "flight_seconds": 0.8,
+  "sample_rate_fps": 25,
+  "spritesheet_pixels": [
+    3584,
+    1536
+  ],
+  "source_masters_preserved": true,
+  "phone_glass_transparent": true,
+  "phone_parts_reconstruct_export": true,
+  "jump_anchor_pixels": [
+    256,
+    480
+  ],
+  "not_claimed": [
+    "DST aesthetic parity",
+    "independently painted full animation frames",
+    "Unity runtime integration",
+    "GIMP/Krita round-trip"
+  ]
+}

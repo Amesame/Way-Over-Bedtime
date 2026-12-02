@@ -1,0 +1,19 @@
+{
+  "package": "minigame-polish/supporting-art",
+  "path_base": "artwork/visual-polish-v2",
+  "artwork_only": true,
+  "status": "art-locked",
+  "selection_authority": "manifests/minigame-polish.json",
+  "assets": [
+    "assets/minigame-polish/supporting-art/room/quilt-05.png"
+  ],
+  "sources": [
+    "sources/minigame-polish/supporting-art/room/quilt-05-cleanup.ora",
+    "sources/minigame-polish/supporting-art/room/quilt-05-retain-mask.png"
+  ],
+  "reviews": [
+    "reviews/minigame-polish/supporting-art/quilt-05-before-after.jpg",
+    "reviews/minigame-polish/supporting-art/visual-review.json",
+    "reviews/minigame-polish/supporting-art/whole-game-proof.jpg"
+  ]
+}

@@ -1,0 +1,2403 @@
+{
+  "schema": 1,
+  "generator": "docs/visual-polish-v2/tools/prepare_character_sources.py",
+  "format": "OpenRaster, named editable raster layers arranged by role; native pixels",
+  "coordinates": "Top-left pixel coordinates; original production PNGs are never modified.",
+  "source_resolution": "No source or production layer is upsampled. Only the explicitly labelled detail preview is displayed at exact 2x.",
+  "limitations": [
+    "No PandaRun2, PandaRun3 or PandaJumpFall: source does not contain those distinct drawings.",
+    "Friendly Mother/Father threat-poses omitted: revised cast-night identities take precedence.",
+    "No tutorial gesture artwork in source UI sheet.",
+    "Source Rabbit ear tips already touch sheet top; extraction cannot restore unprovided content.",
+    "No limb/head cutout exports: overlapping contours do not supply complete independent anatomy.",
+    "Nightmare parents each have one source pose, not a fabricated action sequence.",
+    "Original opaque cast master retains grey background as a reference; editable production pose uses processed transparency."
+  ],
+  "source_masters": [
+    {
+      "path": "artwork/visual-polish-v2/sources/masters/cast-night.png",
+      "sha256": "e147aeee19c1fb5f8c0fb68dc9da7e1459aa8ac5195ee32fcb2b3d2e9f8f1108"
+    },
+    {
+      "path": "artwork/visual-polish-v2/sources/play/fight-poses.png",
+      "sha256": "503d2197885dceba859058d874b7fa7cbac718e0d22c01de5fec51c81eda8a74"
+    },
+    {
+      "path": "artwork/visual-polish-v2/sources/play/run-poses.png",
+      "sha256": "9d26aa42d0cab3f542bbd5a377b39e58b93d2a10c4bdcc4acf8301ae9f385300"
+    }
+  ],
+  "sheets": {
+    "RabbitFight": {
+      "file": "RabbitFight.ora",
+      "document_size": [
+        3200,
+        1200
+      ],
+      "pose_area_origin": [
+        32,
+        32
+      ],
+      "native_pose_canvas": [
+        512,
+        576
+      ],
+      "ground_y_local": 560,
+      "anchor_local": [
+        256.0,
+        560
+      ],
+      "anchor_document": [
+        288.0,
+        592
+      ],
+      "master_reference_crop": [
+        390,
+        95,
+        650,
+        807
+      ],
+      "layers": [
+        {
+          "name": "Registration guides - toggle for native canvas and ground / Native pose canvas / centerline / authored ground",
+          "role": "registration-guide",
+          "index_top_to_bottom": 0,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            512,
+            576
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            0,
+            0,
+            512,
+            576
+          ]
+        },
+        {
+          "name": "Complete authored poses - one visible, alternatives hidden / RabbitIdle",
+          "role": "pose",
+          "index_top_to_bottom": 1,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            512,
+            576
+          ],
+          "visible": true,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            127,
+            111,
+            386,
+            561
+          ]
+        },
+        {
+          "name": "Complete authored poses - one visible, alternatives hidden / RabbitStrike",
+          "role": "pose",
+          "index_top_to_bottom": 2,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            512,
+            576
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            47,
+            151,
+            465,
+            560
+          ]
+        },
+        {
+          "name": "Complete authored poses - one visible, alternatives hidden / RabbitRecovery",
+          "role": "pose",
+          "index_top_to_bottom": 3,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            512,
+            576
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            118,
+            112,
+            392,
+            561
+          ]
+        },
+        {
+          "name": "Onion skin alignment - transparent alternatives / Onion skin - RabbitStrike",
+          "role": "onion-skin",
+          "index_top_to_bottom": 4,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            512,
+            576
+          ],
+          "visible": false,
+          "opacity": 0.22,
+          "alpha_bounds": [
+            47,
+            151,
+            465,
+            560
+          ]
+        },
+        {
+          "name": "Onion skin alignment - transparent alternatives / Onion skin - RabbitRecovery",
+          "role": "onion-skin",
+          "index_top_to_bottom": 5,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            512,
+            576
+          ],
+          "visible": false,
+          "opacity": 0.22,
+          "alpha_bounds": [
+            118,
+            112,
+            392,
+            561
+          ]
+        },
+        {
+          "name": "Master identity reference - native revised cast crop / Revised cast-night identity / original opaque grey reference",
+          "role": "master-identity-reference",
+          "index_top_to_bottom": 6,
+          "offset": [
+            640,
+            32
+          ],
+          "size": [
+            260,
+            712
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            0,
+            0,
+            260,
+            712
+          ]
+        },
+        {
+          "name": "Action reference - complete original source, unmodified / Original sources/play/fight-poses.png",
+          "role": "action-reference",
+          "index_top_to_bottom": 7,
+          "offset": [
+            1120,
+            32
+          ],
+          "size": [
+            1536,
+            1024
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            0,
+            0,
+            1530,
+            1024
+          ]
+        }
+      ],
+      "poses": {
+        "RabbitIdle": {
+          "source": "sources/play/fight-poses.png",
+          "crop": [
+            0,
+            0,
+            512,
+            540
+          ],
+          "source_silhouette_bounds": [
+            102,
+            8,
+            385,
+            497
+          ],
+          "scale": 0.92,
+          "canvas": [
+            512,
+            576
+          ],
+          "placement": [
+            126,
+            111
+          ],
+          "baseline": 560,
+          "source_baseline": 496,
+          "source_anchor_x": null,
+          "output": "artwork/visual-polish-v2/assets/base/RabbitIdle.png",
+          "anchor_pixels_top_left": [
+            256.0,
+            560
+          ],
+          "pivot_normalized_bottom_left": [
+            0.5,
+            0.02777777777777779
+          ],
+          "alpha_bounds": [
+            127,
+            111,
+            386,
+            561
+          ],
+          "warnings": [
+            "Rabbit ears touch original source top edge; no missing pixels fabricated."
+          ],
+          "production": {
+            "path": "artwork/visual-polish-v2/assets/base/RabbitIdle.png",
+            "sha256": "634ccda6bcededd68fcb5ed8e5ebb273aefc4cba3a5040cfd45f0f3e2ffd8672"
+          }
+        },
+        "RabbitStrike": {
+          "source": "sources/play/fight-poses.png",
+          "crop": [
+            512,
+            0,
+            1024,
+            540
+          ],
+          "source_silhouette_bounds": [
+            518,
+            51,
+            972,
+            496
+          ],
+          "scale": 0.92,
+          "canvas": [
+            512,
+            576
+          ],
+          "placement": [
+            47,
+            151
+          ],
+          "baseline": 560,
+          "source_baseline": 496,
+          "source_anchor_x": null,
+          "output": "artwork/visual-polish-v2/assets/base/RabbitStrike.png",
+          "anchor_pixels_top_left": [
+            256.0,
+            560
+          ],
+          "pivot_normalized_bottom_left": [
+            0.5,
+            0.02777777777777779
+          ],
+          "alpha_bounds": [
+            47,
+            151,
+            465,
+            560
+          ],
+          "warnings": [],
+          "production": {
+            "path": "artwork/visual-polish-v2/assets/base/RabbitStrike.png",
+            "sha256": "096e230aec37a0e23f9ca65f9a127b938305e6f5832b9a4c9d2fddb6164e1345"
+          }
+        },
+        "RabbitRecovery": {
+          "source": "sources/play/fight-poses.png",
+          "crop": [
+            1024,
+            0,
+            1536,
+            540
+          ],
+          "source_silhouette_bounds": [
+            1147,
+            9,
+            1446,
+            497
+          ],
+          "scale": 0.92,
+          "canvas": [
+            512,
+            576
+          ],
+          "placement": [
+            118,
+            112
+          ],
+          "baseline": 560,
+          "source_baseline": 496,
+          "source_anchor_x": null,
+          "output": "artwork/visual-polish-v2/assets/base/RabbitRecovery.png",
+          "anchor_pixels_top_left": [
+            256.0,
+            560
+          ],
+          "pivot_normalized_bottom_left": [
+            0.5,
+            0.02777777777777779
+          ],
+          "alpha_bounds": [
+            118,
+            112,
+            392,
+            561
+          ],
+          "warnings": [
+            "Rabbit ears touch original source top edge; no missing pixels fabricated."
+          ],
+          "production": {
+            "path": "artwork/visual-polish-v2/assets/base/RabbitRecovery.png",
+            "sha256": "4a437f900c3dcde8a7cdb53ab141c94063dbef9a6c2df71f2920de14682a51cb"
+          }
+        }
+      },
+      "limitations": [
+        "Whole poses are editable raster layers; no complete cutout rig or occluded anatomy reconstructed.",
+        "References are retained at native source resolution. Toggle their named layers to compare beside the pose area.",
+        "Default merged view contains only the first authored pose; guides, onion skins and references are hidden."
+      ]
+    },
+    "PandaFight": {
+      "file": "PandaFight.ora",
+      "document_size": [
+        3200,
+        1200
+      ],
+      "pose_area_origin": [
+        32,
+        32
+      ],
+      "native_pose_canvas": [
+        512,
+        576
+      ],
+      "ground_y_local": 560,
+      "anchor_local": [
+        256.0,
+        560
+      ],
+      "anchor_document": [
+        288.0,
+        592
+      ],
+      "master_reference_crop": [
+        0,
+        350,
+        335,
+        807
+      ],
+      "layers": [
+        {
+          "name": "Registration guides - toggle for native canvas and ground / Native pose canvas / centerline / authored ground",
+          "role": "registration-guide",
+          "index_top_to_bottom": 0,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            512,
+            576
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            0,
+            0,
+            512,
+            576
+          ]
+        },
+        {
+          "name": "Complete authored poses - one visible, alternatives hidden / PandaFightIdle",
+          "role": "pose",
+          "index_top_to_bottom": 1,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            512,
+            576
+          ],
+          "visible": true,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            107,
+            155,
+            404,
+            563
+          ]
+        },
+        {
+          "name": "Complete authored poses - one visible, alternatives hidden / PandaFightHurt",
+          "role": "pose",
+          "index_top_to_bottom": 2,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            512,
+            576
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            35,
+            149,
+            477,
+            565
+          ]
+        },
+        {
+          "name": "Complete authored poses - one visible, alternatives hidden / PandaFightRecovery",
+          "role": "pose",
+          "index_top_to_bottom": 3,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            512,
+            576
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            66,
+            161,
+            446,
+            563
+          ]
+        },
+        {
+          "name": "Onion skin alignment - transparent alternatives / Onion skin - PandaFightHurt",
+          "role": "onion-skin",
+          "index_top_to_bottom": 4,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            512,
+            576
+          ],
+          "visible": false,
+          "opacity": 0.22,
+          "alpha_bounds": [
+            35,
+            149,
+            477,
+            565
+          ]
+        },
+        {
+          "name": "Onion skin alignment - transparent alternatives / Onion skin - PandaFightRecovery",
+          "role": "onion-skin",
+          "index_top_to_bottom": 5,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            512,
+            576
+          ],
+          "visible": false,
+          "opacity": 0.22,
+          "alpha_bounds": [
+            66,
+            161,
+            446,
+            563
+          ]
+        },
+        {
+          "name": "Master identity reference - native revised cast crop / Revised cast-night identity / original opaque grey reference",
+          "role": "master-identity-reference",
+          "index_top_to_bottom": 6,
+          "offset": [
+            640,
+            32
+          ],
+          "size": [
+            335,
+            457
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            0,
+            0,
+            335,
+            457
+          ]
+        },
+        {
+          "name": "Action reference - complete original source, unmodified / Original sources/play/fight-poses.png",
+          "role": "action-reference",
+          "index_top_to_bottom": 7,
+          "offset": [
+            1120,
+            32
+          ],
+          "size": [
+            1536,
+            1024
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            0,
+            0,
+            1530,
+            1024
+          ]
+        }
+      ],
+      "poses": {
+        "PandaFightIdle": {
+          "source": "sources/play/fight-poses.png",
+          "crop": [
+            0,
+            540,
+            512,
+            1024
+          ],
+          "source_silhouette_bounds": [
+            105,
+            577,
+            402,
+            985
+          ],
+          "scale": 1.0,
+          "canvas": [
+            512,
+            576
+          ],
+          "placement": [
+            107,
+            155
+          ],
+          "baseline": 560,
+          "source_baseline": 982,
+          "source_anchor_x": null,
+          "output": "artwork/visual-polish-v2/assets/base/PandaFightIdle.png",
+          "anchor_pixels_top_left": [
+            256.0,
+            560
+          ],
+          "pivot_normalized_bottom_left": [
+            0.5,
+            0.02777777777777779
+          ],
+          "alpha_bounds": [
+            107,
+            155,
+            404,
+            563
+          ],
+          "warnings": [],
+          "production": {
+            "path": "artwork/visual-polish-v2/assets/base/PandaFightIdle.png",
+            "sha256": "ec9c9dc68d5870d29cb66079398294c5f01583468ade5acf7c5b240e917d2bd4"
+          }
+        },
+        "PandaFightHurt": {
+          "source": "sources/play/fight-poses.png",
+          "crop": [
+            512,
+            540,
+            1024,
+            1024
+          ],
+          "source_silhouette_bounds": [
+            539,
+            571,
+            981,
+            987
+          ],
+          "scale": 1.0,
+          "canvas": [
+            512,
+            576
+          ],
+          "placement": [
+            35,
+            149
+          ],
+          "baseline": 560,
+          "source_baseline": 982,
+          "source_anchor_x": null,
+          "output": "artwork/visual-polish-v2/assets/base/PandaFightHurt.png",
+          "anchor_pixels_top_left": [
+            256.0,
+            560
+          ],
+          "pivot_normalized_bottom_left": [
+            0.5,
+            0.02777777777777779
+          ],
+          "alpha_bounds": [
+            35,
+            149,
+            477,
+            565
+          ],
+          "warnings": [],
+          "production": {
+            "path": "artwork/visual-polish-v2/assets/base/PandaFightHurt.png",
+            "sha256": "58892b3569365cf27067c58cc533b98cd33f06ed2707ac9013b72c9df8e62185"
+          }
+        },
+        "PandaFightRecovery": {
+          "source": "sources/play/fight-poses.png",
+          "crop": [
+            1024,
+            540,
+            1536,
+            1024
+          ],
+          "source_silhouette_bounds": [
+            1090,
+            583,
+            1470,
+            985
+          ],
+          "scale": 1.0,
+          "canvas": [
+            512,
+            576
+          ],
+          "placement": [
+            66,
+            161
+          ],
+          "baseline": 560,
+          "source_baseline": 982,
+          "source_anchor_x": null,
+          "output": "artwork/visual-polish-v2/assets/base/PandaFightRecovery.png",
+          "anchor_pixels_top_left": [
+            256.0,
+            560
+          ],
+          "pivot_normalized_bottom_left": [
+            0.5,
+            0.02777777777777779
+          ],
+          "alpha_bounds": [
+            66,
+            161,
+            446,
+            563
+          ],
+          "warnings": [],
+          "production": {
+            "path": "artwork/visual-polish-v2/assets/base/PandaFightRecovery.png",
+            "sha256": "89ea94dd39db9c5112fc7415975d0368af2552ed315ecd65ec3fd524cd602343"
+          }
+        }
+      },
+      "limitations": [
+        "Whole poses are editable raster layers; no complete cutout rig or occluded anatomy reconstructed.",
+        "References are retained at native source resolution. Toggle their named layers to compare beside the pose area.",
+        "Default merged view contains only the first authored pose; guides, onion skins and references are hidden."
+      ]
+    },
+    "PandaSide": {
+      "file": "PandaSide.ora",
+      "document_size": [
+        3200,
+        1200
+      ],
+      "pose_area_origin": [
+        32,
+        32
+      ],
+      "native_pose_canvas": [
+        512,
+        512
+      ],
+      "ground_y_local": 480,
+      "anchor_local": [
+        256.0,
+        480
+      ],
+      "anchor_document": [
+        288.0,
+        512
+      ],
+      "master_reference_crop": [
+        0,
+        350,
+        335,
+        807
+      ],
+      "layers": [
+        {
+          "name": "Registration guides - toggle for native canvas and ground / Native pose canvas / centerline / authored ground",
+          "role": "registration-guide",
+          "index_top_to_bottom": 0,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            0,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "Complete authored poses - one visible, alternatives hidden / PandaRun0",
+          "role": "pose",
+          "index_top_to_bottom": 1,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "visible": true,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            126,
+            113,
+            385,
+            476
+          ]
+        },
+        {
+          "name": "Complete authored poses - one visible, alternatives hidden / PandaRun1",
+          "role": "pose",
+          "index_top_to_bottom": 2,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            132,
+            111,
+            380,
+            479
+          ]
+        },
+        {
+          "name": "Complete authored poses - one visible, alternatives hidden / PandaJumpRise",
+          "role": "pose",
+          "index_top_to_bottom": 3,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            122,
+            84,
+            389,
+            403
+          ]
+        },
+        {
+          "name": "Complete authored poses - one visible, alternatives hidden / PandaLanding",
+          "role": "pose",
+          "index_top_to_bottom": 4,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            125,
+            183,
+            386,
+            479
+          ]
+        },
+        {
+          "name": "Onion skin alignment - transparent alternatives / Onion skin - PandaRun1",
+          "role": "onion-skin",
+          "index_top_to_bottom": 5,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "visible": false,
+          "opacity": 0.22,
+          "alpha_bounds": [
+            132,
+            111,
+            380,
+            479
+          ]
+        },
+        {
+          "name": "Onion skin alignment - transparent alternatives / Onion skin - PandaJumpRise",
+          "role": "onion-skin",
+          "index_top_to_bottom": 6,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "visible": false,
+          "opacity": 0.22,
+          "alpha_bounds": [
+            122,
+            84,
+            389,
+            403
+          ]
+        },
+        {
+          "name": "Onion skin alignment - transparent alternatives / Onion skin - PandaLanding",
+          "role": "onion-skin",
+          "index_top_to_bottom": 7,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "visible": false,
+          "opacity": 0.22,
+          "alpha_bounds": [
+            125,
+            183,
+            386,
+            479
+          ]
+        },
+        {
+          "name": "Master identity reference - native revised cast crop / Revised cast-night identity / original opaque grey reference",
+          "role": "master-identity-reference",
+          "index_top_to_bottom": 8,
+          "offset": [
+            640,
+            32
+          ],
+          "size": [
+            335,
+            457
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            0,
+            0,
+            335,
+            457
+          ]
+        },
+        {
+          "name": "Action reference - complete original source, unmodified / Original sources/play/run-poses.png",
+          "role": "action-reference",
+          "index_top_to_bottom": 9,
+          "offset": [
+            1120,
+            32
+          ],
+          "size": [
+            1774,
+            887
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            0,
+            1,
+            1773,
+            887
+          ]
+        }
+      ],
+      "poses": {
+        "PandaRun0": {
+          "source": "sources/play/run-poses.png",
+          "crop": [
+            0,
+            0,
+            443,
+            443
+          ],
+          "source_silhouette_bounds": [
+            97,
+            43,
+            356,
+            406
+          ],
+          "scale": 1.0,
+          "canvas": [
+            512,
+            512
+          ],
+          "placement": [
+            126,
+            113
+          ],
+          "baseline": 480,
+          "source_baseline": 410,
+          "source_anchor_x": null,
+          "output": "artwork/visual-polish-v2/assets/base/PandaRun0.png",
+          "anchor_pixels_top_left": [
+            256.0,
+            480
+          ],
+          "pivot_normalized_bottom_left": [
+            0.5,
+            0.0625
+          ],
+          "alpha_bounds": [
+            126,
+            113,
+            385,
+            476
+          ],
+          "warnings": [],
+          "production": {
+            "path": "artwork/visual-polish-v2/assets/base/PandaRun0.png",
+            "sha256": "bb62f1d013b1f8937e3f04d1c5d6a03b53332614546e52301177b71cd1d2b700"
+          }
+        },
+        "PandaRun1": {
+          "source": "sources/play/run-poses.png",
+          "crop": [
+            443,
+            0,
+            886,
+            443
+          ],
+          "source_silhouette_bounds": [
+            553,
+            41,
+            801,
+            409
+          ],
+          "scale": 1.0,
+          "canvas": [
+            512,
+            512
+          ],
+          "placement": [
+            132,
+            111
+          ],
+          "baseline": 480,
+          "source_baseline": 410,
+          "source_anchor_x": null,
+          "output": "artwork/visual-polish-v2/assets/base/PandaRun1.png",
+          "anchor_pixels_top_left": [
+            256.0,
+            480
+          ],
+          "pivot_normalized_bottom_left": [
+            0.5,
+            0.0625
+          ],
+          "alpha_bounds": [
+            132,
+            111,
+            380,
+            479
+          ],
+          "warnings": [],
+          "production": {
+            "path": "artwork/visual-polish-v2/assets/base/PandaRun1.png",
+            "sha256": "5d58e37a232fa47d6ec9f57f7e1ade7f7843f4c1c63f120846d8bd9037f34fc4"
+          }
+        },
+        "PandaJumpRise": {
+          "source": "sources/play/run-poses.png",
+          "crop": [
+            886,
+            0,
+            1329,
+            443
+          ],
+          "source_silhouette_bounds": [
+            980,
+            14,
+            1247,
+            333
+          ],
+          "scale": 1.0,
+          "canvas": [
+            512,
+            512
+          ],
+          "placement": [
+            122,
+            84
+          ],
+          "baseline": 480,
+          "source_baseline": 410,
+          "source_anchor_x": null,
+          "output": "artwork/visual-polish-v2/assets/base/PandaJumpRise.png",
+          "anchor_pixels_top_left": [
+            256.0,
+            480
+          ],
+          "pivot_normalized_bottom_left": [
+            0.5,
+            0.0625
+          ],
+          "alpha_bounds": [
+            122,
+            84,
+            389,
+            403
+          ],
+          "warnings": [
+            "Only one airborne source pose; no separate descent drawing."
+          ],
+          "production": {
+            "path": "artwork/visual-polish-v2/assets/base/PandaJumpRise.png",
+            "sha256": "69b85bd6ad33c131902f10a5d0897f18055c06be6bb22a9277c6b40d25e08e9f"
+          }
+        },
+        "PandaLanding": {
+          "source": "sources/play/run-poses.png",
+          "crop": [
+            1329,
+            0,
+            1774,
+            443
+          ],
+          "source_silhouette_bounds": [
+            1422,
+            113,
+            1683,
+            409
+          ],
+          "scale": 1.0,
+          "canvas": [
+            512,
+            512
+          ],
+          "placement": [
+            125,
+            183
+          ],
+          "baseline": 480,
+          "source_baseline": 410,
+          "source_anchor_x": null,
+          "output": "artwork/visual-polish-v2/assets/base/PandaLanding.png",
+          "anchor_pixels_top_left": [
+            256.0,
+            480
+          ],
+          "pivot_normalized_bottom_left": [
+            0.5,
+            0.0625
+          ],
+          "alpha_bounds": [
+            125,
+            183,
+            386,
+            479
+          ],
+          "warnings": [],
+          "production": {
+            "path": "artwork/visual-polish-v2/assets/base/PandaLanding.png",
+            "sha256": "800a34b6db835be9ff0e8552ba501d54076db1279e698ca9a5c06b50f7afb4fc"
+          }
+        }
+      },
+      "limitations": [
+        "Whole poses are editable raster layers; no complete cutout rig or occluded anatomy reconstructed.",
+        "References are retained at native source resolution. Toggle their named layers to compare beside the pose area.",
+        "Default merged view contains only the first authored pose; guides, onion skins and references are hidden."
+      ]
+    },
+    "PandaRear": {
+      "file": "PandaRear.ora",
+      "document_size": [
+        3200,
+        1200
+      ],
+      "pose_area_origin": [
+        32,
+        32
+      ],
+      "native_pose_canvas": [
+        384,
+        512
+      ],
+      "ground_y_local": 480,
+      "anchor_local": [
+        192.0,
+        480
+      ],
+      "anchor_document": [
+        224.0,
+        512
+      ],
+      "master_reference_crop": [
+        0,
+        350,
+        335,
+        807
+      ],
+      "layers": [
+        {
+          "name": "Registration guides - toggle for native canvas and ground / Native pose canvas / centerline / authored ground",
+          "role": "registration-guide",
+          "index_top_to_bottom": 0,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            384,
+            512
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            0,
+            0,
+            384,
+            512
+          ]
+        },
+        {
+          "name": "Complete authored poses - one visible, alternatives hidden / PandaLane0",
+          "role": "pose",
+          "index_top_to_bottom": 1,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            384,
+            512
+          ],
+          "visible": true,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            90,
+            123,
+            293,
+            478
+          ]
+        },
+        {
+          "name": "Complete authored poses - one visible, alternatives hidden / PandaLane1",
+          "role": "pose",
+          "index_top_to_bottom": 2,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            384,
+            512
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            92,
+            96,
+            291,
+            478
+          ]
+        },
+        {
+          "name": "Complete authored poses - one visible, alternatives hidden / PandaLane2",
+          "role": "pose",
+          "index_top_to_bottom": 3,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            384,
+            512
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            89,
+            124,
+            294,
+            478
+          ]
+        },
+        {
+          "name": "Complete authored poses - one visible, alternatives hidden / PandaLane3",
+          "role": "pose",
+          "index_top_to_bottom": 4,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            384,
+            512
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            90,
+            103,
+            293,
+            477
+          ]
+        },
+        {
+          "name": "Onion skin alignment - transparent alternatives / Onion skin - PandaLane1",
+          "role": "onion-skin",
+          "index_top_to_bottom": 5,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            384,
+            512
+          ],
+          "visible": false,
+          "opacity": 0.22,
+          "alpha_bounds": [
+            92,
+            96,
+            291,
+            478
+          ]
+        },
+        {
+          "name": "Onion skin alignment - transparent alternatives / Onion skin - PandaLane2",
+          "role": "onion-skin",
+          "index_top_to_bottom": 6,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            384,
+            512
+          ],
+          "visible": false,
+          "opacity": 0.22,
+          "alpha_bounds": [
+            89,
+            124,
+            294,
+            478
+          ]
+        },
+        {
+          "name": "Onion skin alignment - transparent alternatives / Onion skin - PandaLane3",
+          "role": "onion-skin",
+          "index_top_to_bottom": 7,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            384,
+            512
+          ],
+          "visible": false,
+          "opacity": 0.22,
+          "alpha_bounds": [
+            90,
+            103,
+            293,
+            477
+          ]
+        },
+        {
+          "name": "Master identity reference - native revised cast crop / Revised cast-night identity / original opaque grey reference",
+          "role": "master-identity-reference",
+          "index_top_to_bottom": 8,
+          "offset": [
+            640,
+            32
+          ],
+          "size": [
+            335,
+            457
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            0,
+            0,
+            335,
+            457
+          ]
+        },
+        {
+          "name": "Action reference - complete original source, unmodified / Original sources/play/run-poses.png",
+          "role": "action-reference",
+          "index_top_to_bottom": 9,
+          "offset": [
+            1120,
+            32
+          ],
+          "size": [
+            1774,
+            887
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            0,
+            1,
+            1773,
+            887
+          ]
+        }
+      ],
+      "poses": {
+        "PandaLane0": {
+          "source": "sources/play/run-poses.png",
+          "crop": [
+            0,
+            443,
+            443,
+            887
+          ],
+          "source_silhouette_bounds": [
+            122,
+            493,
+            325,
+            848
+          ],
+          "scale": 1.0,
+          "canvas": [
+            384,
+            512
+          ],
+          "placement": [
+            90,
+            123
+          ],
+          "baseline": 480,
+          "source_baseline": 850,
+          "source_anchor_x": null,
+          "output": "artwork/visual-polish-v2/assets/base/PandaLane0.png",
+          "anchor_pixels_top_left": [
+            192.0,
+            480
+          ],
+          "pivot_normalized_bottom_left": [
+            0.5,
+            0.0625
+          ],
+          "alpha_bounds": [
+            90,
+            123,
+            293,
+            478
+          ],
+          "warnings": [],
+          "production": {
+            "path": "artwork/visual-polish-v2/assets/base/PandaLane0.png",
+            "sha256": "5ffda632e236b47af19a5fc0fb99150ddf498811b4875626e83c233a986d7239"
+          }
+        },
+        "PandaLane1": {
+          "source": "sources/play/run-poses.png",
+          "crop": [
+            443,
+            443,
+            886,
+            887
+          ],
+          "source_silhouette_bounds": [
+            567,
+            466,
+            766,
+            848
+          ],
+          "scale": 1.0,
+          "canvas": [
+            384,
+            512
+          ],
+          "placement": [
+            92,
+            96
+          ],
+          "baseline": 480,
+          "source_baseline": 850,
+          "source_anchor_x": null,
+          "output": "artwork/visual-polish-v2/assets/base/PandaLane1.png",
+          "anchor_pixels_top_left": [
+            192.0,
+            480
+          ],
+          "pivot_normalized_bottom_left": [
+            0.5,
+            0.0625
+          ],
+          "alpha_bounds": [
+            92,
+            96,
+            291,
+            478
+          ],
+          "warnings": [],
+          "production": {
+            "path": "artwork/visual-polish-v2/assets/base/PandaLane1.png",
+            "sha256": "dfef8e9f30e61a6ce5fc3818677013d931245a0ce75c812f6301f4dae5873232"
+          }
+        },
+        "PandaLane2": {
+          "source": "sources/play/run-poses.png",
+          "crop": [
+            886,
+            443,
+            1329,
+            887
+          ],
+          "source_silhouette_bounds": [
+            1005,
+            494,
+            1210,
+            848
+          ],
+          "scale": 1.0,
+          "canvas": [
+            384,
+            512
+          ],
+          "placement": [
+            89,
+            124
+          ],
+          "baseline": 480,
+          "source_baseline": 850,
+          "source_anchor_x": null,
+          "output": "artwork/visual-polish-v2/assets/base/PandaLane2.png",
+          "anchor_pixels_top_left": [
+            192.0,
+            480
+          ],
+          "pivot_normalized_bottom_left": [
+            0.5,
+            0.0625
+          ],
+          "alpha_bounds": [
+            89,
+            124,
+            294,
+            478
+          ],
+          "warnings": [],
+          "production": {
+            "path": "artwork/visual-polish-v2/assets/base/PandaLane2.png",
+            "sha256": "6dd290404dfec272dabf1ec2be3b4f781409258e015da83f448c0f42e21f1730"
+          }
+        },
+        "PandaLane3": {
+          "source": "sources/play/run-poses.png",
+          "crop": [
+            1329,
+            443,
+            1774,
+            887
+          ],
+          "source_silhouette_bounds": [
+            1451,
+            473,
+            1654,
+            847
+          ],
+          "scale": 1.0,
+          "canvas": [
+            384,
+            512
+          ],
+          "placement": [
+            90,
+            103
+          ],
+          "baseline": 480,
+          "source_baseline": 850,
+          "source_anchor_x": null,
+          "output": "artwork/visual-polish-v2/assets/base/PandaLane3.png",
+          "anchor_pixels_top_left": [
+            192.0,
+            480
+          ],
+          "pivot_normalized_bottom_left": [
+            0.5,
+            0.0625
+          ],
+          "alpha_bounds": [
+            90,
+            103,
+            293,
+            477
+          ],
+          "warnings": [],
+          "production": {
+            "path": "artwork/visual-polish-v2/assets/base/PandaLane3.png",
+            "sha256": "ffb10c16e76273061875d44412712e49f0ac6dbce196280a931524f77cd00095"
+          }
+        }
+      },
+      "limitations": [
+        "Whole poses are editable raster layers; no complete cutout rig or occluded anatomy reconstructed.",
+        "References are retained at native source resolution. Toggle their named layers to compare beside the pose area.",
+        "Default merged view contains only the first authored pose; guides, onion skins and references are hidden."
+      ]
+    },
+    "Mother": {
+      "file": "Mother.ora",
+      "document_size": [
+        3200,
+        1200
+      ],
+      "pose_area_origin": [
+        32,
+        32
+      ],
+      "native_pose_canvas": [
+        376,
+        786
+      ],
+      "ground_y_local": 778,
+      "anchor_local": [
+        188.0,
+        778
+      ],
+      "anchor_document": [
+        220.0,
+        810
+      ],
+      "master_reference_crop": [
+        660,
+        0,
+        1035,
+        807
+      ],
+      "layers": [
+        {
+          "name": "Registration guides - toggle for native canvas and ground / Native pose canvas / centerline / authored ground",
+          "role": "registration-guide",
+          "index_top_to_bottom": 0,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            376,
+            786
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            0,
+            0,
+            376,
+            786
+          ]
+        },
+        {
+          "name": "Complete authored poses - one visible, alternatives hidden / Mother",
+          "role": "pose",
+          "index_top_to_bottom": 1,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            376,
+            786
+          ],
+          "visible": true,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            9,
+            9,
+            368,
+            777
+          ]
+        },
+        {
+          "name": "Master identity reference - native revised cast crop / Revised cast-night identity / original opaque grey reference",
+          "role": "master-identity-reference",
+          "index_top_to_bottom": 2,
+          "offset": [
+            640,
+            32
+          ],
+          "size": [
+            375,
+            807
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            0,
+            0,
+            375,
+            807
+          ]
+        },
+        {
+          "name": "Action reference - complete original source, unmodified / Original sources/masters/cast-night.png",
+          "role": "action-reference",
+          "index_top_to_bottom": 3,
+          "offset": [
+            1120,
+            32
+          ],
+          "size": [
+            1920,
+            819
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            0,
+            0,
+            1920,
+            819
+          ]
+        }
+      ],
+      "poses": {
+        "Mother": {
+          "source": "sources/masters/cast-night.png",
+          "crop": [
+            660,
+            0,
+            1035,
+            807
+          ],
+          "source_silhouette_bounds": [
+            675,
+            20,
+            1035,
+            790
+          ],
+          "scale": 1.0,
+          "canvas": [
+            376,
+            786
+          ],
+          "placement": [
+            8,
+            8
+          ],
+          "baseline": null,
+          "source_baseline": null,
+          "source_anchor_x": null,
+          "output": "artwork/visual-polish-v2/assets/base/Mother.png",
+          "anchor_pixels_top_left": [
+            188.0,
+            778
+          ],
+          "pivot_normalized_bottom_left": [
+            0.5,
+            0.010178117048346057
+          ],
+          "alpha_bounds": [
+            9,
+            9,
+            368,
+            777
+          ],
+          "warnings": [
+            "Extracted from opaque grey night lineup using measured-grey connected components and subpixel alpha feather; includes authored ground shadow."
+          ],
+          "production": {
+            "path": "artwork/visual-polish-v2/assets/base/Mother.png",
+            "sha256": "96278aba132d5472772941aba6512bdbd9ca44eaed742da7ffc2638de717dc31"
+          }
+        }
+      },
+      "limitations": [
+        "Whole poses are editable raster layers; no complete cutout rig or occluded anatomy reconstructed.",
+        "References are retained at native source resolution. Toggle their named layers to compare beside the pose area.",
+        "Default merged view contains only the first authored pose; guides, onion skins and references are hidden."
+      ]
+    },
+    "Father": {
+      "file": "Father.ora",
+      "document_size": [
+        3200,
+        1200
+      ],
+      "pose_area_origin": [
+        32,
+        32
+      ],
+      "native_pose_canvas": [
+        467,
+        782
+      ],
+      "ground_y_local": 774,
+      "anchor_local": [
+        233.5,
+        774
+      ],
+      "anchor_document": [
+        265.5,
+        806
+      ],
+      "master_reference_crop": [
+        1040,
+        0,
+        1510,
+        807
+      ],
+      "layers": [
+        {
+          "name": "Registration guides - toggle for native canvas and ground / Native pose canvas / centerline / authored ground",
+          "role": "registration-guide",
+          "index_top_to_bottom": 0,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            467,
+            782
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            0,
+            0,
+            467,
+            782
+          ]
+        },
+        {
+          "name": "Complete authored poses - one visible, alternatives hidden / Father",
+          "role": "pose",
+          "index_top_to_bottom": 1,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            467,
+            782
+          ],
+          "visible": true,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            9,
+            9,
+            458,
+            773
+          ]
+        },
+        {
+          "name": "Master identity reference - native revised cast crop / Revised cast-night identity / original opaque grey reference",
+          "role": "master-identity-reference",
+          "index_top_to_bottom": 2,
+          "offset": [
+            640,
+            32
+          ],
+          "size": [
+            470,
+            807
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            0,
+            0,
+            470,
+            807
+          ]
+        },
+        {
+          "name": "Action reference - complete original source, unmodified / Original sources/masters/cast-night.png",
+          "role": "action-reference",
+          "index_top_to_bottom": 3,
+          "offset": [
+            1120,
+            32
+          ],
+          "size": [
+            1920,
+            819
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            0,
+            0,
+            1920,
+            819
+          ]
+        }
+      ],
+      "poses": {
+        "Father": {
+          "source": "sources/masters/cast-night.png",
+          "crop": [
+            1040,
+            0,
+            1510,
+            807
+          ],
+          "source_silhouette_bounds": [
+            1048,
+            24,
+            1499,
+            790
+          ],
+          "scale": 1.0,
+          "canvas": [
+            467,
+            782
+          ],
+          "placement": [
+            8,
+            8
+          ],
+          "baseline": null,
+          "source_baseline": null,
+          "source_anchor_x": null,
+          "output": "artwork/visual-polish-v2/assets/base/Father.png",
+          "anchor_pixels_top_left": [
+            233.5,
+            774
+          ],
+          "pivot_normalized_bottom_left": [
+            0.5,
+            0.010230179028132993
+          ],
+          "alpha_bounds": [
+            9,
+            9,
+            458,
+            773
+          ],
+          "warnings": [
+            "Extracted from opaque grey night lineup using measured-grey connected components and subpixel alpha feather; includes authored ground shadow."
+          ],
+          "production": {
+            "path": "artwork/visual-polish-v2/assets/base/Father.png",
+            "sha256": "a0ca692e3be8ec9a180fdb47dda9eb4d90b620429a0c08f7f428a25d60129712"
+          }
+        }
+      },
+      "limitations": [
+        "Whole poses are editable raster layers; no complete cutout rig or occluded anatomy reconstructed.",
+        "References are retained at native source resolution. Toggle their named layers to compare beside the pose area.",
+        "Default merged view contains only the first authored pose; guides, onion skins and references are hidden."
+      ]
+    },
+    "Shadow": {
+      "file": "Shadow.ora",
+      "document_size": [
+        3200,
+        1200
+      ],
+      "pose_area_origin": [
+        32,
+        32
+      ],
+      "native_pose_canvas": [
+        397,
+        769
+      ],
+      "ground_y_local": 761,
+      "anchor_local": [
+        198.5,
+        761
+      ],
+      "anchor_document": [
+        230.5,
+        793
+      ],
+      "master_reference_crop": [
+        1515,
+        0,
+        1920,
+        807
+      ],
+      "layers": [
+        {
+          "name": "Registration guides - toggle for native canvas and ground / Native pose canvas / centerline / authored ground",
+          "role": "registration-guide",
+          "index_top_to_bottom": 0,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            397,
+            769
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            0,
+            0,
+            397,
+            769
+          ]
+        },
+        {
+          "name": "Complete authored poses - one visible, alternatives hidden / Shadow",
+          "role": "pose",
+          "index_top_to_bottom": 1,
+          "offset": [
+            32,
+            32
+          ],
+          "size": [
+            397,
+            769
+          ],
+          "visible": true,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            9,
+            9,
+            388,
+            760
+          ]
+        },
+        {
+          "name": "Master identity reference - native revised cast crop / Revised cast-night identity / original opaque grey reference",
+          "role": "master-identity-reference",
+          "index_top_to_bottom": 2,
+          "offset": [
+            640,
+            32
+          ],
+          "size": [
+            405,
+            807
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            0,
+            0,
+            405,
+            807
+          ]
+        },
+        {
+          "name": "Action reference - complete original source, unmodified / Original sources/masters/cast-night.png",
+          "role": "action-reference",
+          "index_top_to_bottom": 3,
+          "offset": [
+            1120,
+            32
+          ],
+          "size": [
+            1920,
+            819
+          ],
+          "visible": false,
+          "opacity": 1.0,
+          "alpha_bounds": [
+            0,
+            0,
+            1920,
+            819
+          ]
+        }
+      ],
+      "poses": {
+        "Shadow": {
+          "source": "sources/masters/cast-night.png",
+          "crop": [
+            1515,
+            0,
+            1920,
+            807
+          ],
+          "source_silhouette_bounds": [
+            1515,
+            34,
+            1896,
+            787
+          ],
+          "scale": 1.0,
+          "canvas": [
+            397,
+            769
+          ],
+          "placement": [
+            8,
+            8
+          ],
+          "baseline": null,
+          "source_baseline": null,
+          "source_anchor_x": null,
+          "output": "artwork/visual-polish-v2/assets/base/Shadow.png",
+          "anchor_pixels_top_left": [
+            198.5,
+            761
+          ],
+          "pivot_normalized_bottom_left": [
+            0.5,
+            0.010403120936280884
+          ],
+          "alpha_bounds": [
+            9,
+            9,
+            388,
+            760
+          ],
+          "warnings": [
+            "Extracted from opaque grey night lineup using measured-grey connected components and subpixel alpha feather; includes authored ground shadow."
+          ],
+          "production": {
+            "path": "artwork/visual-polish-v2/assets/base/Shadow.png",
+            "sha256": "18cdf2fc816cc08129a82353cdeeca740d0f17eeace616e1ed8ccb8c93a6e29e"
+          }
+        }
+      },
+      "limitations": [
+        "Whole poses are editable raster layers; no complete cutout rig or occluded anatomy reconstructed.",
+        "References are retained at native source resolution. Toggle their named layers to compare beside the pose area.",
+        "Default merged view contains only the first authored pose; guides, onion skins and references are hidden."
+      ]
+    }
+  },
+  "detail_preview": {
+    "path": "docs/visual-polish-v2/verification/character-details.png",
+    "size": [
+      1200,
+      7650
+    ],
+    "views": [
+      {
+        "name": "Rabbit / ear ink and fur",
+        "source": "sources/play/fight-poses.png",
+        "crop": [
+          150,
+          0,
+          380,
+          190
+        ],
+        "zoom": 2,
+        "resampling": "nearest-neighbour; detail reference only, never a rig part",
+        "alpha_bounds_native": [
+          11,
+          8,
+          221,
+          190
+        ]
+      },
+      {
+        "name": "Rabbit / eyes and muzzle",
+        "source": "sources/play/fight-poses.png",
+        "crop": [
+          170,
+          175,
+          345,
+          300
+        ],
+        "zoom": 2,
+        "resampling": "nearest-neighbour; detail reference only, never a rig part",
+        "alpha_bounds_native": [
+          10,
+          0,
+          175,
+          125
+        ]
+      },
+      {
+        "name": "Rabbit / gloves and fingers",
+        "source": "sources/play/fight-poses.png",
+        "crop": [
+          175,
+          250,
+          340,
+          365
+        ],
+        "zoom": 2,
+        "resampling": "nearest-neighbour; detail reference only, never a rig part",
+        "alpha_bounds_native": [
+          0,
+          0,
+          156,
+          115
+        ]
+      },
+      {
+        "name": "Rabbit / planted feet",
+        "source": "sources/play/fight-poses.png",
+        "crop": [
+          105,
+          425,
+          380,
+          505
+        ],
+        "zoom": 2,
+        "resampling": "nearest-neighbour; detail reference only, never a rig part",
+        "alpha_bounds_native": [
+          0,
+          0,
+          275,
+          72
+        ]
+      },
+      {
+        "name": "Panda / ears eyes and muzzle",
+        "source": "sources/play/fight-poses.png",
+        "crop": [
+          130,
+          575,
+          380,
+          790
+        ],
+        "zoom": 2,
+        "resampling": "nearest-neighbour; detail reference only, never a rig part",
+        "alpha_bounds_native": [
+          0,
+          2,
+          250,
+          215
+        ]
+      },
+      {
+        "name": "Panda / fist contour",
+        "source": "sources/play/fight-poses.png",
+        "crop": [
+          105,
+          780,
+          245,
+          900
+        ],
+        "zoom": 2,
+        "resampling": "nearest-neighbour; detail reference only, never a rig part",
+        "alpha_bounds_native": [
+          13,
+          0,
+          140,
+          120
+        ]
+      },
+      {
+        "name": "Panda / feet and seams",
+        "source": "sources/play/fight-poses.png",
+        "crop": [
+          130,
+          900,
+          375,
+          990
+        ],
+        "zoom": 2,
+        "resampling": "nearest-neighbour; detail reference only, never a rig part",
+        "alpha_bounds_native": [
+          0,
+          0,
+          245,
+          85
+        ]
+      },
+      {
+        "name": "Side / face and nose",
+        "source": "sources/play/run-poses.png",
+        "crop": [
+          160,
+          70,
+          360,
+          245
+        ],
+        "zoom": 2,
+        "resampling": "nearest-neighbour; detail reference only, never a rig part",
+        "alpha_bounds_native": [
+          0,
+          0,
+          196,
+          175
+        ]
+      },
+      {
+        "name": "Rear / ears seam scarf",
+        "source": "sources/play/run-poses.png",
+        "crop": [
+          115,
+          485,
+          330,
+          690
+        ],
+        "zoom": 2,
+        "resampling": "nearest-neighbour; detail reference only, never a rig part",
+        "alpha_bounds_native": [
+          7,
+          8,
+          210,
+          205
+        ]
+      },
+      {
+        "name": "Mother / eyes hair contour",
+        "source": "sources/masters/cast-night.png",
+        "crop": [
+          830,
+          15,
+          1010,
+          230
+        ],
+        "zoom": 2,
+        "resampling": "nearest-neighbour; detail reference only, never a rig part",
+        "alpha_bounds_native": [
+          0,
+          6,
+          172,
+          215
+        ]
+      },
+      {
+        "name": "Mother / finger contour",
+        "source": "sources/masters/cast-night.png",
+        "crop": [
+          790,
+          420,
+          925,
+          600
+        ],
+        "zoom": 2,
+        "resampling": "nearest-neighbour; detail reference only, never a rig part",
+        "alpha_bounds_native": [
+          0,
+          0,
+          135,
+          180
+        ]
+      },
+      {
+        "name": "Father / eyes teeth hair",
+        "source": "sources/masters/cast-night.png",
+        "crop": [
+          1310,
+          15,
+          1510,
+          220
+        ],
+        "zoom": 2,
+        "resampling": "nearest-neighbour; detail reference only, never a rig part",
+        "alpha_bounds_native": [
+          0,
+          10,
+          188,
+          205
+        ]
+      },
+      {
+        "name": "Father / long fingers",
+        "source": "sources/masters/cast-night.png",
+        "crop": [
+          1080,
+          440,
+          1260,
+          650
+        ],
+        "zoom": 2,
+        "resampling": "nearest-neighbour; detail reference only, never a rig part",
+        "alpha_bounds_native": [
+          0,
+          0,
+          180,
+          210
+        ]
+      },
+      {
+        "name": "Shadow / eyes ear silhouette",
+        "source": "sources/masters/cast-night.png",
+        "crop": [
+          1690,
+          20,
+          1910,
+          250
+        ],
+        "zoom": 2,
+        "resampling": "nearest-neighbour; detail reference only, never a rig part",
+        "alpha_bounds_native": [
+          0,
+          15,
+          193,
+          230
+        ]
+      },
+      {
+        "name": "Shadow / claw contour",
+        "source": "sources/masters/cast-night.png",
+        "crop": [
+          1580,
+          410,
+          1760,
+          600
+        ],
+        "zoom": 2,
+        "resampling": "nearest-neighbour; detail reference only, never a rig part",
+        "alpha_bounds_native": [
+          14,
+          0,
+          180,
+          190
+        ]
+      }
+    ]
+  }
+}

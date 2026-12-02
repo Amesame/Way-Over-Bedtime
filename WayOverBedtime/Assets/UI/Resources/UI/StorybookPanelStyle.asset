@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d45e8c226ffd2ae7bf5db69f735ec1a, type: 3}
+  m_Name: StorybookPanelStyle
+  m_EditorClassIdentifier: WayOverBedtime.Game::StorybookPanelStyle
+  upperFill: {r: 0.1882353, g: 0.15294118, b: 0.2509804, a: 0.9411765}
+  lowerFill: {r: 0.09411765, g: 0.10980392, b: 0.18039216, a: 0.9607843}
+  plumPigment: {r: 0.34117648, g: 0.2, b: 0.32156864, a: 1}
+  indigoPigment: {r: 0.1764706, g: 0.24313726, b: 0.36078432, a: 1}
+  warmPigment: {r: 0.40392157, g: 0.2901961, b: 0.2627451, a: 1}
+  warmEdge: {r: 0.7411765, g: 0.63529414, b: 0.5058824, a: 0.5686275}
+  coolEdge: {r: 0.5294118, g: 0.5686275, b: 0.67058825, a: 0.4392157}
+  depth: {r: 0.047058824, g: 0.039215688, b: 0.09019608, a: 0.4117647}
+  pigmentStrength: 0.44
+  cornerRadius: 10
+  edgeWidth: 0.85
+  depthWidth: 1.1
+  edgeWaver: 0.65

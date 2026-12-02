@@ -55,7 +55,8 @@ public sealed class UiRoot : MonoBehaviour
     }
     public static void Apply(PreferencesData preferences)
     {
-        TextScale = Mathf.Clamp(preferences.textScale <= 0 ? 1 : preferences.textScale, 1, 2);
+        // Text size is fixed: the layout targets one device and one scale.
+        TextScale = 1f;
         ReducedMotion = preferences.reducedMotion;
         ReducedFlash = preferences.reducedFlash;
         InterfaceEffectsVolume = Mathf.Clamp01(preferences.effectsVolume);

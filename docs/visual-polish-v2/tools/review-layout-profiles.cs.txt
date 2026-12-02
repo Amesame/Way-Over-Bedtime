@@ -1,0 +1,15 @@
+// Thin caller for the shared capture entry point: the profile table and the state inventory
+// live in Assets/Editor/VisualPolishV2Review.cs (RunProfile / Inventory), not here.
+//
+// Execute this C# method body through the Unity MCP execute_code tool, outside Play Mode.
+// Each call runs one profile at one text scale and writes
+// docs/visual-polish-v2/integration-evidence/ui-overhaul/<profile>-<scale>/<state>.png + manifest.tsv.
+//
+// Mandatory matrix (see the visual overhaul plan):
+//   (0,100%) (1,100%) (2,200%) (3,200%) (6,100%) capture the full inventory;
+//   the remaining combinations capture the layout groups that differ.
+// Wait for the editor to leave Play Mode (manifest.tsv written) before starting the next call.
+//
+// Valid profiles 0..6, valid text scales 1, 1.5, 2; anything else throws before touching editor state.
+VisualPolishV2Review.RunProfile(1, 1f);
+return "Started profile 1 at 100%. Evidence: docs/visual-polish-v2/integration-evidence/ui-overhaul/1-100";

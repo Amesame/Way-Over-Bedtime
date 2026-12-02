@@ -1,0 +1,76 @@
+[
+  [
+    "room-props",
+    [
+      "sources/masters/room.png",
+      "references/concepts/A.png"
+    ],
+    true,
+    "Six separated game art cutouts, 3 columns x 2 rows exactly, no shadows outside each shape. Top row three IDENTICAL narrow upright straight-on dark indigo bedroom door frames: CLOSED panel, AJAR revealing darkness, FULLY OPEN into black. Same leaf size and copper knob, same straight vertical framing. Bottom row a moonlit four-pane window with curtains and stars, little wooden one-drawer nightstand with a copper clock, a sideways toy log with jagged broken end for an obstacle. Full objects, transparent ground between cells."
+  ],
+  [
+    "threat-poses",
+    [
+      "sources/masters/cast.png",
+      "references/concepts/A.png"
+    ],
+    true,
+    "Character sprite atlas, 3 cols by 3 rows equally spaced, every pose completely separated on transparent, each full body visible. Very subdued night light. Row 1 Mother long wavy hair and indigo nightdress, entering cautiously, bent forward inspecting, leaning into camera with stern expression. Row 2 Father broad in slate pajamas, strolling, twisting as if leaving, returning to recheck with furrowed brow. Row 3 Shadow spindly with two ivory eyes, upright staring, bending toward bed, recoiling from a light. Crisp original cut-ink design and believable folds, match cast identities. No lettering, frames or scenery."
+  ],
+  [
+    "lessons",
+    [
+      "sources/masters/room.png",
+      "sources/masters/cast.png",
+      "sources/play/phone.png"
+    ],
+    false,
+    "Exactly THREE contiguous horizontal wide illustrations in a vertical column, same width, uniform height and clean straight separations, 3:2 overall landscape sheet. No frames, text or letters. Top: first-person hands in blue pajamas playing panda on a dark copper-bevelled landscape phone tucked under blue quilt. Middle: close-up of a sleeping child in same quilt in profile, with TWO fingertips pressing down on the lower foreground, depicting two-finger eye closure. Bottom: first-person view of closed room door in a golden flashlight cone, a single finger holds top right flashlight button, child alert. Warm ivory accents and indigo quiet shadows, graphic silhouettes, simplified edge detail for small mobile tutorial thumbnails. Keep all significant action in middle 60% vertically of each band."
+  ],
+  [
+    "chapters",
+    [
+      "sources/masters/room.png",
+      "sources/play/phone.png"
+    ],
+    false,
+    "Three equally wide illustrated THUMBNAILS SIDE BY SIDE (3 columns, one row), landscape canvas 3:1. Left: closeup of a forbidden phone just peeking from beneath quilt, tiny panda in its glass. Middle: bedroom door open a crack, warm sliver cutting blue floor. Right: vintage copper torch lying diagonally on crumpled indigo quilt casting a wedge of golden light. Rich graphic composition in each, thin ink interior lines and deeply colored shapes, each clear at miniature size. No frames, letters or signs."
+  ],
+  [
+    "results",
+    [
+      "sources/masters/cast.png",
+      "sources/masters/home.png"
+    ],
+    true,
+    "Three vivid character cutouts side by side, equal 3 columns, generous transparent gutters and full head silhouettes, isolated half length figures down to waist. Moonlit MOTHER leaning over child's bed from the right with stern kind-turned-ominous eyes, long dark curling hair and purple nightdress; FATHER looming over bed from the right with square angular jaw, tousled short black hair, blue pajama shirt and one hand reaching toward viewer; SHADOW looming with elongated claw fingers and cold ivory almond eyes. All face left of camera toward child. Dramatic strong silhouette, quiet muted moonlight, expressive, handmade, no text, no gore."
+  ],
+  [
+    "journal",
+    [
+      "sources/masters/room.png",
+      "sources/masters/ui.png"
+    ],
+    false,
+    "Landscape 16:9 close-up of nightstand and personal diary in lower left of child's bedroom, dark leather-bound crooked journal with tiny copper moon clasp, few stacked paper slips, moonlit window on far LEFT, rumpled quilt at bottom, door at far right receding into shadow. Left middle wall quiet dark navy behind live Records heading. Dark upper and right two-thirds quiet for live interface. No visible lettering, clock digits, faces or game UI."
+  ],
+  [
+    "frame-guide",
+    [
+      "sources/masters/room.png",
+      "sources/masters/cast.png",
+      "sources/play/phone.png"
+    ],
+    false,
+    "Finished reference keyframe for a playable game frame, 16:9 horizontal. View over the child's blue quilt, star curtain on left, door on right. Child's hands in dark blue cuffs hold reference copper-blue phone across central horizontal 70% of view, phone's QUIET matte warm-cream screen has toy rabbit facing right at left and defiant panda facing left at right facing off on walnut toy-theater stage. They are both big, well separated, their feet aligned. Warm paper upper bezel strip clear for live Schoolbell health caption. No baked words or UI glyphs, leave space for real typography. Phone is dominant but casing/skin muted below cream gameplay screen. Clear gameplay at thumb size."
+  ],
+  [
+    "obstacles",
+    [
+      "references/concepts/A.png",
+      "sources/play/play-worlds.png"
+    ],
+    true,
+    "Two distinct fully separated original toy obstacles beside one another on transparent ground, centered in left and right halves, large margins no shadows beneath. Left: a small side-view fallen stitch-wrapped wooden spool on its side, with angular end and visible copper thread. Right: a low overturned square dark wooden toy crate with copper corner plates, seen from slight overhead facing camera on the three-lane road. Strong clean silhouette and one warm high-value rim so both register at 20 pixels high. No text, interface, people or decorations."
+  ]
+]

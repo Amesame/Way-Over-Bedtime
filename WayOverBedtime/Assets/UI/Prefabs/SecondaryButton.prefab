@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2781553601516251103}
   - component: {fileID: 6235512050627820557}
   - component: {fileID: 3798966659270100507}
+  - component: {fileID: 462583326532381607}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -36,7 +37,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -32, y: -8}
+  m_SizeDelta: {x: -32, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2781553601516251103
 CanvasRenderer:
@@ -68,8 +69,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Back
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 82cf6a60e6af75a20869bfe12f7220fe, type: 2}
-  m_sharedMaterial: {fileID: 2379416240715920090, guid: 82cf6a60e6af75a20869bfe12f7220fe, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 7b9fd63b303edbbdeb84cbff22dd1539, type: 2}
+  m_sharedMaterial: {fileID: -5673020838046258214, guid: 7b9fd63b303edbbdeb84cbff22dd1539, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -151,7 +152,55 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiText
   baseSize: 28
+  enlargedBaseSize: 0
   menuText: 1
+--- !u!114 &462583326532381607
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6178362103216137267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b247b2f68a05359a151947a0abc20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
+  alternatives:
+  - full: Start Night
+    compact: Start
+  - full: Retry night
+    compact: Retry
+  - full: Next Night
+    compact: Next
+  - full: Register guest
+    compact: Register
+  - full: Previous
+    compact: Prev
+  - full: Your guest
+    compact: Guest
+  - full: Submissions
+    compact: Uploads
+  - full: Display
+    compact: View
+  - full: Leaderboard
+    compact: Scores
+  - full: NIGHT 01
+    compact: Night 1
+  - full: NIGHT 02
+    compact: Night 2
+  - full: NIGHT 03
+    compact: Night 3
+  - full: Caught by Mother
+    compact: 'Caught: Mother'
+  - full: Caught by Father
+    compact: 'Caught: Father'
+  - full: Caught by Shadow
+    compact: 'Caught: Shadow'
+  - full: 'Coaching: on'
+    compact: Standard
+  - full: 'Coaching: off'
+    compact: Hints on
 --- !u!1 &6721424227228313949
 GameObject:
   m_ObjectHideFlags: 0
@@ -322,6 +371,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiTouchTarget
   baseHeight: 64
+  fitStandaloneCaption: 0
 --- !u!114 &1617248334678916209
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -334,3 +384,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84dcca1f25526536cb22c1af7dc182b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiMotion
+  paperArtwork: {fileID: 0}

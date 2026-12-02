@@ -14,6 +14,12 @@ public sealed class GameUiBinder : MonoBehaviour
     public bool IsPauseVisible => pause != null && pause.gameObject.activeSelf;
     private void Start()
     {
+        // Closed eyes paint above the room but under every HUD and modal page.
+        var root = GetComponentInParent<UiRoot>();
+        if (root != null && root.safeArea != null && eyesOcclusion != null &&
+            eyesOcclusion.transform.parent == root.safeArea.parent &&
+            eyesOcclusion.transform.GetSiblingIndex() > root.safeArea.GetSiblingIndex())
+            eyesOcclusion.transform.SetSiblingIndex(root.safeArea.GetSiblingIndex());
         pause.Hide();
         pauseAction.onClick.AddListener(TogglePause);
         pause.primary.onClick.AddListener(Resume);
@@ -42,7 +48,11 @@ public sealed class GameUiBinder : MonoBehaviour
     }
     public void Resume() { guidance.StopExamples(); pause.Hide(); NightController.Instance?.SetPaused(false); }
     public void CloseTutorial() => guidance.CloseHelp();
-    public void Retry() => UiSceneTransition.Load(UiSessionContext.SceneForNight(NightController.Instance != null ? NightController.Instance.NightId : UiSessionContext.Result?.night ?? 1));
+    public void Retry()
+    {
+        UiSessionContext.NextMode = NightController.Instance != null ? NightController.Instance.Mode : RunMode.Standard;
+        UiSceneTransition.Load(UiSessionContext.SceneForNight(NightController.Instance != null ? NightController.Instance.NightId : UiSessionContext.Result?.night ?? 1));
+    }
     public void NightSelect() { UiSessionContext.TitleDestination = "ChooseNight"; UiSceneTransition.Load("TitleScene"); }
     public void PrimaryResult() => FindFirstObjectByType<RunResultPresenter>()?.Primary();
     public void SecondaryResult() => FindFirstObjectByType<RunResultPresenter>()?.Replay();

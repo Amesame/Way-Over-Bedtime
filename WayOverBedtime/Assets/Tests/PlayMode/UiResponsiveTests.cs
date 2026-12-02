@@ -9,21 +9,22 @@ using UnityEngine.TestTools;
 
 public class UiResponsiveTests : UiPointerFixture
 {
-    [UnityTest] public IEnumerator EnlargedChaptersPageWithoutChangingUnlocks()
+    [UnityTest] public IEnumerator ChaptersKeepEveryNightPlayable()
     {
         SceneManager.LoadScene("TitleScene"); yield return null; yield return null;
         var menu=Object.FindFirstObjectByType<MetaMenuController>();
+        // Text size is a fixed layout contract now; a stored larger value must not reshuffle the cards.
         UiRoot.Apply(new WayOverBedtime.Data.PreferencesData {textScale=2}); menu.ShowChooseNight();
         yield return null; yield return null;
         var pager=menu.view.chooseNight.GetComponentInChildren<UiEntryPager>(true);
-        Assert.AreEqual(1,pager.entries.Count(x=>x.activeSelf));
-        Assert.IsTrue(menu.view.chapterActions[0].gameObject.activeInHierarchy);
-        pager.next.onClick.Invoke(); yield return null;
-        Assert.IsFalse(menu.view.chapterActions[0].gameObject.activeInHierarchy);
-        Assert.IsTrue(menu.view.chapterActions[1].gameObject.activeInHierarchy);
-        Assert.IsFalse(menu.view.chapterActions[1].interactable,"Pagination must not unlock a night");
-        UiRoot.Apply(new WayOverBedtime.Data.PreferencesData()); yield return null; yield return null;
-        Assert.AreEqual(3,pager.entries.Count(x=>x.activeSelf));
+        Assert.AreEqual(3,pager.entries.Count(x=>x.activeSelf),"Every night stays on screen.");
+        foreach (var action in menu.view.chapterActions)
+        {
+            Assert.IsTrue(action.gameObject.activeInHierarchy, action.name);
+            Assert.IsTrue(action.interactable, action.name);
+        }
+        foreach (var status in menu.view.chapterStatus) Assert.AreEqual("Play night", status.text);
+        UiRoot.Apply(new WayOverBedtime.Data.PreferencesData());
     }
     [UnityTest] public IEnumerator GuestValidationIsVisibleFromTheGuestTab()
     {
@@ -36,6 +37,9 @@ public class UiResponsiveTests : UiPointerFixture
         yield return Tap(v.boardTabs.buttons[1],true);
         Assert.IsFalse(v.refresh.gameObject.activeInHierarchy);
         Assert.IsFalse(v.submit.gameObject.activeInHierarchy);
+        // The guest form enables itself as soon as the board request settles; offline that is immediate.
+        float ready = Time.realtimeSinceStartup + 4f;
+        while (!v.nickname.interactable && Time.realtimeSinceStartup < ready) yield return null;
         yield return Tap(v.nickname,true);
         v.nickname.text = "x";
         yield return Tap(v.register,true);

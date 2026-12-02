@@ -1,0 +1,12 @@
+// Thin caller for the shared capture entry point. Practice states (introduction, warmup,
+// threat lesson, mistake, completion, coaching on/off) are part of the single inventory in
+// Assets/Editor/VisualPolishV2Review.cs, so there is no second profile/capture list here.
+//
+// Execute this C# method body through the Unity MCP execute_code tool, outside Play Mode,
+// and only when the previous call has returned to Edit Mode.
+//
+// Pointer and gesture evidence still has to come from the PlayMode suites
+// (PracticeJourneyTests, UiInteractionTests, NightInputTests, UiCompositionTests);
+// a capture proves the frame, never that the tap landed.
+VisualPolishV2Review.RunProfile(1, 1f);
+return "Started profile 1 at 100% (practice states included). Evidence: docs/visual-polish-v2/integration-evidence/ui-overhaul/1-100";

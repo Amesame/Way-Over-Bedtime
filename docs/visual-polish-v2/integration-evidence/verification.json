@@ -1,0 +1,81 @@
+{
+  "verifiedAtUtc": "2026-11-30T13:57:52.031947+00:00",
+  "unityVersion": "6000.3.8f1",
+  "sourceArtworkCommit": "05977308498254fe3c36816d2563b892dab20ee4",
+  "artwork": {
+    "sourceFilesChecked": 635,
+    "sourceHashMismatches": [],
+    "runtimePngsChecked": 398,
+    "runtimeHashMismatches": [],
+    "boundSprites": 172
+  },
+  "tests": {
+    "editmode": {
+      "total": "101",
+      "passed": "101",
+      "failed": "0",
+      "start-time": "2026-11-30 11:48:54Z",
+      "end-time": "2026-11-30 11:48:55Z"
+    },
+    "playmode": {
+      "total": "56",
+      "passed": "56",
+      "failed": "0",
+      "start-time": "2026-11-30 11:57:07Z",
+      "end-time": "2026-11-30 12:00:45Z"
+    },
+    "ui-focused": {
+      "total": "22",
+      "passed": "22",
+      "failed": "0",
+      "start-time": "2026-11-30 13:38:17Z",
+      "end-time": "2026-11-30 13:39:31Z"
+    }
+  },
+  "layoutProfiles": {
+    "profiles": {
+      "cases": 63,
+      "defects": []
+    },
+    "practice-profiles": {
+      "cases": 36,
+      "defects": []
+    }
+  },
+  "authoringRepeatability": {
+    "filesChecked": 33,
+    "differences": []
+  },
+  "apk": {
+    "path": "WayOverBedtime/Builds/Android/WayOverBedtime.apk",
+    "bytes": 73695329,
+    "sha256": "37c1edf02c734c6e3178531b4e530f274d680cc2fe0affe6818afb4f0b009d68",
+    "package": "com.smaicao.wayoverbedtime",
+    "versionCode": "1",
+    "versionName": "1.0",
+    "minSdk": "26",
+    "targetSdk": "36",
+    "nativeAbis": [
+      "arm64-v8a"
+    ],
+    "nativeLibraries": 7,
+    "backend": "IL2CPP",
+    "zipIntegrity": "passed",
+    "signatureVerification": [
+      "Verifies",
+      "Verified using v1 scheme (JAR signing): false",
+      "Verified using v2 scheme (APK Signature Scheme v2): true",
+      "Verified using v3 scheme (APK Signature Scheme v3): false",
+      "Verified using v3.1 scheme (APK Signature Scheme v3.1): false",
+      "Verified using v4 scheme (APK Signature Scheme v4): false",
+      "Verified for SourceStamp: false",
+      "Number of signers: 1"
+    ],
+    "buildMode": "headless, DOTNET_PROCESSOR_COUNT=2, two Unity job workers and two IL2CPP jobs",
+    "buildExitCode": 0
+  },
+  "hardwareValidation": {
+    "connectedAndroidDevice": false,
+    "status": "pending: device launch, frame pacing, memory, touch latency and first-time usability"
+  }
+}

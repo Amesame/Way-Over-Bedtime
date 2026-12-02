@@ -1,0 +1,52 @@
+{
+  "slice": "room",
+  "artwork_only": true,
+  "notes": {
+    "direction": "Six painted quilt poses; bedside/fabric props; native contact shadows, hand light and eyelid keys.",
+    "editability": "Full cloth key alternatives, separate phone/room/light layers. Source skin and phone geometry preserved in cleaned derivative.",
+    "native_effects": "Light, contact shadows and eyelid silhouettes are native-authored raster art, not additional AI paintings."
+  },
+  "assets": [
+    "alarm-clock.png",
+    "bedside-table.png",
+    "closed-storybook.png",
+    "cream-pillow.png",
+    "curtain-panel.png",
+    "curtain-tie.png",
+    "eyelids-00.png",
+    "eyelids-01.png",
+    "eyelids-02.png",
+    "eyelids-03.png",
+    "eyelids-04.png",
+    "lace-doily.png",
+    "phone-idle-clean.png",
+    "quilt-00.png",
+    "quilt-01.png",
+    "quilt-02.png",
+    "quilt-03.png",
+    "quilt-04.png",
+    "quilt-05.png",
+    "quilt-contact-shadow-00.png",
+    "quilt-contact-shadow-02.png",
+    "quilt-contact-shadow-03.png",
+    "screen-light-on-hands.png",
+    "star-fabric-patch.png",
+    "thumb-contact-shadow.png"
+  ],
+  "sources": [
+    "../../../sources/complete-edition/room/bedroom-depth-study.ora",
+    "../../../sources/complete-edition/room/eyelid-overlay-keys.ora",
+    "../../../sources/complete-edition/room/quilt-keys.ora",
+    "../../../sources/complete-edition/room/raw/bedside-props.webp",
+    "../../../sources/complete-edition/room/raw/quilt-01-02.webp",
+    "../../../sources/complete-edition/room/raw/quilt-03-04.webp",
+    "../../../sources/complete-edition/room/raw/quilt-05-06.webp",
+    "../../../sources/complete-edition/room/raw/room-fabric-details.webp"
+  ],
+  "reviews": [
+    "../../../reviews/complete-edition/room/bedroom-depth-study.png",
+    "../../../reviews/complete-edition/room/contact-sheet.png",
+    "../../../reviews/complete-edition/room/quilt-contact.png",
+    "../../../reviews/complete-edition/room/quilt-motion.webp"
+  ]
+}

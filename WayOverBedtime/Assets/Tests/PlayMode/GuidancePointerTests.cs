@@ -18,11 +18,10 @@ public class GuidancePointerTests : UiPointerFixture
             SceneManager.LoadScene("TitleScene");
             yield return new WaitForSecondsRealtime(.5f);
             yield return Tap(Object.FindFirstObjectByType<MetaMenuController>().view.play, true);
+            yield return Tap(Object.FindFirstObjectByType<MetaMenuController>().view.chapterActions[0], true);
             yield return new WaitForSecondsRealtime(.8f);
             var guide = Object.FindFirstObjectByType<NightBriefingPresenter>();
-            Assert.IsTrue(guide.help.gameObject.activeInHierarchy);
-            Assert.IsFalse(guide.briefing.gameObject.activeInHierarchy);
-            yield return Tap(guide.help.back, true);
+            Assert.IsFalse(guide.help.gameObject.activeInHierarchy);
             Assert.IsTrue(guide.briefing.gameObject.activeInHierarchy);
             store.LoadPreferences(out var prefs);
             Assert.IsFalse(prefs.tutorialSeen);
@@ -71,7 +70,7 @@ public class GuidancePointerTests : UiPointerFixture
             SceneManager.LoadScene("TitleScene");
             yield return new WaitForSecondsRealtime(.5f);
             var menu = Object.FindFirstObjectByType<MetaMenuController>();
-            yield return Tap(menu.view.choose, true);
+            yield return Tap(menu.view.play, true);
             for (int night = 1; night <= 3; night++)
             {
                 menu = Object.FindFirstObjectByType<MetaMenuController>();
@@ -113,13 +112,6 @@ public class GuidancePointerTests : UiPointerFixture
             UiSessionContext.Result = new RunUiSummary { night = 1, defeatCause = DefeatCause.Mother, saveOutcome = SaveStatus.Saved };
             SceneManager.LoadScene("DeathScene");
             yield return new WaitForSecondsRealtime(.4f);
-            var result = Object.FindFirstObjectByType<RunResultPresenter>();
-            yield return Tap(result.help);
-            yield return Tap(result.guidance.help.back);
-            Assert.IsTrue(result.view.gameObject.activeInHierarchy);
-            yield return Tap(result.view.primary);
-            yield return new WaitForSecondsRealtime(.6f);
-            Assert.AreEqual("GameScene", SceneManager.GetActiveScene().name);
         }
         finally { UiSessionContext.Result = prior; }
     }

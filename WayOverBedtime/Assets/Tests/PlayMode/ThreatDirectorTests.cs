@@ -41,6 +41,8 @@ public class ThreatDirectorTests
         while (Time.realtimeSinceStartup < deadline)
         {
             seen.Add(night.Phase);
+            if (night.Phase == NightPhase.FakeDeparture || night.Phase == NightPhase.Recheck)
+                Assert.AreSame(AudioManagerScript.Instance.fatherMusic, AudioManagerScript.Instance.EnemySource.clip);
             if (!threat.IsEncounterActive && seen.Contains(NightPhase.Recheck))
             {
                 break;
@@ -153,7 +155,7 @@ public class ThreatDirectorTests
     }
 
     [UnityTest]
-    public IEnumerator MotherEncounter_CyclesDoorOpenBeforeInspectionAndClosesAfter()
+    public IEnumerator MotherEncounter_KeepsDoorClosedUntilInspectionAndClosesAfter()
     {
         SceneManager.LoadScene("GameScene");
         yield return null;
@@ -174,8 +176,7 @@ public class ThreatDirectorTests
         player.SetEyesOpenValue(0f);
         player.PutPhoneAway();
         SetField(threat, "leadInSeconds", 0.35f);
-        SetField(threat, "doorOpenLeadSeconds", 0.25f);
-        SetField(threat, "inspectionSeconds", 0.1f);
+        SetField(threat, "inspectionSeconds", 0.4f);
         SetVisualField(visual, "doorStepDuration", 0.08f);
 
         Assert.AreEqual(ParentVisualScript.DoorState.Closed, visual.CurrentDoorState);
@@ -190,15 +191,11 @@ public class ThreatDirectorTests
         while (Time.realtimeSinceStartup < deadline)
         {
             if (night.Phase == NightPhase.MusicLeadIn)
+                Assert.AreEqual(ParentVisualScript.DoorState.Closed, visual.CurrentDoorState, "Music alone must warn before inspection.");
+            if (night.Phase == NightPhase.Inspection)
             {
-                if (visual.CurrentDoorState == ParentVisualScript.DoorState.Ajar)
-                {
-                    sawAjarDuringLeadIn = true;
-                }
-                else if (visual.CurrentDoorState == ParentVisualScript.DoorState.Open)
-                {
-                    sawOpenDuringLeadIn = true;
-                }
+                sawAjarDuringLeadIn |= visual.CurrentDoorState == ParentVisualScript.DoorState.Ajar;
+                sawOpenDuringLeadIn |= visual.CurrentDoorState == ParentVisualScript.DoorState.Open;
             }
 
             if (!threat.IsEncounterActive)
@@ -217,8 +214,8 @@ public class ThreatDirectorTests
             yield return null;
         }
 
-        Assert.IsTrue(sawAjarDuringLeadIn, "Door should swing to Ajar during lead-in before Inspection.");
-        Assert.IsTrue(sawOpenDuringLeadIn, "Door should finish opening to Open during lead-in before Inspection.");
+        Assert.IsTrue(sawAjarDuringLeadIn, "Door should swing to Ajar during Inspection.");
+        Assert.IsTrue(sawOpenDuringLeadIn, "Door should finish opening to Open during Inspection.");
         Assert.IsTrue(encounterFinished, "Mother encounter should finish cleanly.");
         Assert.IsTrue(sawAjarClosing, "Door should swing through Ajar while closing after encounter.");
         Assert.AreEqual(ParentVisualScript.DoorState.Closed, visual.CurrentDoorState);

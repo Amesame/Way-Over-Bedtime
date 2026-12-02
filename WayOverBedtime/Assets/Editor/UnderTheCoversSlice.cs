@@ -60,9 +60,7 @@ public static class UnderTheCoversSlice
         const string path = Views + "UnderTheCoversTheme.asset";
         if (AssetDatabase.LoadAssetAtPath<UiTheme>(path) != null) return;
         var theme = ScriptableObject.CreateInstance<UiTheme>();
-        theme.headingFont = SliceFont("BedroomPencil-Regular");
-        theme.bodyFont = SliceFont("AtkinsonHyperlegibleNext-Regular");
-        theme.semiboldFont = SliceFont("AtkinsonHyperlegibleNext-SemiBold");
+        theme.headingFont = theme.bodyFont = theme.semiboldFont = UnderTheCoversFonts.Schoolbell;
         theme.panelSlice = Sprite("TornFolio");
         theme.night = new Color32(21,27,35,255);
         theme.charcoal = new Color32(37,45,57,255);
@@ -76,9 +74,6 @@ public static class UnderTheCoversSlice
         theme.ink = Ink;
         AssetDatabase.CreateAsset(theme,path);
     }
-
-    private static TMP_FontAsset SliceFont(string name) =>
-        AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/UI/Fonts/" + name + " SDF.asset");
 
     private static bool Polish(MetaMenuView view)
     {

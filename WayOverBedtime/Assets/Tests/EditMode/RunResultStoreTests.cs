@@ -12,7 +12,7 @@ public class RunResultStoreTests
     [TearDown] public void Cleanup() { Directory.Delete(root,true); }
     private static RunUiSummary Victory(int night=2,string id="stable-run") => new RunUiSummary
     {
-        runId=id,night=night,minigame=night==2 ? MinigameId.JumpingPanda : MinigameId.FightPanda,
+        runId=id,night=night,minigame=night==1 ? MinigameId.FightPanda : night==2 ? MinigameId.JumpingPanda : MinigameId.LaneRunner,
         victory=true,elapsedMs=234000,objectiveProgress=100,endedAtUtc="2026-11-18T00:00:00Z",
         submission=new RunSubmission { runId=id,nightId=night,elapsedMs=234000,objectiveProgress=100 }
     };
@@ -25,7 +25,7 @@ public class RunResultStoreTests
         Assert.AreEqual(SaveStatus.Saved,RunResultStore.Save(run,store));
         store.LoadProgress(out progress);
         Assert.AreEqual(1,progress.recentResults.Length); Assert.AreEqual(1,progress.completedNightIds.Length);
-        Assert.AreEqual(3,progress.unlockedNight); Assert.AreEqual(PendingSubmission.Sent,progress.pendingSubmissions[0].status);
+        Assert.AreEqual(1,progress.unlockedNight); Assert.AreEqual(PendingSubmission.Sent,progress.pendingSubmissions[0].status);
     }
     [Test] public void FailedWriteCanRecoverUsingTheSameInMemoryRun()
     {
@@ -80,4 +80,33 @@ public class RunResultStoreTests
     }
     [TestCase(1,"GameScene")][TestCase(2,"Night2Scene")][TestCase(3,"Night3Scene")]
     public void ResultRoutingRetainsNight(int night,string expected) => Assert.AreEqual(expected,UiSessionContext.SceneForNight(night));
+    [Test] public void NightThreeFirstIsNotCampaignCompletion()
+    {
+        var three=Victory(3,"three"); RunResultStore.Save(three,store);
+        store.LoadProgress(out var progress);
+        CollectionAssert.AreEqual(new[]{3},progress.completedNightIds);
+        Assert.IsFalse(three.campaignComplete); Assert.AreEqual(0,three.newlyUnlockedNight);
+        Assert.IsFalse(Array.Exists(progress.badgeIds,b=>b=="Wide Awake"));
+        RunResultStore.Save(Victory(1,"one"),store);
+        var two=Victory(2,"two"); RunResultStore.Save(two,store);
+        Assert.IsTrue(two.campaignComplete);
+    }
+    [Test] public void BoardsKeepEachNightAndMigrateLegacyCache()
+    {
+        var progress=new ProgressData {leaderboardCache=new LeaderboardCache {nightId=1,rulesVersion="standard-v4"}};
+        progress.PutBoard(new LeaderboardCache {nightId=3,rulesVersion="standard-v4"});
+        store.SaveProgress(progress); store.LoadProgress(out var reopened);
+        Assert.IsNotNull(reopened.GetBoard(1,"standard-v4"));
+        Assert.IsNotNull(reopened.GetBoard(3,"standard-v4")); Assert.IsNull(reopened.GetBoard(2,"standard-v4"));
+    }
+    [TestCase(1,2,3)][TestCase(1,3,2)][TestCase(2,1,3)]
+    [TestCase(2,3,1)][TestCase(3,1,2)][TestCase(3,2,1)]
+    public void CampaignCompletesOnlyAfterAllDistinctNights(int a,int b,int c)
+    {
+        var first=Victory(a,"first"); RunResultStore.Save(first,store); Assert.IsFalse(first.campaignComplete);
+        var second=Victory(b,"second"); RunResultStore.Save(second,store); Assert.IsFalse(second.campaignComplete);
+        var last=Victory(c,"last"); RunResultStore.Save(last,store); Assert.IsTrue(last.campaignComplete);
+        store.LoadProgress(out var progress); CollectionAssert.AreEqual(new[]{1,2,3},progress.completedNightIds);
+        Assert.AreEqual(1,progress.unlockedNight);
+    }
 }

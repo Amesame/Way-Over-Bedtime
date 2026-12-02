@@ -20,6 +20,6 @@ public sealed class PaperChapter : MonoBehaviour
     {
         stock.sprite = unlocked ? unlockedStock : lockedStock;
         var theme = UiTheme.Production;
-        foreach (var caption in labels) caption.color = unlocked ? theme.ink : theme.paper;
+        foreach (var caption in labels) caption.color = theme.paper;
     }
 }

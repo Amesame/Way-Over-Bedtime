@@ -23,9 +23,15 @@ public class Night2SceneTests
         Assert.IsNotNull(host.Model);
         Assert.IsFalse(host.Won);
 
-        Assert.IsNotNull(GameObject.Find("MainGame/Player/PlayerVisual/Screen/JumpTrack"));
-        Assert.IsNotNull(GameObject.Find("MainGame/Player/PlayerVisual/Screen/JumpPanda"));
-        Assert.IsNotNull(GameObject.Find("MainGame/Player/PlayerVisual/Screen/JumpObstacle"));
+        // The reveal animation keeps the phone under a presentation root; the screen content is
+        // asserted through the visual rather than a fixed scene path.
+        var visual = Object.FindFirstObjectByType<PlayerVisualScript>();
+        Assert.IsNotNull(visual, "PlayerVisual is missing");
+        var screen = visual.transform.Find("Screen");
+        Assert.IsNotNull(screen, "Screen is missing");
+        Assert.IsNotNull(screen.Find("JumpTrack"));
+        Assert.IsNotNull(screen.Find("JumpPanda"));
+        Assert.IsNotNull(screen.Find("JumpObstacle"));
     }
 
     [UnityTest]

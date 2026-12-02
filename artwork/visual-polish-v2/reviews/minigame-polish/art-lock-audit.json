@@ -1,0 +1,90 @@
+{
+  "status": "passed",
+  "art_status": "art-locked",
+  "scope": "Final artwork only; selected exports, editable raster sources, art-viewer playback and preserved originals. No game/runtime verification.",
+  "catalog_sha256": "8f94bd7e06af2a3742b5da25e2fbea975718db62bea99c452936622bc7c281e6",
+  "checks": {
+    "catalog_files": 635,
+    "explicit_preferred_exports": 399,
+    "decoded_rasters": 585,
+    "non_static_animation_files": 47,
+    "decoded_animation_frames": 632,
+    "openraster_documents": 39,
+    "openraster_layers": 196,
+    "max_visible_layer_delta_255": 0,
+    "json_indexes": 12,
+    "resolved_file_references": 1884,
+    "registered_pose_or_component_keys": 72,
+    "planted_sole_checks": 55,
+    "lane_isolated_prop_anchors": 16,
+    "protected_phone_states": 15,
+    "previous_unrelated_files_preserved": 1176,
+    "previous_generated_masters_preserved": 21,
+    "stationary_gif_backgrounds": 6
+  },
+  "visual_review": {
+    "browser": "Own headless Chromium; actual APNG/GIF playback at native 1016x427 and original-phone composition at 836x470",
+    "captures": [
+      {
+        "game": "fight",
+        "captured_screenshots": 93,
+        "elapsed_ms": 6532,
+        "native_css_pixels": [
+          1016,
+          427
+        ],
+        "phone_css_pixels": [
+          836,
+          470
+        ],
+        "proof": "reviews/minigame-polish/compositions/fight-browser-playback.gif",
+        "sampled_contact": "reviews/minigame-polish/compositions/fight-browser-contact.jpg"
+      },
+      {
+        "game": "jump",
+        "captured_screenshots": 75,
+        "elapsed_ms": 6522,
+        "native_css_pixels": [
+          1016,
+          427
+        ],
+        "phone_css_pixels": [
+          836,
+          470
+        ],
+        "proof": "reviews/minigame-polish/compositions/jump-browser-playback.gif",
+        "sampled_contact": "reviews/minigame-polish/compositions/jump-browser-contact.jpg"
+      },
+      {
+        "game": "lane",
+        "captured_screenshots": 91,
+        "elapsed_ms": 6552,
+        "native_css_pixels": [
+          1016,
+          427
+        ],
+        "phone_css_pixels": [
+          836,
+          470
+        ],
+        "proof": "reviews/minigame-polish/compositions/lane-browser-playback.gif",
+        "sampled_contact": "reviews/minigame-polish/compositions/lane-browser-contact.jpg"
+      }
+    ],
+    "review_index": "reviews/minigame-polish/compositions/browser-playback-review.json",
+    "observations": [
+      "Matched Fight receiving size; fist meets cheek; separate sole shadows and quiet closed curtain loop.",
+      "Fixed-view idle/run/flight/landing; organic log enters from outside the frame; level continuous soil and separate moon rim.",
+      "Matched rear idle/run/bank size; natural timber lanes; alpha ghosts removed and actual perspective floor contact.",
+      "Five contextual lessons, selected UI states, room/phone, threat acting and safe results reviewed; detached quilt-05 remnants repaired."
+    ]
+  },
+  "limits": [
+    "Artwork compositions/animation previews, not runtime screenshots or gameplay measurements.",
+    "Most cutout alpha is extracted from a measured flat matte.",
+    "Source ORAs expose actual full-pose/component layers, not recovered hidden brush strokes or limb anatomy.",
+    "Ground strips use a shared edge blend; finite texture repetition remains.",
+    "Counts include derived atlases, lighting layers and review exports, not all independent new paintings."
+  ],
+  "elapsed_seconds": 8.8
+}

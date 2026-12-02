@@ -373,20 +373,12 @@ public static partial class UnderTheCoversExpansion
         UnderTheCoversSlice.SetType(page.description,false,29,TextAlignmentOptions.TopLeft,24);
         UnderTheCoversSlice.SetType(guide.pageCounter,false,23,TextAlignmentOptions.Center,20);
         UnderTheCoversSlice.Box(guide.pageCounter.rectTransform,new Rect(.61f,.85f,.25f,.12f));
-        UnderTheCoversSlice.Box(guide.helpArt.rectTransform,new Rect(.56f,.02f,.38f,.53f));
-        if (guide.secondGesture == null)
-        {
-            var companion = UiFactory.Fill(page.content,"HidePhoneGesture",Color.white);
-            companion.preserveAspect = true;
-            companion.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(Artwork+"Tutorial/swipe-down-v01.png");
-            UnderTheCoversSlice.Box(companion.rectTransform,new Rect(.62f,.45f,.27f,.36f));
-            guide.secondGesture = companion;
-            var adaptive = page.GetComponent<UiAdaptivePage>();
-            var group = UiFactory.Rect(page.content,"CompanionGesture");
-            UiFactory.Stretch(group);
-            companion.transform.SetParent(group,false);
-            adaptive.normalOnly = adaptive.normalOnly.Append(group.gameObject).ToArray();
-        }
+        if (guide.lessonIllustration != null)
+            UnderTheCoversSlice.Box(guide.lessonIllustration.rectTransform,new Rect(.56f,.02f,.38f,.53f));
+        // One illustration per lesson; duplicated room thumbnails are removed in the final pass.
+        foreach (string stale in new[]{"GestureIllustration","CompanionGesture","HidePhoneGesture","IllustrationBounds"})
+            foreach (Transform child in page.content.GetComponentsInChildren<Transform>(true).Where(t=>t.name==stale).ToArray())
+                UnityEngine.Object.DestroyImmediate(child.gameObject);
         page.back.transform.SetAsFirstSibling();
         page.primary.transform.SetAsLastSibling();
         var footer = page.back.transform.parent.GetComponent<GridLayoutGroup>();
@@ -711,27 +703,11 @@ public static partial class UnderTheCoversExpansion
         foreach (string scene in new[]{"GameScene","Night2Scene","Night3Scene"})
         {
             var current=EditorSceneManager.OpenScene("Assets/Scenes/"+scene+".unity");
-            var binder=UnityEngine.Object.FindFirstObjectByType<GameUiBinder>(FindObjectsInactive.Include);
-            var viewport=UnityEngine.Object.FindFirstObjectByType<GameplayViewport>();
             var canvas=UnityEngine.Object.FindFirstObjectByType<UiRoot>();
-            var matte=canvas.transform.Find("ViewportBorders") as RectTransform;
-            if (matte == null) matte=UiFactory.Rect(canvas.transform,"ViewportBorders");
-            UiFactory.Stretch(matte);
-            matte.SetAsFirstSibling();
-            var texture=Sprite("TerminalBedroom").texture;
-            RawImage Border(string name)
-            {
-                var child=matte.Find(name) as RectTransform;
-                if (child==null) child=UiFactory.Rect(matte,name);
-                var image=child.GetComponent<RawImage>() ?? child.gameObject.AddComponent<RawImage>();
-                image.texture=texture;
-                image.color=new Color(.29f,.32f,.38f,1);
-                image.raycastTarget=false;
-                image.enabled=false;
-                return image;
-            }
-            viewport.leftBorder=Border("Left"); viewport.rightBorder=Border("Right");
-            viewport.bottomBorder=Border("Bottom"); viewport.topBorder=Border("Top");
+            // The camera frame is full bleed; the old duplicated room crop is removed from every night.
+            var matte=canvas.transform.Find("ViewportBorders");
+            if (matte != null) UnityEngine.Object.DestroyImmediate(matte.gameObject);
+            var binder=UnityEngine.Object.FindFirstObjectByType<GameUiBinder>(FindObjectsInactive.Include);
             FitHud(binder.pauseAction);
             var flashlight=UnityEngine.Object.FindFirstObjectByType<FlashlightButton>(FindObjectsInactive.Include);
             if (flashlight != null) FitHud(flashlight.GetComponent<Button>());

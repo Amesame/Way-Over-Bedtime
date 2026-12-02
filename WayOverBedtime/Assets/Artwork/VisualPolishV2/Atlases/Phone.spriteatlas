@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Phone
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: Android
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 50
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 21300000, guid: 7160dc11071df7e2d97f2bb31427d5c6, type: 3}
+    - {fileID: 21300000, guid: 1193525244ce83ed1b9f16feef2e54eb, type: 3}
+    - {fileID: 21300000, guid: b24713ad7c2f48efcaa81ebb7e3e5172, type: 3}
+    - {fileID: 21300000, guid: 20b54d675dd8f1fa0b0ca181f8218909, type: 3}
+    - {fileID: 21300000, guid: 5d740444dab126711b643b9d26b3fe98, type: 3}
+    - {fileID: 21300000, guid: 56bb7dfc14e6f68c3bf3aab8f013e6b7, type: 3}
+    - {fileID: 21300000, guid: 491a019019bdebab2983730621b9bda6, type: 3}
+    - {fileID: 21300000, guid: cdb8b46e7d6a56aa1aee9437118ecf5c, type: 3}
+    - {fileID: 21300000, guid: 91e835f7a3cc788fdaf0184cc4bcf16e, type: 3}
+    - {fileID: 21300000, guid: 6fd532fef7dd7a6d89c5647a249e5712, type: 3}
+    - {fileID: 21300000, guid: 77ccc44d4afb8ec3db089d9ad7358672, type: 3}
+    - {fileID: 21300000, guid: 39c05f59614999ce09f322982f664bce, type: 3}
+    - {fileID: 21300000, guid: 36e7811d2797101fdb2034961da7f862, type: 3}
+    - {fileID: 21300000, guid: 503f6743016d64ecf81736fb00dc762e, type: 3}
+    - {fileID: 21300000, guid: 294ea0165f84409939fbd4d377a7e91e, type: 3}
+    - {fileID: 21300000, guid: 2ac3687d7458e7c6cba1b9c3ad294ce2, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 491a019019bdebab2983730621b9bda6: 21300000
+    - 7160dc11071df7e2d97f2bb31427d5c6: 21300000
+    - 1193525244ce83ed1b9f16feef2e54eb: 21300000
+    - 503f6743016d64ecf81736fb00dc762e: 21300000
+    - 5d740444dab126711b643b9d26b3fe98: 21300000
+    - 294ea0165f84409939fbd4d377a7e91e: 21300000
+    - 20b54d675dd8f1fa0b0ca181f8218909: 21300000
+    - 91e835f7a3cc788fdaf0184cc4bcf16e: 21300000
+    - 39c05f59614999ce09f322982f664bce: 21300000
+    - 56bb7dfc14e6f68c3bf3aab8f013e6b7: 21300000
+    - 36e7811d2797101fdb2034961da7f862: 21300000
+    - 77ccc44d4afb8ec3db089d9ad7358672: 21300000
+    - 2ac3687d7458e7c6cba1b9c3ad294ce2: 21300000
+    - b24713ad7c2f48efcaa81ebb7e3e5172: 21300000
+    - cdb8b46e7d6a56aa1aee9437118ecf5c: 21300000
+    - 6fd532fef7dd7a6d89c5647a249e5712: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 491a019019bdebab2983730621b9bda6, type: 3}
+  - {fileID: 21300000, guid: 7160dc11071df7e2d97f2bb31427d5c6, type: 3}
+  - {fileID: 21300000, guid: 1193525244ce83ed1b9f16feef2e54eb, type: 3}
+  - {fileID: 21300000, guid: 503f6743016d64ecf81736fb00dc762e, type: 3}
+  - {fileID: 21300000, guid: 5d740444dab126711b643b9d26b3fe98, type: 3}
+  - {fileID: 21300000, guid: 294ea0165f84409939fbd4d377a7e91e, type: 3}
+  - {fileID: 21300000, guid: 20b54d675dd8f1fa0b0ca181f8218909, type: 3}
+  - {fileID: 21300000, guid: 91e835f7a3cc788fdaf0184cc4bcf16e, type: 3}
+  - {fileID: 21300000, guid: 39c05f59614999ce09f322982f664bce, type: 3}
+  - {fileID: 21300000, guid: 56bb7dfc14e6f68c3bf3aab8f013e6b7, type: 3}
+  - {fileID: 21300000, guid: 36e7811d2797101fdb2034961da7f862, type: 3}
+  - {fileID: 21300000, guid: 77ccc44d4afb8ec3db089d9ad7358672, type: 3}
+  - {fileID: 21300000, guid: 2ac3687d7458e7c6cba1b9c3ad294ce2, type: 3}
+  - {fileID: 21300000, guid: b24713ad7c2f48efcaa81ebb7e3e5172, type: 3}
+  - {fileID: 21300000, guid: cdb8b46e7d6a56aa1aee9437118ecf5c, type: 3}
+  - {fileID: 21300000, guid: 6fd532fef7dd7a6d89c5647a249e5712, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - 04-release
+  - phone-idle-clean
+  - hand-light
+  - 04-release
+  - 02-contact
+  - 05-settle
+  - 01-approach
+  - 06-rest
+  - 02-contact
+  - 03-press
+  - 03-press
+  - 01-approach
+  - 06-rest
+  - 00-rest
+  - 05-settle
+  - 00-rest
+  m_RenderDataMap: {}
+  m_Tag: Phone
+  m_IsVariant: 0

@@ -13,7 +13,6 @@ public sealed class ThreatDirector : MonoBehaviour
 
     [SerializeField] private int nightId = 1;
     [SerializeField] private float leadInSeconds = 4f;
-    [SerializeField] private float doorOpenLeadSeconds = 1.2f;
     [SerializeField] private float inspectionSeconds = 5f;
     [SerializeField] private float fakeDepartureSeconds = 1f;
     [SerializeField] private float recheckSeconds = 3f;
@@ -30,6 +29,7 @@ public sealed class ThreatDirector : MonoBehaviour
     public int FatherSurvivals { get; private set; }
     public int ShadowDefences { get; private set; }
     public float FlashlightProgress { get; private set; }
+    public event System.Action<ThreatKind, bool> EncounterCompleted;
 
     private void Awake()
     {
@@ -94,47 +94,10 @@ public sealed class ThreatDirector : MonoBehaviour
         night.SetPhase(NightPhase.MusicLeadIn);
         if (audio != null)
         {
-            audio.PlaySFX(audio.parentFootstepsClip);
             audio.PlayEnemyMusic(audio.MusicFor(kind));
         }
 
-        bool isDoorThreat = kind == ThreatKind.Mother || kind == ThreatKind.Father;
-        if (isDoorThreat)
-        {
-            float openLead = Mathf.Clamp(doorOpenLeadSeconds, 0f, leadInSeconds);
-            float waitBeforeDoor = Mathf.Max(0f, leadInSeconds - openLead);
-            if (waitBeforeDoor > 0f)
-            {
-                yield return new WaitForSeconds(waitBeforeDoor);
-            }
-
-            while(night.IsPaused && !night.IsTerminal) yield return null;
-            if (night.IsTerminal)
-            {
-                EndEncounter(false, kind);
-                yield break;
-            }
-
-            if (ParentScript.Instance != null)
-            {
-                ParentScript.Instance.SetChecking(true);
-            }
-
-            if (audio != null)
-            {
-                audio.PlaySFX(audio.parentCheckClip);
-                audio.PlaySFX(audio.parentBreatheClip);
-            }
-
-            if (openLead > 0f)
-            {
-                yield return new WaitForSeconds(openLead);
-            }
-        }
-        else
-        {
-            yield return new WaitForSeconds(leadInSeconds);
-        }
+        yield return new WaitForSeconds(leadInSeconds);
         while(night.IsPaused && !night.IsTerminal) yield return null;
 
         if (night.IsTerminal)
@@ -173,10 +136,9 @@ public sealed class ThreatDirector : MonoBehaviour
             parent.SetChecking(true);
         }
 
-        if (audio != null && (audio.EnemySource == null || !audio.EnemySource.isPlaying))
+        if (audio != null)
         {
             audio.PlaySFX(audio.parentCheckClip);
-            audio.PlayEnemyMusic(audio.MusicFor(ThreatKind.Mother));
             audio.PlaySFX(audio.parentBreatheClip);
         }
 
@@ -196,10 +158,9 @@ public sealed class ThreatDirector : MonoBehaviour
             parent.SetChecking(true);
         }
 
-        if (audio != null && (audio.EnemySource == null || !audio.EnemySource.isPlaying))
+        if (audio != null)
         {
             audio.PlaySFX(audio.parentCheckClip);
-            audio.PlayEnemyMusic(audio.MusicFor(ThreatKind.Father));
             audio.PlaySFX(audio.parentBreatheClip);
         }
 
@@ -220,7 +181,6 @@ public sealed class ThreatDirector : MonoBehaviour
 
         if (audio != null)
         {
-            audio.StopEnemyMusic();
             audio.PlaySFX(audio.parentLeaveClip);
         }
 
@@ -241,7 +201,6 @@ public sealed class ThreatDirector : MonoBehaviour
         if (audio != null)
         {
             audio.PlaySFX(audio.parentCheckClip);
-            audio.PlayEnemyMusic(audio.MusicFor(ThreatKind.Father));
             audio.PlaySFX(audio.parentBreatheClip);
         }
 
@@ -271,15 +230,16 @@ public sealed class ThreatDirector : MonoBehaviour
                 && player.GetEyesOpenValue() > 0.1f
                 && player.IsFlashlightHeld;
 
-            held = validFrame ? held + Time.deltaTime : 0f;
+            float step = Mathf.Min(Time.deltaTime, Mathf.Max(0, shadowDefenceSeconds - elapsed));
+            held = validFrame ? held + step : 0f;
             FlashlightProgress = Mathf.Clamp01(held / shadowHoldSeconds);
-            if (held >= shadowHoldSeconds)
+            if (held >= shadowHoldSeconds || Mathf.Approximately(held, shadowHoldSeconds))
             {
                 encounterSurvived = true;
                 yield break;
             }
 
-            elapsed += Time.deltaTime;
+            elapsed += step;
             yield return null;
         }
 

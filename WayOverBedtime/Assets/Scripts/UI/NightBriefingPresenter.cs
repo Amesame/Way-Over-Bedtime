@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,11 +11,7 @@ public sealed class NightBriefingPresenter : MonoBehaviour
     public UiPageView briefing;
     public UiPageView help;
     public TMP_Text pageCounter;
-    public Image helpArt;
-    public Image secondGesture;
-    public Sprite[] gestureArt;
     public Image lessonIllustration;
-    public LessonGestureDemo gestureDemo;
     public Image[] playingMarks;
     public Sprite[] lessonPlates;
     public Sprite[] objectivePlates;
@@ -49,6 +46,7 @@ public sealed class NightBriefingPresenter : MonoBehaviour
             briefing.primary.onClick.AddListener(StartRun);
             if (briefing.back != null) briefing.back.onClick.AddListener(ReturnBeforeNight);
             briefing.secondary.onClick.AddListener(() => OpenHelpFrom(briefing));
+            var view = briefing.GetComponent<NightBriefingView>();
         }
     }
     private void Start()
@@ -60,15 +58,25 @@ public sealed class NightBriefingPresenter : MonoBehaviour
         briefing.description.text = Games[night] + "\n" + Objectives[night];
         var view = briefing.GetComponent<NightBriefingView>();
         view.ShowThreats(night);
-        view.controls.text =
-            (night == 0 ? "Mother: hide the phone. Hold two fingers until normal music returns." : "Parents: hide the phone and hold two fingers. Wait for Mother to leave or Father’s second cue to end.") +
-            (night == 2 ? "\nShadow: phone hidden, eyes open. Hold Flashlight for two seconds." : "");
+        // Threat rows carry the per-threat response; this line is the rule that applies to all of them.
+        view.controls.text = night == 2
+            ? "A second finger closes your eyes and cancels defence."
+            : "Hide phone or close eyes to pause play.";
         briefing.status.text="Sound required";
+        // The enlarged briefing pages carry the same content as the illustrated layout.
+        var large = briefing.GetComponentInChildren<BriefingPages>(true);
+        if (large != null)
+        {
+            large.game = Games[night]; large.objective = Objectives[night]; large.rule = view.controls.text;
+            large.names = NightBriefingView.ThreatNames; large.actions = NightBriefingView.ThreatActions;
+            large.poses = view.threatRows.Where(row => row != null && row.pose != null).Select(row => row.pose.sprite).ToArray();
+            large.overviewPlate = objectivePlates != null && night < objectivePlates.Length ? objectivePlates[night] : gameArt[night];
+            large.Show(0);
+        }
         briefing.illustration.sprite = objectivePlates != null && night < objectivePlates.Length
             ? objectivePlates[night] : gameArt[night];
         briefing.Show();
         new LocalStore().LoadPreferences(out var preferences);
-        if (!preferences.tutorialSeen) OpenHelpFrom(briefing);
     }
     public void ShowHelp(Action onReturn)
     {
@@ -95,15 +103,15 @@ public sealed class NightBriefingPresenter : MonoBehaviour
     {
         help.title.text = HelpTitles[page]; help.description.text = HelpCopy[page];
         pageCounter.text = (page+1) + " / 3";
-        helpArt.sprite = gestureArt[page];
-        if (lessonIllustration != null)
+        if (lessonIllustration != null && lessonPlates != null && page < lessonPlates.Length)
         {
             lessonIllustration.sprite = lessonPlates[page];
-            gestureDemo?.Show(page,lessonPlates[page]);
+            // One illustration per lesson; the frame follows the plate instead of cropping it.
+            if (lessonIllustration.TryGetComponent<AspectRatioFitter>(out var fit))
+                fit.aspectRatio = lessonPlates[page].rect.width / lessonPlates[page].rect.height;
         }
         var scroll = help.description.GetComponentInParent<ScrollRect>(true);
         if (scroll != null) { scroll.StopMovement(); scroll.verticalNormalizedPosition = 1; }
-        if (secondGesture != null) secondGesture.gameObject.SetActive(page == 0);
         for (int i=0;i<musicExamples.Length;i++) musicExamples[i].gameObject.SetActive(page==0 ? i==0 : page==1 ? i==1 || i==2 : i==3);
         help.primary.GetComponentInChildren<TMP_Text>().text = page == 2 ? "Finish" : "Next";
     }
@@ -174,7 +182,8 @@ public sealed class NightBriefingPresenter : MonoBehaviour
     private void SetCueLabel(int index, bool playing)
     {
         var label = musicExamples[index].GetComponentInChildren<TMP_Text>(true);
-        label.text = (playing ? "Stop " : "Play ") + CueNames[index];
+        // The playing stroke carries the state; the caption stays one short word.
+        label.text = CueNames[index];
         if (playingMarks != null && index < playingMarks.Length)
             playingMarks[index].gameObject.SetActive(playing);
     }
