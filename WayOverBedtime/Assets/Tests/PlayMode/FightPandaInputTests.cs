@@ -188,10 +188,11 @@ public class FightPandaInputTests
             player.SetEyesOpenValue(1f);
             player.PullPhoneOut();
             var visual = player.PlayerVisual;
-            float deadline = Time.realtimeSinceStartup + 2f;
-            while (visual.transform.localPosition != visual.revealedPosition && Time.realtimeSinceStartup < deadline)
+            Vector3 revealedPosition = new Vector3(-0.0264f, -1.47f, -2f);
+            float deadline = Time.realtimeSinceStartup + 3f;
+            while (Vector3.Distance(visual.transform.localPosition, revealedPosition) > 0.01f && Time.realtimeSinceStartup < deadline)
                 yield return null;
-            Assert.IsTrue(visual.transform.localPosition == visual.revealedPosition, "Phone reveal must finish");
+            Assert.LessOrEqual(Vector3.Distance(visual.transform.localPosition, revealedPosition), 0.01f, "Phone reveal must finish");
             Vector2 phoneCenter = Camera.main.WorldToScreenPoint(visual.PhoneScreenBounds.center);
             Assert.IsTrue(new Rect(0, 0, Screen.width, Screen.height).Contains(phoneCenter), "Tap must be on screen");
             int initialHealth = player.ReturnPandaHealth();

@@ -127,7 +127,8 @@ public static partial class UnderTheCoversExpansion
         UnderTheCoversSlice.SetType(view.heading,true,38,TextAlignmentOptions.Center,26);
         UnderTheCoversSlice.SetType(view.count,true,114,TextAlignmentOptions.Center,62);
         UnderTheCoversSlice.SetType(view.hint,false,25,TextAlignmentOptions.Center,22);
-        view.hint.text = "Listen for the music";
+        view.hint.text = "";
+        view.hint.gameObject.SetActive(false);
         if (view.transform.Find("CountRule") == null)
             Layer(view.transform,"CountRule","TabRule",new Rect(.39f,.735f,.22f,.008f),0);
     }

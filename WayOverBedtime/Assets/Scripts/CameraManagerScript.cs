@@ -16,12 +16,18 @@ public class CameraManagerScript : MonoBehaviour
         {
             Instance = this;
         }
+
+        animator = GetComponent<Animator>();
+        foreach (var renderer in GetComponentsInChildren<SpriteRenderer>(true))
+        {
+            renderer.enabled = true;
+        }
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        animator = GetComponent<Animator>();
+        if (animator == null) animator = GetComponent<Animator>();
     }
 
     // Update is called once per frame
@@ -32,7 +38,10 @@ public class CameraManagerScript : MonoBehaviour
 
     public void OpenEyelids()
     {
-        if (!animator.GetBool("IsEyeOpen"))
+        if (animator == null) animator = GetComponent<Animator>();
+        if (animator == null) return;
+
+        if (!animator.GetBool("IsEyeOpen") && AudioManagerScript.Instance != null)
         {
             AudioManagerScript.Instance.PlaySFX(AudioManagerScript.Instance.breatheClip2);
         }
@@ -42,7 +51,10 @@ public class CameraManagerScript : MonoBehaviour
     
     public void CloseEyelids()
     {
-        if (animator.GetBool("IsEyeOpen"))
+        if (animator == null) animator = GetComponent<Animator>();
+        if (animator == null) return;
+
+        if (animator.GetBool("IsEyeOpen") && AudioManagerScript.Instance != null)
         {
             AudioManagerScript.Instance.PlaySFX(AudioManagerScript.Instance.breatheClip1);
         }

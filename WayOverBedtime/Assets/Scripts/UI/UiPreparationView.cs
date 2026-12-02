@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-/// <summary>A quiet countdown with separate heading, number and hold guidance.</summary>
+/// <summary>A quiet countdown with separate heading and number.</summary>
 public sealed class UiPreparationView : MonoBehaviour
 {
     public TMP_Text heading;
@@ -12,6 +12,10 @@ public sealed class UiPreparationView : MonoBehaviour
     {
         if(previousCount!=seconds) { previousCount=seconds; count.text=seconds.ToString(); }
         heading.text = resuming ? "Back to the night" : "Get ready";
-        hint.text = resuming ? "The night resumes after the count" : "Listen for the music";
+        if (hint != null)
+        {
+            hint.text = "";
+            hint.gameObject.SetActive(false);
+        }
     }
 }

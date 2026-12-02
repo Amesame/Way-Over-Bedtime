@@ -74,8 +74,6 @@ public static class Night1RoomBuilder
         SetRendererOrder("MainGame/Player/PlayerVisual/ScreenOff", 60);
         SetRendererOrder("MainGame/Player/PlayerVisual/Screen/HealthBar", 62);
         SetRendererOrder("MainGame/Player/PlayerVisual", 55);
-        DisablePlaceholder("Jumpscare/Parent");
-        DisablePlaceholder("Jumpscare/Background (1)");
         DisablePlaceholder("Night1Room/ParentVisual/DoorBackground");
         DisablePlaceholder("Night1Room/ParentVisual/Door");
         AssignMotherIdle();

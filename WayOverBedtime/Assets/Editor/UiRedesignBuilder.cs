@@ -409,8 +409,8 @@ public static class UiRedesignBuilder
         bg.transform.localPosition=surface.center;
         bg.transform.localScale=new Vector3(surface.size.x/bg.sprite.bounds.size.x,surface.size.y/bg.sprite.bounds.size.y,1);
         SetRef(visual,"phoneSurface",surface);
-        if(visual.GetComponent<Animator>()!=null) visual.GetComponent<Animator>().enabled=false;
-        visual.transform.localPosition=visual.hiddenPosition; visual.transform.localRotation=Quaternion.identity;
+        if(visual.GetComponent<Animator>()!=null) visual.GetComponent<Animator>().enabled=true;
+        visual.transform.localPosition=new Vector3(-14.89f,-12.19f,-2f); visual.transform.localRotation=Quaternion.Euler(0,0,45);
         var maskObject=screen.Find("PhoneMask"); if(maskObject==null) maskObject=new GameObject("PhoneMask").transform;
         maskObject.SetParent(screen,false); maskObject.localPosition=surface.center;
         var mask=Ensure<SpriteMask>(maskObject.gameObject); mask.sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/UI/Icons/phone-mask.png");
@@ -513,9 +513,8 @@ public static class UiRedesignBuilder
             defeat.variants[i].SetActive(false);
         }
         overlay.gameObject.SetActive(false);
-        // Full-viewport occlusion is provided by the UI; old moving eyelid sprites cannot cover Pause.
         var eyes=UnityEngine.Object.FindFirstObjectByType<CameraManagerScript>();
-        if(eyes!=null) foreach(var renderer in eyes.GetComponentsInChildren<SpriteRenderer>(true)) renderer.enabled=false;
+        if(eyes!=null) foreach(var renderer in eyes.GetComponentsInChildren<SpriteRenderer>(true)) renderer.enabled=true;
     }
     private static void ConfigurePhoneGame(Transform screen,PhoneScreenSurface surface)
     {

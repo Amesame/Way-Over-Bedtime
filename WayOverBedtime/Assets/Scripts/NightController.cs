@@ -104,8 +104,11 @@ public sealed class NightController : MonoBehaviour
         if (Phase != NightPhase.Menu || IsTerminal) return;
         phaseBeforePause = NightPhase.Playing;
         IsResumingRun = false;
-        AudioManagerScript.Instance?.PauseSessionAudio();
-        BeginPreparation();
+        PreparationCount = 0;
+        Phase = NightPhase.Playing;
+        Time.timeScale = 1;
+        AudioManagerScript.Instance?.ResumeSessionAudio();
+        PhaseChanged?.Invoke(Phase);
     }
 
     public void SetPaused(bool paused)
@@ -324,12 +327,17 @@ public sealed class NightController : MonoBehaviour
             mainGame.SetActive(false);
         }
 
+        bool useJumpScare = jumpScare != null && cause != DefeatCause.Obstacle;
         if (jumpScare != null)
         {
-            jumpScare.SetActive(false);
+            jumpScare.SetActive(useJumpScare);
         }
 
-        FindFirstObjectByType<DefeatPresentation>()?.Show(cause, NightId);
+        if (!useJumpScare)
+        {
+            FindFirstObjectByType<DefeatPresentation>()?.Show(cause, NightId);
+        }
+
         if (tutorialUI != null) tutorialUI.SetActive(false);
 
         if (AudioManagerScript.Instance != null)

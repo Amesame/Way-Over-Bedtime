@@ -32,7 +32,7 @@ public sealed class GameUiBinder : MonoBehaviour
         if (preparing) preparation.Present(night.PreparationCount,night.IsResumingRun);
         bool playing = night != null && night.Phase != NightPhase.Menu && !night.IsTerminal;
         pauseAction.gameObject.SetActive(playing && !UiInputGate.HasModal);
-        eyesOcclusion.SetActive(playing && PlayerScript.Instance != null && PlayerScript.Instance.GetEyesOpenValue() <= .1f);
+        if (eyesOcclusion != null) eyesOcclusion.SetActive(false);
     }
     public void TogglePause() { if (IsPauseVisible) Resume(); else ShowPause(); }
     public void ShowPause()
