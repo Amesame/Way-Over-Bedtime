@@ -28,17 +28,8 @@ public sealed class RunResultPresenter : MonoBehaviour
         choose.onClick.AddListener(() => Leave("ChooseNight"));
         submit.onClick.AddListener(() => Leave("Leaderboard"));
         retrySave.onClick.AddListener(() => { if (run != null) RunResultStore.Save(run); Render(); });
-        help.onClick.AddListener(() =>
-        {
-            if (run == null) return;
-            Navigate(() =>
-            {
-                UiSessionContext.NextMode = WayOverBedtime.Core.RunMode.Practice;
-                UiSessionContext.PracticeFocus = run.defeatCause.ToString();
-                UiSceneTransition.Load(UiSessionContext.SceneForNight(run.night));
-            });
-        });
-        help.GetComponentInChildren<TMP_Text>().text = "Practice";
+        // Practice mode was removed; the result screen keeps retry, submit and night select.
+        help.gameObject.SetActive(false);
         submit.GetComponentInChildren<TMP_Text>().text="Submit time";
         Render();
     }
@@ -98,7 +89,7 @@ public sealed class RunResultPresenter : MonoBehaviour
         submit.gameObject.SetActive(saved && run.mode == WayOverBedtime.Core.RunMode.Standard && run.submissionEligible);
         replay.gameObject.SetActive(valid && run.victory);
         choose.gameObject.SetActive(valid && !(run.victory && (run.night==3 || !saved)));
-        help.gameObject.SetActive(valid && !run.victory);
+        help.gameObject.SetActive(valid && !run.victory && run.defeatCause == WayOverBedtime.Core.DefeatCause.Obstacle);
         view.primary.GetComponentInChildren<TMP_Text>().text = !valid ? "Nights" : !run.victory ? "Retry night" : recommendedNight > 0 ? "Next Night" : "Nights";
         for (int i=0;i<variants.Length;i++) variants[i].SetActive(valid && i == Variant(run));
         if (sceneArtwork != null)

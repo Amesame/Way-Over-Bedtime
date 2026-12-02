@@ -45,12 +45,8 @@ SpriteAtlas:
     secondaryTextureSettings: {}
     variantMultiplier: 1
     packables:
-    - {fileID: 21300000, guid: 14bb3fa94a896b631954b45e16b95b15, type: 3}
-    - {fileID: 21300000, guid: 5ab0b965a6aca64dbbe76bb6fbe85269, type: 3}
-    - {fileID: 21300000, guid: df97d681009d6da978b2942474503a8f, type: 3}
     - {fileID: 21300000, guid: b6da84444898b6bcb8378b1b218de636, type: 3}
     - {fileID: 21300000, guid: 36c39d519fb9df5c4829f5964da271ee, type: 3}
-    - {fileID: 21300000, guid: 010cd1ae204043fe482b5f5db629cf72, type: 3}
     - {fileID: 21300000, guid: 36d57e73de57f284d8165c2330a963c1, type: 3}
     - {fileID: 21300000, guid: 3a0d731157f448221af805b3accee139, type: 3}
     - {fileID: 21300000, guid: 2c4830c30db9cfc39a23a6382f6e677e, type: 3}
@@ -66,52 +62,40 @@ SpriteAtlas:
     packedSpriteRenderDataKeys:
     - 3a0d731157f448221af805b3accee139: 21300000
     - 36c39d519fb9df5c4829f5964da271ee: 21300000
-    - df97d681009d6da978b2942474503a8f: 21300000
     - 64e132a1a809a56ada1b487cb9ec717e: 21300000
     - 36d57e73de57f284d8165c2330a963c1: 21300000
     - 2c4830c30db9cfc39a23a6382f6e677e: 21300000
     - b6da84444898b6bcb8378b1b218de636: 21300000
-    - 5ab0b965a6aca64dbbe76bb6fbe85269: 21300000
     - 7e33a6368ac54cfff8e49a69952d139c: 21300000
-    - 14bb3fa94a896b631954b45e16b95b15: 21300000
     - a4b4377cf6a698f1d8ee6adcd30c7bd9: 21300000
     - ba53b89c0c84386a6aaba6432d4459a8: 21300000
     - 3024910eb92bf8b6e8f04fdae9bc517e: 21300000
     - 4ac97d8ea61a61e39a54494649adf74b: 21300000
-    - 010cd1ae204043fe482b5f5db629cf72: 21300000
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
   - {fileID: 21300000, guid: 3a0d731157f448221af805b3accee139, type: 3}
   - {fileID: 21300000, guid: 36c39d519fb9df5c4829f5964da271ee, type: 3}
-  - {fileID: 21300000, guid: df97d681009d6da978b2942474503a8f, type: 3}
   - {fileID: 21300000, guid: 64e132a1a809a56ada1b487cb9ec717e, type: 3}
   - {fileID: 21300000, guid: 36d57e73de57f284d8165c2330a963c1, type: 3}
   - {fileID: 21300000, guid: 2c4830c30db9cfc39a23a6382f6e677e, type: 3}
   - {fileID: 21300000, guid: b6da84444898b6bcb8378b1b218de636, type: 3}
-  - {fileID: 21300000, guid: 5ab0b965a6aca64dbbe76bb6fbe85269, type: 3}
   - {fileID: 21300000, guid: 7e33a6368ac54cfff8e49a69952d139c, type: 3}
-  - {fileID: 21300000, guid: 14bb3fa94a896b631954b45e16b95b15, type: 3}
   - {fileID: 21300000, guid: a4b4377cf6a698f1d8ee6adcd30c7bd9, type: 3}
   - {fileID: 21300000, guid: ba53b89c0c84386a6aaba6432d4459a8, type: 3}
   - {fileID: 21300000, guid: 3024910eb92bf8b6e8f04fdae9bc517e, type: 3}
   - {fileID: 21300000, guid: 4ac97d8ea61a61e39a54494649adf74b, type: 3}
-  - {fileID: 21300000, guid: 010cd1ae204043fe482b5f5db629cf72, type: 3}
   m_PackedSpriteNamesToIndex:
   - 02
   - quilt-00
-  - DoorOpen
   - moonlight-shaft
   - 01
   - 03
   - collision-01
-  - DoorClosed
   - flashlight-beam
-  - DoorAjar
   - 04
   - moonlight-floor-panes
   - shadow-character-feet
   - room-unlit-base
-  - screen-light-on-hands
   m_RenderDataMap: {}
   m_Tag: Bedroom
   m_IsVariant: 0

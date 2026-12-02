@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 6766757014061719152}
   - component: {fileID: 408586398190829580}
   - component: {fileID: 701159312670334216}
+  - component: {fileID: 833124053326342379}
   m_Layer: 0
   m_Name: Confirmation
   m_TagString: Untagged
@@ -133,39 +134,39 @@ MonoBehaviour:
     large: {x: 0.03, y: 0.03999996, z: 0.94, w: 0.92}
     movesForKeyboard: 0
     keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 3092969794368419373}
-    normal: {x: 0.055, y: 0.72, z: 0.89, w: 0.24}
-    large: {x: 0.055, y: 0.72, z: 0.89, w: 0.24}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 6880763007608050275}
-    normal: {x: 0.06, y: 0.3, z: 0.88, w: 0.39}
-    large: {x: 0.06, y: 0.3, z: 0.88, w: 0.39}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 4602574128699563546}
-    normal: {x: 0.065, y: 0.029999971, z: 0.87, w: 0.25}
-    large: {x: 0.065, y: 0.029999971, z: 0.87, w: 0.25}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 5278306149692728954}
-    normal: {x: 0, y: 0, z: 1, w: 1}
-    large: {x: 0, y: 0, z: 1, w: 1}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 4879364751412493632}
     normal: {x: 0.14, y: 0.11500001, z: 0.72, w: 0.78}
     large: {x: 0.015, y: 0.02000004, z: 0.97, w: 1.04}
     movesForKeyboard: 0
     keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 3856848011142877895}
-    normal: {x: 0, y: 0, z: 0.44, w: 1}
-    large: {x: 0, y: 0, z: 0.44, w: 1}
+  - rect: {fileID: 3092969794368419373}
+    normal: {x: 0.07, y: 0.75, z: 0.86, w: 0.2}
+    large: {x: 0.07, y: 0.75, z: 0.86, w: 0.2}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 6880763007608050275}
+    normal: {x: 0.07, y: 0.23, z: 0.86, w: 0.5}
+    large: {x: 0.07, y: 0.23, z: 0.86, w: 0.5}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 4602574128699563546}
+    normal: {x: 0.07, y: 0.04, z: 0.86, w: 0.16}
+    large: {x: 0.07, y: 0.04, z: 0.86, w: 0.16}
     movesForKeyboard: 0
     keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 3726269343886468870}
-    normal: {x: 0.53, y: 0, z: 0.47, w: 1}
-    large: {x: 0.53, y: 0, z: 0.47, w: 1}
+    normal: {x: 0.54, y: 0, z: 0.44, w: 1}
+    large: {x: 0.54, y: 0, z: 0.44, w: 1}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 3856848011142877895}
+    normal: {x: 0.02, y: 0, z: 0.44, w: 1}
+    large: {x: 0.02, y: 0, z: 0.44, w: 1}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 5278306149692728954}
+    normal: {x: 0.04, y: 0.04, z: 0.92, w: 0.92}
+    large: {x: 0.04, y: 0.04, z: 0.92, w: 0.92}
     movesForKeyboard: 0
     keyboard: {x: 0, y: 0, z: 0, w: 0}
   shortLandscape: []
@@ -175,11 +176,18 @@ MonoBehaviour:
   normalOnly: []
   footer: {fileID: 0}
   footerColumns: 3
+  actionsBottomInset: 0
   width: {fileID: 7210341570469405455}
   normalMaximum: 795
   useTextScaleOnly: 0
   illustratedMinimum: {x: 790, y: 370}
   illustratedLabels: []
+  illustratedStacks: []
+  adaptiveHeader: {fileID: 0}
+  adaptiveBody: {fileID: 0}
+  adaptiveActions: {fileID: 0}
+  headerLabels:
+  - {fileID: 1873590960008557057}
 --- !u!114 &701159312670334216
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -195,6 +203,19 @@ MonoBehaviour:
   content: {fileID: 1596306730185336216}
   light: {fileID: 0}
   presentation: {fileID: 0}
+--- !u!114 &833124053326342379
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200935015108632891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acc6e37a300b1450e99fccfbca68cac4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiRoomBackdrop
+  focalPoint: {x: 0.5, y: 0.5}
 --- !u!1 &613165460749417937
 GameObject:
   m_ObjectHideFlags: 0
@@ -310,8 +331,8 @@ RectTransform:
   - {fileID: 4106497497593593828}
   m_Father: {fileID: 4602574128699563546}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.53, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.54, y: 0}
+  m_AnchorMax: {x: 0.98, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -593,7 +614,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -671,8 +692,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -703,14 +722,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &1483915274354073429
 GameObject:
   m_ObjectHideFlags: 0
@@ -748,7 +763,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -32, y: 0}
+  m_SizeDelta: {x: -24, y: -4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8215725665129360340
 CanvasRenderer:
@@ -787,7 +802,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4291618291
   m_fontColor: {r: 0.9529412, g: 0.8980392, b: 0.8, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -800,7 +815,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -862,7 +877,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4037b0c3b591f4bba8edc85d081a6c0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiText
-  baseSize: 28
+  baseSize: 22
   enlargedBaseSize: 0
   menuText: 1
 --- !u!114 &1668841399558296221
@@ -878,8 +893,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -910,14 +923,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &2764921093274843811
 GameObject:
   m_ObjectHideFlags: 0
@@ -949,8 +958,8 @@ RectTransform:
   - {fileID: 5278306149692728954}
   m_Father: {fileID: 6004580735074187967}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.055, y: 0.72}
-  m_AnchorMax: {x: 0.945, y: 0.96}
+  m_AnchorMin: {x: 0.07, y: 0.75}
+  m_AnchorMax: {x: 0.93, y: 0.95}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -986,8 +995,8 @@ RectTransform:
   - {fileID: 3856848011142877895}
   m_Father: {fileID: 6004580735074187967}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.065, y: 0.029999971}
-  m_AnchorMax: {x: 0.935, y: 0.27999997}
+  m_AnchorMin: {x: 0.07, y: 0.04}
+  m_AnchorMax: {x: 0.93, y: 0.19999999}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -1029,7 +1038,7 @@ RectTransform:
   m_AnchorMin: {x: 0.14, y: 0.15999997}
   m_AnchorMax: {x: 0.86, y: 0.84000003}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: -1272.64, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &7210341570469405455
 MonoBehaviour:
@@ -1126,8 +1135,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5092634304888687148}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.06, y: 0.3}
-  m_AnchorMax: {x: 0.94, y: 0.95}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -1181,7 +1190,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -1259,8 +1268,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -1291,14 +1298,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &5116318509021701810
 GameObject:
   m_ObjectHideFlags: 0
@@ -1339,8 +1342,8 @@ RectTransform:
   - {fileID: 4071063992553901999}
   m_Father: {fileID: 4602574128699563546}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0.44, y: 1}
+  m_AnchorMin: {x: 0.02, y: 0}
+  m_AnchorMax: {x: 0.46, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -1618,7 +1621,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 2841169357536051902}
   m_Direction: 2
   m_Value: 0
-  m_Size: 0.2
+  m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -1660,7 +1663,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -32, y: 0}
+  m_SizeDelta: {x: -24, y: -4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &186017929656957400
 CanvasRenderer:
@@ -1699,7 +1702,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4281342752
   m_fontColor: {r: 0.1254902, g: 0.105882354, b: 0.1882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -1712,7 +1715,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -1774,7 +1777,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4037b0c3b591f4bba8edc85d081a6c0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiText
-  baseSize: 28
+  baseSize: 22
   enlargedBaseSize: 0
   menuText: 1
 --- !u!114 &2086244161085529601
@@ -1790,8 +1793,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -1822,14 +1823,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &6138106628338431352
 GameObject:
   m_ObjectHideFlags: 0
@@ -2041,8 +2038,8 @@ RectTransform:
   - {fileID: 7009540450989449601}
   m_Father: {fileID: 6004580735074187967}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.06, y: 0.3}
-  m_AnchorMax: {x: 0.94, y: 0.69}
+  m_AnchorMin: {x: 0.07, y: 0.23}
+  m_AnchorMax: {x: 0.93, y: 0.73}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2125,6 +2122,7 @@ GameObject:
   - component: {fileID: 4879364751412493632}
   - component: {fileID: 1153422975492763735}
   - component: {fileID: 4477871673906305257}
+  - component: {fileID: 8285711670492040739}
   m_Layer: 0
   m_Name: ModalPaper
   m_TagString: Untagged
@@ -2172,15 +2170,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.58, g: 0.52, b: 0.66, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 0f5681258d9f961fab6b3cbef3a53961, type: 3}
-  m_Type: 1
+  m_Sprite: {fileID: 0}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -2189,6 +2187,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8285711670492040739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6647229377903396086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bce960c9aeb9ab21189522e654276d48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::StorybookPanel
+  style: {fileID: 11400000, guid: cdbe80461802b9b37af0e9ad7e447b94, type: 2}
 --- !u!1 &7080887799186031342
 GameObject:
   m_ObjectHideFlags: 0
@@ -2539,8 +2550,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 3092969794368419373}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.04, y: 0.04}
+  m_AnchorMax: {x: 0.96000004, y: 0.96000004}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2581,7 +2592,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4292012532
   m_fontColor: {r: 0.95686275, g: 0.9137255, b: 0.8235294, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -2594,7 +2605,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -2656,8 +2667,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4037b0c3b591f4bba8edc85d081a6c0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiText
-  baseSize: 45
-  enlargedBaseSize: 30
+  baseSize: 30
+  enlargedBaseSize: 0
   menuText: 1
 --- !u!114 &6363058954095633761
 MonoBehaviour:
@@ -2672,8 +2683,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -2704,11 +2713,7 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on

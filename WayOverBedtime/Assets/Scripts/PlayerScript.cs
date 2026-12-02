@@ -161,13 +161,5 @@ public class PlayerScript : MonoBehaviour
         return pandaHealth;
     }
 
-    public void ResetPracticeExercise()
-    {
-        pandaHealth = 60;
-        cooldownRemaining = 0;
-        canAttack = true;
-        SetFlashlightHeld(false);
-        playerVisual.SetPandaHealth(1);
-        playerVisual.SetGameUIToNormal();
-    }
+    
 }

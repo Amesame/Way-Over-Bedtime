@@ -50,29 +50,46 @@ public static partial class VisualPolishV2Builder
     }
     private static void Gameplay(int night)
     {
+        // A control rebuilt by an earlier pass left its icon directly on the safe area; the stray
+        // glyph renders at screen size over the room.
+        var ui = Object.FindFirstObjectByType<UiRoot>(FindObjectsInactive.Include);
+        var safe = ui != null ? ui.transform.Find("SafeArea") : null;
+        if (safe != null)
+            foreach (var orphan in safe.Cast<Transform>().ToArray())
+                if (orphan.name == "CornerIcon" || orphan.name == "FlashlightIcon" || orphan.name == "Label")
+                    Object.DestroyImmediate(orphan.gameObject);
         var room = GameObject.Find("Night1Room").transform;
-        Layer(room, "RoomBase", "assets/supplemental/effects/room-unlit-base.png", Vector3.zero, Width, -100);
+        // One registration for every painted room layer, including the door and whoever stands behind it.
+        var roomBase = Layer(room, "RoomBase", "assets/supplemental/effects/room-unlit-base.png", Vector3.zero, Width, -100);
         foreach (string old in new[] { "Curtain", "BedsideProps" })
         { var child = room.Find(old); if (child != null) child.gameObject.SetActive(false); }
         Layer(room, "MoonlightV2", "assets/supplemental/effects/moonlight-shaft.png", Vector3.zero, Width, -96);
         Layer(room, "FloorLightV2", "assets/supplemental/effects/moonlight-floor-panes.png", Vector3.zero, Width, -95);
-        Layer(room, "Blanket", "assets/complete-edition/room/quilt-00.png", Vector3.zero, Width, 50);
-        var light = Layer(room, "PhoneLight", "assets/complete-edition/room/screen-light-on-hands.png", Vector3.zero, Width, 58);
-        Ensure<PhoneLightBinding>(light.gameObject);
-        light.color = new Color(1, 1, 1, 0); light.enabled = false;
+        // The quilt's painted content is inset inside its canvas; scale by the content, not the frame,
+        // and drop it until the fabric meets the bottom edge instead of floating above it.
+        var quilt = Layer(room, "Blanket", "assets/complete-edition/room/quilt-00.png", Vector3.zero, 19.56f, 50);
+        quilt.transform.localPosition = new Vector3(0f, .254f, 0f);
         var beam = Layer(room, "FlashlightBeamV2", "assets/supplemental/effects/flashlight-beam.png", Vector3.zero, Width, 20);
         var bedroom = Ensure<BedroomLayers>(room.gameObject); bedroom.flashlightBeam = beam;
         beam.enabled = false;
+        // The doorway, its casing and its perspective are already painted into the room. The door
+        // is pre-warped onto that aperture on a full-room canvas, so it lines up pixel for pixel
+        // and carries the same perspective in the closed, ajar and open states.
         var door = room.Find("Door").GetComponent<SpriteRenderer>();
-        door.sprite = Art("assets/base/DoorClosed.png");
-        door.transform.localScale = Vector3.one * (6.4f / door.sprite.bounds.size.y);
-        door.transform.localPosition = Pixel(1350, 732);
+        var closed = DoorOverlay("RoomDoorClosed");
+        door.sprite = closed;
+        door.color = Color.white;
+        door.maskInteraction = SpriteMaskInteraction.None;
+        door.transform.localPosition = Vector3.zero;
+        door.transform.localScale = roomBase.transform.localScale;
+        var maskHost = room.Find("DoorMask");
+        if (maskHost != null) UnityEngine.Object.DestroyImmediate(maskHost.gameObject);
         var parent = Object.FindFirstObjectByType<ParentVisualScript>();
-        Set(parent, "doorClosedSprite", Art("assets/base/DoorClosed.png"));
-        Set(parent, "doorAjarSprite", Art("assets/base/DoorAjar.png"));
-        Set(parent, "doorOpenSprite", Art("assets/base/DoorOpen.png"));
+        Adopt(room, parent.transform, Pixel(1340, 725));
+        Set(parent, "doorClosedSprite", closed);
+        Set(parent, "doorAjarSprite", DoorOverlay("RoomDoorAjar"));
+        Set(parent, "doorOpenSprite", DoorOverlay("RoomDoorOpen"));
         parent.GetComponent<SpriteRenderer>().sprite = Art("assets/complete-edition/threats-results/poses/mother/01-lean.png");
-        parent.transform.localPosition = Pixel(1340, 725);
         parent.transform.localScale = Vector3.one * (5.2f / parent.GetComponent<SpriteRenderer>().sprite.bounds.size.y);
         if (parent.GetComponent<Animator>() != null) parent.GetComponent<Animator>().enabled = false;
 
@@ -80,7 +97,9 @@ public static partial class VisualPolishV2Builder
         var painted = visual.GetComponent<SpriteRenderer>();
         painted.sprite = Art("assets/complete-edition/room/phone-idle-clean.png"); painted.color = Color.white;
         painted.sortingOrder = 71;
-        visual.transform.localScale = Vector3.one * (Width / painted.sprite.bounds.size.x * .95f);
+        // The phone and its hand are one full-canvas painting: scale the canvas, never the wrist.
+        var presentation = PhonePresentation(visual);
+        visual.transform.localScale = Vector3.one;
         visual.transform.localRotation = Quaternion.identity;
         visual.revealedPosition = new Vector3(0, -.25f, -2);
         visual.hiddenPosition = new Vector3(0, -12, -2);
@@ -93,8 +112,11 @@ public static partial class VisualPolishV2Builder
         var surface = screen.GetComponent<PhoneScreenSurface>();
         surface.size = new Vector2(10.16f, 4.27f);
         surface.thumbExclusion = new Vector2(.10f, .27f);
+        surface.cornerRadius = .12f;
         surface.center = new Vector2(((309 + 1325) * .5f - 836) / 100, (470.5f - (248 + 675) * .5f) / 100);
+        var glass = UiRedesignBuilder.BuildPhoneMask();
         var mask = screen.GetComponentInChildren<SpriteMask>(true);
+        mask.sprite = glass;
         mask.transform.localPosition = surface.center;
         mask.transform.localScale = new Vector3(surface.size.x / mask.sprite.bounds.size.x, surface.size.y / mask.sprite.bounds.size.y, 1);
         mask.backSortingOrder = 59; mask.frontSortingOrder = 70;
@@ -104,20 +126,75 @@ public static partial class VisualPolishV2Builder
         if (off != null)
         {
             var sr = off.GetComponent<SpriteRenderer>();
-            sr.transform.localPosition = surface.center; sr.transform.localScale = new Vector3(surface.size.x / sr.sprite.bounds.size.x, surface.size.y / sr.sprite.bounds.size.y, 1);
+            // The bezel and the hit test share one rounded outline; the glass never looks square-cut.
+            sr.sprite = glass; sr.color = Color.black;
+            sr.transform.localPosition = surface.center;
+            sr.transform.localScale = new Vector3(surface.size.x / sr.sprite.bounds.size.x, surface.size.y / sr.sprite.bounds.size.y, 1);
+            sr.sortingOrder = 60;
         }
+        HandLight(visual.transform);
         if (night == 1) Fight(screen, surface);
         else if (night == 2) Jump(screen, surface);
         else Lane(screen, surface);
         Hud(screen, surface, night);
-        Threats();
-        Practice();
+        Threats(room);
         foreach (var renderer in room.GetComponentsInChildren<SpriteRenderer>(true)) renderer.sharedMaterial = PaintedMaterial();
         foreach (var renderer in visual.GetComponentsInChildren<SpriteRenderer>(true)) renderer.sharedMaterial = PaintedMaterial();
         var viewport = Camera.main.GetComponent<GameplayViewport>();
         if (viewport != null)
-            foreach (var border in new[] { viewport.leftBorder, viewport.rightBorder, viewport.topBorder, viewport.bottomBorder })
-                if (border != null) border.texture = AssetDatabase.LoadAssetAtPath<Texture2D>(AssetDatabase.GetAssetPath(Art("assets/supplemental/effects/room-unlit-base.png")));
+        {
+            viewport.roomRoot = room;
+            viewport.phonePresentationRoot = presentation;
+            viewport.MeasureReference();
+        }
+    }
+    /// <summary>Room members keep their painted offsets; only the shared room transform scales them.</summary>
+    private static void Adopt(Transform room, Transform member, Vector3 localPosition)
+    {
+        if (member.parent != room) member.SetParent(room, false);
+        member.localPosition = localPosition;
+        member.localRotation = Quaternion.identity;
+    }
+    /// <summary>The phone presentation root sits outside the reveal animation; only its children move.</summary>
+    private static Transform PhonePresentation(PlayerVisualScript visual)
+    {
+        // Re-authoring must not nest a root inside itself: a previous pass already moved the
+        // visual under the root, so parent is the root and Find("PhonePresentationRoot") misses it.
+        Transform top = null;
+        for (var t = visual.transform; t != null; t = t.parent)
+            if (t.name == "PhonePresentationRoot" && (t.parent == null || t.parent.name != "PhonePresentationRoot"))
+                top = t;
+        var parent = top != null ? top.parent : visual.transform.parent;
+        if (top == null)
+        {
+            var existing = parent.Find("PhonePresentationRoot");
+            top = existing != null ? existing : new GameObject("PhonePresentationRoot").transform;
+        }
+        if (top.parent != parent) top.SetParent(parent, false);
+        if (visual.transform.parent != top) visual.transform.SetParent(top, false);
+        // Lift surviving content out of stale inner roots, then drop them.
+        for (int i = top.childCount - 1; i >= 0; i--)
+        {
+            var child = top.GetChild(i);
+            if (child == visual.transform || child.name != "PhonePresentationRoot") continue;
+            foreach (var nested in child.GetComponentsInChildren<Transform>(true))
+                if (nested != child && nested.name != "PhonePresentationRoot")
+                    nested.SetParent(top, true);
+            UnityEngine.Object.DestroyImmediate(child.gameObject);
+        }
+        top.localPosition = Vector3.zero; top.localRotation = Quaternion.identity; top.localScale = Vector3.one;
+        visual.transform.localPosition = visual.hiddenPosition;
+        return top;
+    }
+    /// <summary>The glow rides the phone so it lights the hand instead of rimming a rectangle behind it.</summary>
+    private static void HandLight(Transform phone)
+    {
+        var stale = GameObject.Find("Night1Room")?.transform.Find("PhoneLight");
+        if (stale != null) Object.DestroyImmediate(stale.gameObject);
+        var renderer = Layer(phone, "PhoneLight", "derived/phone/hand-light.png", Vector3.zero, 1672f / 100f, 72);
+        renderer.transform.localScale = Vector3.one;
+        Ensure<PhoneLightBinding>(renderer.gameObject);
+        renderer.color = new Color(1, 1, 1, 0); renderer.enabled = false;
     }
     private static void Fight(Transform screen, PhoneScreenSurface surface)
     {
@@ -217,8 +294,108 @@ public static partial class VisualPolishV2Builder
             hud.counter.color = hud.readiness.color = UiTheme.Production.paper;
             foreach (var text in header.GetComponentsInChildren<TMP_Text>(true)) text.fontSize = text.GetComponent<UiText>() != null ? text.GetComponent<UiText>().baseSize : 24;
         }
+        // Pause and Flashlight sit in the safe corners and never grow past their authored size.
+        var binder = Object.FindFirstObjectByType<GameUiBinder>(FindObjectsInactive.Include);
+        if (binder != null && binder.pauseAction != null) Corner(binder.pauseAction, false, "assets/ui/icons/256/pause.png");
+        var presenter = Object.FindFirstObjectByType<NightHudPresenter>(FindObjectsInactive.Include);
+        var flashlightButton = Object.FindFirstObjectByType<FlashlightButton>(FindObjectsInactive.Include);
+        if (flashlightButton == null && night == 3)
+        {
+            flashlightButton = RepairFlashlight(binder);
+            if (presenter != null && flashlightButton != null)
+                presenter.flashlightLabel = flashlightButton.GetComponentInChildren<TMP_Text>(true);
+        }
+        if (flashlightButton != null) Corner(flashlightButton.GetComponent<Button>(), true, "assets/ui/icons/256/flashlight.png");
+        if (presenter != null && presenter.flashlightLabel != null) presenter.flashlightLabel.text = "";
     }
-    private static void Threats()
+    /// <summary>
+    /// A stripped control takes its children with it. Rebuild the corner and clear the plate and caption
+    /// it had lifted onto the safe area, which would otherwise cover the room.
+    /// </summary>
+    private static FlashlightButton RepairFlashlight(GameUiBinder binder)
+    {
+        var safe = binder != null ? binder.transform.parent as RectTransform : null;
+        if (safe == null)
+        {
+            var ui = Object.FindFirstObjectByType<UiRoot>(FindObjectsInactive.Include);
+            safe = ui != null ? ui.transform.Find("SafeArea") as RectTransform : null;
+        }
+        if (safe == null) return null;
+        foreach (var orphan in safe.Cast<Transform>()
+            .Where(child => child.name == "ActionSlip" || child.name == "Label").ToArray())
+            Object.DestroyImmediate(orphan.gameObject);
+        var host = new GameObject("FlashlightHud", typeof(RectTransform), typeof(Image), typeof(Button), typeof(UiTouchTarget));
+        host.transform.SetParent(safe, false);
+        var plate = host.GetComponent<Image>();
+        plate.sprite = TrimmedSlice("assets/ui/controls/secondary/normal.png"); plate.type = Image.Type.Sliced;
+        plate.pixelsPerUnitMultiplier = 1; plate.color = Color.white;
+        var button = host.AddComponent<FlashlightButton>();
+        UiFactory.Text(host.transform, "Label", "", 20);
+        UiFactory.Fill(host.transform, "CornerIcon", Color.white);
+        var shadow = Object.FindFirstObjectByType<ShadowFlashlightHud>(FindObjectsInactive.Include);
+        if (shadow != null)
+        {
+            var data = new SerializedObject(shadow);
+            data.FindProperty("flashlightButton").objectReferenceValue = host;
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+        return button;
+    }
+
+    /// <summary>One 64x48 dp corner target with a 12 dp inset; a symbol carries the meaning, not a sentence.</summary>
+    private static void Corner(Button button, bool right, string iconPath)
+    {
+        var rect = (RectTransform)button.transform;
+        rect.anchorMin = rect.anchorMax = new Vector2(right ? 1 : 0, 1);
+        rect.pivot = new Vector2(right ? 1 : 0, 1);
+        rect.anchoredPosition = new Vector2(right ? -12 : 12, -12);
+        rect.sizeDelta = new Vector2(64, 48);
+        // The canvas unit is only a dp at the reference density; the runtime keeps the physical size.
+        var target = Ensure<UiDpTarget>(button.gameObject);
+        target.size = new Vector2(64, 48); target.inset = new Vector2(12, 12); target.right = right; target.top = true;
+        button.GetComponent<UiTouchTarget>().fitStandaloneCaption = false;
+        var label = button.GetComponentInChildren<TMP_Text>(true);
+        var symbol = button.transform.Find("CornerIcon") as RectTransform;
+        if (symbol == null)
+        {
+            var created = UiFactory.Fill(button.transform, "CornerIcon", Color.white);
+            symbol = created.rectTransform;
+        }
+        var symbolImage = symbol.GetComponent<Image>();
+        symbolImage.sprite = Art(iconPath); symbolImage.preserveAspect = true; symbolImage.raycastTarget = false;
+        symbolImage.color = UiTheme.Production.paper;
+        var oldFlashlight = button.transform.Find("FlashlightIcon");
+        if (oldFlashlight != null) oldFlashlight.gameObject.SetActive(false);
+        // A rebuilt corner has no plate of its own; a bare Image would read as a white chip.
+        if (right)
+        {
+            var plate = button.GetComponent<Image>();
+            if (plate != null && plate.sprite == null)
+            {
+                plate.sprite = TrimmedSlice("assets/ui/controls/secondary/normal.png");
+                plate.type = Image.Type.Sliced; plate.pixelsPerUnitMultiplier = 1; plate.color = Color.white;
+            }
+        }
+        if (label == null) { Box(symbol, new Rect(.28f, .18f, .44f, .64f)); return; }
+        label.textWrappingMode = TextWrappingModes.NoWrap;
+        label.enableAutoSizing = false;
+        if (label.TryGetComponent<UiText>(out var metrics)) { metrics.baseSize = 20; metrics.enlargedBaseSize = 0; }
+        if (!right)
+        {
+            // Pause is a symbol only; its caption would be a second label for the same state.
+            label.gameObject.SetActive(false);
+            Box(symbol, new Rect(.24f, .16f, .52f, .68f));
+            return;
+        }
+        // Flashlight reads as a centred symbol when idle; the caption only appears for live state.
+        label.alignment = TextAlignmentOptions.Center;
+        label.rectTransform.anchorMin = new Vector2(.42f, .08f);
+        label.rectTransform.anchorMax = new Vector2(1f, .92f);
+        label.rectTransform.offsetMin = label.rectTransform.offsetMax = Vector2.zero;
+        var corner = Ensure<UiCornerGlyph>(button.gameObject);
+        corner.glyph = symbol; corner.caption = label; corner.idleSize = 32; corner.activeSize = 22;
+    }
+    private static void Threats(Transform room)
     {
         var threats = Object.FindFirstObjectByType<ThreatPresentation>();
         threats.mother = Art("assets/complete-edition/threats-results/poses/mother/01-lean.png"); threats.father = Art("assets/complete-edition/threats-results/poses/father/01-inspect.png"); threats.shadow = Art("assets/complete-edition/threats-results/poses/shadow/01-advance.png");
@@ -227,15 +404,23 @@ public static partial class VisualPolishV2Builder
         threats.motherActing = PoseSequence("mother"); threats.fatherActing = PoseSequence("father"); threats.shadowActing = PoseSequence("shadow");
         threats.target.sprite = threats.shadow; threats.target.sharedMaterial = PaintedMaterial();
         threats.target.transform.localScale = Vector3.one * (5.4f / threats.shadow.bounds.size.y);
-        threats.target.transform.position = Pixel(1080, 730);
+        // Shadow stands inside the room so the shared cover keeps it beside the door.
+        Adopt(room, threats.target.transform, Pixel(1080, 730));
         var defeat = Object.FindFirstObjectByType<DefeatPresentation>();
         if (defeat != null)
         {
             foreach (var variant in defeat.variants) ApplyUi(variant);
             var existing = defeat.overlay.transform.Find("PaintedEncounterV2");
             var backdrop = existing != null ? existing.GetComponent<Image>() : UiFactory.Fill(defeat.overlay.transform, "PaintedEncounterV2", Color.white);
-            UiFactory.Stretch(backdrop.rectTransform); backdrop.preserveAspect = true;
+            UiFactory.Stretch(backdrop.rectTransform);
+            // One scene plate covers the frame; the old room layers behind it would double the drawing.
+            backdrop.type = Image.Type.Simple; backdrop.preserveAspect = false;
             var roomLayer = defeat.overlay.transform.Find("TerminalMoonlight");
+            if (roomLayer != null) roomLayer.gameObject.SetActive(false);
+            var dawn = defeat.overlay.transform.Find("DawnRoom");
+            if (dawn != null) dawn.gameObject.SetActive(false);
+            var scenePlate = backdrop.GetComponent<UiRoomBackdrop>() ?? backdrop.gameObject.AddComponent<UiRoomBackdrop>();
+            scenePlate.focalPoint = new Vector2(.5f, .62f);
             backdrop.transform.SetSiblingIndex(roomLayer != null ? roomLayer.GetSiblingIndex() + 1 : 0);
             defeat.sceneArtwork = backdrop;
             defeat.scenePlates = new[] { "jumpscares/mother-pillow-jumpscare", "jumpscares/father-pillow-jumpscare", "jumpscares/shadow-pillow-jumpscare", "results/jump-miss", "results/lane-miss" }
@@ -260,65 +445,5 @@ public static partial class VisualPolishV2Builder
         string prefix = "assets/complete-edition/threats-results/poses/" + kind + "/";
         return Frames(catalog.entries.Where(e => e.source.StartsWith(prefix, StringComparison.Ordinal)).Select(e => e.source).OrderBy(p => p).ToArray(), .35f);
     }
-    private static void Practice()
-    {
-        var ui = Object.FindFirstObjectByType<UiRoot>(); var safe = ui.safeArea;
-        var old = safe.Find("PracticePresentation");
-        if (old != null)
-        {
-            var previous = old.GetComponent<PracticeController>();
-            previous.hint.transform.parent.gameObject.SetActive(false);
-            previous.coaching.gameObject.SetActive(false); previous.sheet.Hide();
-            StylePractice(previous);
-            return;
-        }
-        var root = UiFactory.Rect(safe, "PracticePresentation"); UiFactory.Stretch(root);
-        var controller = root.gameObject.AddComponent<PracticeController>();
-        var banner = UiFactory.Fill(root, "PracticeBanner", new Color(.12f, .10f, .18f, .95f));
-        Box(banner.rectTransform, new Rect(.19f, .84f, .59f, .14f));
-        controller.hint = UiFactory.Text(banner.transform, "Instruction", "PRACTICE", 24);
-        UiFactory.Stretch(controller.hint.rectTransform); controller.hint.margin = new Vector4(16, 6, 16, 6);
-        controller.hint.GetComponent<UiText>().menuText = false;
-        controller.coaching = UiFactory.Button(root, "Coaching", "Coaching: on"); Box((RectTransform)controller.coaching.transform, new Rect(.39f, .015f, .24f, .09f));
-        var pageRoot = UiFactory.Fill(root, "PracticeSheet", new Color(.09f, .07f, .14f, .98f)); UiFactory.Stretch(pageRoot.rectTransform);
-        var page = pageRoot.gameObject.AddComponent<UiPageView>(); pageRoot.gameObject.AddComponent<UiModal>();
-        var scrollRoot = UiFactory.Rect(pageRoot.transform, "ReadingArea"); Box(scrollRoot, new Rect(.10f, .25f, .80f, .67f));
-        var scroll = UiFactory.Scroll(scrollRoot, "LessonReading", out var content);
-        page.title = UiFactory.Text(content, "Title", "Practice", 40, true); UiFactory.Layout(page.title.gameObject, 100);
-        page.description = UiFactory.Text(content, "Lesson", "", 28); UiFactory.Layout(page.description.gameObject, 250);
-        page.primary = UiFactory.Button(pageRoot.transform, "Continue", "Continue", true); Box((RectTransform)page.primary.transform, new Rect(.66f, .07f, .25f, .13f));
-        page.secondary = UiFactory.Button(pageRoot.transform, "Repeat", "Repeat practice"); Box((RectTransform)page.secondary.transform, new Rect(.365f, .07f, .27f, .13f));
-        page.back = UiFactory.Button(pageRoot.transform, "Nights", "Nights"); Box((RectTransform)page.back.transform, new Rect(.09f, .07f, .25f, .13f));
-        controller.sheet = page; pageRoot.gameObject.SetActive(false);
-        banner.gameObject.SetActive(false); controller.coaching.gameObject.SetActive(false);
-        foreach (var button in root.GetComponentsInChildren<Button>(true)) Dress(button);
-        StylePractice(controller);
-    }
-    private static void StylePractice(PracticeController controller)
-    {
-        Box((RectTransform)controller.hint.transform.parent, new Rect(.28f, .60f, .70f, .20f));
-        Box((RectTransform)controller.sheet.primary.transform, new Rect(.66f, .035f, .25f, .19f));
-        Box((RectTransform)controller.sheet.secondary.transform, new Rect(.365f, .035f, .27f, .19f));
-        Box((RectTransform)controller.sheet.back.transform, new Rect(.09f, .035f, .25f, .19f));
-        foreach (var button in controller.GetComponentsInChildren<Button>(true))
-        {
-            bool primary = button == controller.sheet.primary;
-            var image = button.GetComponent<Image>();
-            image.sprite = primary ? UiTheme.Production.primaryPaper : UiTheme.Production.secondaryPaper;
-            image.color = Color.white;
-            var label = button.GetComponentInChildren<TMP_Text>(true); label.color = primary ? UiTheme.Production.ink : UiTheme.Production.paper;
-            label.rectTransform.offsetMin = new Vector2(16, 0);
-            label.rectTransform.offsetMax = new Vector2(-16, 0);
-            Compact(label); Dress(button);
-        }
-        foreach (var text in new[] { controller.sheet.title, controller.sheet.description })
-        {
-            var element = text.GetComponent<LayoutElement>();
-            if (element != null) element.preferredHeight = -1;
-        }
-        var rect = (RectTransform)controller.coaching.transform;
-        rect.anchorMin = rect.anchorMax = new Vector2(0, 1); rect.pivot = new Vector2(0, 1);
-        rect.sizeDelta = new Vector2(220, 72); rect.anchoredPosition = new Vector2(24, -160);
-        controller.coaching.GetComponent<UiTouchTarget>().fitStandaloneCaption = true;
-    }
+
 }

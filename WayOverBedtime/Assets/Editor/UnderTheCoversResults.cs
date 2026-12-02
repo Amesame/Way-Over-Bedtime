@@ -72,7 +72,7 @@ public static partial class UnderTheCoversExpansion
         adaptive.normalMaximum = 1360;
         PlaceRegion(page,Descendant(page,"ScreenFrame"),new Rect(0,.01f,1,.98f));
         PlaceRegion(page,Descendant(page,"Header"),new Rect(.05f,.047f,.48f,.217f),new Rect(.04f,0,.62f,.25f));
-        PlaceRegion(page,page.kicker,new Rect(.018f,.07f,.90f,.33f), new Rect(.018f,-.018f,.90f,.48f));
+        PlaceRegion(page,page.kicker,new Rect(.018f,.17f,.90f,.22f), new Rect(.018f,.09f,.90f,.30f));
         PlaceRegion(page,page.title,new Rect(.012f,.40f,.98f,.60f), new Rect(.012f,.448f,.98f,.54f));
         UnderTheCoversSlice.SetType(page.title,true,56,TextAlignmentOptions.MidlineLeft,33);
         UnderTheCoversSlice.SetType(page.kicker,false,26,TextAlignmentOptions.MidlineLeft,22);

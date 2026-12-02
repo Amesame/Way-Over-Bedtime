@@ -441,12 +441,6 @@ public sealed class MobileGestureManager : MonoBehaviour
 
     private bool IsSwipeOriginAllowedForPhone(Vector2 startPos)
     {
-        if (PlayerScript.Instance != null && PlayerScript.Instance.IsHoldingPhone())
-        {
-            // When holding the phone, putting it away via swipe down is always allowed
-            return true;
-        }
-
         if (PlayerScript.Instance != null && PlayerScript.Instance.PlayerVisual != null && Camera.main != null)
         {
             float camDist = Mathf.Abs(Camera.main.transform.position.z);

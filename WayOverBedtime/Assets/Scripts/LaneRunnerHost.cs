@@ -104,12 +104,7 @@ public sealed class LaneRunnerHost : MonoBehaviour
         return Model != null && Model.TryMove(direction);
     }
 
-    public void ResetPracticeExercise()
-    {
-        Model.Reset(); displayedLane = Model.CurrentLane;
-        transition = new PandaLaneTransition(LanePosition(displayedLane));
-        bankTime = 1f; UpdateView();
-    }
+    
 
     private void UpdateView()
     {

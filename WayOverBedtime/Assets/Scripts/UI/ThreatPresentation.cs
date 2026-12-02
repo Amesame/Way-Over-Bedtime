@@ -24,7 +24,12 @@ public sealed class ThreatPresentation : MonoBehaviour
     {
         parentVisual=FindFirstObjectByType<ParentVisualScript>();
         var renderer=parentVisual!=null ? parentVisual.GetComponent<SpriteRenderer>() : null;
-        if(renderer!=null && renderer.sprite!=null) { parentHeight=renderer.sprite.bounds.size.y*renderer.transform.lossyScale.y; parentScale=renderer.transform.localScale; }
+        if(renderer!=null && renderer.sprite!=null)
+        {
+            // Measure in the room's local space: the shared room cover scales the whole parent group.
+            parentHeight=renderer.sprite.bounds.size.y*renderer.transform.localScale.y;
+            parentScale=renderer.transform.localScale;
+        }
     }
     private void LateUpdate()
     {

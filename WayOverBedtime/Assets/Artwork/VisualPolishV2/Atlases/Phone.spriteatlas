@@ -46,6 +46,7 @@ SpriteAtlas:
     variantMultiplier: 1
     packables:
     - {fileID: 21300000, guid: 7160dc11071df7e2d97f2bb31427d5c6, type: 3}
+    - {fileID: 21300000, guid: 1193525244ce83ed1b9f16feef2e54eb, type: 3}
     - {fileID: 21300000, guid: b24713ad7c2f48efcaa81ebb7e3e5172, type: 3}
     - {fileID: 21300000, guid: 20b54d675dd8f1fa0b0ca181f8218909, type: 3}
     - {fileID: 21300000, guid: 5d740444dab126711b643b9d26b3fe98, type: 3}
@@ -66,6 +67,7 @@ SpriteAtlas:
     packedSpriteRenderDataKeys:
     - 491a019019bdebab2983730621b9bda6: 21300000
     - 7160dc11071df7e2d97f2bb31427d5c6: 21300000
+    - 1193525244ce83ed1b9f16feef2e54eb: 21300000
     - 503f6743016d64ecf81736fb00dc762e: 21300000
     - 5d740444dab126711b643b9d26b3fe98: 21300000
     - 294ea0165f84409939fbd4d377a7e91e: 21300000
@@ -83,6 +85,7 @@ SpriteAtlas:
   m_PackedSprites:
   - {fileID: 21300000, guid: 491a019019bdebab2983730621b9bda6, type: 3}
   - {fileID: 21300000, guid: 7160dc11071df7e2d97f2bb31427d5c6, type: 3}
+  - {fileID: 21300000, guid: 1193525244ce83ed1b9f16feef2e54eb, type: 3}
   - {fileID: 21300000, guid: 503f6743016d64ecf81736fb00dc762e, type: 3}
   - {fileID: 21300000, guid: 5d740444dab126711b643b9d26b3fe98, type: 3}
   - {fileID: 21300000, guid: 294ea0165f84409939fbd4d377a7e91e, type: 3}
@@ -99,6 +102,7 @@ SpriteAtlas:
   m_PackedSpriteNamesToIndex:
   - 04-release
   - phone-idle-clean
+  - hand-light
   - 04-release
   - 02-contact
   - 05-settle

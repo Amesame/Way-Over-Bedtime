@@ -51,6 +51,10 @@ DISPLAY=:0 "$UNITY" -projectPath "$PWD" \
 
 Close the project's other Editor instance before using these commands. Set `DISPLAY` to the active graphical session. Unity exits after a command-line test run.
 
+### UI acceptance target
+
+UI device acceptance targets **Xiaomi 14T Pro, 2712×1220 landscape at 460 dpi**. Panel layout review also captures **1280×720 (16:9)** and **1280×576 (short landscape)** at 160 dpi. Use **Tools → Way Over Bedtime → Visual Polish V2 → Capture review**, or `VisualPolishV2Review.RunProfile(index, 1f)` with indices 0–2. Each run writes a separate timestamped folder under `docs/visual-polish-v2/integration-evidence/panel-redesign`; modal/result fixtures are presentation evidence, not gameplay completion proof. Safe-area insets on the device remain assumed full until measured on hardware.
+
 For graphical acceptance in the open Editor, use **Tools → Way Over Bedtime → Run PlayMode acceptance**. This uses the normal domain-reload setting and writes `TestResults/android-acceptance-playmode.xml`. The corresponding EditMode command writes its own XML. These results are separate from batch-mode runs, whose UI raycasts need a correctly rendered Game View.
 
 ## Open in the editor

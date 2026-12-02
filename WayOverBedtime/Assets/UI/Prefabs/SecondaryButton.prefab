@@ -167,8 +167,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -199,14 +197,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &6721424227228313949
 GameObject:
   m_ObjectHideFlags: 0

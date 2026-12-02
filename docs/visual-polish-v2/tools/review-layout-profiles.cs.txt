@@ -1,80 +1,15 @@
+// Thin caller for the shared capture entry point: the profile table and the state inventory
+// live in Assets/Editor/VisualPolishV2Review.cs (RunProfile / Inventory), not here.
+//
 // Execute this C# method body through the Unity MCP execute_code tool, outside Play Mode.
-// Uses isolated local storage; restores editor overrides on returning to Edit Mode.
-
-if (EditorApplication.isPlaying) return "Exit Play Mode before profile review";
-var priorRoot = WayOverBedtime.Data.LocalStore.EditorRootOverride;
-var priorOptions = EditorSettings.enterPlayModeOptions;
-bool priorEnabled = EditorSettings.enterPlayModeOptionsEnabled;
-float priorDpi = UiRoot.EditorDpiOverride;
-var priorSafe = UiRoot.EditorSafeAreaOverride;
-bool priorFocus = LifecycleGuard.IgnoreEditorCallbacks;
-string folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../docs/visual-polish-v2/integration-evidence/profiles"));
-System.IO.Directory.CreateDirectory(folder);
-WayOverBedtime.Data.LocalStore.EditorRootOverride = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "wob-v2-profiles-" + System.Guid.NewGuid().ToString("N"));
-EditorSettings.enterPlayModeOptionsEnabled = true;
-EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.DisableDomainReload;
-LifecycleGuard.IgnoreEditorCallbacks = true;
-System.Action<PlayModeStateChange> changed = null;
-changed = async state => {
- if (state == PlayModeStateChange.EnteredEditMode) {
-  EditorApplication.playModeStateChanged -= changed;
-  WayOverBedtime.Data.LocalStore.EditorRootOverride = priorRoot;
-  UiRoot.EditorDpiOverride = priorDpi; UiRoot.EditorSafeAreaOverride = priorSafe;
-  LifecycleGuard.IgnoreEditorCallbacks = priorFocus;
-  EditorSettings.enterPlayModeOptionsEnabled = priorEnabled; EditorSettings.enterPlayModeOptions = priorOptions;
-  return;
- }
- if (state != PlayModeStateChange.EnteredPlayMode) return;
- var lines = new System.Collections.Generic.List<string>(); lines.Add("profile\tstate\tdefects");
- try {
-  int[,] sizes = {{1280,576,320},{1024,768,160},{691,389,160}};
-  for(int p=0;p<3;p++) for(int s=0;s<3;s++) {
-   int width=sizes[p,0],height=sizes[p,1]; float scale=1+s*.5f;
-   string profile=width+"x"+height+"-"+(int)(scale*100);
-   VisualPolishV2Review.SetSize(width,height); UiRoot.EditorDpiOverride=sizes[p,2];
-   UiRoot.EditorSafeAreaOverride=p==0?(Rect?)new Rect(65,0,width-65,height):null;
-   var preferences=new WayOverBedtime.Data.PreferencesData{tutorialSeen=false,reducedMotion=true,textScale=scale};
-   new WayOverBedtime.Data.LocalStore().SavePreferences(preferences);
-   System.Func<string,System.Threading.Tasks.Task> check = async name => {
-    await System.Threading.Tasks.Task.Delay(300);
-    UiRoot.Apply(preferences); Canvas.ForceUpdateCanvases();
-    await System.Threading.Tasks.Task.Delay(180);
-    var defects=UiLayoutAudit.Validate();
-    lines.Add(profile+"\t"+name+"\t"+string.Join(" | ",defects));
-    if(scale==2 || (p==2 && scale==1)) {
-     await Awaitable.EndOfFrameAsync();
-     var texture=ScreenCapture.CaptureScreenshotAsTexture();
-     System.IO.File.WriteAllBytes(System.IO.Path.Combine(folder,profile+"-"+name+".png"),texture.EncodeToPNG());
-     UnityEngine.Object.Destroy(texture);
-    }
-   };
-   UnityEngine.SceneManagement.SceneManager.LoadScene("TitleScene");
-   await System.Threading.Tasks.Task.Delay(400);
-   var menu=UnityEngine.Object.FindFirstObjectByType<MetaMenuController>();
-   await check("home"); menu.ShowChooseNight(); await check("chapters");
-   menu.HidePanels(); menu.ShowSettings(); await check("settings");
-   menu.HidePanels(); menu.ShowLeaderboard(); menu.view.boardTabs.Select(1); await check("guest");
-   UnityEngine.SceneManagement.SceneManager.LoadScene("Night3Scene");
-   await check("briefing");
-   UnityEngine.Object.FindFirstObjectByType<NightBriefingPresenter>().briefing.Hide();
-   UnityEngine.Object.FindFirstObjectByType<DefeatPresentation>().Show(WayOverBedtime.Core.DefeatCause.Shadow,3);
-   await check("terminal");
-   UiSessionContext.Result=new RunUiSummary{night=3,victory=false,defeatCause=WayOverBedtime.Core.DefeatCause.Shadow,elapsedMs=42000,objectiveProgress=12,saveOutcome=WayOverBedtime.Data.SaveStatus.Saved};
-   UnityEngine.SceneManagement.SceneManager.LoadScene("DeathScene");
-   await check("result");
-   System.IO.File.WriteAllLines(System.IO.Path.Combine(folder,"layout.tsv"),lines.ToArray());
-  }
- } catch(System.Exception ex) {
-  lines.Add("ERROR\t"+ex.ToString()); Debug.LogException(ex);
- } finally {
-  System.IO.File.WriteAllLines(System.IO.Path.Combine(folder,"layout.tsv"),lines.ToArray());
-  System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"complete.txt"),"Profile review finished; inspect layout.tsv and native captures.");
-  VisualPolishV2Review.SetSize(1280,720);
-  UiSessionContext.Result=null; UiSessionContext.NextMode=WayOverBedtime.Core.RunMode.Standard;
-  EditorApplication.isPlaying=false;
- }
-};
-EditorApplication.playModeStateChanged += changed;
-UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/TitleScene.unity");
-EditorApplication.isPlaying=true;
-return "Started compact, wide-inset, tablet profiles at 100/150/200%";
+// Each call runs one profile at one text scale and writes
+// docs/visual-polish-v2/integration-evidence/ui-overhaul/<profile>-<scale>/<state>.png + manifest.tsv.
+//
+// Mandatory matrix (see the visual overhaul plan):
+//   (0,100%) (1,100%) (2,200%) (3,200%) (6,100%) capture the full inventory;
+//   the remaining combinations capture the layout groups that differ.
+// Wait for the editor to leave Play Mode (manifest.tsv written) before starting the next call.
+//
+// Valid profiles 0..6, valid text scales 1, 1.5, 2; anything else throws before touching editor state.
+VisualPolishV2Review.RunProfile(1, 1f);
+return "Started profile 1 at 100%. Evidence: docs/visual-polish-v2/integration-evidence/ui-overhaul/1-100";

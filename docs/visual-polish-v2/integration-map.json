@@ -12,36 +12,6 @@
             ]
         },
         {
-            "source": "assets/base/DoorAjar.png",
-            "runtime": "Assets/Artwork/VisualPolishV2/assets/base/DoorAjar.png",
-            "sha256": "35137cb32cdd30412f7c72c14c0bca472bc43ae544141b890e0b140937637bad",
-            "consumerScenes": [
-                "GameScene",
-                "Night2Scene",
-                "Night3Scene"
-            ]
-        },
-        {
-            "source": "assets/base/DoorClosed.png",
-            "runtime": "Assets/Artwork/VisualPolishV2/assets/base/DoorClosed.png",
-            "sha256": "314f4d518b74dfe694bceba65af6165ffcea31070fbf8330bb9cb69c1faac5d2",
-            "consumerScenes": [
-                "GameScene",
-                "Night2Scene",
-                "Night3Scene"
-            ]
-        },
-        {
-            "source": "assets/base/DoorOpen.png",
-            "runtime": "Assets/Artwork/VisualPolishV2/assets/base/DoorOpen.png",
-            "sha256": "55f967edeb3949a5c9d40880a489a1ea24d771d3baac5757c8e02b3e62095347",
-            "consumerScenes": [
-                "GameScene",
-                "Night2Scene",
-                "Night3Scene"
-            ]
-        },
-        {
             "source": "assets/base/Home.png",
             "runtime": "Assets/Artwork/VisualPolishV2/assets/base/Home.png",
             "sha256": "fe5e097f349c44e9d7c359630c562edb6bd2b7702dcc4fb7f180d20c6922cf45",
@@ -148,16 +118,6 @@
             "sha256": "407f9d653d86b248e916bb01946d9b27c0dcae0b57588aa0fcc68b7ae24f31d3",
             "consumerScenes": [
                 "TitleScene",
-                "GameScene",
-                "Night2Scene",
-                "Night3Scene"
-            ]
-        },
-        {
-            "source": "assets/complete-edition/room/screen-light-on-hands.png",
-            "runtime": "Assets/Artwork/VisualPolishV2/assets/complete-edition/room/screen-light-on-hands.png",
-            "sha256": "f96a0c25a0a3b24f3077888b6feb1325b172b5a324e0ad408978048abd41b9c1",
-            "consumerScenes": [
                 "GameScene",
                 "Night2Scene",
                 "Night3Scene"
@@ -440,27 +400,7 @@
             "source": "assets/complete-edition/tutorial/flashlight-hold.png",
             "runtime": "Assets/Artwork/VisualPolishV2/assets/complete-edition/tutorial/flashlight-hold.png",
             "sha256": "a5b774b03d697624cc756c62a1eaccd3c648aa52ff6b4438b1b81cae2c689907",
-            "consumerScenes": [
-                "TitleScene",
-                "GameScene",
-                "Night2Scene",
-                "Night3Scene",
-                "WinScene",
-                "DeathScene"
-            ]
-        },
-        {
-            "source": "assets/complete-edition/tutorial/swipe-down.png",
-            "runtime": "Assets/Artwork/VisualPolishV2/assets/complete-edition/tutorial/swipe-down.png",
-            "sha256": "522f58b23d033e487b2f97fe97889b17b924eac51465313c8c689e7255ebc62e",
-            "consumerScenes": [
-                "TitleScene",
-                "GameScene",
-                "Night2Scene",
-                "Night3Scene",
-                "WinScene",
-                "DeathScene"
-            ]
+            "consumerScenes": []
         },
         {
             "source": "assets/complete-edition/tutorial/swipe-up.png",
@@ -479,14 +419,7 @@
             "source": "assets/complete-edition/tutorial/two-finger-hold.png",
             "runtime": "Assets/Artwork/VisualPolishV2/assets/complete-edition/tutorial/two-finger-hold.png",
             "sha256": "4dde94229bf2bb6b8b518aa03a45e637b9e6b5f3a9b0466646ac04bd90b66746",
-            "consumerScenes": [
-                "TitleScene",
-                "GameScene",
-                "Night2Scene",
-                "Night3Scene",
-                "WinScene",
-                "DeathScene"
-            ]
+            "consumerScenes": []
         },
         {
             "source": "assets/complete-edition/ui/badge-night-complete.png",
@@ -552,9 +485,7 @@
                 "TitleScene",
                 "GameScene",
                 "Night2Scene",
-                "Night3Scene",
-                "WinScene",
-                "DeathScene"
+                "Night3Scene"
             ]
         },
         {
@@ -565,9 +496,7 @@
                 "TitleScene",
                 "GameScene",
                 "Night2Scene",
-                "Night3Scene",
-                "WinScene",
-                "DeathScene"
+                "Night3Scene"
             ]
         },
         {
@@ -578,9 +507,7 @@
                 "TitleScene",
                 "GameScene",
                 "Night2Scene",
-                "Night3Scene",
-                "WinScene",
-                "DeathScene"
+                "Night3Scene"
             ]
         },
         {
@@ -1425,6 +1352,14 @@
             ]
         },
         {
+            "source": "assets/ui/icons/256/flashlight.png",
+            "runtime": "Assets/Artwork/VisualPolishV2/assets/ui/icons/256/flashlight.png",
+            "sha256": "c609c538ee0a586932ced846ff35b6a69807b31c0ef161a95bc80f5589d2668d",
+            "consumerScenes": [
+                "Night3Scene"
+            ]
+        },
+        {
             "source": "assets/ui/icons/256/help.png",
             "runtime": "Assets/Artwork/VisualPolishV2/assets/ui/icons/256/help.png",
             "sha256": "f27a0639ce7bc40d3e54c53b6c2c9ba3e5d1604ea6a6717f156c9206739cfd28",
@@ -1441,6 +1376,32 @@
                 "GameScene",
                 "Night2Scene",
                 "Night3Scene"
+            ]
+        },
+        {
+            "source": "assets/ui/icons/256/pause.png",
+            "runtime": "Assets/Artwork/VisualPolishV2/assets/ui/icons/256/pause.png",
+            "sha256": "b35c0456f9b5e634446ce2f6082620ac3531c1f62ace98bfa4735b7416518f9c",
+            "consumerScenes": [
+                "TitleScene",
+                "GameScene",
+                "Night2Scene",
+                "Night3Scene",
+                "WinScene",
+                "DeathScene"
+            ]
+        },
+        {
+            "source": "assets/ui/icons/256/play.png",
+            "runtime": "Assets/Artwork/VisualPolishV2/assets/ui/icons/256/play.png",
+            "sha256": "438f804efa11496cc67169ab0630ad40e8be392e53285a2fc3adea195a0bf30c",
+            "consumerScenes": [
+                "TitleScene",
+                "GameScene",
+                "Night2Scene",
+                "Night3Scene",
+                "WinScene",
+                "DeathScene"
             ]
         },
         {

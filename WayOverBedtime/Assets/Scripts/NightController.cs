@@ -29,7 +29,6 @@ public sealed class NightController : MonoBehaviour
     public int PreparationCount { get; private set; }
     public bool IsResumingRun { get; private set; }
     public RunMode Mode { get; private set; }
-    public bool IsPractice => Mode == RunMode.Practice;
     public event Action<NightPhase> PhaseChanged;
 
     public NightPhase Phase { get; private set; } = NightPhase.Menu;
@@ -37,7 +36,7 @@ public sealed class NightController : MonoBehaviour
     public float ActiveElapsed => clock.ActiveElapsed;
     public bool IsTerminal => resultCommitted || Phase == NightPhase.Victory || Phase == NightPhase.Defeat;
     public bool CanAcceptMinigameTap => !IsTerminal && (Phase == NightPhase.Playing || Phase == NightPhase.MusicLeadIn)
-        && (!IsPractice || PracticeController.Instance != null && PracticeController.Instance.MinigameActive);
+        ;
     public bool IsPaused => Phase == NightPhase.Paused || Phase == NightPhase.Preparation;
 
     private void Awake()
@@ -113,13 +112,6 @@ public sealed class NightController : MonoBehaviour
         BeginPreparation();
     }
 
-    public void StartPractice()
-    {
-        if (Phase != NightPhase.Menu) return;
-        UiSessionContext.PracticeFocus = null;
-        UiSessionContext.NextMode = RunMode.Practice;
-        UiSceneTransition.Load(UiSessionContext.SceneForNight(NightId));
-    }
 
     public void SetPaused(bool paused)
     {
@@ -241,12 +233,6 @@ public sealed class NightController : MonoBehaviour
 
     private void EvaluateOutcome(bool enemyUnsafe, DefeatCause enemyCause, bool minigameCollision)
     {
-        if (IsPractice)
-        {
-            if (enemyUnsafe || minigameCollision)
-                PracticeController.Instance?.Mistake(enemyUnsafe ? enemyCause : DefeatCause.Obstacle);
-            return;
-        }
         if (IsTerminal)
         {
             return;

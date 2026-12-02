@@ -19,7 +19,6 @@ namespace WayOverBedtime.Data
         public bool reducedFlash;
         public bool reducedVibration;
         public bool tutorialSeen;
-        public int[] practiceCompletedNightIds = Array.Empty<int>();
         public float textScale = 1f;
         public bool reducedMotion;
     }

@@ -73,7 +73,8 @@ public abstract class UiPointerFixture
         } while (Time.realtimeSinceStartup < deadline);
         Assert.IsTrue(button.isActiveAndEnabled && button.IsInteractable(), button.name);
         Assert.IsNotEmpty(hits, $"{button.name} at {point} of {Screen.width}×{Screen.height}, rect {rect.rect}");
-        Assert.AreSame(button, hits[0].gameObject.GetComponentInParent<Selectable>(), button.name);
+        Assert.AreSame(button, hits[0].gameObject.GetComponentInParent<Selectable>(),
+            $"{button.name} is covered by {hits[0].gameObject.name}");
         Debug.Log($"Pointer route {SceneManager.GetActiveScene().name} {button.name} {point} → {hits[0].gameObject.name}");
         if (finger)
         {

@@ -28,7 +28,6 @@ public sealed class RunUiSummary
 public static class UiSessionContext
 {
     public static RunMode NextMode;
-    public static string PracticeFocus;
     public static RunUiSummary Result;
     public static string TitleDestination;
     public static string BriefingOrigin;

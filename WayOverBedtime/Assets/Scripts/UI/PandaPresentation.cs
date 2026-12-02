@@ -7,7 +7,6 @@ public static class PandaPresentation
     public static bool CanAdvance(NightController night, PlayerScript player)
     {
         return night != null && player != null && !night.IsTerminal
-            && (!night.IsPractice || PracticeController.Instance == null || PracticeController.Instance.MinigameActive)
             && (night.Phase == NightPhase.Playing || night.Phase == NightPhase.MusicLeadIn)
             && player.IsHoldingPhone() && player.IsPhoneOn() && player.GetEyesOpenValue() > .1f;
     }

@@ -87,7 +87,16 @@ public sealed class MetaMenuController : MonoBehaviour
             int channel = i;
             view.mixSliders[i].onValueChanged.AddListener(value => ChangeMixLevel(channel, value));
         }
-        view.textScale.onValueChanged.AddListener(value => { preferences.textScale=1+value; SavePreferences(); });
+        // Text size is fixed; the row is hidden so the setting cannot drift the layout.
+        if (view.textScale != null)
+        {
+            view.textScale.onValueChanged.RemoveAllListeners();
+            view.textScale.gameObject.SetActive(false);
+            if (view.textScaleValue != null) view.textScaleValue.gameObject.SetActive(false);
+            foreach (var name in new[] { "TextScaleCaption", "TextScaleValue", "TextScaleSlider", "TextScaleValueCaption" })
+                foreach (var node in view.settings.content.GetComponentsInChildren<Transform>(true))
+                    if (node.name == name) node.gameObject.SetActive(false);
+        }
         view.reducedMotion.onClick.AddListener(() => { preferences.reducedMotion=!preferences.reducedMotion; SavePreferences(); });
         view.reducedFlash.onClick.AddListener(() => { preferences.reducedFlash=!preferences.reducedFlash; SavePreferences(); });
     }
@@ -129,10 +138,11 @@ public sealed class MetaMenuController : MonoBehaviour
         {
             int night=i+1; bool cleared=Array.IndexOf(progress.completedNightIds ?? Array.Empty<int>(),night)>=0;
             view.chapterActions[i].interactable=true;
-            view.chapterStatus[i].color=cleared ? UiTheme.Current.dawn : UiTheme.Current.lamplight;
+            // Midnight card surfaces use warm light lettering in every campaign state.
+            view.chapterStatus[i].color=UiTheme.Current.paper;
             view.chapterStatus[i].text = cleared ? "Replay night" : "Play night";
             var best=Array.Find(progress.bestTimes ?? Array.Empty<NightBest>(),item=>item.nightId==night && item.rulesVersion=="standard-v4");
-            view.chapterBests[i].text = best == null ? "No best yet" : "Best " + RecordsSummary.FormatTime(best.elapsedMs);
+            view.chapterBests[i].text = best == null ? "Best —" : "Best " + RecordsSummary.FormatTime(best.elapsedMs);
             view.chapterActions[i].GetComponentInParent<PaperChapter>()?.Present(true);
         }
     }
@@ -164,7 +174,7 @@ public sealed class MetaMenuController : MonoBehaviour
     private void SyncPreferences()
     {
         view.music.SetValueWithoutNotify(preferences.musicVolume); view.effects.SetValueWithoutNotify(preferences.effectsVolume);
-        view.textScale.SetValueWithoutNotify(preferences.textScale-1);
+        if (view.textScale != null) view.textScale.SetValueWithoutNotify(0);
         view.musicValue.text= Mathf.RoundToInt(preferences.musicVolume*100) + "%";
         view.effectsValue.text= Mathf.RoundToInt(preferences.effectsVolume*100) + "%";
         for (int i = 0; i < view.mixSliders.Length; i++)
@@ -172,7 +182,7 @@ public sealed class MetaMenuController : MonoBehaviour
             view.mixSliders[i].SetValueWithoutNotify(preferences.soundMix[i]);
             view.mixValues[i].text = Mathf.RoundToInt(preferences.soundMix[i] * 100) + "%";
         }
-        view.textScaleValue.text= Mathf.RoundToInt(preferences.textScale*100) + "%";
+        if (view.textScaleValue != null) view.textScaleValue.text = "100%";
         view.reducedMotionLabel.text=(preferences.reducedMotion ? "On" : "Off");
         view.reducedFlashLabel.text=(preferences.reducedFlash ? "On" : "Off");
         view.reducedMotion.GetComponent<PaperControl>()?.SetSelected(preferences.reducedMotion);

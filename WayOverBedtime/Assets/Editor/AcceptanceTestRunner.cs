@@ -24,6 +24,20 @@ public static class AcceptanceTestRunner
         EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.None;
         Api.Execute(new ExecutionSettings(new Filter { testMode = TestMode.PlayMode }));
     }
+    [MenuItem("Tools/Way Over Bedtime/Run panel UI checks")]
+    public static void RunPanelUiChecks()
+    {
+        SessionState.SetString("WOB.Acceptance.Mode", "panel-ui");
+        SessionState.SetBool(Active, true);
+        EditorSettings.enterPlayModeOptionsEnabled = true;
+        EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.None;
+        Api.Execute(new ExecutionSettings(new Filter
+        {
+            testMode = TestMode.PlayMode,
+            testNames = new[] { "MetaMenuTests", "UiCompositionTests", "UiResponsiveTests",
+                "UiInteractionTests", "GuidancePointerTests", "ResultNavigationTests" }
+        }));
+    }
     [MenuItem("Tools/Way Over Bedtime/Run EditMode acceptance")]
     public static void RunEditMode()
     {

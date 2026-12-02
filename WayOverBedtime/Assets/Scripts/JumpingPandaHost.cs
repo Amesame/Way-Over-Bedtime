@@ -92,10 +92,7 @@ public sealed class JumpingPandaHost : MonoBehaviour
         return Model != null && Model.TryJump();
     }
 
-    public void ResetPracticeExercise()
-    {
-        Model.Reset(); landingRemaining = 0; UpdateView();
-    }
+    
 
     private void UpdateView()
     {

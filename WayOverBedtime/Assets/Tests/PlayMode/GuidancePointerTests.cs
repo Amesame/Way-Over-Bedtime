@@ -23,7 +23,6 @@ public class GuidancePointerTests : UiPointerFixture
             var guide = Object.FindFirstObjectByType<NightBriefingPresenter>();
             Assert.IsFalse(guide.help.gameObject.activeInHierarchy);
             Assert.IsTrue(guide.briefing.gameObject.activeInHierarchy);
-            Assert.IsTrue(guide.briefing.GetComponent<NightBriefingView>().practice.gameObject.activeInHierarchy);
             store.LoadPreferences(out var prefs);
             Assert.IsFalse(prefs.tutorialSeen);
             yield return Tap(guide.briefing.secondary, true);
@@ -113,12 +112,6 @@ public class GuidancePointerTests : UiPointerFixture
             UiSessionContext.Result = new RunUiSummary { night = 1, defeatCause = DefeatCause.Mother, saveOutcome = SaveStatus.Saved };
             SceneManager.LoadScene("DeathScene");
             yield return new WaitForSecondsRealtime(.4f);
-            var result = Object.FindFirstObjectByType<RunResultPresenter>();
-            yield return Tap(result.help);
-            while (UiSceneTransition.IsLoading) yield return null;
-            Assert.AreEqual("GameScene", SceneManager.GetActiveScene().name);
-            Assert.AreEqual(RunMode.Practice, NightController.Instance.Mode);
-            Assert.IsNull(UiSessionContext.PracticeFocus, "Practice consumes its launch context when the scene loads.");
         }
         finally { UiSessionContext.Result = prior; }
     }

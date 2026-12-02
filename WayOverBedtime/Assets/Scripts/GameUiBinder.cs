@@ -14,6 +14,12 @@ public sealed class GameUiBinder : MonoBehaviour
     public bool IsPauseVisible => pause != null && pause.gameObject.activeSelf;
     private void Start()
     {
+        // Closed eyes paint above the room but under every HUD and modal page.
+        var root = GetComponentInParent<UiRoot>();
+        if (root != null && root.safeArea != null && eyesOcclusion != null &&
+            eyesOcclusion.transform.parent == root.safeArea.parent &&
+            eyesOcclusion.transform.GetSiblingIndex() > root.safeArea.GetSiblingIndex())
+            eyesOcclusion.transform.SetSiblingIndex(root.safeArea.GetSiblingIndex());
         pause.Hide();
         pauseAction.onClick.AddListener(TogglePause);
         pause.primary.onClick.AddListener(Resume);

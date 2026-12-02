@@ -40,8 +40,8 @@ RectTransform:
   - {fileID: 3198346780276267330}
   m_Father: {fileID: 2419509465155811917}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.208, y: 0.23599994}
-  m_AnchorMax: {x: 0.496, y: 0.33599997}
+  m_AnchorMin: {x: 0, y: 0.05}
+  m_AnchorMax: {x: 0.47, y: 0.25}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -228,10 +228,10 @@ RectTransform:
   - {fileID: 4682959983882703714}
   - {fileID: 913174171660055362}
   - {fileID: 9044429363878780935}
-  m_Father: {fileID: 8972974179581165590}
+  m_Father: {fileID: 3043745070872897697}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.14, y: 0.025}
+  m_AnchorMax: {x: 0.86, y: 0.765}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -365,10 +365,10 @@ RectTransform:
   - {fileID: 3688582068333805739}
   - {fileID: 4223312304874822122}
   - {fileID: 798438407313224981}
-  m_Father: {fileID: 8972974179581165590}
+  m_Father: {fileID: 3043745070872897697}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.14, y: 0.025}
+  m_AnchorMax: {x: 0.86, y: 0.765}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -492,8 +492,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1308622794950112926}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMin: {x: 0.03, y: 0.18}
+  m_AnchorMax: {x: 0.97, y: 0.82}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -719,8 +719,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7542053371107278976}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.302, y: 0.35399997}
-  m_AnchorMax: {x: 0.63699996, y: 0.43199998}
+  m_AnchorMin: {x: 0.07, y: 0.26}
+  m_AnchorMax: {x: 0.72, y: 0.44}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -852,8 +852,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -884,14 +882,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &1088165126378545614
 GameObject:
   m_ObjectHideFlags: 0
@@ -1167,10 +1161,10 @@ RectTransform:
   - {fileID: 4896894986338278684}
   - {fileID: 629964867957134616}
   - {fileID: 8132743017568006783}
-  m_Father: {fileID: 8972974179581165590}
+  m_Father: {fileID: 2390652249299711003}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.027, y: 0.029999971}
-  m_AnchorMax: {x: 0.272, y: 0.12199998}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.23, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -1456,10 +1450,10 @@ RectTransform:
   - {fileID: 6074355336063487768}
   - {fileID: 7341804185335085589}
   - {fileID: 6841387908989346484}
-  m_Father: {fileID: 8972974179581165590}
+  m_Father: {fileID: 3043745070872897697}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.14, y: 0.025}
+  m_AnchorMax: {x: 0.86, y: 0.765}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -1665,7 +1659,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &515663087271014648
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1863,8 +1857,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7542053371107278976}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.215, y: 0.513}
-  m_AnchorMax: {x: 0.29000002, y: 0.633}
+  m_AnchorMin: {x: 0, y: 0.73999995}
+  m_AnchorMax: {x: 0.05, y: 0.91999996}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2116,10 +2110,11 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1939093235478771114}
+  - {fileID: 7527385357470181033}
   m_Father: {fileID: 8972974179581165590}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.83}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.025, y: 0.83}
+  m_AnchorMax: {x: 0.97499996, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2157,8 +2152,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 3688582068333805739}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.68, y: 0}
-  m_AnchorMax: {x: 0.83000004, y: 1}
+  m_AnchorMin: {x: 0.69, y: 0}
+  m_AnchorMax: {x: 0.81, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2290,8 +2285,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -2322,14 +2315,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &1785700211661470274
 GameObject:
   m_ObjectHideFlags: 0
@@ -2597,10 +2586,10 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8972974179581165590}
+  m_Father: {fileID: 7643514797719188752}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.25, y: 0.796}
-  m_AnchorMax: {x: 0.75, y: 0.916}
+  m_AnchorMin: {x: 0, y: 0.35}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2642,7 +2631,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.95686275, g: 0.9137255, b: 0.8235294, a: 1}
+  m_fontColor: {r: 0.9529412, g: 0.8980392, b: 0.8, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2716,8 +2705,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4037b0c3b591f4bba8edc85d081a6c0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiText
-  baseSize: 48
-  enlargedBaseSize: 30
+  baseSize: 40
+  enlargedBaseSize: 0
   menuText: 1
 --- !u!114 &573529263625900279
 MonoBehaviour:
@@ -2732,8 +2721,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -2764,14 +2751,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &2015511997469203136
 GameObject:
   m_ObjectHideFlags: 0
@@ -2806,8 +2789,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2419509465155811917}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.384, y: 0.33099997}
-  m_AnchorMax: {x: 0.496, y: 0.436}
+  m_AnchorMin: {x: 0.31, y: 0.26}
+  m_AnchorMax: {x: 0.47, y: 0.44}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2939,8 +2922,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -2971,14 +2952,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &2077025530074198962
 GameObject:
   m_ObjectHideFlags: 0
@@ -3181,7 +3158,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2159630167557606563}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -3375,8 +3352,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -3407,14 +3382,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &2341196111017694726
 GameObject:
   m_ObjectHideFlags: 0
@@ -3449,8 +3420,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2419509465155811917}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.208, y: 0.33099997}
-  m_AnchorMax: {x: 0.385, y: 0.436}
+  m_AnchorMin: {x: 0, y: 0.26}
+  m_AnchorMax: {x: 0.31, y: 0.44}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -3582,8 +3553,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -3614,14 +3583,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &2544035426023457438
 GameObject:
   m_ObjectHideFlags: 0
@@ -3654,8 +3619,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 313451043172269588}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMin: {x: 0.03, y: 0.18}
+  m_AnchorMax: {x: 0.97, y: 0.82}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -3911,6 +3876,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: acc6e37a300b1450e99fccfbca68cac4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiRoomBackdrop
+  focalPoint: {x: 0.5, y: 0.5}
 --- !u!1 &2724137221422382219
 GameObject:
   m_ObjectHideFlags: 0
@@ -4018,8 +3984,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5610002528463543841}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.03, y: 0.18}
+  m_AnchorMax: {x: 0.97, y: 0.82}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -4131,8 +4097,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2419509465155811917}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.53, y: 0.54}
-  m_AnchorMax: {x: 0.70699996, y: 0.645}
+  m_AnchorMin: {x: 0.53, y: 0.73999995}
+  m_AnchorMax: {x: 0.84, y: 0.91999996}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -4264,8 +4230,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -4296,14 +4260,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &2971953983476248749
 GameObject:
   m_ObjectHideFlags: 0
@@ -4602,8 +4562,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2419509465155811917}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.706, y: 0.54}
-  m_AnchorMax: {x: 0.81799996, y: 0.645}
+  m_AnchorMin: {x: 0.84, y: 0.73999995}
+  m_AnchorMax: {x: 1, y: 0.91999996}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -4735,8 +4695,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -4767,14 +4725,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &3150016391496841498
 GameObject:
   m_ObjectHideFlags: 0
@@ -4807,8 +4761,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4223312304874822122}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.855, y: 0.02000004}
-  m_AnchorMax: {x: 0.995, y: 0.98}
+  m_AnchorMin: {x: 0.87, y: 0.15}
+  m_AnchorMax: {x: 0.96000004, y: 0.85}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -4884,8 +4838,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4223312304874822122}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.015, y: 0}
-  m_AnchorMax: {x: 0.66499996, y: 1}
+  m_AnchorMin: {x: 0.04, y: 0}
+  m_AnchorMax: {x: 0.64000005, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -5017,8 +4971,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -5049,14 +5001,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &3201693515441939310
 GameObject:
   m_ObjectHideFlags: 0
@@ -5166,8 +5114,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4223312304874822122}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.68, y: 0}
-  m_AnchorMax: {x: 0.83000004, y: 1}
+  m_AnchorMin: {x: 0.69, y: 0}
+  m_AnchorMax: {x: 0.81, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -5299,8 +5247,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -5331,14 +5277,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &3404855076102847770
 GameObject:
   m_ObjectHideFlags: 0
@@ -5455,8 +5397,8 @@ RectTransform:
   - {fileID: 6634020989198349737}
   m_Father: {fileID: 1041724754350015720}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.295, y: 0.21399999}
-  m_AnchorMax: {x: 0.79499996, y: 0.30900002}
+  m_AnchorMin: {x: 0.02, y: 0.16}
+  m_AnchorMax: {x: 0.97999996, y: 0.43}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -5629,8 +5571,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2419509465155811917}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.706, y: 0.33099997}
-  m_AnchorMax: {x: 0.81799996, y: 0.436}
+  m_AnchorMin: {x: 0.84, y: 0.26}
+  m_AnchorMax: {x: 1, y: 0.44}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -5762,8 +5704,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -5794,14 +5734,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &3566120148375399514
 GameObject:
   m_ObjectHideFlags: 0
@@ -5836,8 +5772,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2419509465155811917}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.384, y: 0.54}
-  m_AnchorMax: {x: 0.496, y: 0.645}
+  m_AnchorMin: {x: 0.31, y: 0.73999995}
+  m_AnchorMax: {x: 0.47, y: 0.91999996}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -5969,8 +5905,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -6001,14 +5935,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &3572482164857098644
 GameObject:
   m_ObjectHideFlags: 0
@@ -6043,8 +5973,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7542053371107278976}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.643, y: 0.553}
-  m_AnchorMax: {x: 0.785, y: 0.63100004}
+  m_AnchorMin: {x: 0.76, y: 0.73999995}
+  m_AnchorMax: {x: 1, y: 0.91999996}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -6176,8 +6106,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -6208,14 +6136,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &3693013756599027345
 GameObject:
   m_ObjectHideFlags: 0
@@ -6383,8 +6307,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -6415,14 +6337,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &4190784148801146445
 GameObject:
   m_ObjectHideFlags: 0
@@ -6432,7 +6350,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2390652249299711003}
-  - component: {fileID: 835147290854944272}
   m_Layer: 0
   m_Name: Actions
   m_TagString: Untagged
@@ -6451,38 +6368,16 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 4933506359658611988}
+  - {fileID: 8815033003972397133}
   m_Father: {fileID: 8972974179581165590}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 0.16}
+  m_AnchorMin: {x: 0.025, y: 0}
+  m_AnchorMax: {x: 0.97499996, y: 0.15}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &835147290854944272
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4190784148801146445}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a8695521f0d02e499659fee002a26c2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GridLayoutGroup
-  m_Padding:
-    m_Left: 0
-    m_Right: 0
-    m_Top: 0
-    m_Bottom: 0
-  m_ChildAlignment: 4
-  m_StartCorner: 0
-  m_StartAxis: 0
-  m_CellSize: {x: 240, y: 58}
-  m_Spacing: {x: 16, y: 8}
-  m_Constraint: 1
-  m_ConstraintCount: 3
 --- !u!1 &4240334621829506543
 GameObject:
   m_ObjectHideFlags: 0
@@ -6650,8 +6545,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -6682,14 +6575,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &4252554380624728922
 GameObject:
   m_ObjectHideFlags: 0
@@ -6709,7 +6598,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2475491657823494202
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6857,8 +6746,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -6889,14 +6776,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &4293040506672531771
 GameObject:
   m_ObjectHideFlags: 0
@@ -6929,18 +6812,11 @@ RectTransform:
   - {fileID: 7643514797719188752}
   - {fileID: 3043745070872897697}
   - {fileID: 2390652249299711003}
-  - {fileID: 7527385357470181033}
-  - {fileID: 8774625585240720310}
   - {fileID: 580498210452087523}
-  - {fileID: 7542053371107278976}
-  - {fileID: 1041724754350015720}
-  - {fileID: 8815033003972397133}
-  - {fileID: 4933506359658611988}
-  - {fileID: 2419509465155811917}
   m_Father: {fileID: 7308792379860705859}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.03, y: 0.045}
+  m_AnchorMax: {x: 0.96999997, y: 0.95500004}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -6988,8 +6864,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 3688582068333805739}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.855, y: 0.02000004}
-  m_AnchorMax: {x: 0.995, y: 0.98}
+  m_AnchorMin: {x: 0.87, y: 0.15}
+  m_AnchorMax: {x: 0.96000004, y: 0.85}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -7099,8 +6975,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7028068147704749767}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMin: {x: 0.03, y: 0.18}
+  m_AnchorMax: {x: 0.97, y: 0.82}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -7174,8 +7050,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7542053371107278976}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.215, y: 0.31399995}
-  m_AnchorMax: {x: 0.29000002, y: 0.43399996}
+  m_AnchorMin: {x: 0, y: 0.26}
+  m_AnchorMax: {x: 0.05, y: 0.44}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -7333,8 +7209,8 @@ RectTransform:
   - {fileID: 4824359860967622523}
   m_Father: {fileID: 1041724754350015720}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.295, y: 0.34599996}
-  m_AnchorMax: {x: 0.79499996, y: 0.44099998}
+  m_AnchorMin: {x: 0.02, y: 0.55}
+  m_AnchorMax: {x: 0.97999996, y: 0.82000005}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -7507,8 +7383,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7542053371107278976}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.643, y: 0.35399997}
-  m_AnchorMax: {x: 0.785, y: 0.43199998}
+  m_AnchorMin: {x: 0.76, y: 0.26}
+  m_AnchorMax: {x: 1, y: 0.44}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -7640,8 +7516,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -7672,14 +7546,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &5029860047150195872
 GameObject:
   m_ObjectHideFlags: 0
@@ -8211,8 +8081,8 @@ RectTransform:
   - {fileID: 2950250148772026444}
   m_Father: {fileID: 2419509465155811917}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.53, y: 0.445}
-  m_AnchorMax: {x: 0.81799996, y: 0.545}
+  m_AnchorMin: {x: 0.53, y: 0.53}
+  m_AnchorMax: {x: 1, y: 0.72999996}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -8430,8 +8300,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.23, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 8, y: 0}
+  m_SizeDelta: {x: -16, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4336950745457359607
 CanvasRenderer:
@@ -8561,8 +8431,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -8593,14 +8461,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &5551350550099107887
 GameObject:
   m_ObjectHideFlags: 0
@@ -8871,10 +8735,10 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8972974179581165590}
+  m_Father: {fileID: 2390652249299711003}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.29, y: 0.14500004}
-  m_AnchorMax: {x: 0.74, y: 0.23000002}
+  m_AnchorMin: {x: 0.27, y: 0.08}
+  m_AnchorMax: {x: 0.99, y: 0.91999996}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -8990,7 +8854,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4037b0c3b591f4bba8edc85d081a6c0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiText
-  baseSize: 22
+  baseSize: 20
   enlargedBaseSize: 0
   menuText: 1
 --- !u!114 &8602995088896168995
@@ -9006,8 +8870,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -9038,14 +8900,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &5961910525075844411
 GameObject:
   m_ObjectHideFlags: 0
@@ -9080,8 +8938,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2419509465155811917}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.208, y: 0.54}
-  m_AnchorMax: {x: 0.385, y: 0.645}
+  m_AnchorMin: {x: 0, y: 0.73999995}
+  m_AnchorMax: {x: 0.31, y: 0.91999996}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -9213,8 +9071,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -9245,14 +9101,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &6002914774706956747
 GameObject:
   m_ObjectHideFlags: 0
@@ -9538,8 +9390,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 3688582068333805739}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.015, y: 0}
-  m_AnchorMax: {x: 0.66499996, y: 1}
+  m_AnchorMin: {x: 0.04, y: 0}
+  m_AnchorMax: {x: 0.64000005, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -9671,8 +9523,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -9703,14 +9553,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &6412981506501772791
 GameObject:
   m_ObjectHideFlags: 0
@@ -9751,8 +9597,8 @@ RectTransform:
   - {fileID: 7375179881364450398}
   m_Father: {fileID: 2419509465155811917}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.208, y: 0.445}
-  m_AnchorMax: {x: 0.496, y: 0.545}
+  m_AnchorMin: {x: 0, y: 0.53}
+  m_AnchorMax: {x: 0.47, y: 0.72999996}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -10248,8 +10094,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7542053371107278976}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.302, y: 0.553}
-  m_AnchorMax: {x: 0.63699996, y: 0.63100004}
+  m_AnchorMin: {x: 0.07, y: 0.73999995}
+  m_AnchorMax: {x: 0.72, y: 0.91999996}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -10381,8 +10227,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -10413,14 +10257,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &7086827129565260107
 GameObject:
   m_ObjectHideFlags: 0
@@ -10652,8 +10492,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4223312304874822122}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.855, y: 0.02000004}
-  m_AnchorMax: {x: 0.995, y: 0.98}
+  m_AnchorMin: {x: 0.87, y: 0.15}
+  m_AnchorMax: {x: 0.96000004, y: 0.85}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -10750,7 +10590,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &798438407313224981
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10898,8 +10738,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -10930,14 +10768,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &7520835356349648940
 GameObject:
   m_ObjectHideFlags: 0
@@ -11014,8 +10848,8 @@ RectTransform:
   - {fileID: 2227202057182371206}
   m_Father: {fileID: 7542053371107278976}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.307, y: 0.27099997}
-  m_AnchorMax: {x: 0.78499997, y: 0.36299998}
+  m_AnchorMin: {x: 0, y: 0.05}
+  m_AnchorMax: {x: 1, y: 0.25}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -11177,6 +11011,7 @@ GameObject:
   - component: {fileID: 1378775134688521742}
   - component: {fileID: 3197903162944864654}
   - component: {fileID: 3674316306730129720}
+  - component: {fileID: 6541699698745064429}
   m_Layer: 0
   m_Name: SettingsPanel
   m_TagString: Untagged
@@ -11198,8 +11033,8 @@ RectTransform:
   m_Children:
   - {fileID: 949400693857494012}
   - {fileID: 4592918651111300464}
-  - {fileID: 5916578027593693186}
   - {fileID: 6209962235987243458}
+  - {fileID: 5916578027593693186}
   - {fileID: 8972974179581165590}
   m_Father: {fileID: 927702560296502963}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -11293,39 +11128,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiAdaptivePage
   regions:
-  - rect: {fileID: 7527385357470181033}
-    normal: {x: 0.25, y: 0.796, z: 0.5, w: 0.12}
-    large: {x: 0.24, y: 0.782, z: 0.52, w: 0.168}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 8774625585240720310}
-    normal: {x: 0.239, y: 0.675, z: 0.554, w: 0.11}
-    large: {x: 0.208, y: 0.662, z: 0.604, w: 0.131}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 580498210452087523}
     normal: {x: 0.244, y: 0.666, z: 0.543, w: 0.013}
     large: {x: 0.244, y: 0.65199995, z: 0.543, w: 0.013}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 8320781079502844022}
-    normal: {x: 0.302, y: 0.553, z: 0.335, w: 0.078}
-    large: {x: 0.288, y: 0.553, z: 0.365, w: 0.118}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 4513977586358513946}
-    normal: {x: 0.643, y: 0.553, z: 0.142, w: 0.078}
-    large: {x: 0.655, y: 0.553, z: 0.148, w: 0.118}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 6074355336063487768}
-    normal: {x: 0.302, y: 0.35399997, z: 0.335, w: 0.078}
-    large: {x: 0.288, y: 0.35399997, z: 0.365, w: 0.118}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 3484634764050166404}
-    normal: {x: 0.643, y: 0.35399997, z: 0.142, w: 0.078}
-    large: {x: 0.655, y: 0.35399997, z: 0.148, w: 0.118}
     movesForKeyboard: 0
     keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 798438407313224981}
@@ -11338,225 +11143,225 @@ MonoBehaviour:
     large: {x: 0.655, y: 0.553, z: 0.148, w: 0.118}
     movesForKeyboard: 0
     keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 3688582068333805739}
-    normal: {x: 0.295, y: 0.34599996, z: 0.5, w: 0.095}
-    large: {x: 0.255, y: 0.32099998, z: 0.555, w: 0.126}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 4223312304874822122}
-    normal: {x: 0.295, y: 0.21399999, z: 0.5, w: 0.095}
-    large: {x: 0.255, y: 0.18900001, z: 0.555, w: 0.126}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 8815033003972397133}
-    normal: {x: 0.027, y: 0.029999971, z: 0.24500002, w: 0.09200001}
-    large: {x: 0.027, y: 0.029999971, z: 0.24500002, w: 0.09200001}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 4933506359658611988}
-    normal: {x: 0.29, y: 0.14500004, z: 0.45000002, w: 0.08499998}
-    large: {x: 0.29, y: 0.14500004, z: 0.45000002, w: 0.08499998}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 3102131858116264281}
-    normal: {x: 0.307, y: 0.47000003, z: 0.47799996, w: 0.09200001}
-    large: {x: 0.307, y: 0.47000003, z: 0.47799996, w: 0.09200001}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 8377048104578795817}
-    normal: {x: 0.307, y: 0.27099997, z: 0.47799996, w: 0.09200001}
-    large: {x: 0.307, y: 0.27099997, z: 0.47799996, w: 0.09200001}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 515663087271014648}
     normal: {x: 0.307, y: 0.48299998, z: 0.47799996, w: 0.09200001}
     large: {x: 0.307, y: 0.48299998, z: 0.47799996, w: 0.09200001}
     movesForKeyboard: 0
     keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 7341804185335085589}
-    normal: {x: 0.215, y: 0.513, z: 0.07500002, w: 0.120000005}
-    large: {x: 0.215, y: 0.513, z: 0.07500002, w: 0.120000005}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 6841387908989346484}
-    normal: {x: 0.215, y: 0.31399995, z: 0.07500002, w: 0.120000005}
-    large: {x: 0.215, y: 0.31399995, z: 0.07500002, w: 0.120000005}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 5402765992944872651}
-    normal: {x: 0.208, y: 0.54, z: 0.177, w: 0.105}
-    large: {x: 0.208, y: 0.54, z: 0.177, w: 0.105}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 8559240616014887410}
-    normal: {x: 0.384, y: 0.54, z: 0.112, w: 0.105}
-    large: {x: 0.384, y: 0.54, z: 0.112, w: 0.105}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 6582506460358191417}
-    normal: {x: 0.208, y: 0.445, z: 0.288, w: 0.1}
-    large: {x: 0.208, y: 0.445, z: 0.288, w: 0.1}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 8126593294104825001}
-    normal: {x: 0.53, y: 0.54, z: 0.177, w: 0.105}
-    large: {x: 0.53, y: 0.54, z: 0.177, w: 0.105}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 4174611907337519350}
-    normal: {x: 0.706, y: 0.54, z: 0.112, w: 0.105}
-    large: {x: 0.706, y: 0.54, z: 0.112, w: 0.105}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 8943949444705697103}
-    normal: {x: 0.53, y: 0.445, z: 0.288, w: 0.1}
-    large: {x: 0.53, y: 0.445, z: 0.288, w: 0.1}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 1881307374730000394}
-    normal: {x: 0.208, y: 0.33099997, z: 0.177, w: 0.105}
-    large: {x: 0.208, y: 0.33099997, z: 0.177, w: 0.105}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 1421278558483075209}
-    normal: {x: 0.384, y: 0.33099997, z: 0.112, w: 0.105}
-    large: {x: 0.384, y: 0.33099997, z: 0.112, w: 0.105}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 8162531298246229918}
-    normal: {x: 0.208, y: 0.23599994, z: 0.288, w: 0.1}
-    large: {x: 0.208, y: 0.23599994, z: 0.288, w: 0.1}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 4682959983882703714}
-    normal: {x: 0.53, y: 0.33099997, z: 0.177, w: 0.105}
-    large: {x: 0.53, y: 0.33099997, z: 0.177, w: 0.105}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 913174171660055362}
-    normal: {x: 0.706, y: 0.33099997, z: 0.112, w: 0.105}
-    large: {x: 0.706, y: 0.33099997, z: 0.112, w: 0.105}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 9044429363878780935}
-    normal: {x: 0.53, y: 0.23599994, z: 0.288, w: 0.1}
-    large: {x: 0.53, y: 0.23599994, z: 0.288, w: 0.1}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 4896894986338278684}
     normal: {x: 0.23, y: 0, z: 0.77, w: 1}
-    large: {x: 0.23, y: -0.19999993, z: 0.77, w: 1.4}
+    large: {x: 0.23, y: 0, z: 0.77, w: 1}
     movesForKeyboard: 0
     keyboard: {x: 0, y: 0, z: 0, w: 0}
-  shortLandscape:
+  - rect: {fileID: 8972974179581165590}
+    normal: {x: 0.03, y: 0.045, z: 0.94, w: 0.91}
+    large: {x: 0.03, y: 0.045, z: 0.94, w: 0.91}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 7643514797719188752}
+    normal: {x: 0.025, y: 0.83, z: 0.95, w: 0.17}
+    large: {x: 0.025, y: 0.83, z: 0.95, w: 0.17}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 3043745070872897697}
+    normal: {x: 0.025, y: 0.17, z: 0.95, w: 0.64}
+    large: {x: 0.025, y: 0.17, z: 0.95, w: 0.64}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 2390652249299711003}
+    normal: {x: 0.025, y: 0, z: 0.95, w: 0.15}
+    large: {x: 0.025, y: 0, z: 0.95, w: 0.15}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 7527385357470181033}
+    normal: {x: 0, y: 0.35, z: 1, w: 0.65}
+    large: {x: 0, y: 0.35, z: 1, w: 0.65}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 8774625585240720310}
-    normal: {x: 0.443, y: 0.796, z: 0.416, w: 0.16}
-    large: {x: 0.408, y: 0.796, z: 0.487, w: 0.166}
+    normal: {x: 0.12, y: 0.81, z: 0.76, w: 0.17}
+    large: {x: 0.12, y: 0.81, z: 0.76, w: 0.17}
     movesForKeyboard: 0
     keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 5402765992944872651}
-    normal: {x: 0.208, y: 0.625, z: 0.183, w: 0.152}
-    large: {x: 0.208, y: 0.625, z: 0.183, w: 0.152}
+  - rect: {fileID: 7542053371107278976}
+    normal: {x: 0.14, y: 0.025, z: 0.72, w: 0.74}
+    large: {x: 0.14, y: 0.025, z: 0.72, w: 0.74}
     movesForKeyboard: 0
     keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 8559240616014887410}
-    normal: {x: 0.389, y: 0.625, z: 0.115, w: 0.152}
-    large: {x: 0.389, y: 0.625, z: 0.115, w: 0.152}
+  - rect: {fileID: 1041724754350015720}
+    normal: {x: 0.14, y: 0.025, z: 0.72, w: 0.74}
+    large: {x: 0.14, y: 0.025, z: 0.72, w: 0.74}
     movesForKeyboard: 0
     keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 6582506460358191417}
-    normal: {x: 0.208, y: 0.496, z: 0.296, w: 0.13}
-    large: {x: 0.208, y: 0.496, z: 0.296, w: 0.13}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 8126593294104825001}
-    normal: {x: 0.53, y: 0.625, z: 0.183, w: 0.152}
-    large: {x: 0.53, y: 0.625, z: 0.183, w: 0.152}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 4174611907337519350}
-    normal: {x: 0.71099997, y: 0.625, z: 0.115, w: 0.152}
-    large: {x: 0.71099997, y: 0.625, z: 0.115, w: 0.152}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 8943949444705697103}
-    normal: {x: 0.53, y: 0.496, z: 0.296, w: 0.13}
-    large: {x: 0.53, y: 0.496, z: 0.296, w: 0.13}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 1881307374730000394}
-    normal: {x: 0.208, y: 0.311, z: 0.183, w: 0.152}
-    large: {x: 0.208, y: 0.311, z: 0.183, w: 0.152}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 1421278558483075209}
-    normal: {x: 0.389, y: 0.311, z: 0.115, w: 0.152}
-    large: {x: 0.389, y: 0.311, z: 0.115, w: 0.152}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 8162531298246229918}
-    normal: {x: 0.208, y: 0.18200004, z: 0.296, w: 0.13}
-    large: {x: 0.208, y: 0.18200004, z: 0.296, w: 0.13}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 4682959983882703714}
-    normal: {x: 0.53, y: 0.311, z: 0.183, w: 0.152}
-    large: {x: 0.53, y: 0.311, z: 0.183, w: 0.152}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 913174171660055362}
-    normal: {x: 0.71099997, y: 0.311, z: 0.115, w: 0.152}
-    large: {x: 0.71099997, y: 0.311, z: 0.115, w: 0.152}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 9044429363878780935}
-    normal: {x: 0.53, y: 0.18200004, z: 0.296, w: 0.13}
-    large: {x: 0.53, y: 0.18200004, z: 0.296, w: 0.13}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 580498210452087523}
-    normal: {x: 0.23, y: 0.777, z: 0.59, w: 0.012}
-    large: {x: 0.23, y: 0.777, z: 0.59, w: 0.012}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 8815033003972397133}
-    normal: {x: 0.022, y: 0.003000021, z: 0.182, w: 0.173}
-    large: {x: 0.022, y: 0.003000021, z: 0.182, w: 0.173}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 4933506359658611988}
-    normal: {x: 0.28, y: 0.004000008, z: 0.55, w: 0.17}
-    large: {x: 0.28, y: 0.004000008, z: 0.55, w: 0.17}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 8320781079502844022}
-    normal: {x: 0.29, y: 0.612, z: 0.36, w: 0.153}
-    large: {x: 0.29, y: 0.612, z: 0.36, w: 0.153}
+  - rect: {fileID: 2419509465155811917}
+    normal: {x: 0.14, y: 0.025, z: 0.72, w: 0.74}
+    large: {x: 0.14, y: 0.025, z: 0.72, w: 0.74}
     movesForKeyboard: 0
     keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 4513977586358513946}
-    normal: {x: 0.65, y: 0.612, z: 0.15, w: 0.153}
-    large: {x: 0.65, y: 0.612, z: 0.15, w: 0.153}
+    normal: {x: 0.76, y: 0.73999995, z: 0.24, w: 0.18}
+    large: {x: 0.76, y: 0.73999995, z: 0.24, w: 0.18}
     movesForKeyboard: 0
     keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 3102131858116264281}
-    normal: {x: 0.295, y: 0.49600005, z: 0.5, w: 0.118}
-    large: {x: 0.295, y: 0.49600005, z: 0.5, w: 0.118}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 6074355336063487768}
-    normal: {x: 0.29, y: 0.30699998, z: 0.36, w: 0.153}
-    large: {x: 0.29, y: 0.30699998, z: 0.36, w: 0.153}
+    normal: {x: 0, y: 0.53, z: 1, w: 0.2}
+    large: {x: 0, y: 0.53, z: 1, w: 0.2}
     movesForKeyboard: 0
     keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 3484634764050166404}
-    normal: {x: 0.65, y: 0.30699998, z: 0.15, w: 0.153}
-    large: {x: 0.65, y: 0.30699998, z: 0.15, w: 0.153}
+    normal: {x: 0.76, y: 0.26, z: 0.24, w: 0.18}
+    large: {x: 0.76, y: 0.26, z: 0.24, w: 0.18}
     movesForKeyboard: 0
     keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 8377048104578795817}
-    normal: {x: 0.295, y: 0.19099998, z: 0.5, w: 0.118}
-    large: {x: 0.295, y: 0.19099998, z: 0.5, w: 0.118}
+    normal: {x: 0, y: 0.05, z: 1, w: 0.2}
+    large: {x: 0, y: 0.05, z: 1, w: 0.2}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 3688582068333805739}
+    normal: {x: 0.02, y: 0.55, z: 0.96, w: 0.27}
+    large: {x: 0.02, y: 0.55, z: 0.96, w: 0.27}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 4223312304874822122}
+    normal: {x: 0.02, y: 0.16, z: 0.96, w: 0.27}
+    large: {x: 0.02, y: 0.16, z: 0.96, w: 0.27}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 5402765992944872651}
+    normal: {x: 0, y: 0.73999995, z: 0.31, w: 0.18}
+    large: {x: 0, y: 0.73999995, z: 0.31, w: 0.18}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 8559240616014887410}
+    normal: {x: 0.31, y: 0.73999995, z: 0.16, w: 0.18}
+    large: {x: 0.31, y: 0.73999995, z: 0.16, w: 0.18}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 6582506460358191417}
+    normal: {x: 0, y: 0.53, z: 0.47, w: 0.2}
+    large: {x: 0, y: 0.53, z: 0.47, w: 0.2}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 8126593294104825001}
+    normal: {x: 0.53, y: 0.73999995, z: 0.31, w: 0.18}
+    large: {x: 0.53, y: 0.73999995, z: 0.31, w: 0.18}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 4174611907337519350}
+    normal: {x: 0.84, y: 0.73999995, z: 0.16, w: 0.18}
+    large: {x: 0.84, y: 0.73999995, z: 0.16, w: 0.18}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 8943949444705697103}
+    normal: {x: 0.53, y: 0.53, z: 0.47, w: 0.2}
+    large: {x: 0.53, y: 0.53, z: 0.47, w: 0.2}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 1881307374730000394}
+    normal: {x: 0, y: 0.26, z: 0.31, w: 0.18}
+    large: {x: 0, y: 0.26, z: 0.31, w: 0.18}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 1421278558483075209}
+    normal: {x: 0.31, y: 0.26, z: 0.16, w: 0.18}
+    large: {x: 0.31, y: 0.26, z: 0.16, w: 0.18}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 8162531298246229918}
+    normal: {x: 0, y: 0.05, z: 0.47, w: 0.2}
+    large: {x: 0, y: 0.05, z: 0.47, w: 0.2}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 4682959983882703714}
+    normal: {x: 0.53, y: 0.26, z: 0.31, w: 0.18}
+    large: {x: 0.53, y: 0.26, z: 0.31, w: 0.18}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 913174171660055362}
+    normal: {x: 0.84, y: 0.26, z: 0.16, w: 0.18}
+    large: {x: 0.84, y: 0.26, z: 0.16, w: 0.18}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 9044429363878780935}
+    normal: {x: 0.53, y: 0.05, z: 0.47, w: 0.2}
+    large: {x: 0.53, y: 0.05, z: 0.47, w: 0.2}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 8815033003972397133}
+    normal: {x: 0, y: 0, z: 0.23, w: 1}
+    large: {x: 0, y: 0, z: 0.23, w: 1}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 4933506359658611988}
+    normal: {x: 0.27, y: 0.08, z: 0.72, w: 0.84}
+    large: {x: 0.27, y: 0.08, z: 0.72, w: 0.84}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 8320781079502844022}
+    normal: {x: 0.07, y: 0.73999995, z: 0.65, w: 0.18}
+    large: {x: 0.07, y: 0.73999995, z: 0.65, w: 0.18}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 7341804185335085589}
+    normal: {x: 0, y: 0.73999995, z: 0.05, w: 0.18}
+    large: {x: 0, y: 0.73999995, z: 0.05, w: 0.18}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 6074355336063487768}
+    normal: {x: 0.07, y: 0.26, z: 0.65, w: 0.18}
+    large: {x: 0.07, y: 0.26, z: 0.65, w: 0.18}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 6841387908989346484}
+    normal: {x: 0, y: 0.26, z: 0.05, w: 0.18}
+    large: {x: 0, y: 0.26, z: 0.05, w: 0.18}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 418380059981985634}
+    normal: {x: 0.04, y: 0, z: 0.6, w: 1}
+    large: {x: 0.04, y: 0, z: 0.6, w: 1}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 4513607940499410090}
+    normal: {x: 0.69, y: 0, z: 0.12, w: 1}
+    large: {x: 0.69, y: 0, z: 0.12, w: 1}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 849037093426249336}
+    normal: {x: 0.87, y: 0.15, z: 0.09, w: 0.7}
+    large: {x: 0.87, y: 0.15, z: 0.09, w: 0.7}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 6657330458714289477}
+    normal: {x: 0.87, y: 0.15, z: 0.09, w: 0.7}
+    large: {x: 0.87, y: 0.15, z: 0.09, w: 0.7}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 5261832767451645571}
+    normal: {x: 0.04, y: 0, z: 0.6, w: 1}
+    large: {x: 0.04, y: 0, z: 0.6, w: 1}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 8489290839228537350}
+    normal: {x: 0.69, y: 0, z: 0.12, w: 1}
+    large: {x: 0.69, y: 0, z: 0.12, w: 1}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 5437527587144146752}
+    normal: {x: 0.87, y: 0.15, z: 0.09, w: 0.7}
+    large: {x: 0.87, y: 0.15, z: 0.09, w: 0.7}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  - rect: {fileID: 2887124731908859455}
+    normal: {x: 0.87, y: 0.15, z: 0.09, w: 0.7}
+    large: {x: 0.87, y: 0.15, z: 0.09, w: 0.7}
+    movesForKeyboard: 0
+    keyboard: {x: 0, y: 0, z: 0, w: 0}
+  shortLandscape:
+  - rect: {fileID: 580498210452087523}
+    normal: {x: 0.23, y: 0.777, z: 0.59, w: 0.012}
+    large: {x: 0.23, y: 0.777, z: 0.59, w: 0.012}
     movesForKeyboard: 0
     keyboard: {x: 0, y: 0, z: 0, w: 0}
   - rect: {fileID: 798438407313224981}
@@ -11574,42 +11379,25 @@ MonoBehaviour:
     large: {x: 0.295, y: 0.53999996, z: 0.5, w: 0.118}
     movesForKeyboard: 0
     keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 7341804185335085589}
-    normal: {x: 0.207, y: 0.626, z: 0.065, w: 0.13}
-    large: {x: 0.207, y: 0.626, z: 0.065, w: 0.13}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 6841387908989346484}
-    normal: {x: 0.207, y: 0.31700003, z: 0.065, w: 0.13}
-    large: {x: 0.207, y: 0.31700003, z: 0.065, w: 0.13}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 3688582068333805739}
-    normal: {x: 0.23, y: 0.342, z: 0.58, w: 0.165}
-    large: {x: 0.23, y: 0.342, z: 0.58, w: 0.165}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 4223312304874822122}
-    normal: {x: 0.23, y: 0.16599995, z: 0.58, w: 0.165}
-    large: {x: 0.23, y: 0.16599995, z: 0.58, w: 0.165}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
-  - rect: {fileID: 7527385357470181033}
-    normal: {x: 0.175, y: 0.745, z: 0.25, w: 0.23}
-    large: {x: 0.175, y: 0.74, z: 0.25, w: 0.245}
-    movesForKeyboard: 0
-    keyboard: {x: 0, y: 0, z: 0, w: 0}
   keyboardField: {fileID: 0}
   hideWithKeyboard: []
   largeOnly: []
   normalOnly: []
   footer: {fileID: 0}
   footerColumns: 3
+  actionsBottomInset: 0
   width: {fileID: 0}
-  normalMaximum: 1120
+  normalMaximum: 1200
   useTextScaleOnly: 1
   illustratedMinimum: {x: 790, y: 370}
   illustratedLabels: []
+  illustratedStacks: []
+  adaptiveHeader: {fileID: 7643514797719188752}
+  adaptiveBody: {fileID: 3043745070872897697}
+  adaptiveActions: {fileID: 2390652249299711003}
+  headerLabels:
+  - {fileID: 1851252684607729787}
+  - {fileID: 7763745784874268568}
 --- !u!114 &3197903162944864654
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11637,6 +11425,19 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &6541699698745064429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7566871289876544213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acc6e37a300b1450e99fccfbca68cac4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::UiRoomBackdrop
+  focalPoint: {x: 0.5, y: 0.5}
 --- !u!1 &7578893785105236423
 GameObject:
   m_ObjectHideFlags: 0
@@ -11669,10 +11470,10 @@ RectTransform:
   - {fileID: 6999943000283980551}
   - {fileID: 2839221051690082282}
   - {fileID: 4084888602947316717}
-  m_Father: {fileID: 8972974179581165590}
+  m_Father: {fileID: 3043745070872897697}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.239, y: 0.675}
-  m_AnchorMax: {x: 0.793, y: 0.78499997}
+  m_AnchorMin: {x: 0.12, y: 0.81}
+  m_AnchorMax: {x: 0.88, y: 0.98}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -11733,8 +11534,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4962267386044706797}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.03, y: 0.18}
+  m_AnchorMax: {x: 0.97, y: 0.82}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -11808,8 +11609,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4804986983066831950}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.03, y: 0.18}
+  m_AnchorMax: {x: 0.97, y: 0.82}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -12185,10 +11986,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7643514797719188752}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.1, y: 0}
-  m_AnchorMax: {x: 0.90000004, y: 0.42}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: -8, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5902533739662240725
 CanvasRenderer:
@@ -12228,7 +12029,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.95686275, g: 0.9137255, b: 0.8235294, a: 1}
+  m_fontColor: {r: 0.8039216, g: 0.7294118, b: 0.6156863, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -12318,8 +12119,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -12350,14 +12149,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &7997416820589644885
 GameObject:
   m_ObjectHideFlags: 0
@@ -12473,8 +12268,8 @@ RectTransform:
   - {fileID: 4030487624506103286}
   m_Father: {fileID: 7542053371107278976}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.307, y: 0.47000003}
-  m_AnchorMax: {x: 0.78499997, y: 0.56200004}
+  m_AnchorMin: {x: 0, y: 0.53}
+  m_AnchorMax: {x: 1, y: 0.72999996}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -12652,8 +12447,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 3688582068333805739}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.855, y: 0.02000004}
-  m_AnchorMax: {x: 0.995, y: 0.98}
+  m_AnchorMin: {x: 0.87, y: 0.15}
+  m_AnchorMax: {x: 0.96000004, y: 0.85}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -12817,8 +12612,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2419509465155811917}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.53, y: 0.33099997}
-  m_AnchorMax: {x: 0.70699996, y: 0.436}
+  m_AnchorMin: {x: 0.53, y: 0.26}
+  m_AnchorMax: {x: 0.84, y: 0.44}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -12950,8 +12745,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -12982,14 +12775,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &8571402039166211277
 GameObject:
   m_ObjectHideFlags: 0
@@ -13094,10 +12883,14 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7019631228942740304}
+  - {fileID: 8774625585240720310}
+  - {fileID: 7542053371107278976}
+  - {fileID: 1041724754350015720}
+  - {fileID: 2419509465155811917}
   m_Father: {fileID: 8972974179581165590}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.19}
-  m_AnchorMax: {x: 1, y: 0.81}
+  m_AnchorMin: {x: 0.025, y: 0.17}
+  m_AnchorMax: {x: 0.97499996, y: 0.81}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -13141,8 +12934,8 @@ RectTransform:
   - {fileID: 3595159420369736285}
   m_Father: {fileID: 2419509465155811917}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.53, y: 0.23599994}
-  m_AnchorMax: {x: 0.81799996, y: 0.33599997}
+  m_AnchorMin: {x: 0.53, y: 0.05}
+  m_AnchorMax: {x: 1, y: 0.25}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -13455,8 +13248,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WayOverBedtime.Game::UiCompactLabel
   alternatives:
-  - full: Practice first
-    compact: Practice
   - full: Start Night
     compact: Start
   - full: Retry night
@@ -13487,14 +13278,10 @@ MonoBehaviour:
     compact: 'Caught: Father'
   - full: Caught by Shadow
     compact: 'Caught: Shadow'
-  - full: Repeat practice
-    compact: Repeat
-  - full: Start Standard
-    compact: Standard
   - full: 'Coaching: on'
-    compact: Hints on
+    compact: Standard
   - full: 'Coaching: off'
-    compact: Hints off
+    compact: Hints on
 --- !u!1 &8953382767918653294
 GameObject:
   m_ObjectHideFlags: 0
@@ -13527,8 +13314,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 624160957312083124}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.03, y: 0.18}
+  m_AnchorMax: {x: 0.97, y: 0.82}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -13581,6 +13368,7 @@ GameObject:
   - component: {fileID: 5916578027593693186}
   - component: {fileID: 436804484701268415}
   - component: {fileID: 6863172077920439081}
+  - component: {fileID: 2546312492138102749}
   m_Layer: 0
   m_Name: SettingsFolio
   m_TagString: Untagged
@@ -13602,8 +13390,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7308792379860705859}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.145, y: 0.15399998}
-  m_AnchorMax: {x: 0.86899996, y: 0.976}
+  m_AnchorMin: {x: 0.03, y: 0.035}
+  m_AnchorMax: {x: 0.97, y: 0.965}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -13628,15 +13416,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.58, g: 0.52, b: 0.66, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 0f5681258d9f961fab6b3cbef3a53961, type: 3}
-  m_Type: 1
+  m_Sprite: {fileID: 0}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -13645,6 +13433,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2546312492138102749
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9102782652969037804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bce960c9aeb9ab21189522e654276d48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WayOverBedtime.Game::StorybookPanel
+  style: {fileID: 11400000, guid: cdbe80461802b9b37af0e9ad7e447b94, type: 2}
 --- !u!1 &9189754046867554265
 GameObject:
   m_ObjectHideFlags: 0
