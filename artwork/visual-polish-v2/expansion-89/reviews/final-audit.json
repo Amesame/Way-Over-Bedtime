@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "requirements": {
+    "original_designs": 89,
+    "category_counts": {
+      "panel": 12,
+      "button": 12,
+      "background": 8,
+      "card": 9,
+      "control": 12,
+      "hud": 12,
+      "decor": 16,
+      "texture": 8
+    },
+    "additional_button_states": 48,
+    "production_pngs": 137,
+    "original_visual_reviews": 89,
+    "state_visual_reviews": 48,
+    "frame_apertures_checked": 13,
+    "nine_slice_candidates_reviewed": 15
+  },
+  "minimum_state_alpha_iou": 0.989938,
+  "limitations": [
+    "Artwork and raster preview verification only; no Unity importer/runtime/device integration performed.",
+    "Generated state alpha edges are closely registered, not bit-identical to the base.",
+    "Texture swatches are not verified seamless."
+  ],
+  "errors": []
+}

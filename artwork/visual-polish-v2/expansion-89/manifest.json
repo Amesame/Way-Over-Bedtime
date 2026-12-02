@@ -1,0 +1,3739 @@
+{
+  "schema": 1,
+  "tool": "built-in image_gen",
+  "model": null,
+  "summary": {
+    "design_target": 89,
+    "generated_designs": 89,
+    "missing_designs": [],
+    "generated_by_group": {
+      "panel": 12,
+      "button": 12,
+      "background": 8,
+      "card": 9,
+      "control": 12,
+      "hud": 12,
+      "decor": 16,
+      "texture": 8
+    },
+    "duplicate_original_files": [],
+    "technical_flags": {},
+    "button_variant_target": 48,
+    "button_variants_saved": 48,
+    "visual_review_complete": true,
+    "button_variants_reviewed": 48,
+    "runtime_integration": false
+  },
+  "assets": [
+    {
+      "id": "panel-01-cream-paper",
+      "group": "panel",
+      "title": "Giấy kem phẳng",
+      "brief": "Warm cream paper, fine indigo pencil perimeter, gently clipped corners, minimal bevel. Wide 3:2 silhouette.",
+      "usage": "general modal",
+      "transparent": true,
+      "prompt_file": "prompts/panel-01-cream-paper.txt",
+      "asset_file": "assets/panel-01-cream-paper.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "c1dc4fe0346bec120ad90e9ca3f4e4e77a9732a792d8867c962b7cb1df925bee",
+      "bytes": 2032723,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_fraction": 0.28131,
+      "substantial_alpha_bounds": [
+        78,
+        106,
+        1456,
+        924
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/panel-01-cream-paper.receipt.json"
+    },
+    {
+      "id": "panel-02-torn-paper",
+      "group": "panel",
+      "title": "Giấy xé thủ công",
+      "brief": "Ivory thick rag paper with irregular torn fibrous edges, tiny indigo pencil accent at corners, broad clean center. Wide 3:2 silhouette.",
+      "usage": "story and instructions",
+      "transparent": true,
+      "prompt_file": "prompts/panel-02-torn-paper.txt",
+      "asset_file": "assets/panel-02-torn-paper.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "62827c6daf24ae951dfff2f5c78fbbc914e6fec2379b71ebffa70f3dcdb6a557",
+      "bytes": 2404962,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_fraction": 0.24508,
+      "substantial_alpha_bounds": [
+        49,
+        75,
+        1488,
+        947
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/panel-02-torn-paper.receipt.json"
+    },
+    {
+      "id": "panel-03-folded-corner",
+      "group": "panel",
+      "title": "Giấy gấp góc",
+      "brief": "Layered warm parchment with a substantial folded upper-right corner revealing slate-indigo reverse, restrained copper seam, broad clean center.",
+      "usage": "chapter briefing",
+      "transparent": true,
+      "prompt_file": "prompts/panel-03-folded-corner.txt",
+      "asset_file": "assets/panel-03-folded-corner.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGBA",
+      "sha256": "701ac0c67f97a876fd16e705c56843eed5af48cdc6f1e28360b7acc441846481",
+      "bytes": 2161661,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.29622,
+      "substantial_alpha_bounds": [
+        95,
+        90,
+        1353,
+        1008
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/panel-03-folded-corner.receipt.json"
+    },
+    {
+      "id": "panel-04-indigo-journal",
+      "group": "panel",
+      "title": "Bìa nhật ký chàm",
+      "brief": "Dark indigo clothbound journal cover with stitched left spine, fine copper inset border and subtly chamfered corners, broad calm midnight-blue center.",
+      "usage": "dark modal",
+      "transparent": true,
+      "prompt_file": "prompts/panel-04-indigo-journal.txt",
+      "asset_file": "assets/panel-04-indigo-journal.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGBA",
+      "sha256": "670ef59d35c44f4ad2db483c44ee6f293e26e0b7bc086ca1268657ea4da0c03f",
+      "bytes": 1643284,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.46182,
+      "substantial_alpha_bounds": [
+        302,
+        43,
+        1145,
+        1044
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/panel-04-indigo-journal.receipt.json"
+    },
+    {
+      "id": "panel-05-stitched-fabric",
+      "group": "panel",
+      "title": "Vải khâu",
+      "brief": "Muted slate-blue fabric panel with cream running stitches around perimeter, a small terracotta corner patch and restrained textile grain.",
+      "usage": "settings and pause",
+      "transparent": true,
+      "prompt_file": "prompts/panel-05-stitched-fabric.txt",
+      "asset_file": "assets/panel-05-stitched-fabric.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1424,
+      "height": 1105,
+      "mode": "RGBA",
+      "sha256": "7fe4bbad32e4574ee780c6a4bc0932c8b4fb28dcf3f6cbd9c4d571c0db76c317",
+      "bytes": 1527480,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.52908,
+      "substantial_alpha_bounds": [
+        168,
+        206,
+        1255,
+        898
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/panel-05-stitched-fabric.receipt.json"
+    },
+    {
+      "id": "panel-06-old-timber",
+      "group": "panel",
+      "title": "Bảng gỗ cũ",
+      "brief": "A shallow old walnut toy-room board, broad clean plank face, two understated carved copper corner braces and fine indigo shading.",
+      "usage": "minigame modal",
+      "transparent": true,
+      "prompt_file": "prompts/panel-06-old-timber.txt",
+      "asset_file": "assets/panel-06-old-timber.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "c729e82f751395f3b8da6e31a49da6690f7a59a2322784844559b05879a41327",
+      "bytes": 2091137,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_fraction": 0.49064,
+      "substantial_alpha_bounds": [
+        110,
+        204,
+        1426,
+        816
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/panel-06-old-timber.receipt.json"
+    },
+    {
+      "id": "panel-07-pause-folio",
+      "group": "panel",
+      "title": "Folio tạm dừng",
+      "brief": "Two gently offset cream paper sheets on indigo folio backing, a small cloth tab at upper-left, broad blank center and subtle lower action area.",
+      "usage": "pause",
+      "transparent": true,
+      "prompt_file": "prompts/panel-07-pause-folio.txt",
+      "asset_file": "assets/panel-07-pause-folio.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1423,
+      "height": 1105,
+      "mode": "RGBA",
+      "sha256": "6febfb309cff6d463f537ceea7254942aa0ea5ac97ad50bcce9e79e23e992ce9",
+      "bytes": 1922628,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.3956,
+      "substantial_alpha_bounds": [
+        197,
+        78,
+        1220,
+        1025
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/panel-07-pause-folio.receipt.json"
+    },
+    {
+      "id": "panel-08-settings-ledger",
+      "group": "panel",
+      "title": "Sổ thiết lập",
+      "brief": "Wide cream ledger leaf with stitched indigo left binding, narrow top title band and an entirely blank large main area, tiny copper corner cap.",
+      "usage": "settings",
+      "transparent": true,
+      "prompt_file": "prompts/panel-08-settings-ledger.txt",
+      "asset_file": "assets/panel-08-settings-ledger.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "89e5fe4b0c8bd1cb9efa7fe4edaf8ee9421dd76063605a2619bf1ddee97182d9",
+      "bytes": 2303664,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_fraction": 0.26814,
+      "substantial_alpha_bounds": [
+        76,
+        102,
+        1457,
+        932
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/panel-08-settings-ledger.receipt.json"
+    },
+    {
+      "id": "panel-09-confirmation-envelope",
+      "group": "panel",
+      "title": "Phong bì xác nhận",
+      "brief": "Open cream envelope behind a blank rectangular message card, triangular envelope folds visible only below and along sides, small copper wax seal off the writing area.",
+      "usage": "confirmation",
+      "transparent": true,
+      "prompt_file": "prompts/panel-09-confirmation-envelope.txt",
+      "asset_file": "assets/panel-09-confirmation-envelope.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGBA",
+      "sha256": "83b37d0a7cb85bb9cf8267b355eda36cb57bcca6f94dfd052cd5ca7dd7c38954",
+      "bytes": 1975874,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.38391,
+      "substantial_alpha_bounds": [
+        146,
+        123,
+        1301,
+        990
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/panel-09-confirmation-envelope.receipt.json"
+    },
+    {
+      "id": "panel-10-notice-slip",
+      "group": "panel",
+      "title": "Mảnh giấy thông báo",
+      "brief": "Low wide cream paper slip with one subtly curled left edge, indigo rear edge and small terracotta pin tab at right; a calm long empty center.",
+      "usage": "notice or toast",
+      "transparent": true,
+      "prompt_file": "prompts/panel-10-notice-slip.txt",
+      "asset_file": "assets/panel-10-notice-slip.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "4635eeebf3261a8d82c1d0c90d29cc962e39bfaf520fb33e2af2e5ee6ee5c0fd",
+      "bytes": 1421740,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.54842,
+      "substantial_alpha_bounds": [
+        92,
+        177,
+        2081,
+        539
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/panel-10-notice-slip.receipt.json"
+    },
+    {
+      "id": "panel-11-result-rosette",
+      "group": "panel",
+      "title": "Bảng kết quả",
+      "brief": "Large ivory result card on deep indigo backing, modest scalloped upper corners, a small unmarked copper rosette attached outside the top edge and spacious blank interior.",
+      "usage": "results",
+      "transparent": true,
+      "prompt_file": "prompts/panel-11-result-rosette.txt",
+      "asset_file": "assets/panel-11-result-rosette.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGBA",
+      "sha256": "7eef12c7a80651282d6007513dbd0bf4e8a20bee888237f2590a3dcc36094d39",
+      "bytes": 2138187,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.29165,
+      "substantial_alpha_bounds": [
+        87,
+        52,
+        1359,
+        1024
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/panel-11-result-rosette.receipt.json"
+    },
+    {
+      "id": "panel-12-ranking-folio",
+      "group": "panel",
+      "title": "Folio bảng xếp hạng",
+      "brief": "Wide tall cream folio with dark stitched spine at left, separate narrow blank top band and small page-stack edges at bottom, large clean center without rows or writing.",
+      "usage": "rankings",
+      "transparent": true,
+      "prompt_file": "prompts/panel-12-ranking-folio.txt",
+      "asset_file": "assets/panel-12-ranking-folio.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1086,
+      "height": 1448,
+      "mode": "RGBA",
+      "sha256": "007be8043a2c58f0b8c93dd4543026b1c4ab35737c14ce04451a89a3022c1188",
+      "bytes": 2271792,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.2194,
+      "substantial_alpha_bounds": [
+        70,
+        79,
+        1011,
+        1381
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/panel-12-ranking-folio.receipt.json"
+    },
+    {
+      "id": "button-01-long-paper",
+      "group": "button",
+      "title": "Nút giấy dài",
+      "brief": "Long low horizontal warm cream paper button, hand-cut clipped corners, thin indigo pencil contour, subtle edge fold; aspect about 4:1.",
+      "usage": "long action",
+      "transparent": true,
+      "prompt_file": "prompts/button-01-long-paper.txt",
+      "asset_file": "assets/button-01-long-paper.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "button_states": [
+        "normal",
+        "hover",
+        "pressed",
+        "focused",
+        "disabled"
+      ],
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "5a95e76b1d73c4b968a417e0ac6d2401f376ae2d35124d5b050e559bd9bb9ecc",
+      "bytes": 1466289,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.55174,
+      "substantial_alpha_bounds": [
+        117,
+        176,
+        2055,
+        551
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/button-01-long-paper.receipt.json",
+      "state_exports": [
+        {
+          "state": "hover",
+          "file": "assets/button-states/button-01-long-paper-hover.png",
+          "exists": true,
+          "sha256": "75718e5a0ecba27d5a5ea5b985ca37953b87947b6147a4d4d42e165158c51147",
+          "canvas": [
+            2172,
+            724
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-01-long-paper-hover.receipt.json"
+        },
+        {
+          "state": "pressed",
+          "file": "assets/button-states/button-01-long-paper-pressed.png",
+          "exists": true,
+          "sha256": "1d991d48983cb058b3f2cbce14b7614dd43d5fa302cdfca971932da6cca18c1d",
+          "canvas": [
+            2172,
+            724
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-01-long-paper-pressed.receipt.json"
+        },
+        {
+          "state": "focused",
+          "file": "assets/button-states/button-01-long-paper-focused.png",
+          "exists": true,
+          "sha256": "a7edbe29bc8d8dd0548a0b55f01266d135952d04dfa3ab9688e40687d79a37ad",
+          "canvas": [
+            2172,
+            724
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-01-long-paper-focused.receipt.json"
+        },
+        {
+          "state": "disabled",
+          "file": "assets/button-states/button-01-long-paper-disabled.png",
+          "exists": true,
+          "sha256": "86ae00411886941c2308d473e638843fa6e616060619128af910100b8546f56e",
+          "canvas": [
+            2172,
+            724
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-01-long-paper-disabled.receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "button-02-short-paper",
+      "group": "button",
+      "title": "Nút giấy ngắn",
+      "brief": "Compact horizontal ivory paper button, slightly notched side corners and a delicate copper lower edge; aspect about 2.4:1.",
+      "usage": "short action",
+      "transparent": true,
+      "prompt_file": "prompts/button-02-short-paper.txt",
+      "asset_file": "assets/button-02-short-paper.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "button_states": [
+        "normal",
+        "hover",
+        "pressed",
+        "focused",
+        "disabled"
+      ],
+      "width": 1942,
+      "height": 809,
+      "mode": "RGBA",
+      "sha256": "40fe48455d232906ed1877033203bb5b30fc49cd6af29068db3fb02dc84a7bf0",
+      "bytes": 1512673,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_fraction": 0.52858,
+      "substantial_alpha_bounds": [
+        185,
+        158,
+        1755,
+        645
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/button-02-short-paper.receipt.json",
+      "state_exports": [
+        {
+          "state": "hover",
+          "file": "assets/button-states/button-02-short-paper-hover.png",
+          "exists": true,
+          "sha256": "de7694fbb512ba5cfc625f065314ed346c14a89b931d8f4e822c3ec86ff7756c",
+          "canvas": [
+            1942,
+            809
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-02-short-paper-hover.receipt.json"
+        },
+        {
+          "state": "pressed",
+          "file": "assets/button-states/button-02-short-paper-pressed.png",
+          "exists": true,
+          "sha256": "5699b9bfa7fb5f25df8ec828cce6b269c621c567accd3493d3ea4d18dd175f20",
+          "canvas": [
+            1942,
+            809
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-02-short-paper-pressed.receipt.json"
+        },
+        {
+          "state": "focused",
+          "file": "assets/button-states/button-02-short-paper-focused.png",
+          "exists": true,
+          "sha256": "bdff1d305eead48379c336589f4ea03e81cadac5bf622330acd3ad45c6a48f05",
+          "canvas": [
+            1942,
+            809
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-02-short-paper-focused.receipt.json"
+        },
+        {
+          "state": "disabled",
+          "file": "assets/button-states/button-02-short-paper-disabled.png",
+          "exists": true,
+          "sha256": "57c67c84a2070bcd7a7894491d842612296bd029eac27770ce55acd03e4a3c04",
+          "canvas": [
+            1942,
+            809
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-02-short-paper-disabled.receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "button-03-square-icon",
+      "group": "button",
+      "title": "Đế nút vuông",
+      "brief": "Square indigo cloth-covered button base with clipped corners, cream stitched perimeter, broad completely blank central area for a separate live icon.",
+      "usage": "icon button",
+      "transparent": true,
+      "prompt_file": "prompts/button-03-square-icon.txt",
+      "asset_file": "assets/button-03-square-icon.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "button_states": [
+        "normal",
+        "hover",
+        "pressed",
+        "focused",
+        "disabled"
+      ],
+      "width": 1263,
+      "height": 1246,
+      "mode": "RGBA",
+      "sha256": "c9cfaed4797fb42b0b41d9b02ab1cf87c88ebae877d316b4a0095529d4da1c2a",
+      "bytes": 2045839,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.35872,
+      "substantial_alpha_bounds": [
+        124,
+        121,
+        1141,
+        1129
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/button-03-square-icon.receipt.json",
+      "state_exports": [
+        {
+          "state": "hover",
+          "file": "assets/button-states/button-03-square-icon-hover.png",
+          "exists": true,
+          "sha256": "652443a95502fda057d9866ff1ed56a75e88c0d073afa63a63404c0a917ead9f",
+          "canvas": [
+            1263,
+            1246
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-03-square-icon-hover.receipt.json"
+        },
+        {
+          "state": "pressed",
+          "file": "assets/button-states/button-03-square-icon-pressed.png",
+          "exists": true,
+          "sha256": "015142fd4e2ac82f27d4f7e8e8f3e09b9f4d55bcb2c48e47d6829b03e5b78cbd",
+          "canvas": [
+            1263,
+            1246
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-03-square-icon-pressed.receipt.json"
+        },
+        {
+          "state": "focused",
+          "file": "assets/button-states/button-03-square-icon-focused.png",
+          "exists": true,
+          "sha256": "74e613e12a6d80b12bb599c50fe87d9f22f97dbfde6620245e8f778e1c5c7db3",
+          "canvas": [
+            1263,
+            1246
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-03-square-icon-focused.receipt.json"
+        },
+        {
+          "state": "disabled",
+          "file": "assets/button-states/button-03-square-icon-disabled.png",
+          "exists": true,
+          "sha256": "a7cb7bc9c4f3b1bb3114bc6e4ff4550b59ea0938f4599038f2329a5276d97694",
+          "canvas": [
+            1263,
+            1246
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-03-square-icon-disabled.receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "button-04-round-cloth",
+      "group": "button",
+      "title": "Cúc áo tròn",
+      "brief": "Circular cream fabric-covered button with indigo stitched rim, a tiny copper seam accent and an empty solid center, no holes or pictograms.",
+      "usage": "round icon button",
+      "transparent": true,
+      "prompt_file": "prompts/button-04-round-cloth.txt",
+      "asset_file": "assets/button-04-round-cloth.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "button_states": [
+        "normal",
+        "hover",
+        "pressed",
+        "focused",
+        "disabled"
+      ],
+      "width": 1261,
+      "height": 1247,
+      "mode": "RGBA",
+      "sha256": "9c17a4a9b2c70ae51f2589bac747c299ab137918809d14682fe12ee01cbd768a",
+      "bytes": 1587384,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.53171,
+      "substantial_alpha_bounds": [
+        144,
+        130,
+        1109,
+        1109
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/button-04-round-cloth.receipt.json",
+      "state_exports": [
+        {
+          "state": "hover",
+          "file": "assets/button-states/button-04-round-cloth-hover.png",
+          "exists": true,
+          "sha256": "2f0669ffc8841cde91bedb312f982e0c4b9fd1ee25fddcd07ff79fbfec0366a7",
+          "canvas": [
+            1261,
+            1247
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-04-round-cloth-hover.receipt.json"
+        },
+        {
+          "state": "pressed",
+          "file": "assets/button-states/button-04-round-cloth-pressed.png",
+          "exists": true,
+          "sha256": "e281f08c27eaaccaf934f5e0b2ff84b07abc714b32c537fab51612d6c957cb58",
+          "canvas": [
+            1261,
+            1247
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-04-round-cloth-pressed.receipt.json"
+        },
+        {
+          "state": "focused",
+          "file": "assets/button-states/button-04-round-cloth-focused.png",
+          "exists": true,
+          "sha256": "e82ca70b76fde9923af7e50020e8355e3dc0287957ab371308e1a71d52a4c353",
+          "canvas": [
+            1261,
+            1247
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-04-round-cloth-focused.receipt.json"
+        },
+        {
+          "state": "disabled",
+          "file": "assets/button-states/button-04-round-cloth-disabled.png",
+          "exists": true,
+          "sha256": "9f4e6fb4478190ac9fd7e0e291d477b8897d4d751e723c39b672100d73df4dce",
+          "canvas": [
+            1261,
+            1247
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-04-round-cloth-disabled.receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "button-05-folded-primary",
+      "group": "button",
+      "title": "Nút chính giấy gấp",
+      "brief": "Bright ivory long button made from a single folded thick paper slip, a clear upper-right fold showing terracotta reverse, thin dark indigo lower edge; aspect 3.5:1.",
+      "usage": "primary action",
+      "transparent": true,
+      "prompt_file": "prompts/button-05-folded-primary.txt",
+      "asset_file": "assets/button-05-folded-primary.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "button_states": [
+        "normal",
+        "hover",
+        "pressed",
+        "focused",
+        "disabled"
+      ],
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "d5cf28f4788646424b412e5063364432223bce8f1bc1fd08d78f90906c9a246c",
+      "bytes": 1921726,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.41791,
+      "substantial_alpha_bounds": [
+        89,
+        121,
+        2083,
+        597
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/button-05-folded-primary.receipt.json",
+      "state_exports": [
+        {
+          "state": "hover",
+          "file": "assets/button-states/button-05-folded-primary-hover.png",
+          "exists": true,
+          "sha256": "2a93917976f47f031babe4b4371e3471f7ff7a29a37af043c4ba608229c9a472",
+          "canvas": [
+            2172,
+            724
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-05-folded-primary-hover.receipt.json"
+        },
+        {
+          "state": "pressed",
+          "file": "assets/button-states/button-05-folded-primary-pressed.png",
+          "exists": true,
+          "sha256": "18fafa298700408f58bdf9d8e17588115e4fe63fb188cff94360fedc43ca1a41",
+          "canvas": [
+            2172,
+            724
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-05-folded-primary-pressed.receipt.json"
+        },
+        {
+          "state": "focused",
+          "file": "assets/button-states/button-05-folded-primary-focused.png",
+          "exists": true,
+          "sha256": "c6abc5a89060409b88e37a62ec31003f55c7a3096025b5fdfd31c041e66209b6",
+          "canvas": [
+            2172,
+            724
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-05-folded-primary-focused.receipt.json"
+        },
+        {
+          "state": "disabled",
+          "file": "assets/button-states/button-05-folded-primary-disabled.png",
+          "exists": true,
+          "sha256": "64843546ff75212f8c3494ba760009c7d2c86d341b76e02b956ae7e521b1404b",
+          "canvas": [
+            2172,
+            724
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-05-folded-primary-disabled.receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "button-06-fabric-secondary",
+      "group": "button",
+      "title": "Nút phụ vải",
+      "brief": "Muted slate-blue long cloth button, cream thread running stitches on the outer edge and a gently tucked left corner; aspect 3.5:1.",
+      "usage": "secondary action",
+      "transparent": true,
+      "prompt_file": "prompts/button-06-fabric-secondary.txt",
+      "asset_file": "assets/button-06-fabric-secondary.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "button_states": [
+        "normal",
+        "hover",
+        "pressed",
+        "focused",
+        "disabled"
+      ],
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "4771c85a2853decd4172833c6761d86a93a7c8290b25efce9a900cb89b27c4c7",
+      "bytes": 1742475,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.47143,
+      "substantial_alpha_bounds": [
+        151,
+        132,
+        2020,
+        584
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/button-06-fabric-secondary.receipt.json",
+      "state_exports": [
+        {
+          "state": "hover",
+          "file": "assets/button-states/button-06-fabric-secondary-hover.png",
+          "exists": true,
+          "sha256": "4199bb7b1c865e2f69193e5388a24a5f333af9917f99144577f11f856e4d5309",
+          "canvas": [
+            2172,
+            724
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-06-fabric-secondary-hover.receipt.json"
+        },
+        {
+          "state": "pressed",
+          "file": "assets/button-states/button-06-fabric-secondary-pressed.png",
+          "exists": true,
+          "sha256": "2b12a0d14b3144ef66799659f9791786a250d4b15d6d96cef0211b2a538f1ade",
+          "canvas": [
+            2172,
+            724
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-06-fabric-secondary-pressed.receipt.json"
+        },
+        {
+          "state": "focused",
+          "file": "assets/button-states/button-06-fabric-secondary-focused.png",
+          "exists": true,
+          "sha256": "3e934cdd78a58b54f4d1e29a46bb42b173e8481fda85687ad3a50e9d5e180a69",
+          "canvas": [
+            2172,
+            724
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-06-fabric-secondary-focused.receipt.json"
+        },
+        {
+          "state": "disabled",
+          "file": "assets/button-states/button-06-fabric-secondary-disabled.png",
+          "exists": true,
+          "sha256": "f6be36a1316584e92e682cbbcdf851ff2b0c70273e041610d5e456295b9b2a2c",
+          "canvas": [
+            2172,
+            724
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-06-fabric-secondary-disabled.receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "button-07-copper-warning",
+      "group": "button",
+      "title": "Nút cảnh báo",
+      "brief": "Warm muted terracotta paper action button with a copper folded edge, indigo perimeter and clean empty center, quiet storybook danger coloring; aspect 3:1.",
+      "usage": "destructive action",
+      "transparent": true,
+      "prompt_file": "prompts/button-07-copper-warning.txt",
+      "asset_file": "assets/button-07-copper-warning.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "button_states": [
+        "normal",
+        "hover",
+        "pressed",
+        "focused",
+        "disabled"
+      ],
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "6f0003c8c96187ecc946c0dd46a867fbe0e7d5a055a21ebc1f898b70f2039c8f",
+      "bytes": 1786690,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.45247,
+      "substantial_alpha_bounds": [
+        148,
+        124,
+        2022,
+        595
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/button-07-copper-warning.receipt.json",
+      "state_exports": [
+        {
+          "state": "hover",
+          "file": "assets/button-states/button-07-copper-warning-hover.png",
+          "exists": true,
+          "sha256": "a19a24102dd39bc4f6e03db62aca5f3a1015c203ffd6031e7d8a6dd8d2683b48",
+          "canvas": [
+            2172,
+            724
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-07-copper-warning-hover.receipt.json"
+        },
+        {
+          "state": "pressed",
+          "file": "assets/button-states/button-07-copper-warning-pressed.png",
+          "exists": true,
+          "sha256": "243f61f91745da594b9c75cade64a19c106ff09e2e7bf7072e4ab729c0c42d80",
+          "canvas": [
+            2172,
+            724
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-07-copper-warning-pressed.receipt.json"
+        },
+        {
+          "state": "focused",
+          "file": "assets/button-states/button-07-copper-warning-focused.png",
+          "exists": true,
+          "sha256": "5f657a7e2143db956439f526cfb3f42b20f3a1764869913220bc4eb340f94298",
+          "canvas": [
+            2172,
+            724
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-07-copper-warning-focused.receipt.json"
+        },
+        {
+          "state": "disabled",
+          "file": "assets/button-states/button-07-copper-warning-disabled.png",
+          "exists": true,
+          "sha256": "e87da0c974a99510677c574b2cebcab1fd243baab475a64e195a3eb8cbebd831",
+          "canvas": [
+            2172,
+            724
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-07-copper-warning-disabled.receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "button-08-bookmark",
+      "group": "button",
+      "title": "Nút bookmark",
+      "brief": "Vertical indigo fabric bookmark button, copper stitched border, shallow swallowtail notch at bottom and a blank broad upper half.",
+      "usage": "bookmark action",
+      "transparent": true,
+      "prompt_file": "prompts/button-08-bookmark.txt",
+      "asset_file": "assets/button-08-bookmark.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "button_states": [
+        "normal",
+        "hover",
+        "pressed",
+        "focused",
+        "disabled"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "sha256": "126da181ee87bc033222954597cefdd59d10348e274e1dc2797766a0e57b22a4",
+      "bytes": 2065461,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_fraction": 0.49369,
+      "substantial_alpha_bounds": [
+        192,
+        134,
+        833,
+        1418
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/button-08-bookmark.receipt.json",
+      "state_exports": [
+        {
+          "state": "hover",
+          "file": "assets/button-states/button-08-bookmark-hover.png",
+          "exists": true,
+          "sha256": "3de41053d078588fef4c10221143a3bfdbaebaad80f310f1d7aa452000a528c8",
+          "canvas": [
+            1024,
+            1536
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-08-bookmark-hover.receipt.json"
+        },
+        {
+          "state": "pressed",
+          "file": "assets/button-states/button-08-bookmark-pressed.png",
+          "exists": true,
+          "sha256": "c5ddb75c0b12c298c0f489a01953f1b8a11373f3d6507c601c54ab2097a0e084",
+          "canvas": [
+            1024,
+            1536
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-08-bookmark-pressed.receipt.json"
+        },
+        {
+          "state": "focused",
+          "file": "assets/button-states/button-08-bookmark-focused.png",
+          "exists": true,
+          "sha256": "fee8f7f697de679e32771b5e0d2333da3930f960543461bcbcc42622e2e7ea20",
+          "canvas": [
+            1024,
+            1536
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-08-bookmark-focused.receipt.json"
+        },
+        {
+          "state": "disabled",
+          "file": "assets/button-states/button-08-bookmark-disabled.png",
+          "exists": true,
+          "sha256": "8e2994bad063f870bf09dc8f1ac88fe7499a97c5099fc68c78310368741b3260",
+          "canvas": [
+            1024,
+            1536
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-08-bookmark-disabled.receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "button-09-chapter-tab",
+      "group": "button",
+      "title": "Tab chương",
+      "brief": "Horizontal cream paper folder tab with one broad raised central shoulder and indigo backing, empty center; aspect 2.5:1.",
+      "usage": "chapter tab",
+      "transparent": true,
+      "prompt_file": "prompts/button-09-chapter-tab.txt",
+      "asset_file": "assets/button-09-chapter-tab.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "button_states": [
+        "normal",
+        "hover",
+        "pressed",
+        "focused",
+        "disabled"
+      ],
+      "width": 1983,
+      "height": 793,
+      "mode": "RGBA",
+      "sha256": "5e98b74754a36c99a94a43d11201c7b5a4afec9b686300e62f8695cd0de898c2",
+      "bytes": 1926335,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.39449,
+      "substantial_alpha_bounds": [
+        52,
+        97,
+        1930,
+        697
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/button-09-chapter-tab.receipt.json",
+      "state_exports": [
+        {
+          "state": "hover",
+          "file": "assets/button-states/button-09-chapter-tab-hover.png",
+          "exists": true,
+          "sha256": "833bb272f4c8e5df6de2eb1f8c964fc5ee83e450a9633ef778f01ad12cb244a2",
+          "canvas": [
+            1983,
+            793
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-09-chapter-tab-hover.receipt.json"
+        },
+        {
+          "state": "pressed",
+          "file": "assets/button-states/button-09-chapter-tab-pressed.png",
+          "exists": true,
+          "sha256": "137c23b5c4432d0c7d3032f413dc7446406f913c0d7d247b3d96ccf0c5e5d180",
+          "canvas": [
+            1983,
+            793
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-09-chapter-tab-pressed.receipt.json"
+        },
+        {
+          "state": "focused",
+          "file": "assets/button-states/button-09-chapter-tab-focused.png",
+          "exists": true,
+          "sha256": "5a0501da8ed40f58c50d2f1188ef460c16ba6c9422eb77875339ff5b1d226e07",
+          "canvas": [
+            1983,
+            793
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-09-chapter-tab-focused.receipt.json"
+        },
+        {
+          "state": "disabled",
+          "file": "assets/button-states/button-09-chapter-tab-disabled.png",
+          "exists": true,
+          "sha256": "4ad792438627d4cfc64af4cae573629620d7fb91294d2e1edcc51464c93e3c6e",
+          "canvas": [
+            1983,
+            793
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-09-chapter-tab-disabled.receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "button-10-left-arrow",
+      "group": "button",
+      "title": "Nút mũi tên trái",
+      "brief": "Chunky LEFT-pointing folded cream paper arrow used as a button silhouette, copper folded tail edge, indigo pencil outline, no embedded glyph.",
+      "usage": "previous",
+      "transparent": true,
+      "prompt_file": "prompts/button-10-left-arrow.txt",
+      "asset_file": "assets/button-10-left-arrow.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "button_states": [
+        "normal",
+        "hover",
+        "pressed",
+        "focused",
+        "disabled"
+      ],
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "sha256": "2288c312131c1574813d267c0a65d13a2261945e89044c6cef68df66ca123962",
+      "bytes": 1420210,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.58212,
+      "substantial_alpha_bounds": [
+        154,
+        85,
+        1620,
+        810
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/button-10-left-arrow.receipt.json",
+      "state_exports": [
+        {
+          "state": "hover",
+          "file": "assets/button-states/button-10-left-arrow-hover.png",
+          "exists": true,
+          "sha256": "c7a87c6049f8df9532767d49eea8cfece0d8eb206f828cc9362c2470a2ac0af9",
+          "canvas": [
+            1774,
+            887
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-10-left-arrow-hover.receipt.json"
+        },
+        {
+          "state": "pressed",
+          "file": "assets/button-states/button-10-left-arrow-pressed.png",
+          "exists": true,
+          "sha256": "1cd61096d102d0edcc56c150804aad6548d539f83bbe294219d7a53489e8bae7",
+          "canvas": [
+            1774,
+            887
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-10-left-arrow-pressed.receipt.json"
+        },
+        {
+          "state": "focused",
+          "file": "assets/button-states/button-10-left-arrow-focused.png",
+          "exists": true,
+          "sha256": "e349e17faab3ea5fc830e6ca6d30d905eab11c3658c22247070befc859e90d97",
+          "canvas": [
+            1774,
+            887
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-10-left-arrow-focused.receipt.json"
+        },
+        {
+          "state": "disabled",
+          "file": "assets/button-states/button-10-left-arrow-disabled.png",
+          "exists": true,
+          "sha256": "84f5f1358893d1dcd91eb0b6277275fcce0fd4fdeb4e64add73407b6ca106f16",
+          "canvas": [
+            1774,
+            887
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-10-left-arrow-disabled.receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "button-11-right-arrow",
+      "group": "button",
+      "title": "Nút mũi tên phải",
+      "brief": "Chunky RIGHT-pointing folded cream paper arrow used as a button silhouette, copper folded tail edge, indigo pencil outline, no embedded glyph.",
+      "usage": "next",
+      "transparent": true,
+      "prompt_file": "prompts/button-11-right-arrow.txt",
+      "asset_file": "assets/button-11-right-arrow.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "button_states": [
+        "normal",
+        "hover",
+        "pressed",
+        "focused",
+        "disabled"
+      ],
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "sha256": "be8e670398c7afb8531bde9e1cda17222e0b34d81d3590f780c538d26259b3dc",
+      "bytes": 1577110,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.53044,
+      "substantial_alpha_bounds": [
+        82,
+        81,
+        1660,
+        834
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/button-11-right-arrow.receipt.json",
+      "state_exports": [
+        {
+          "state": "hover",
+          "file": "assets/button-states/button-11-right-arrow-hover.png",
+          "exists": true,
+          "sha256": "e444938b5393363937b3300b5b1ce6ab8a4096fdc85f091c8bdf073fee8e366e",
+          "canvas": [
+            1774,
+            887
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-11-right-arrow-hover.receipt.json"
+        },
+        {
+          "state": "pressed",
+          "file": "assets/button-states/button-11-right-arrow-pressed.png",
+          "exists": true,
+          "sha256": "ef527423428354d2472b706f63666d2639e6febcbb2a57c5660af3bcf96bc7ab",
+          "canvas": [
+            1774,
+            887
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-11-right-arrow-pressed.receipt.json"
+        },
+        {
+          "state": "focused",
+          "file": "assets/button-states/button-11-right-arrow-focused.png",
+          "exists": true,
+          "sha256": "2ec10a87f7c44091e418f532150608965acad01aa55dfa375e8cbb832922a32f",
+          "canvas": [
+            1774,
+            887
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-11-right-arrow-focused.receipt.json"
+        },
+        {
+          "state": "disabled",
+          "file": "assets/button-states/button-11-right-arrow-disabled.png",
+          "exists": true,
+          "sha256": "2cce66df9e38d589cabef84ec6a27c9242677330552ae8f17a1599af754d08dd",
+          "canvas": [
+            1774,
+            887
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-11-right-arrow-disabled.receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "button-12-page-corner",
+      "group": "button",
+      "title": "Nút lật trang",
+      "brief": "Curled ivory page-corner triangular button with an indigo reverse and restrained copper crease, a readable complete folded-page silhouette.",
+      "usage": "turn page",
+      "transparent": true,
+      "prompt_file": "prompts/button-12-page-corner.txt",
+      "asset_file": "assets/button-12-page-corner.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "button_states": [
+        "normal",
+        "hover",
+        "pressed",
+        "focused",
+        "disabled"
+      ],
+      "width": 1312,
+      "height": 1199,
+      "mode": "RGBA",
+      "sha256": "85a24bdf2a0ac17711da27b4732910bd6919df8695d4903eaa0d324dbad25628",
+      "bytes": 1298118,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.64448,
+      "substantial_alpha_bounds": [
+        140,
+        115,
+        1137,
+        1105
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/button-12-page-corner.receipt.json",
+      "state_exports": [
+        {
+          "state": "hover",
+          "file": "assets/button-states/button-12-page-corner-hover.png",
+          "exists": true,
+          "sha256": "55b4bc810bfe015948efef2496d7a4310c60d0c1abfde5db58325dca66282e5f",
+          "canvas": [
+            1312,
+            1199
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-12-page-corner-hover.receipt.json"
+        },
+        {
+          "state": "pressed",
+          "file": "assets/button-states/button-12-page-corner-pressed.png",
+          "exists": true,
+          "sha256": "2ede1e28b84b5c73311549795dfffd6e5772da94431ef353d626f3ee40616dfe",
+          "canvas": [
+            1312,
+            1199
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-12-page-corner-pressed.receipt.json"
+        },
+        {
+          "state": "focused",
+          "file": "assets/button-states/button-12-page-corner-focused.png",
+          "exists": true,
+          "sha256": "f6a004e3815b2ca4b94a924056fc4643e31b9e70723279dd698fc9d58fe6e373",
+          "canvas": [
+            1312,
+            1199
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-12-page-corner-focused.receipt.json"
+        },
+        {
+          "state": "disabled",
+          "file": "assets/button-states/button-12-page-corner-disabled.png",
+          "exists": true,
+          "sha256": "1fac0effe3917dd1d206d96d3e958ab84f6ffba0658370db48d5a38502508e6d",
+          "canvas": [
+            1312,
+            1199
+          ],
+          "visually_reviewed": true,
+          "generation_receipt": "sources/button-states/button-12-page-corner-disabled.receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "background-01-bedside-desk",
+      "group": "background",
+      "title": "Mặt bàn cạnh giường",
+      "brief": "Landscape bedside desk composition viewed from a shallow overhead angle: warm old walnut table with an unlit brass lamp at far right, closed cream notebook and a little folded scarf tucked to far left. Moon-blue room beyond. Broad quiet dark timber center and lower half.",
+      "usage": "records or menus",
+      "transparent": false,
+      "prompt_file": "prompts/background-01-bedside-desk.txt",
+      "asset_file": "assets/background-01-bedside-desk.png",
+      "source_reference": "../assets/base/Home.png",
+      "status": "visually_reviewed",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "sha256": "2e0a3ab75a7559d50d061e79f20a9d2acdb0782704e8d7d7abf22f34f3483c61",
+      "bytes": 2250088,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_fraction": 0.0,
+      "substantial_alpha_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "edge_alpha_over_16": 5226,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/background-01-bedside-desk.receipt.json"
+    },
+    {
+      "id": "background-02-journal-overhead",
+      "group": "background",
+      "title": "Nhật ký nhìn từ trên",
+      "brief": "Landscape directly overhead open handmade diary on an indigo cloth desk. Cream blank pages occupy the central two-thirds, small copper binding and star bookmark at outer margin only, paper scraps confined to far corners.",
+      "usage": "records and help",
+      "transparent": false,
+      "prompt_file": "prompts/background-02-journal-overhead.txt",
+      "asset_file": "assets/background-02-journal-overhead.png",
+      "source_reference": "../assets/base/Home.png",
+      "status": "visually_reviewed",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "sha256": "9094bd9eb0589dc9576ffd9d254d0d82455b48380e956cbf960cc2a15c5664af",
+      "bytes": 2623929,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_fraction": 0.0,
+      "substantial_alpha_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "edge_alpha_over_16": 5226,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/background-02-journal-overhead.receipt.json"
+    },
+    {
+      "id": "background-03-pinboard",
+      "group": "background",
+      "title": "Bảng ghim",
+      "brief": "Landscape handmade indigo fabric pinboard in a child's night-time room, warm wooden border, a few blank paper slips and tiny star ornaments attached at far corners only, broad empty low-contrast central board.",
+      "usage": "chapters or rankings",
+      "transparent": false,
+      "prompt_file": "prompts/background-03-pinboard.txt",
+      "asset_file": "assets/background-03-pinboard.png",
+      "source_reference": "../assets/base/Home.png",
+      "status": "visually_reviewed",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "sha256": "dde0b35d739a28bcd64035c405e9317b70da9cf4d095010b1c53339a67af9670",
+      "bytes": 2648641,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_fraction": 0.0,
+      "substantial_alpha_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "edge_alpha_over_16": 5226,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/background-03-pinboard.receipt.json"
+    },
+    {
+      "id": "background-04-toy-cupboard",
+      "group": "background",
+      "title": "Góc tủ đồ chơi",
+      "brief": "Landscape child's moonlit toy cupboard corner, soft indigo shadows, hand-carved wooden train and paper stars on shelves along the far right, folded quilt near lower right, broad calm wall across left and central area.",
+      "usage": "menu backdrop",
+      "transparent": false,
+      "prompt_file": "prompts/background-04-toy-cupboard.txt",
+      "asset_file": "assets/background-04-toy-cupboard.png",
+      "source_reference": "../assets/base/Home.png",
+      "status": "visually_reviewed",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "sha256": "19d7739ad80ec16a26c80c3323b56d6930df04684ea47f8979f7f2743d4c077f",
+      "bytes": 2200546,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_fraction": 0.0,
+      "substantial_alpha_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "edge_alpha_over_16": 5226,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/background-04-toy-cupboard.receipt.json"
+    },
+    {
+      "id": "background-05-theatre-curtain",
+      "group": "background",
+      "title": "Rèm sân khấu",
+      "brief": "Landscape miniature handmade toy theatre, indigo-purple stitched side curtains gathered at extreme left and right, warm wood apron only at bottom edge, empty soft copper-cream paper backdrop across the center, restrained pools of warm light.",
+      "usage": "fight-themed menu",
+      "transparent": false,
+      "prompt_file": "prompts/background-05-theatre-curtain.txt",
+      "asset_file": "assets/background-05-theatre-curtain.png",
+      "source_reference": "../assets/base/Home.png",
+      "status": "visually_reviewed",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "sha256": "ff930d0dada039c6681937c17a3670d10acdd151224289d4e245ffce1ac4988d",
+      "bytes": 2709110,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_fraction": 0.0,
+      "substantial_alpha_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "edge_alpha_over_16": 5226,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/background-05-theatre-curtain.receipt.json"
+    },
+    {
+      "id": "background-06-night-window",
+      "group": "background",
+      "title": "Cửa sổ đêm",
+      "brief": "Landscape close view of a moonlit bedroom window occupying the right third, indigo star-pattern curtains, faint branch silhouettes outside and warm tiny lantern at bottom right, left two-thirds calm dark blue wall.",
+      "usage": "pause or settings",
+      "transparent": false,
+      "prompt_file": "prompts/background-06-night-window.txt",
+      "asset_file": "assets/background-06-night-window.png",
+      "source_reference": "../assets/base/Home.png",
+      "status": "visually_reviewed",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "sha256": "d698fad1aa012fe0b23babb4cd3d8aee2017be66b9d7180051e5e4ef404cea2e",
+      "bytes": 2083646,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_fraction": 0.0,
+      "substantial_alpha_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "edge_alpha_over_16": 5226,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/background-06-night-window.receipt.json"
+    },
+    {
+      "id": "background-07-quilt-closeup",
+      "group": "background",
+      "title": "Chăn cận cảnh",
+      "brief": "Landscape close-up of a handmade indigo and muted copper patchwork quilt, large broad low-contrast central indigo fabric panel, cream running stitches concentrated at borders and softly folded edges at bottom.",
+      "usage": "quiet menu background",
+      "transparent": false,
+      "prompt_file": "prompts/background-07-quilt-closeup.txt",
+      "asset_file": "assets/background-07-quilt-closeup.png",
+      "source_reference": "../assets/base/Home.png",
+      "status": "visually_reviewed",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "sha256": "353c9ebd8e5c164b9a1b38fc1a01c9a3d5ffb9aec36c796bd77922543c235095",
+      "bytes": 2527715,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_fraction": 0.0,
+      "substantial_alpha_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "edge_alpha_over_16": 5226,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/background-07-quilt-closeup.receipt.json"
+    },
+    {
+      "id": "background-08-dawn-room",
+      "group": "background",
+      "title": "Phòng bình minh",
+      "brief": "Landscape cozy child's bedroom at pale warm dawn, bed quilt along bottom, wood window on right with apricot sunlight, small bedside table at far right, softly lit empty wall on left and center for live headings. No characters.",
+      "usage": "victory",
+      "transparent": false,
+      "prompt_file": "prompts/background-08-dawn-room.txt",
+      "asset_file": "assets/background-08-dawn-room.png",
+      "source_reference": "../assets/base/Home.png",
+      "status": "visually_reviewed",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "sha256": "aa1b24e527699fa4cb35d2f7444cad5ba5b4a3f0d532f7875573947eaea6dae4",
+      "bytes": 2450490,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_fraction": 0.0,
+      "substantial_alpha_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "edge_alpha_over_16": 5226,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/background-08-dawn-room.receipt.json"
+    },
+    {
+      "id": "card-01-chapter-fight",
+      "group": "card",
+      "title": "Khung chương Fight",
+      "brief": "Portrait chapter-card frame: warm toy-theatre wood lower ledge, narrow indigo curtain-like paper borders at sides and tiny copper glove-shaped corner relief; large transparent picture window above, clean cream caption strip below.",
+      "usage": "fight chapter",
+      "transparent": true,
+      "prompt_file": "prompts/card-01-chapter-fight.txt",
+      "asset_file": "assets/card-01-chapter-fight.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1086,
+      "height": 1448,
+      "mode": "RGBA",
+      "sha256": "df1020429dbe57ebc61c2676f8f931d574a2d591e007d94af8c9bcf0eeae6cdf",
+      "bytes": 1260548,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.66297,
+      "substantial_alpha_bounds": [
+        93,
+        100,
+        993,
+        1353
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/card-01-chapter-fight.receipt.json"
+    },
+    {
+      "id": "card-02-chapter-jump",
+      "group": "card",
+      "title": "Khung chương Jump",
+      "brief": "Portrait chapter-card frame: slender indigo woodland-twig paper silhouette border, one small copper hanging lantern at upper corner, large transparent picture window above, clean cream caption strip below.",
+      "usage": "jump chapter",
+      "transparent": true,
+      "prompt_file": "prompts/card-02-chapter-jump.txt",
+      "asset_file": "assets/card-02-chapter-jump.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1050,
+      "height": 1498,
+      "mode": "RGBA",
+      "sha256": "d035b7484e63f128f0fdd1e7f0a29a3dbe8b16d7b474fd13192ffa4525a1dd47",
+      "bytes": 970933,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.73758,
+      "substantial_alpha_bounds": [
+        54,
+        64,
+        998,
+        1434
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/card-02-chapter-jump.receipt.json"
+    },
+    {
+      "id": "card-03-chapter-lane",
+      "group": "card",
+      "title": "Khung chương Lane",
+      "brief": "Portrait chapter-card frame: narrow old attic timber edges with little copper corner joints and subtle slate cloth patch, large transparent picture window above, clean cream caption strip below.",
+      "usage": "lane chapter",
+      "transparent": true,
+      "prompt_file": "prompts/card-03-chapter-lane.txt",
+      "asset_file": "assets/card-03-chapter-lane.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "sha256": "64e580d824ab8ebe0df12ec684e7de7e2ee08214e5917589920ea4c96ffc5e47",
+      "bytes": 1806841,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_fraction": 0.68954,
+      "substantial_alpha_bounds": [
+        78,
+        79,
+        943,
+        1457
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/card-03-chapter-lane.receipt.json"
+    },
+    {
+      "id": "card-04-portrait",
+      "group": "card",
+      "title": "Khung chân dung",
+      "brief": "Round portrait frame, layered cream cut paper with narrow indigo cloth outside rim, a little copper stitch detail, completely transparent large round central aperture.",
+      "usage": "character portrait",
+      "transparent": true,
+      "prompt_file": "prompts/card-04-portrait.txt",
+      "asset_file": "assets/card-04-portrait.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1261,
+      "height": 1247,
+      "mode": "RGBA",
+      "sha256": "70b50974de175e48fd6f8ebff5d1bec58f526b6526d65dc515911f93d709f417",
+      "bytes": 1046816,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.7425,
+      "substantial_alpha_bounds": [
+        75,
+        82,
+        1167,
+        1174
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/card-04-portrait.receipt.json"
+    },
+    {
+      "id": "card-05-tutorial",
+      "group": "card",
+      "title": "Khung hướng dẫn",
+      "brief": "Wide landscape tutorial illustration frame, warm cream paper mat with delicate clipped corners, indigo backer and a small page fold, completely transparent large central image aperture.",
+      "usage": "help illustration",
+      "transparent": true,
+      "prompt_file": "prompts/card-05-tutorial.txt",
+      "asset_file": "assets/card-05-tutorial.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1610,
+      "height": 977,
+      "mode": "RGBA",
+      "sha256": "71b2acba15563d35657844952af5002d85da628d9999436e1a95ea5b44d8ba2d",
+      "bytes": 1439940,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.57936,
+      "substantial_alpha_bounds": [
+        52,
+        46,
+        1559,
+        930
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/card-05-tutorial.receipt.json"
+    },
+    {
+      "id": "card-06-statistics",
+      "group": "card",
+      "title": "Thẻ thống kê",
+      "brief": "Small landscape statistic card with blank cream information face, restrained dark indigo backing, small copper corner ribbon and no symbols or dividers.",
+      "usage": "statistic",
+      "transparent": true,
+      "prompt_file": "prompts/card-06-statistics.txt",
+      "asset_file": "assets/card-06-statistics.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "sha256": "e842038f5ffd42b165786859fc5ad07c3c2368a4c947532a1d52cced10c54cfa",
+      "bytes": 993642,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.69066,
+      "substantial_alpha_bounds": [
+        395,
+        195,
+        1378,
+        694
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/card-06-statistics.receipt.json"
+    },
+    {
+      "id": "card-07-personal-record",
+      "group": "card",
+      "title": "Thẻ kỷ lục",
+      "brief": "Landscape record card, clean cream center with indigo stitched edge and a modest copper star rosette fixed to outside upper-left, generous empty face.",
+      "usage": "personal best",
+      "transparent": true,
+      "prompt_file": "prompts/card-07-personal-record.txt",
+      "asset_file": "assets/card-07-personal-record.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "sha256": "ec4ffbb8cfe3c6784b25ae1e89f0182eef73bd950156edb20f1747adca3de930",
+      "bytes": 2201626,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.26821,
+      "substantial_alpha_bounds": [
+        60,
+        60,
+        1600,
+        862
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/card-07-personal-record.receipt.json"
+    },
+    {
+      "id": "card-08-result",
+      "group": "card",
+      "title": "Thẻ kết quả",
+      "brief": "Wide landscape result card frame with an open transparent illustration aperture on the left and large clean cream blank information area on right; indigo handcut backing and narrow copper edge.",
+      "usage": "result summary",
+      "transparent": true,
+      "prompt_file": "prompts/card-08-result.txt",
+      "asset_file": "assets/card-08-result.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "sha256": "9eab17db34db808d57e5b66b4b9a702bc3cabfff63766123d3362a0c2c428d9c",
+      "bytes": 1715639,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.43267,
+      "substantial_alpha_bounds": [
+        60,
+        99,
+        1715,
+        783
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/card-08-result.receipt.json"
+    },
+    {
+      "id": "card-09-paper-photo",
+      "group": "card",
+      "title": "Khung ảnh giấy",
+      "brief": "Ivory handmade photo mount with a large transparent square aperture, slightly wider blank lower caption margin, two tiny muted copper paper-tape corners, front-on and upright.",
+      "usage": "photo or artwork",
+      "transparent": true,
+      "prompt_file": "prompts/card-09-paper-photo.txt",
+      "asset_file": "assets/card-09-paper-photo.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1199,
+      "height": 1312,
+      "mode": "RGBA",
+      "sha256": "7c48b0654f16b437b990a66b506876e8ff8480441f423c6aeefc40de879b06d9",
+      "bytes": 1323136,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.63683,
+      "substantial_alpha_bounds": [
+        149,
+        82,
+        1043,
+        1196
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/card-09-paper-photo.receipt.json"
+    },
+    {
+      "id": "control-01-cloth-switch-rail",
+      "group": "control",
+      "title": "Rãnh công tắc vải",
+      "brief": "A horizontal capsule-shaped dark indigo cloth toggle-switch rail, cream stitch perimeter, empty recessed slate center and no thumb or symbols, front-on.",
+      "usage": "toggle rail",
+      "transparent": true,
+      "prompt_file": "prompts/control-01-cloth-switch-rail.txt",
+      "asset_file": "assets/control-01-cloth-switch-rail.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "0b82f36407e3de0318e9d14c625127c307370e6b27366af13a22b61dbea0aa74",
+      "bytes": 1827378,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.46777,
+      "substantial_alpha_bounds": [
+        221,
+        107,
+        1944,
+        617
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/control-01-cloth-switch-rail.receipt.json"
+    },
+    {
+      "id": "control-02-cloth-switch-thumb",
+      "group": "control",
+      "title": "Núm công tắc vải",
+      "brief": "One small circular copper-and-cream cloth toggle thumb with a single seam and no holes, text or symbols; clean opaque middle.",
+      "usage": "toggle thumb",
+      "transparent": true,
+      "prompt_file": "prompts/control-02-cloth-switch-thumb.txt",
+      "asset_file": "assets/control-02-cloth-switch-thumb.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1263,
+      "height": 1246,
+      "mode": "RGBA",
+      "sha256": "a4e51d04c0ffd4c99f84f26baecdfa49baa067be1e8ff8c046acdc2fbea74ca9",
+      "bytes": 863840,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.75938,
+      "substantial_alpha_bounds": [
+        283,
+        263,
+        974,
+        969
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/control-02-cloth-switch-thumb.receipt.json"
+    },
+    {
+      "id": "control-03-checkbox-frame",
+      "group": "control",
+      "title": "Ô checkbox đường chỉ",
+      "brief": "Square indigo fabric checkbox frame with cream running stitch perimeter, empty transparent square central hole, slightly uneven handcut corners.",
+      "usage": "checkbox frame",
+      "transparent": true,
+      "prompt_file": "prompts/control-03-checkbox-frame.txt",
+      "asset_file": "assets/control-03-checkbox-frame.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1278,
+      "height": 1230,
+      "mode": "RGBA",
+      "sha256": "cfa6db15dbf24c774e4c81097c9a07981799c76d35b97d69861bd951d7c4b663",
+      "bytes": 1025047,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.70675,
+      "substantial_alpha_bounds": [
+        178,
+        160,
+        1090,
+        1061
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/control-03-checkbox-frame.receipt.json"
+    },
+    {
+      "id": "control-04-checkbox-tick",
+      "group": "control",
+      "title": "Dấu tick bằng chỉ",
+      "brief": "One bold tick/check shape made from a continuous thick warm cream embroidered thread ribbon with tiny copper stitches, no surrounding box.",
+      "usage": "checkbox check",
+      "transparent": true,
+      "prompt_file": "prompts/control-04-checkbox-tick.txt",
+      "asset_file": "assets/control-04-checkbox-tick.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGBA",
+      "sha256": "8c100d259ec785a245e160dc9c2a988715b396f86283e27f1311eee1dd1339c2",
+      "bytes": 807128,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.79834,
+      "substantial_alpha_bounds": [
+        226,
+        116,
+        1229,
+        973
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/control-04-checkbox-tick.receipt.json"
+    },
+    {
+      "id": "control-05-cord-slider-rail",
+      "group": "control",
+      "title": "Dây thanh trượt",
+      "brief": "One long thin horizontal indigo braided cloth cord, restrained cream edge stitches and tiny copper knots at the two ends; empty transparent around it.",
+      "usage": "slider rail",
+      "transparent": true,
+      "prompt_file": "prompts/control-05-cord-slider-rail.txt",
+      "asset_file": "assets/control-05-cord-slider-rail.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "1fd5f09045339f43b7c5bb8802b6646c6f10c03aa2f9bdf5c193b884e7665d52",
+      "bytes": 396921,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.89537,
+      "substantial_alpha_bounds": [
+        107,
+        322,
+        2065,
+        401
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/control-05-cord-slider-rail.receipt.json"
+    },
+    {
+      "id": "control-06-cord-slider-fill",
+      "group": "control",
+      "title": "Dây tiến độ",
+      "brief": "One long thin horizontal muted copper braided cord with cream highlight along top, simple rounded blunt ends; shape matches a straight slider rail.",
+      "usage": "slider fill",
+      "transparent": true,
+      "prompt_file": "prompts/control-06-cord-slider-fill.txt",
+      "asset_file": "assets/control-06-cord-slider-fill.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "cf9d3323d1d486bd6bc8f3f211aab13f2c03fa0dd7138c222c96e1ddd91d7ca7",
+      "bytes": 345217,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.90446,
+      "substantial_alpha_bounds": [
+        122,
+        330,
+        2051,
+        395
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/control-06-cord-slider-fill.receipt.json"
+    },
+    {
+      "id": "control-07-button-slider-thumb",
+      "group": "control",
+      "title": "Núm slider cúc áo",
+      "brief": "One small round indigo cloth sewing-button knob, warm cream rim and two subtle copper thread crossing stitches at center; complete front-on circular silhouette.",
+      "usage": "slider thumb",
+      "transparent": true,
+      "prompt_file": "prompts/control-07-button-slider-thumb.txt",
+      "asset_file": "assets/control-07-button-slider-thumb.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1262,
+      "height": 1246,
+      "mode": "RGBA",
+      "sha256": "c98a31fe4fd537d153b612c04482153d8bd922e16247f25ac3dfaae944ffbf3d",
+      "bytes": 1210205,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.66585,
+      "substantial_alpha_bounds": [
+        215,
+        212,
+        1020,
+        1033
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/control-07-button-slider-thumb.receipt.json"
+    },
+    {
+      "id": "control-08-scrollbar-track",
+      "group": "control",
+      "title": "Rãnh scrollbar",
+      "brief": "One narrow vertical indigo stitched cloth channel with simple rounded ends, clean central rail and no thumb or glyphs.",
+      "usage": "scrollbar track",
+      "transparent": true,
+      "prompt_file": "prompts/control-08-scrollbar-track.txt",
+      "asset_file": "assets/control-08-scrollbar-track.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "sha256": "05cbfcd0faa320470d7449c5a87f27e1df2d3986378ae1dece035825c97c13ca",
+      "bytes": 1235572,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_fraction": 0.84443,
+      "substantial_alpha_bounds": [
+        413,
+        145,
+        611,
+        1413
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/control-08-scrollbar-track.receipt.json"
+    },
+    {
+      "id": "control-09-scrollbar-thumb",
+      "group": "control",
+      "title": "Núm scrollbar",
+      "brief": "One short vertical warm cream folded-paper slider thumb, fine copper edge and clipped corners, about 1:3 width-height.",
+      "usage": "scrollbar thumb",
+      "transparent": true,
+      "prompt_file": "prompts/control-09-scrollbar-thumb.txt",
+      "asset_file": "assets/control-09-scrollbar-thumb.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 724,
+      "height": 2172,
+      "mode": "RGBA",
+      "sha256": "82eb8862642fcb14e555cbcf9d49a829ace3593e15a4ca80b1f137b285d751a7",
+      "bytes": 1091786,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.6771,
+      "substantial_alpha_bounds": [
+        161,
+        448,
+        563,
+        1726
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/control-09-scrollbar-thumb.receipt.json"
+    },
+    {
+      "id": "control-10-pagination-marker",
+      "group": "control",
+      "title": "Dấu phân trang",
+      "brief": "One small four-point warm copper folded-paper star with ivory central facet and an indigo pencil contour, complete clean readable silhouette.",
+      "usage": "pagination selection",
+      "transparent": true,
+      "prompt_file": "prompts/control-10-pagination-marker.txt",
+      "asset_file": "assets/control-10-pagination-marker.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1261,
+      "height": 1247,
+      "mode": "RGBA",
+      "sha256": "7de3e8c2f83774fa1704269cd8845a7d5a12df6cda1a0ee884c7f62237a3f44c",
+      "bytes": 641120,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.83514,
+      "substantial_alpha_bounds": [
+        219,
+        157,
+        1038,
+        1065
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/control-10-pagination-marker.receipt.json"
+    },
+    {
+      "id": "control-11-button-tray",
+      "group": "control",
+      "title": "Khay nhóm nút",
+      "brief": "One very wide shallow indigo fabric backing tray for a row of three controls, cream running stitches at outer edge, broad uninterrupted empty face, no separate slots or buttons.",
+      "usage": "button group backing",
+      "transparent": true,
+      "prompt_file": "prompts/control-11-button-tray.txt",
+      "asset_file": "assets/control-11-button-tray.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "d94a07e438c5e7611f710aad61e96cda97b56d8fad9d0bdb6a9e60c5d71150b1",
+      "bytes": 1417850,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.53269,
+      "substantial_alpha_bounds": [
+        59,
+        187,
+        2113,
+        535
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/control-11-button-tray.receipt.json"
+    },
+    {
+      "id": "control-12-tooltip-bubble",
+      "group": "control",
+      "title": "Bong bóng gợi ý",
+      "brief": "One horizontal warm cream paper tooltip bubble with a small downward triangular pointer centered beneath it, fine indigo outline and broad empty face.",
+      "usage": "tooltip",
+      "transparent": true,
+      "prompt_file": "prompts/control-12-tooltip-bubble.txt",
+      "asset_file": "assets/control-12-tooltip-bubble.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1981,
+      "height": 793,
+      "mode": "RGBA",
+      "sha256": "1085606266062a8604caf88e8049887b92a304d7f2d0d1557e85393580e0f16c",
+      "bytes": 1468740,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.51708,
+      "substantial_alpha_bounds": [
+        83,
+        125,
+        1897,
+        639
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/control-12-tooltip-bubble.receipt.json"
+    },
+    {
+      "id": "hud-01-score-slip",
+      "group": "hud",
+      "title": "Khung điểm gọn",
+      "brief": "Compact long cream paper score slip with clipped corners, narrow indigo border and a small empty square icon seat at left separated from broad empty score area.",
+      "usage": "score",
+      "transparent": true,
+      "prompt_file": "prompts/hud-01-score-slip.txt",
+      "asset_file": "assets/hud-01-score-slip.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "b8e0c604a8dd9a2558dead6f9004e2df8b2617d283a3535375df629d51735111",
+      "bytes": 1408538,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.55051,
+      "substantial_alpha_bounds": [
+        132,
+        178,
+        2042,
+        550
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/hud-01-score-slip.receipt.json"
+    },
+    {
+      "id": "hud-02-clock-backing",
+      "group": "hud",
+      "title": "Nền đồng hồ",
+      "brief": "Round layered indigo cloth timer backing with cream stitched inner circle, plain empty center; no clock face, hands, ticks, digits or symbols.",
+      "usage": "timer backing",
+      "transparent": true,
+      "prompt_file": "prompts/hud-02-clock-backing.txt",
+      "asset_file": "assets/hud-02-clock-backing.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1263,
+      "height": 1246,
+      "mode": "RGBA",
+      "sha256": "4a69e648476ef8e887bda8204f399beab5e9aa9c5e2c27bae68a812e35fd85e5",
+      "bytes": 1961407,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.41323,
+      "substantial_alpha_bounds": [
+        81,
+        72,
+        1161,
+        1170
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/hud-02-clock-backing.receipt.json"
+    },
+    {
+      "id": "hud-03-minigame-title",
+      "group": "hud",
+      "title": "Nhãn tên minigame",
+      "brief": "Long gently curved cream paper ribbon with indigo folded tails and understated copper edge, broad completely empty center.",
+      "usage": "minigame title",
+      "transparent": true,
+      "prompt_file": "prompts/hud-03-minigame-title.txt",
+      "asset_file": "assets/hud-03-minigame-title.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "e224274df3cecc141272d4f9ab6662ea36237c539607579fae738ca32c4153bd",
+      "bytes": 1492117,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.56167,
+      "substantial_alpha_bounds": [
+        53,
+        91,
+        2119,
+        633
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/hud-03-minigame-title.receipt.json"
+    },
+    {
+      "id": "hud-04-progress-frame",
+      "group": "hud",
+      "title": "Khung tiến độ",
+      "brief": "Long thin horizontal cream-and-indigo stitched progress-bar frame, large completely transparent central slot, clipped ends and tiny copper stitch accents.",
+      "usage": "progress rail",
+      "transparent": true,
+      "prompt_file": "prompts/hud-04-progress-frame.txt",
+      "asset_file": "assets/hud-04-progress-frame.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "363aac1cd558bcd3df4ffaee57642e8f7d6d22964feebd370a136a39e06bf8cc",
+      "bytes": 815527,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.76033,
+      "substantial_alpha_bounds": [
+        77,
+        227,
+        2095,
+        496
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/hud-04-progress-frame.receipt.json"
+    },
+    {
+      "id": "hud-05-objective-complete",
+      "group": "hud",
+      "title": "Dấu mục tiêu hoàn thành",
+      "brief": "A small copper paper rosette with a bold cream embroidered check in its center, two short indigo ribbon tails below; simple readable silhouette.",
+      "usage": "objective complete",
+      "transparent": true,
+      "prompt_file": "prompts/hud-05-objective-complete.txt",
+      "asset_file": "assets/hud-05-objective-complete.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1312,
+      "height": 1199,
+      "mode": "RGBA",
+      "sha256": "bc5d5aa46ad5283ce1f80cdce2a95aa0873979678c95a6eef12f097053f53573",
+      "bytes": 1336012,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.66014,
+      "substantial_alpha_bounds": [
+        272,
+        112,
+        1029,
+        1089
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/hud-05-objective-complete.receipt.json"
+    },
+    {
+      "id": "hud-06-danger-border",
+      "group": "hud",
+      "title": "Viền báo nguy",
+      "brief": "Landscape HUD border only: extremely restrained handdrawn terracotta and dark indigo irregular vignette marks confined to the outer 8 percent, entirely transparent center occupying at least 80 percent.",
+      "usage": "danger overlay",
+      "transparent": true,
+      "prompt_file": "prompts/hud-06-danger-border.txt",
+      "asset_file": "assets/hud-06-danger-border.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "c1404c82016eeb44ba20e7decc530c9acd80d144a94006de5bc64195a143c1eb",
+      "bytes": 1170087,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_fraction": 0.93579,
+      "substantial_alpha_bounds": [
+        47,
+        59,
+        1489,
+        964
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/hud-06-danger-border.receipt.json"
+    },
+    {
+      "id": "hud-07-fight-score",
+      "group": "hud",
+      "title": "Khung điểm Fight",
+      "brief": "Compact blank cream score plaque with thin walnut-toy-theatre border and small indigo corner-curtain fold, simple empty score space.",
+      "usage": "fight score",
+      "transparent": true,
+      "prompt_file": "prompts/hud-07-fight-score.txt",
+      "asset_file": "assets/hud-07-fight-score.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "sha256": "12407ac08bf15d593d578099884eb41db2cb4aab562c578a72a6146581c3136f",
+      "bytes": 1206422,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.61629,
+      "substantial_alpha_bounds": [
+        295,
+        196,
+        1479,
+        688
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/hud-07-fight-score.receipt.json"
+    },
+    {
+      "id": "hud-08-fight-progress",
+      "group": "hud",
+      "title": "Khung tiến độ Fight",
+      "brief": "Long thin progress frame made of indigo theatre cloth with muted copper wooden end caps, fully transparent empty fill slot, sparse cream stitching.",
+      "usage": "fight progress",
+      "transparent": true,
+      "prompt_file": "prompts/hud-08-fight-progress.txt",
+      "asset_file": "assets/hud-08-fight-progress.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "0a1727c440457de8d0705192796859f58a5941e9a18ae0f5b1441673d277e992",
+      "bytes": 569368,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.8305,
+      "substantial_alpha_bounds": [
+        162,
+        250,
+        2010,
+        477
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/hud-08-fight-progress.receipt.json"
+    },
+    {
+      "id": "hud-09-jump-score",
+      "group": "hud",
+      "title": "Khung điểm Jump",
+      "brief": "Compact blank cream score plaque with narrow indigo woodland bark rim and tiny copper leaf fixed outside left corner, clean empty score space.",
+      "usage": "jump score",
+      "transparent": true,
+      "prompt_file": "prompts/hud-09-jump-score.txt",
+      "asset_file": "assets/hud-09-jump-score.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "sha256": "a3d8531e49cdc5570de43477ccd624b067c3e09a3d37d54098efc7c73a026d93",
+      "bytes": 1207462,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.6193,
+      "substantial_alpha_bounds": [
+        181,
+        190,
+        1582,
+        662
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/hud-09-jump-score.receipt.json"
+    },
+    {
+      "id": "hud-10-jump-progress",
+      "group": "hud",
+      "title": "Khung tiến độ Jump",
+      "brief": "Long thin horizontal progress frame made of softly crooked indigo paper branches tied with tiny copper threads at the ends, transparent empty slot.",
+      "usage": "jump progress",
+      "transparent": true,
+      "prompt_file": "prompts/hud-10-jump-progress.txt",
+      "asset_file": "assets/hud-10-jump-progress.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "04316b72e9a39a5ee11c5bb0206d48faf9415dba5f39fb8e26a8f43bb0b7524e",
+      "bytes": 517000,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.85661,
+      "substantial_alpha_bounds": [
+        98,
+        211,
+        2073,
+        514
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/hud-10-jump-progress.receipt.json"
+    },
+    {
+      "id": "hud-11-lane-score",
+      "group": "hud",
+      "title": "Khung điểm Lane",
+      "brief": "Compact blank cream score plaque with narrow old attic timber rim and one slate-blue cloth corner patch, clean empty score space.",
+      "usage": "lane score",
+      "transparent": true,
+      "prompt_file": "prompts/hud-11-lane-score.txt",
+      "asset_file": "assets/hud-11-lane-score.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "sha256": "93502a302cad35d853aef9be1a2bdd6983924ae24faca24b5504975086c30a85",
+      "bytes": 1253484,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.61326,
+      "substantial_alpha_bounds": [
+        215,
+        215,
+        1546,
+        672
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/hud-11-lane-score.receipt.json"
+    },
+    {
+      "id": "hud-12-lane-progress",
+      "group": "hud",
+      "title": "Khung tiến độ Lane",
+      "brief": "Long thin progress frame made of warm aged toy-room timber with indigo inset edging and tiny copper joints, fully transparent empty fill slot.",
+      "usage": "lane progress",
+      "transparent": true,
+      "prompt_file": "prompts/hud-12-lane-progress.txt",
+      "asset_file": "assets/hud-12-lane-progress.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "9958c26d83eaa878ee708afb18b297ead3cc2b566e67bf94bb58d7f6d1e0f040",
+      "bytes": 800849,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.76715,
+      "substantial_alpha_bounds": [
+        111,
+        194,
+        2059,
+        530
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/hud-12-lane-progress.receipt.json"
+    },
+    {
+      "id": "decor-01-paper-tape",
+      "group": "decor",
+      "title": "Băng dính giấy",
+      "brief": "One short horizontal strip of warm ivory washi paper tape with torn ends and subtle fibrous grain, slightly translucent, no pattern or text.",
+      "usage": "paper attachment",
+      "transparent": true,
+      "prompt_file": "prompts/decor-01-paper-tape.txt",
+      "asset_file": "assets/decor-01-paper-tape.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "e61617ce24557b457456e7dfb716c66838ed8869ad811f21f3b704964babc881",
+      "bytes": 1244881,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_fraction": 0.60548,
+      "substantial_alpha_bounds": [
+        181,
+        180,
+        1973,
+        544
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/decor-01-paper-tape.receipt.json"
+    },
+    {
+      "id": "decor-02-photo-corner",
+      "group": "decor",
+      "title": "Góc gài ảnh",
+      "brief": "One triangular folded indigo paper photo-corner pocket with a narrow copper crease and cream reverse edge, front-on.",
+      "usage": "photo corner",
+      "transparent": true,
+      "prompt_file": "prompts/decor-02-photo-corner.txt",
+      "asset_file": "assets/decor-02-photo-corner.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "c27dfb8250a3e610664c291867cc1966a75ba1b31fd4550d00c3a9d9bba7c0ce",
+      "bytes": 1556212,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_fraction": 0.73854,
+      "substantial_alpha_bounds": [
+        321,
+        81,
+        1214,
+        942
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/decor-02-photo-corner.receipt.json"
+    },
+    {
+      "id": "decor-03-copper-pin",
+      "group": "decor",
+      "title": "Ghim đồng",
+      "brief": "One small old copper pushpin seen mostly front-on with a faceted round head and very short restrained pin stem, storybook painted.",
+      "usage": "paper pin",
+      "transparent": true,
+      "prompt_file": "prompts/decor-03-copper-pin.txt",
+      "asset_file": "assets/decor-03-copper-pin.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1263,
+      "height": 1245,
+      "mode": "RGBA",
+      "sha256": "3dd8786553465b2a1ce3b3a3659b87903504de3998944514b388f0122253c048",
+      "bytes": 905038,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.76329,
+      "substantial_alpha_bounds": [
+        290,
+        211,
+        968,
+        1039
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/decor-03-copper-pin.receipt.json"
+    },
+    {
+      "id": "decor-04-stitch-seam",
+      "group": "decor",
+      "title": "Đường chỉ khâu",
+      "brief": "One long horizontal seam of evenly spaced hand-sewn warm cream running stitches with a tiny copper knot at left, each stitch clearly separated by transparent gaps.",
+      "usage": "stitch border",
+      "transparent": true,
+      "prompt_file": "prompts/decor-04-stitch-seam.txt",
+      "asset_file": "assets/decor-04-stitch-seam.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "11bb7ce7956e0cfb2cf0a4a447bc2d0626e1b9f8fc54c07407ac12f76a79e197",
+      "bytes": 183027,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.96543,
+      "substantial_alpha_bounds": [
+        77,
+        337,
+        2095,
+        382
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/decor-04-stitch-seam.receipt.json"
+    },
+    {
+      "id": "decor-05-paper-fold",
+      "group": "decor",
+      "title": "Nếp giấy",
+      "brief": "One narrow long ivory folded-paper ridge with cream lit facet and indigo shadow facet, slight irregular crease, transparent outside.",
+      "usage": "paper crease",
+      "transparent": true,
+      "prompt_file": "prompts/decor-05-paper-fold.txt",
+      "asset_file": "assets/decor-05-paper-fold.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "ba892e178d37430fbf1633ac846bbc132a0b79ba696049184ad6ca889613e8b6",
+      "bytes": 480228,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.87497,
+      "substantial_alpha_bounds": [
+        88,
+        306,
+        2084,
+        419
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/decor-05-paper-fold.receipt.json"
+    },
+    {
+      "id": "decor-06-curled-edge",
+      "group": "decor",
+      "title": "Mép giấy cuộn",
+      "brief": "One long narrow curled ivory paper edge, subtly rolling upward at right end to reveal slate reverse; front-on, transparent outside.",
+      "usage": "page edge",
+      "transparent": true,
+      "prompt_file": "prompts/decor-06-curled-edge.txt",
+      "asset_file": "assets/decor-06-curled-edge.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "cffb9eb4fe1b0c0e23f494996adfa8a59e9dcc5a8e43fadac4b3b34280176ed8",
+      "bytes": 764760,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.78416,
+      "substantial_alpha_bounds": [
+        59,
+        268,
+        2114,
+        461
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/decor-06-curled-edge.receipt.json"
+    },
+    {
+      "id": "decor-07-ribbon-tail",
+      "group": "decor",
+      "title": "Đuôi ruy-băng",
+      "brief": "One vertical muted copper cloth ribbon with an indigo stitched edge and clean swallowtail notch at bottom, blank fabric.",
+      "usage": "ribbon accent",
+      "transparent": true,
+      "prompt_file": "prompts/decor-07-ribbon-tail.txt",
+      "asset_file": "assets/decor-07-ribbon-tail.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "sha256": "8e95003861aeaa3b9d63e7163c252f96dfe67ba658717248a78b3f2f6b18568c",
+      "bytes": 2316002,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_fraction": 0.51947,
+      "substantial_alpha_bounds": [
+        227,
+        82,
+        794,
+        1455
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/decor-07-ribbon-tail.receipt.json"
+    },
+    {
+      "id": "decor-08-cloth-bow",
+      "group": "decor",
+      "title": "Nơ vải",
+      "brief": "One small tied indigo fabric bow with two loops, copper center knot and cream stitches, complete front-on symmetrical silhouette.",
+      "usage": "bow accent",
+      "transparent": true,
+      "prompt_file": "prompts/decor-08-cloth-bow.txt",
+      "asset_file": "assets/decor-08-cloth-bow.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "537d0de05b94eb0c323c5abe407099fb12d25ff406c4b0681d2501541ccdcdb5",
+      "bytes": 1896869,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_fraction": 0.6433,
+      "substantial_alpha_bounds": [
+        109,
+        230,
+        1424,
+        796
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/decor-08-cloth-bow.receipt.json"
+    },
+    {
+      "id": "decor-09-paper-star",
+      "group": "decor",
+      "title": "Sao giấy",
+      "brief": "One five-point folded warm ivory paper star with copper facet undersides and indigo pencil contour, complete silhouette, no rays.",
+      "usage": "star ornament",
+      "transparent": true,
+      "prompt_file": "prompts/decor-09-paper-star.txt",
+      "asset_file": "assets/decor-09-paper-star.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1278,
+      "height": 1230,
+      "mode": "RGBA",
+      "sha256": "afc57969ec4c18e6b016cc0302f8fb398547d8a554845dcea9712ef24452627f",
+      "bytes": 1259419,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.66632,
+      "substantial_alpha_bounds": [
+        77,
+        77,
+        1201,
+        1146
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/decor-09-paper-star.receipt.json"
+    },
+    {
+      "id": "decor-10-panda-footprint",
+      "group": "decor",
+      "title": "Dấu chân Panda",
+      "brief": "One stylized indigo cloth-ink paw print, one broad pad and four small toe marks, softly dry-brushed edges, simple graphic silhouette.",
+      "usage": "paw trail",
+      "transparent": true,
+      "prompt_file": "prompts/decor-10-panda-footprint.txt",
+      "asset_file": "assets/decor-10-panda-footprint.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1312,
+      "height": 1199,
+      "mode": "RGBA",
+      "sha256": "fd520d7b370e92173cd3abb707b994dd840b270315e5bcae797d8715024bf1d3",
+      "bytes": 1362354,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.5958,
+      "substantial_alpha_bounds": [
+        134,
+        147,
+        1177,
+        1070
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/decor-10-panda-footprint.receipt.json"
+    },
+    {
+      "id": "decor-11-pencil-flourish",
+      "group": "decor",
+      "title": "Nét bút chì",
+      "brief": "One handdrawn indigo pencil underline flourish with two shallow waves and a tiny copper dash at end; transparent gaps and clean readable line.",
+      "usage": "heading underline",
+      "transparent": true,
+      "prompt_file": "prompts/decor-11-pencil-flourish.txt",
+      "asset_file": "assets/decor-11-pencil-flourish.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "cc92d7da4058d2b9191d5dc601f7f4de4256dc8986c804b19c74c1df98c4c452",
+      "bytes": 267407,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.93488,
+      "substantial_alpha_bounds": [
+        184,
+        296,
+        1988,
+        417
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/decor-11-pencil-flourish.receipt.json"
+    },
+    {
+      "id": "decor-12-fabric-patch",
+      "group": "decor",
+      "title": "Miếng vá vải",
+      "brief": "One irregular rounded rectangular slate-blue fabric patch with cream running stitches and a tiny copper corner repair, blank center.",
+      "usage": "patch ornament",
+      "transparent": true,
+      "prompt_file": "prompts/decor-12-fabric-patch.txt",
+      "asset_file": "assets/decor-12-fabric-patch.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "sha256": "429d1447956d6f3a015f2382c38618091cf60d991d1a8004795270295f28753a",
+      "bytes": 2109760,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.38789,
+      "substantial_alpha_bounds": [
+        68,
+        116,
+        1707,
+        774
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/decor-12-fabric-patch.receipt.json"
+    },
+    {
+      "id": "decor-13-copper-thread-knot",
+      "group": "decor",
+      "title": "Nút chỉ đồng",
+      "brief": "One small warm copper embroidery thread knot with two short curling thread tails and delicate cream highlights.",
+      "usage": "binding knot",
+      "transparent": true,
+      "prompt_file": "prompts/decor-13-copper-thread-knot.txt",
+      "asset_file": "assets/decor-13-copper-thread-knot.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "sha256": "0ddbdfa1768374a164dc8f09459401451e43cf38b909619d407f26baaeeec903",
+      "bytes": 1437712,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.40098,
+      "substantial_alpha_bounds": [
+        259,
+        247,
+        1502,
+        673
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/decor-13-copper-thread-knot.receipt.json"
+    },
+    {
+      "id": "decor-14-pressed-leaf",
+      "group": "decor",
+      "title": "Lá ép giấy",
+      "brief": "One warm muted copper autumn leaf cut from thick paper, a few indigo pencil veins, slightly folded silhouette and short complete stem.",
+      "usage": "woodland accent",
+      "transparent": true,
+      "prompt_file": "prompts/decor-14-pressed-leaf.txt",
+      "asset_file": "assets/decor-14-pressed-leaf.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1261,
+      "height": 1247,
+      "mode": "RGBA",
+      "sha256": "19df9ed392da495678dd4e2b62027eedee4ff4b971a70038b7e5b0372be685d4",
+      "bytes": 1537181,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.60325,
+      "substantial_alpha_bounds": [
+        122,
+        62,
+        1141,
+        1173
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/decor-14-pressed-leaf.receipt.json"
+    },
+    {
+      "id": "decor-15-paper-moon",
+      "group": "decor",
+      "title": "Trăng giấy",
+      "brief": "One slender warm ivory crescent moon cut from layered paper with indigo reverse and sparse copper stitches, complete silhouette.",
+      "usage": "night ornament",
+      "transparent": true,
+      "prompt_file": "prompts/decor-15-paper-moon.txt",
+      "asset_file": "assets/decor-15-paper-moon.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1312,
+      "height": 1199,
+      "mode": "RGBA",
+      "sha256": "4fa94c8f2749ca08f6ad0438a852e1a4a13107f70fd4cc66ff69bf952c66c52b",
+      "bytes": 818093,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.78624,
+      "substantial_alpha_bounds": [
+        232,
+        92,
+        996,
+        1091
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/decor-15-paper-moon.receipt.json"
+    },
+    {
+      "id": "decor-16-book-spine",
+      "group": "decor",
+      "title": "Gáy sổ",
+      "brief": "One tall narrow indigo cloth book-spine strip with cream binding stitches and small copper caps at top and bottom, blank face.",
+      "usage": "folio binding",
+      "transparent": true,
+      "prompt_file": "prompts/decor-16-book-spine.txt",
+      "asset_file": "assets/decor-16-book-spine.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 887,
+      "height": 1774,
+      "mode": "RGBA",
+      "sha256": "814f3a7baa5ae3d9eebdb94df10cebd077967fffe313254938f896d541363f68",
+      "bytes": 869546,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.73622,
+      "substantial_alpha_bounds": [
+        314,
+        94,
+        574,
+        1692
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/decor-16-book-spine.receipt.json"
+    },
+    {
+      "id": "texture-01-ivory-paper",
+      "group": "texture",
+      "title": "Texture giấy kem",
+      "brief": "A flat softly lit full-bleed warm ivory handmade paper material swatch, delicate fibrous gouache and colored-pencil grain, very low contrast, absolutely no objects, border, shadow or focal point.",
+      "usage": "opaque texture",
+      "transparent": false,
+      "prompt_file": "prompts/texture-01-ivory-paper.txt",
+      "asset_file": "assets/texture-01-ivory-paper.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "sha256": "c1411a75c659430aa36070cb609ff876d202738b422eb5009f83da1f37833746",
+      "bytes": 2974720,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_fraction": 0.0,
+      "substantial_alpha_bounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "edge_alpha_over_16": 5016,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/texture-01-ivory-paper.receipt.json"
+    },
+    {
+      "id": "texture-02-indigo-paper",
+      "group": "texture",
+      "title": "Texture giấy chàm",
+      "brief": "A flat full-bleed deep indigo matte paper material swatch with subtle diagonal colored-pencil grain and faint fibrous texture, low contrast and even lighting, no objects, border or focal point.",
+      "usage": "opaque texture",
+      "transparent": false,
+      "prompt_file": "prompts/texture-02-indigo-paper.txt",
+      "asset_file": "assets/texture-02-indigo-paper.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "sha256": "21e5826146406bfad60cdcaea950c2bf6fcf8fa297ae496e3d76443a756daef1",
+      "bytes": 2528531,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_fraction": 0.0,
+      "substantial_alpha_bounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "edge_alpha_over_16": 5016,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/texture-02-indigo-paper.receipt.json"
+    },
+    {
+      "id": "texture-03-quilt-fabric",
+      "group": "texture",
+      "title": "Texture vải chăn",
+      "brief": "A flat full-bleed muted slate-indigo woven quilt fabric material swatch with very subtle broad soft weave and delicate pencil marks, low contrast and even lighting, no seams, borders, buttons or objects.",
+      "usage": "opaque texture",
+      "transparent": false,
+      "prompt_file": "prompts/texture-03-quilt-fabric.txt",
+      "asset_file": "assets/texture-03-quilt-fabric.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "sha256": "bfb0548c20a0f58c4e02bd2253f6cce6b2f114ee90802ad23fc589cc5f156e54",
+      "bytes": 2733706,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_fraction": 0.0,
+      "substantial_alpha_bounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "edge_alpha_over_16": 5016,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/texture-03-quilt-fabric.receipt.json"
+    },
+    {
+      "id": "texture-04-aged-wood",
+      "group": "texture",
+      "title": "Texture gỗ cũ",
+      "brief": "A flat front-on full-bleed warm dark walnut toy-room timber material swatch with long restrained horizontal painted grain and subtle indigo shading, no discrete objects, nails, border or strong hotspots.",
+      "usage": "opaque texture",
+      "transparent": false,
+      "prompt_file": "prompts/texture-04-aged-wood.txt",
+      "asset_file": "assets/texture-04-aged-wood.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "sha256": "b14650b6aa65123018c3fc7e119c692d23b142928fed1c5d2f2c046e18594be6",
+      "bytes": 2640160,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_fraction": 0.0,
+      "substantial_alpha_bounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "edge_alpha_over_16": 5016,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/texture-04-aged-wood.receipt.json"
+    },
+    {
+      "id": "texture-05-paper-edge-shadow",
+      "group": "texture",
+      "title": "Bóng mép giấy",
+      "brief": "A single subtle wide horizontal handpainted indigo-gray soft shadow beneath the imagined slightly lifted edge of a paper sheet. Shadow ONLY; no paper object. The narrow shadow fades smoothly to complete transparency in every direction well before canvas edges.",
+      "usage": "alpha overlay",
+      "transparent": true,
+      "prompt_file": "prompts/texture-05-paper-edge-shadow.txt",
+      "asset_file": "assets/texture-05-paper-edge-shadow.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "695a63cbaf004a77a932a7cc5bd8ea42409b7d0e2a4103cd87546ce2601224b0",
+      "bytes": 550381,
+      "alpha_min": 0,
+      "alpha_max": 243,
+      "transparent_fraction": 0.80506,
+      "substantial_alpha_bounds": [
+        293,
+        326,
+        1856,
+        451
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/texture-05-paper-edge-shadow.receipt.json"
+    },
+    {
+      "id": "texture-06-warm-dust",
+      "group": "texture",
+      "title": "Bụi sáng",
+      "brief": "Sparse tiny warm cream and copper handpainted dust motes of varied sizes floating across a wide empty transparent canvas, around 25 restrained specks, no background, halo field, beams or large stars; clear separated specks.",
+      "usage": "alpha overlay",
+      "transparent": true,
+      "prompt_file": "prompts/texture-06-warm-dust.txt",
+      "asset_file": "assets/texture-06-warm-dust.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "sha256": "cae1f87da8e8c70daa4b818e20e8cb708734aef91a7872b3bf68c7cd510fb364",
+      "bytes": 98769,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_fraction": 0.98988,
+      "substantial_alpha_bounds": [
+        139,
+        154,
+        1645,
+        791
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/texture-06-warm-dust.receipt.json"
+    },
+    {
+      "id": "texture-07-low-mist",
+      "group": "texture",
+      "title": "Sương mỏng",
+      "brief": "A single low wide band of very delicate translucent muted slate-blue handpainted mist with softly tapered curled wisps, concentrated in lower middle, fades to full transparency well inside all canvas edges; no scene or opaque ground.",
+      "usage": "alpha overlay",
+      "transparent": true,
+      "prompt_file": "prompts/texture-07-low-mist.txt",
+      "asset_file": "assets/texture-07-low-mist.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "dd6a5ef56a8091c373aaa968267fbe94ad69f46d7071141d5c3af9723cefbcd6",
+      "bytes": 747619,
+      "alpha_min": 0,
+      "alpha_max": 243,
+      "transparent_fraction": 0.75492,
+      "substantial_alpha_bounds": [
+        362,
+        418,
+        1830,
+        668
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/texture-07-low-mist.receipt.json"
+    },
+    {
+      "id": "texture-08-branch-shadow",
+      "group": "texture",
+      "title": "Bóng cành cây",
+      "brief": "One soft irregular shadow silhouette of a bare tree branch entering visually from the upper-right but fully contained with transparent padding, spreading diagonally, muted translucent indigo-gray, shadow only without visible wood or leaves; large transparent center-left.",
+      "usage": "alpha overlay",
+      "transparent": true,
+      "prompt_file": "prompts/texture-08-branch-shadow.txt",
+      "asset_file": "assets/texture-08-branch-shadow.png",
+      "source_reference": "../sources/masters/ui.png",
+      "status": "visually_reviewed",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGBA",
+      "sha256": "7b039b9d48239e91cfbb3dbf52da779cdc30f7ef42cca15de661c0f7d43d687c",
+      "bytes": 460906,
+      "alpha_min": 0,
+      "alpha_max": 251,
+      "transparent_fraction": 0.86273,
+      "substantial_alpha_bounds": [
+        320,
+        131,
+        1342,
+        892
+      ],
+      "edge_alpha_over_16": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "imported_into_unity": false,
+      "technical_flags": [],
+      "generation_receipt": "sources/texture-08-branch-shadow.receipt.json"
+    }
+  ]
+}

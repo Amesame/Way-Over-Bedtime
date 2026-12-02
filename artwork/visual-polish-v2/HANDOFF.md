@@ -2,6 +2,12 @@
 
 Artwork-only package. The user will integrate it later. No runtime code, prefab, scene, model, APK, save, API or audio changes are part of this delivery.
 
+## Expansion 89 — supplementary UI artwork
+
+Open the [89-design overview](expansion-89/reviews/overview.jpg), [usage guide](expansion-89/README.md) and [linked asset catalog](expansion-89/CATALOG.md). This addition contains **89 original designs plus 48 button-state variants: 137 production PNGs**, covering panels, buttons, backgrounds, cards, controls, HUD, decorations and textures in the Visual Polish V2 style.
+
+The [final audit](expansion-89/reviews/final-audit.json) passed; prompts, generation receipts, visual proofs and layout metadata are saved in the bundle. Unity runtime/device integration remains pending. The ART LOCKED section below records the prior minigame delivery; its official selection remains unchanged.
+
 ## ART LOCKED
 
 `manifests/minigame-polish.json` is the single official selection. Use its `preferred_assets`, `replacement_map` and `integration` fields; other retained versions are source, study or history, not competing defaults. The artwork scope is closed.
