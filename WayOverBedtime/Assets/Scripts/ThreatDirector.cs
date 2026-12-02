@@ -13,6 +13,7 @@ public sealed class ThreatDirector : MonoBehaviour
 
     [SerializeField] private int nightId = 1;
     [SerializeField] private float leadInSeconds = 4f;
+    [SerializeField] private float checkDelaySeconds = 1.4f;
     [SerializeField] private float inspectionSeconds = 5f;
     [SerializeField] private float fakeDepartureSeconds = 1f;
     [SerializeField] private float recheckSeconds = 3f;
@@ -95,6 +96,10 @@ public sealed class ThreatDirector : MonoBehaviour
         if (audio != null)
         {
             audio.PlayEnemyMusic(audio.MusicFor(kind));
+            if (kind != ThreatKind.Shadow)
+            {
+                audio.PlaySFX(audio.parentFootstepsClip);
+            }
         }
 
         yield return new WaitForSeconds(leadInSeconds);
@@ -139,6 +144,18 @@ public sealed class ThreatDirector : MonoBehaviour
         if (audio != null)
         {
             audio.PlaySFX(audio.parentCheckClip);
+        }
+
+        yield return new WaitForSeconds(checkDelaySeconds);
+        while (night.IsPaused && !night.IsTerminal) yield return null;
+        if (night.IsTerminal)
+        {
+            encounterSurvived = false;
+            yield break;
+        }
+
+        if (audio != null)
+        {
             audio.PlaySFX(audio.parentBreatheClip);
         }
 
@@ -153,6 +170,7 @@ public sealed class ThreatDirector : MonoBehaviour
         ParentScript parent = ParentScript.Instance;
         AudioManagerScript audio = AudioManagerScript.Instance;
 
+        night.SetPhase(NightPhase.Inspection);
         if (parent != null)
         {
             parent.SetChecking(true);
@@ -161,10 +179,21 @@ public sealed class ThreatDirector : MonoBehaviour
         if (audio != null)
         {
             audio.PlaySFX(audio.parentCheckClip);
+        }
+
+        yield return new WaitForSeconds(checkDelaySeconds);
+        while (night.IsPaused && !night.IsTerminal) yield return null;
+        if (night.IsTerminal)
+        {
+            encounterSurvived = false;
+            yield break;
+        }
+
+        if (audio != null)
+        {
             audio.PlaySFX(audio.parentBreatheClip);
         }
 
-        night.SetPhase(NightPhase.Inspection);
         yield return StartCoroutine(SafetyPhase(inspectionSeconds));
         while (night.IsPaused && !night.IsTerminal) yield return null;
         if (!phaseSafe)
