@@ -53,6 +53,8 @@ public class SoundMixTests : UiPointerFixture
             yield return new WaitForSecondsRealtime(3.2f);
             var audio = AudioManagerScript.Instance;
             PlayerScript.Instance.PullPhoneOut();
+            float phoneDeadline = Time.realtimeSinceStartup + 3f;
+            while (!PlayerScript.Instance.IsPhoneOn() && Time.realtimeSinceStartup < phoneDeadline) yield return null;
             Assert.AreEqual(levels[0] * .6f, audio.PhoneSource.volume, .001f);
             for (int i = 1; i < levels.Length; i++)
             {

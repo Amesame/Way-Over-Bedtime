@@ -36,6 +36,10 @@ public class AudioSeparationTests
             yield return null;
             InputSystem.QueueStateEvent(touch, new TouchState { touchId = 1, position = end, phase = TouchPhase.Ended });
             yield return null;
+            Assert.IsTrue(PlayerScript.Instance.IsHoldingPhone());
+            Assert.IsFalse(PlayerScript.Instance.IsPhoneOn());
+            float deadline = Time.realtimeSinceStartup + 3f;
+            while (!PlayerScript.Instance.IsPhoneOn() && Time.realtimeSinceStartup < deadline) yield return null;
             Assert.IsTrue(PlayerScript.Instance.IsPhoneOn());
             Assert.AreSame(audio.phonePowerToggleClip, audio.PhoneSource.clip);
             Assert.AreEqual(0.35f, audio.PhoneSource.volume, 0.001f);
@@ -62,6 +66,8 @@ public class AudioSeparationTests
             Assert.AreSame(audio.shadowMusic, audio.EnemySource.clip);
             audio.SetEffectsVolume(0f);
             PlayerScript.Instance.PullPhoneOut();
+            float reopenDeadline = Time.realtimeSinceStartup + 3f;
+            while (!PlayerScript.Instance.IsPhoneOn() && Time.realtimeSinceStartup < reopenDeadline) yield return null;
             Assert.AreEqual(0f, audio.PhoneSource.volume);
             Assert.AreEqual(0.6f * PreferencesData.DefaultCueLevel, audio.EnemySource.volume, 0.001f);
             audio.SetMusicVolume(0f);

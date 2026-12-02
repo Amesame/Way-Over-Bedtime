@@ -42,7 +42,7 @@ public sealed class RunResultPresenter : MonoBehaviour
              : "Choose a night to begin.";
         if(objective!=null)
         {
-            int goal=valid ? (run.night==1 ? 60 : run.night==2 ? 100 : 50) : 0;
+            int goal=valid ? (run.night==1 ? 60 : run.night==2 ? 50 : 50) : 0;
             var progress = valid ? Mathf.Clamp(run.objectiveProgress,0,goal)+" / "+goal : "";
             var units = valid ? (run.night==1 ? "Hits" : run.night==2 ? "Obstacles" : "Rows") : "";
             objective.text=valid ? progress+"\n"+units.ToLowerInvariant() : "";

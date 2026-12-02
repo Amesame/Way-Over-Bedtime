@@ -24,6 +24,7 @@ public class MinigameHostFreezeTests
 
         player.SetEyesOpenValue(1f);
         player.PullPhoneOut();
+        yield return WaitForPhoneOn(player);
         yield return new WaitForSeconds(0.3f);
 
         float before = host.Model.SimulationTime;
@@ -34,6 +35,7 @@ public class MinigameHostFreezeTests
         Assert.AreEqual(before, host.Model.SimulationTime, 0.001f);
 
         player.PullPhoneOut();
+        yield return WaitForPhoneOn(player);
         yield return new WaitForSeconds(0.3f);
         Assert.Greater(host.Model.SimulationTime, before);
     }
@@ -56,6 +58,7 @@ public class MinigameHostFreezeTests
 
         player.SetEyesOpenValue(1f);
         player.PullPhoneOut();
+        yield return WaitForPhoneOn(player);
         yield return new WaitForSeconds(0.3f);
 
         float before = host.Model.SimulationTime;
@@ -66,7 +69,17 @@ public class MinigameHostFreezeTests
         Assert.AreEqual(before, host.Model.SimulationTime, 0.001f);
 
         player.PullPhoneOut();
+        yield return WaitForPhoneOn(player);
         yield return new WaitForSeconds(0.3f);
         Assert.Greater(host.Model.SimulationTime, before);
+    }
+
+    private static IEnumerator WaitForPhoneOn(PlayerScript player, float timeout = 3f)
+    {
+        float deadline = Time.realtimeSinceStartup + timeout;
+        while (!player.IsPhoneOn() && Time.realtimeSinceStartup < deadline)
+        {
+            yield return null;
+        }
     }
 }

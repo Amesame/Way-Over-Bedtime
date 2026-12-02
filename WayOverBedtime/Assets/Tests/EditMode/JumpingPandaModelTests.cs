@@ -67,7 +67,7 @@ public class JumpingPandaModelTests
     }
 
     [Test]
-    public void OneHundredSafePasses_Wins()
+    public void FiftySafePasses_Wins()
     {
         JumpingPandaModel model = new JumpingPandaModel();
 

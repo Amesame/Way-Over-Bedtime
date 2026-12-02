@@ -31,7 +31,7 @@ public sealed class NightBriefingPresenter : MonoBehaviour
     private static readonly MixChannel[] ThreatExamples = { MixChannel.Mother, MixChannel.Father, MixChannel.Shadow };
     public static readonly string[] Titles = { "Past Bedtime", "Something in the Room", "One Last Game" };
     public static readonly string[] Games = { "Fight Panda", "Jumping Panda", "Panda Lane Runner" };
-    public static readonly string[] Objectives = { "Land 60 hits. Tap once per second.", "Clear 100 obstacles. Tap to jump after landing.", "Pass 50 rows. Tap either half to move one lane." };
+    public static readonly string[] Objectives = { "Land 60 hits. Tap once per second.", "Clear 50 obstacles. Tap to jump after landing.", "Pass 50 rows. Tap either half to move one lane." };
     private static readonly string[] HelpTitles = { "The forbidden phone", "Pretend to be asleep", "Keep your eyes open" };
     private static readonly string[] HelpCopy = {
         "Swipe up from below the top edge. Tap the glass to play.\nSwipe down to hide it. Play freezes with your phone hidden or eyes closed.",

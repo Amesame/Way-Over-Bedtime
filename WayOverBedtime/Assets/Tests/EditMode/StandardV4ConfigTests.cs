@@ -28,7 +28,7 @@ public class StandardV4ConfigTests
         NightDefinition night3 = LoadNight("Assets/Config/NightDefinition_3.asset");
 
         AssertNight(night1, 1, MinigameId.FightPanda, 60, "fight-v1", true, false, false);
-        AssertNight(night2, 2, MinigameId.JumpingPanda, 100, "jump-v1", true, true, false);
+        AssertNight(night2, 2, MinigameId.JumpingPanda, 50, "jump-v1", true, true, false);
         AssertNight(night3, 3, MinigameId.LaneRunner, 50, "lane-v1", true, true, true);
     }
 

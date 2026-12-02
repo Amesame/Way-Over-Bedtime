@@ -79,7 +79,8 @@ public class NightInputTests
 
         PlayerScript.Instance.SetEyesOpenValue(1f);
         PlayerScript.Instance.PullPhoneOut();
-        yield return new WaitForSeconds(.3f); // tap visible glass after the 240 ms reveal
+        float deadline = Time.realtimeSinceStartup + 3f;
+        while (!PlayerScript.Instance.IsPhoneOn() && Time.realtimeSinceStartup < deadline) yield return null;
         Assert.AreEqual(NightPhase.Playing, NightController.Instance.Phase);
         Assert.IsFalse(UiInputGate.HasModal);
         Assert.IsTrue(PlayerScript.Instance.PlayerVisual.IsPointOnPhoneScreen(PlayerScript.Instance.PlayerVisual.PhoneScreenBounds.center));

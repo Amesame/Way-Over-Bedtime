@@ -96,7 +96,7 @@ public static class UiCaptureSuite
             int night=variant<3 ? variant+1 : variant==3 ? 1 : variant==4 || variant==6 ? 2 : 3;
             UiSessionContext.Result=new RunUiSummary { runId="capture-fixture",night=night,minigame=(MinigameId)(night-1),victory=variant<3,
                 defeatCause=variant<3 ? DefeatCause.None : variant==3 ? DefeatCause.Mother : variant==4 ? DefeatCause.Father : variant==5 ? DefeatCause.Shadow : DefeatCause.Obstacle,
-                objectiveProgress=variant<3 ? (night==1 ? 60 : night==2 ? 100 : 50) : 7,elapsedMs=variant<3 ? 246000 : 42000,saveOutcome=SaveStatus.Saved,submissionEligible=variant<3,awardedBadges=variant==0 ? new[]{"First Night"} : Array.Empty<string>() };
+                objectiveProgress=variant<3 ? (night==1 ? 60 : night==2 ? 50 : 50) : 7,elapsedMs=variant<3 ? 246000 : 42000,saveOutcome=SaveStatus.Saved,submissionEligible=variant<3,awardedBadges=variant==0 ? new[]{"First Night"} : Array.Empty<string>() };
             SceneManager.LoadScene(variant<3 ? "WinScene" : "DeathScene"); yield return .4f;
             Capture("result-variant"+variant);
         }

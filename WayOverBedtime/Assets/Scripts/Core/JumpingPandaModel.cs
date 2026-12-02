@@ -8,7 +8,7 @@ namespace WayOverBedtime.Core
     /// </summary>
     public sealed class JumpingPandaModel
     {
-        public const int WinScore = 100;
+        public const int WinScore = 50;
         public const float ObstacleInterval = 2f;
         public const float FirstObstacleTime = 2f;
         public const float JumpDuration = 0.8f;

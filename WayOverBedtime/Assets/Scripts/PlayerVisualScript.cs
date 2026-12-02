@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class PlayerVisualScript : MonoBehaviour
 {
+    private static readonly int HoldPhoneStateHash = Animator.StringToHash("HoldPhoneAnimation");
+
     private Animator animator;
     [SerializeField] private PhoneScreenSurface phoneSurface;
     public PhoneScreenSurface Surface => phoneSurface;
@@ -40,6 +42,28 @@ public class PlayerVisualScript : MonoBehaviour
     public void SetPhonePower(bool isPhoneOn)
     {
         this.isPhoneOn = isPhoneOn;
+        if (phoneVisual != null) phoneVisual.SetActive(isPhoneOn);
+        if (phoneOffVisual != null) phoneOffVisual.SetActive(!isPhoneOn);
+    }
+
+    public bool IsPhoneFullyPulledOut
+    {
+        get
+        {
+            if (animator == null) animator = GetComponent<Animator>();
+            if (animator == null || !animator.isActiveAndEnabled || animator.runtimeAnimatorController == null)
+            {
+                return true;
+            }
+
+            if (animator.IsInTransition(0))
+            {
+                return false;
+            }
+
+            AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+            return state.shortNameHash == HoldPhoneStateHash && state.normalizedTime >= 1f;
+        }
     }
 
     public void SetPandaHealth(float healthPercent)

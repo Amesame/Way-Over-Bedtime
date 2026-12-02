@@ -28,8 +28,7 @@ public class FightPandaInputTests
 
         player.SetEyesOpenValue(1f);
         player.PullPhoneOut();
-        yield return null;
-        yield return null;
+        yield return WaitForPhoneOn(player);
 
         Assert.AreEqual(MinigameId.FightPanda, night.Minigame, "minigame");
         Assert.AreEqual(NightPhase.Playing, night.Phase, "phase");
@@ -61,6 +60,7 @@ public class FightPandaInputTests
 
         player.SetEyesOpenValue(1f);
         yield return new WaitForSeconds(1.1f);
+        yield return WaitForPhoneOn(player);
         yield return null;
         screen = Camera.main.WorldToScreenPoint(player.PlayerVisual.PhoneScreenBounds.center);
         Assert.IsTrue(night.HandleTap(screen));
@@ -93,8 +93,7 @@ public class FightPandaInputTests
 
         player.SetEyesOpenValue(1f);
         player.PullPhoneOut();
-        yield return null;
-        yield return null;
+        yield return WaitForPhoneOn(player);
 
         Assert.IsTrue(player.IsHoldingPhone(), "Phone should be held");
         Assert.IsTrue(player.IsPhoneOn(), "Phone should be on");
@@ -137,8 +136,7 @@ public class FightPandaInputTests
 
         player.SetEyesOpenValue(1f);
         player.PullPhoneOut();
-        yield return null;
-        yield return null;
+        yield return WaitForPhoneOn(player);
 
         Bounds phoneBounds = player.PlayerVisual.PhoneScreenBounds;
         Vector3 screenCenter = Camera.main.WorldToScreenPoint(phoneBounds.center);
@@ -193,6 +191,7 @@ public class FightPandaInputTests
             while (Vector3.Distance(visual.transform.localPosition, revealedPosition) > 0.01f && Time.realtimeSinceStartup < deadline)
                 yield return null;
             Assert.LessOrEqual(Vector3.Distance(visual.transform.localPosition, revealedPosition), 0.01f, "Phone reveal must finish");
+            yield return WaitForPhoneOn(player);
             Vector2 phoneCenter = Camera.main.WorldToScreenPoint(visual.PhoneScreenBounds.center);
             Assert.IsTrue(new Rect(0, 0, Screen.width, Screen.height).Contains(phoneCenter), "Tap must be on screen");
             int initialHealth = player.ReturnPandaHealth();
@@ -307,6 +306,61 @@ public class FightPandaInputTests
         finally
         {
             InputSystem.RemoveDevice(virtualScreen);
+        }
+    }
+
+    [UnityTest]
+    public IEnumerator PhoneTurnsOnAfterDelayOnceFullyPulledOut()
+    {
+        SceneManager.LoadScene("GameScene");
+        yield return null;
+        yield return null;
+        var guidance = Object.FindFirstObjectByType<NightBriefingPresenter>();
+        guidance.CloseHelp();
+        guidance.briefing.primary.onClick.Invoke();
+        while (NightController.Instance.Phase == NightPhase.Preparation) yield return null;
+
+        PlayerScript player = PlayerScript.Instance;
+        Assert.IsNotNull(player);
+        Assert.IsNotNull(player.PlayerVisual);
+
+        player.SetEyesOpenValue(1f);
+        player.PullPhoneOut();
+        Assert.IsTrue(player.IsHoldingPhone());
+        Assert.IsFalse(player.IsPhoneOn(), "Phone must not turn on immediately when pulled out");
+
+        float pullDeadline = Time.realtimeSinceStartup + 3f;
+        while (!player.PlayerVisual.IsPhoneFullyPulledOut && Time.realtimeSinceStartup < pullDeadline)
+        {
+            Assert.IsFalse(player.IsPhoneOn(), "Phone must stay off while still being pulled out");
+            yield return null;
+        }
+        Assert.IsTrue(player.PlayerVisual.IsPhoneFullyPulledOut, "Phone pull-out animation must finish");
+        Assert.IsFalse(player.IsPhoneOn(), "Phone must still be off right when pull-out finishes");
+
+        yield return new WaitForSeconds(0.1f);
+        Assert.IsFalse(player.IsPhoneOn(), "Phone must stay off before 0.2s has elapsed after full pull-out");
+
+        yield return new WaitForSeconds(0.15f);
+        Assert.IsTrue(player.IsPhoneOn(), "Phone must turn on 0.2s after being fully pulled out");
+
+        // Putting phone away during the pull-out/delay must cancel turning on
+        player.PutPhoneAway();
+        Assert.IsFalse(player.IsPhoneOn());
+        yield return new WaitForSeconds(0.1f);
+        player.PullPhoneOut();
+        yield return new WaitForSeconds(0.2f);
+        player.PutPhoneAway();
+        yield return new WaitForSeconds(1.2f);
+        Assert.IsFalse(player.IsPhoneOn(), "Cancelled pull-out must never turn the phone on");
+    }
+
+    private static IEnumerator WaitForPhoneOn(PlayerScript player, float timeout = 3f)
+    {
+        float deadline = Time.realtimeSinceStartup + timeout;
+        while (!player.IsPhoneOn() && Time.realtimeSinceStartup < deadline)
+        {
+            yield return null;
         }
     }
 }

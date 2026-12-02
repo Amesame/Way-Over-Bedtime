@@ -5,11 +5,15 @@ public class PlayerScript : MonoBehaviour
     public static PlayerScript Instance { get; private set; }
 
     [SerializeField] private PlayerVisualScript playerVisual;
+    [SerializeField] private float phonePowerOnDelay = 0.2f;
     public PlayerVisualScript PlayerVisual => playerVisual;
+    public float PhonePowerOnDelay => phonePowerOnDelay;
 
     private float eyesOpenValue = 1f;
     private bool isHoldingPhone = false;
     private bool isPhoneOn = false;
+    private bool pendingPhonePowerOn = false;
+    private float phonePowerOnTimer = 0f;
     private bool flashlightHeld = false;
     private int pandaHealth = 60;
     private float attackCooldown = 1f;
@@ -47,8 +51,31 @@ public class PlayerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        playerVisual.SetPhone(isHoldingPhone);
-        playerVisual.SetPhonePower(isPhoneOn);
+        if (playerVisual != null)
+        {
+            playerVisual.SetPhone(isHoldingPhone);
+        }
+
+        if (isHoldingPhone && pendingPhonePowerOn && !isPhoneOn)
+        {
+            if (playerVisual == null || playerVisual.IsPhoneFullyPulledOut)
+            {
+                phonePowerOnTimer += Time.deltaTime;
+                if (phonePowerOnTimer >= phonePowerOnDelay)
+                {
+                    TurnPhoneOn();
+                }
+            }
+            else
+            {
+                phonePowerOnTimer = 0f;
+            }
+        }
+
+        if (playerVisual != null)
+        {
+            playerVisual.SetPhonePower(isPhoneOn);
+        }
     }
 
     public void SetEyesOpenValue(float value)
@@ -78,28 +105,59 @@ public class PlayerScript : MonoBehaviour
         if (!isHoldingPhone)
         {
             isHoldingPhone = true;
+            if (playerVisual != null)
+            {
+                playerVisual.SetPhone(true);
+            }
             AudioManagerScript.Instance.PlaySFX(AudioManagerScript.Instance.phoneToggleClip);
         }
 
-        if (!isPhoneOn)
+        if (!isPhoneOn && !pendingPhonePowerOn)
         {
-            isPhoneOn = true;
-            AudioManagerScript.Instance.PlayPhoneAudio(AudioManagerScript.Instance.phonePowerToggleClip);
+            pendingPhonePowerOn = true;
+            phonePowerOnTimer = 0f;
         }
     }
 
     public void PutPhoneAway()
     {
+        pendingPhonePowerOn = false;
+        phonePowerOnTimer = 0f;
+
         if (isHoldingPhone)
         {
             isHoldingPhone = false;
+            if (playerVisual != null)
+            {
+                playerVisual.SetPhone(false);
+            }
             AudioManagerScript.Instance.PlaySFX(AudioManagerScript.Instance.phoneToggleClip);
         }
 
         if (isPhoneOn)
         {
             isPhoneOn = false;
+            if (playerVisual != null)
+            {
+                playerVisual.SetPhonePower(false);
+            }
             AudioManagerScript.Instance.PausePhoneAudio();
+        }
+    }
+
+    private void TurnPhoneOn()
+    {
+        pendingPhonePowerOn = false;
+        phonePowerOnTimer = 0f;
+
+        if (!isPhoneOn)
+        {
+            isPhoneOn = true;
+            if (playerVisual != null)
+            {
+                playerVisual.SetPhonePower(true);
+            }
+            AudioManagerScript.Instance.PlayPhoneAudio(AudioManagerScript.Instance.phonePowerToggleClip);
         }
     }
 
@@ -110,6 +168,8 @@ public class PlayerScript : MonoBehaviour
 
     public void TogglePhonePower()
     {
+        pendingPhonePowerOn = false;
+        phonePowerOnTimer = 0f;
         isPhoneOn = !isPhoneOn;
 
         if (isPhoneOn)

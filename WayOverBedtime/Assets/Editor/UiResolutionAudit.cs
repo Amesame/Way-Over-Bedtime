@@ -159,7 +159,7 @@ public static class UiResolutionAudit
             int night=variant<3 ? variant+1 : variant==3 ? 1 : variant==4 || variant==6 ? 2 : 3;
             UiSessionContext.Result=new RunUiSummary { runId="layout-fixture",night=night,minigame=(WayOverBedtime.Core.MinigameId)(night-1),victory=variant<3,
                 defeatCause=variant<3 ? WayOverBedtime.Core.DefeatCause.None : variant==3 ? WayOverBedtime.Core.DefeatCause.Mother : variant==4 ? WayOverBedtime.Core.DefeatCause.Father : variant==5 ? WayOverBedtime.Core.DefeatCause.Shadow : WayOverBedtime.Core.DefeatCause.Obstacle,
-                objectiveProgress=variant<3 ? (night==1 ? 60 : night==2 ? 100 : 50) : 7,elapsedMs=246000,saveOutcome=WayOverBedtime.Data.SaveStatus.Saved };
+                objectiveProgress=variant<3 ? (night==1 ? 60 : night==2 ? 50 : 50) : 7,elapsedMs=246000,saveOutcome=WayOverBedtime.Data.SaveStatus.Saved };
             if(variant==8 || variant==9) { UiSessionContext.Result.victory=true; UiSessionContext.Result.objectiveProgress=50; UiSessionContext.Result.saveOutcome=variant==8 ? WayOverBedtime.Data.SaveStatus.Failed : WayOverBedtime.Data.SaveStatus.FutureSchemaPreserved; }
             if(variant==10) UiSessionContext.Result=null;
             UnityEngine.SceneManagement.SceneManager.LoadScene(variant<3 || variant==8 || variant==9 ? "WinScene" : "DeathScene"); yield return .4f;
