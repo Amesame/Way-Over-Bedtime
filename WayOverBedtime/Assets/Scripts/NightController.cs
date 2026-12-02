@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using WayOverBedtime.Core;
 using WayOverBedtime.Data;
@@ -338,13 +339,18 @@ public sealed class NightController : MonoBehaviour
             mainGame.SetActive(false);
         }
 
-        bool useJumpScare = jumpScare != null && cause != DefeatCause.Obstacle;
-        if (jumpScare != null)
+        bool useJumpScare = jumpScare != null;
+        if (useJumpScare)
         {
-            jumpScare.SetActive(useJumpScare);
-        }
+            if (Camera.main != null && Camera.main.TryGetComponent(out UniversalAdditionalCameraData cameraData))
+            {
+                cameraData.renderPostProcessing = true;
+            }
 
-        if (!useJumpScare)
+            ThreatPresentation.ShowDefeat(jumpScare, cause);
+            jumpScare.SetActive(true);
+        }
+        else
         {
             FindFirstObjectByType<DefeatPresentation>()?.Show(cause, NightId);
         }

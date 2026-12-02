@@ -524,7 +524,7 @@ public static class UiRedesignBuilder
         actor.transform.position=new Vector3(6.5f,.1f,0); actor.transform.localScale=Vector3.one*.3f;
         presentation.mother=Art("Encounters/mother-idle-b-v01"); presentation.father=Art("Encounters/father-inspect-v02");
         presentation.fatherDeparture=Art("Encounters/father-fake-departure-v01"); presentation.fatherRecheck=Art("Encounters/father-recheck-v01"); presentation.shadow=Art("Encounters/shadow-active-v02");
-        presentation.motherDefeat=Art("Encounters/mother-jumpscare-v01"); presentation.fatherDefeat=Art("Encounters/father-jumpscare-v01"); presentation.shadowDefeat=Art("Encounters/shadow-jumpscare-v01");
+        presentation.motherDefeat=Art("Encounters/mother-jumpscare-v02"); presentation.fatherDefeat=Art("Encounters/father-jumpscare-v02"); presentation.shadowDefeat=Art("Encounters/shadow-jumpscare-v02"); presentation.pandaDefeat=Art("Encounters/panda-jumpscare-v01");
         var manager=UnityEngine.Object.FindFirstObjectByType<NightController>(); SetRef(manager,"tutorialUI",null);
         Ensure<LifecycleGuard>(manager.gameObject);
         var defeat=Ensure<DefeatPresentation>(canvas);

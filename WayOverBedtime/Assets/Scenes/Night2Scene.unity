@@ -3994,9 +3994,10 @@ MonoBehaviour:
   fatherDeparture: {fileID: 21300000, guid: 808b479ee3c370f5b9c4dfc66530ea4d, type: 3}
   fatherRecheck: {fileID: 21300000, guid: 8dcd2eb249c2b0e3b932c8c6a165440c, type: 3}
   shadow: {fileID: 21300000, guid: 9f4495ae564b164c19104ebb0a3e7d46, type: 3}
-  motherDefeat: {fileID: 21300000, guid: 62f2f78bc2e256f8adcf8052e8507a10, type: 3}
-  fatherDefeat: {fileID: 21300000, guid: 3ec000a3300d58de9933f2afa9e0418a, type: 3}
-  shadowDefeat: {fileID: 21300000, guid: b67e2020dcaf5fa09b0b5f6b24ff17c1, type: 3}
+  motherDefeat: {fileID: 21300000, guid: a1f4c8209b3e47d18c5a10e2d7f93b01, type: 3}
+  fatherDefeat: {fileID: 21300000, guid: a1f4c8209b3e47d18c5a10e2d7f93b02, type: 3}
+  shadowDefeat: {fileID: 21300000, guid: a1f4c8209b3e47d18c5a10e2d7f93b03, type: 3}
+  pandaDefeat: {fileID: 21300000, guid: a1f4c8209b3e47d18c5a10e2d7f93b04, type: 3}
   motherActing:
     frames:
     - {fileID: 21300000, guid: 1e39022666b113557a3da949a5e75740, type: 3}
@@ -5370,8 +5371,8 @@ Transform:
   m_GameObject: {fileID: 1168798869}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.6, y: -3.2, z: 0}
-  m_LocalScale: {x: 0.4, y: 0.4, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.75, y: 0.75, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 330653831}
@@ -5402,7 +5403,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5425,7 +5426,7 @@ SpriteRenderer:
   m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -7257921674921478780, guid: 8b268861289070b489cb4dd9ed3bf893, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a1f4c8209b3e47d18c5a10e2d7f93b01, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -6545,7 +6546,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1502598551}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
   m_Name: 

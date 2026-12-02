@@ -13,6 +13,7 @@ public sealed class ThreatPresentation : MonoBehaviour
     public Sprite motherDefeat;
     public Sprite fatherDefeat;
     public Sprite shadowDefeat;
+    public Sprite pandaDefeat;
     public SpriteSequence motherActing = new SpriteSequence(), fatherActing = new SpriteSequence(), shadowActing = new SpriteSequence();
     private float poseTime;
     private NightPhase lastPhase;
@@ -66,10 +67,30 @@ public sealed class ThreatPresentation : MonoBehaviour
     }
     public static void ShowDefeat(GameObject jumpscare, DefeatCause cause)
     {
+        if (jumpscare == null) return;
         var presentation = FindFirstObjectByType<ThreatPresentation>();
         if (presentation == null) return;
+        Sprite sprite = cause == DefeatCause.Father ? presentation.fatherDefeat
+            : cause == DefeatCause.Shadow ? presentation.shadowDefeat
+            : cause == DefeatCause.Obstacle ? presentation.pandaDefeat
+            : presentation.motherDefeat;
+        if (sprite == null) return;
+
+        Transform parent = jumpscare.transform.Find("Parent");
+        SpriteRenderer targetRenderer = parent != null ? parent.GetComponent<SpriteRenderer>() : null;
+        if (targetRenderer != null)
+        {
+            targetRenderer.sprite = sprite;
+            return;
+        }
+
         foreach (var renderer in jumpscare.GetComponentsInChildren<SpriteRenderer>(true))
-            if (renderer.enabled && renderer.sprite != null) renderer.sprite = cause == DefeatCause.Father ? presentation.fatherDefeat
-                : cause == DefeatCause.Shadow ? presentation.shadowDefeat : presentation.motherDefeat;
+        {
+            if (renderer.enabled && renderer.sprite != null && !renderer.gameObject.name.StartsWith("Background"))
+            {
+                renderer.sprite = sprite;
+                return;
+            }
+        }
     }
 }

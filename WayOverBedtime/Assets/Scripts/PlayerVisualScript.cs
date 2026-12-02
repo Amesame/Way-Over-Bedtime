@@ -6,6 +6,8 @@ public class PlayerVisualScript : MonoBehaviour
 
     private Animator animator;
     [SerializeField] private PhoneScreenSurface phoneSurface;
+    public Vector3 revealedPosition = new Vector3(-0.0264f, -1.47f, -2f);
+    public Vector3 hiddenPosition = new Vector3(-14.89f, -12.19f, -2f);
     public PhoneScreenSurface Surface => phoneSurface;
     private bool isPhoneOn = false;
     private const float PANDA_HEALTH_UI_WIDTH = 2.0f;
