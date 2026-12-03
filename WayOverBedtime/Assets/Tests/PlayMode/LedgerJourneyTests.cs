@@ -92,7 +92,7 @@ public sealed class LedgerJourneyTests : UiPointerFixture
             var view = menu.view;
             yield return Tap(view.leaderboardAction, true);
             yield return Tap(view.refresh, true);
-            server.reply = new ApiTransportResponse {StatusCode=200, Body="{\"nightId\":1,\"rulesVersion\":\"standard-v4\",\"fetchedAtUtc\":\"2026-11-19T03:00:00Z\",\"entries\":[{\"rank\":1,\"nickname\":\"UnderTheCovers16\",\"elapsedMs\":125000}]}"};
+            server.reply = new ApiTransportResponse {StatusCode=200, Body="{\"nightId\":1,\"fetchedAtUtc\":\"2026-11-19T03:00:00Z\",\"entries\":[{\"rank\":1,\"nickname\":\"UnderTheCovers16\",\"elapsedMs\":125000}]}"};
             yield return new WaitForSecondsRealtime(.25f);
             yield return Tap(view.refresh, true);
             yield return Tap(view.boardTabs.buttons[1], true);
@@ -106,7 +106,7 @@ public sealed class LedgerJourneyTests : UiPointerFixture
             yield return Tap(view.nightTabs[1], true);
             Assert.IsFalse(view.leaderboard.status.gameObject.activeInHierarchy);
             yield return Tap(view.refresh, true);
-            server.reply = new ApiTransportResponse {StatusCode=200, Body="{\"nightId\":2,\"rulesVersion\":\"standard-v4\",\"entries\":[]}"};
+            server.reply = new ApiTransportResponse {StatusCode=200, Body="{\"nightId\":2,\"entries\":[]}"};
             yield return new WaitForSecondsRealtime(.2f);
             Assert.AreEqual("No times for Night 2", view.rankEmptyTitle.text);
         }
@@ -158,70 +158,4 @@ public sealed class LedgerJourneyTests : UiPointerFixture
         }
         finally { store.SaveProgress(previous); GuestSession.Save(guest); }
     }
-    [UnityTest] public IEnumerator QueueCapacityAndRetryDelayDoNotUploadEarly()
-    {
-        var store=new LocalStore(); store.LoadProgress(out var original); var guest=GuestSession.Load();
-        try
-        {
-            GuestSession.Save(new GuestSessionData {guestId="owner",nickname="Panda",bearerToken="fixture"});
-            var pending=Enumerable.Range(0,20).Select(i=>new PendingSubmission {guestId="owner", submission=new RunSubmission {runId="queued-"+i,nightId=1}}).ToArray();
-            var offered=new RunSubmission {runId="new-run",nightId=1};
-            store.SaveProgress(new ProgressData {pendingSubmissions=pending,lastVictory=offered});
-            SceneManager.LoadScene("TitleScene"); yield return new WaitForSecondsRealtime(.5f);
-            var menu=Object.FindFirstObjectByType<MetaMenuController>(); menu.ShowLeaderboard(); var server=InstallTransport(menu);
-            menu.view.submit.onClick.Invoke(); Assert.AreEqual(0,server.calls.Count);
-            store.LoadProgress(out var full); Assert.AreEqual(20,full.pendingSubmissions.Length);
-            StringAssert.Contains("full",menu.view.submissionStatus.text);
-            store.SaveProgress(new ProgressData {lastVictory=offered}); menu.ShowLeaderboard();
-            menu.view.submit.onClick.Invoke(); Assert.AreEqual(1,server.calls.Count);
-            server.reply=new ApiTransportResponse {StatusCode=429,RetryAfter="60"}; yield return new WaitForSecondsRealtime(.25f);
-            store.LoadProgress(out var delayed); Assert.AreEqual("owner",delayed.pendingSubmissions[0].guestId);
-            Assert.Greater(DateTime.Parse(delayed.pendingSubmissions[0].retryNotBeforeUtc).ToUniversalTime(),DateTime.UtcNow);
-            var retry=menu.view.pendingRows.GetComponentsInChildren<Button>().First(b=>b.name=="RetrySubmission");
-            Assert.IsFalse(retry.interactable); retry.onClick.Invoke(); Assert.AreEqual(1,server.calls.Count);
-        }
-        finally {store.SaveProgress(original); GuestSession.Save(guest);}
-    }
-    [UnityTest] public IEnumerator EarlierGuestCannotSubmitAnotherOwnersPendingRun()
-    {
-        var store=new LocalStore(); store.LoadProgress(out var original); var guest=GuestSession.Load();
-        try
-        {
-            GuestSession.Save(new GuestSessionData {guestId="new-owner",nickname="Panda",bearerToken="fixture"});
-            store.SaveProgress(new ProgressData {pendingSubmissions=new[]{new PendingSubmission {guestId="old-owner",submission=new RunSubmission {runId="earlier",nightId=3}}}});
-            SceneManager.LoadScene("TitleScene"); yield return new WaitForSecondsRealtime(.5f);
-            var menu=Object.FindFirstObjectByType<MetaMenuController>(); menu.ShowLeaderboard(); var server=InstallTransport(menu);
-            var retry=menu.view.pendingRows.GetComponentsInChildren<Button>().First(b=>b.name=="RetrySubmission");
-            Assert.IsFalse(retry.interactable); retry.onClick.Invoke(); Assert.AreEqual(0,server.calls.Count);
-            store.LoadProgress(out var kept); Assert.AreEqual("old-owner",kept.pendingSubmissions[0].guestId);
-        }
-        finally {store.SaveProgress(original); GuestSession.Save(guest);}
-    }
-#if UNITY_EDITOR
-    [UnityTest] public IEnumerator DeletionWaitsForDurableReceiptEvenAfterPersistenceRetry()
-    {
-        var guest=GuestSession.Load();
-        string originalRoot=LocalStore.EditorRootOverride;
-        string obstruction=System.IO.Path.Combine(System.IO.Path.GetTempPath(),"wob-delete-"+Guid.NewGuid());
-        try
-        {
-            GuestSession.Save(new GuestSessionData {guestId="owner",nickname="Panda",bearerToken="fixture"});
-            SceneManager.LoadScene("TitleScene"); yield return new WaitForSecondsRealtime(.5f);
-            var menu=Object.FindFirstObjectByType<MetaMenuController>(); menu.ShowLeaderboard(); var server=InstallTransport(menu);
-            var delete=typeof(MetaMenuController).GetMethod("DeleteGuest",BindingFlags.Instance|BindingFlags.NonPublic);
-            System.IO.File.WriteAllText(obstruction,"preserve"); LocalStore.EditorRootOverride=obstruction;
-            delete.Invoke(menu,null); delete.Invoke(menu,null);
-            Assert.AreEqual(0,server.calls.Count,"No deletion request may precede durable receipt storage.");
-            Assert.AreEqual("preserve",System.IO.File.ReadAllText(obstruction));
-            LocalStore.EditorRootOverride=originalRoot;
-            delete.Invoke(menu,null);
-            Assert.AreEqual(1,server.calls.Count);
-            Assert.IsNotEmpty(GuestSession.Load().deletionId);
-            server.reply=new ApiTransportResponse {StatusCode=0,Error="offline"};
-            yield return new WaitForSecondsRealtime(.25f);
-            Assert.IsTrue(GuestSession.Load().IsRegistered);
-        }
-        finally {LocalStore.EditorRootOverride=originalRoot; GuestSession.Save(guest); System.IO.File.Delete(obstruction);}
-    }
-#endif
 }

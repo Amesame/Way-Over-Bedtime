@@ -1,6 +1,6 @@
 # Way Over Bedtime
 
-Mobile horror game project for CO3043. Each night combines a phone minigame with bedroom threats. The design baseline is report revision 1.2 / `standard-v4`. All three nights are freely selectable. Home Play opens the chapter chooser; completion and best times are independent of access.
+Mobile horror game project for CO3043. Each night combines a phone minigame with bedroom threats. The design baseline is report revision 1.2 / `standard-v4`. All three nights are specified as freely selectable; the existing unlock checks await implementation.
 
 | Night | Phone game | Enemies |
 |---|---|---|
@@ -8,7 +8,7 @@ Mobile horror game project for CO3043. Each night combines a phone minigame with
 | 2 | Jumping Panda, 100 obstacles | Mother and Father |
 | 3 | Panda Lane Runner, 50 rows | Mother, Father and Shadow |
 
-The Unity project contains all three minigames, bedroom threats, illustrated navigation, Settings/Mix and local Records. The 29 November regression passed 74/74 EditMode and 52/52 PlayMode tests, followed by 26/26 focused UI and online checks after the final adjustments. A rebuilt Android ARM64/IL2CPP APK includes these changes. The guest leaderboard client supports submissions, offline pending items, per-night cached boards and deletion. Android uses Keystore for guest credentials. Physical-device acceptance and iOS Keychain remain open. See the [development plan](docs/development-plan.md) and [Android delivery notes](docs/ui-redesign/under-the-covers/delivery/README.md).
+The Unity project contains the Night 1–3 scenes, minigame rules, local progress, title/pause settings and local Records. The illustrated UI revision records 65 EditMode/47 PlayMode passes; the 26 November recheck passed 65/65 EditMode and 40/49 PlayMode, with nine unresolved UI pointer failures (see the [development plan](docs/development-plan.md)). Android ARM64/IL2CPP build tooling and a delivered APK are available. The guest leaderboard FastAPI/PostgreSQL service is deployed at `https://wayoverbedtime-api.sliderboo.io.vn`; the Unity guest/leaderboard/submit/delete UI is implemented; Android Keystore storage is implemented; iOS Keychain and physical-device acceptance remain open. Current source also adds independent Phone/Mother/Father/Shadow audio levels; the delivered APK predates these changes.
 
 ## Project files
 
@@ -24,7 +24,5 @@ The Unity project contains all three minigames, bedroom threats, illustrated nav
 | [Course syllabus](docs/references/course-syllabus.pdf) | Supplied CO3043 syllabus |
 
 Import the complete artwork collection through **Assets → Import Package → Custom Package**. The installed version lives in `WayOverBedtime/Assets/Artwork`. [Unity artwork package](dist/WayOverBedtime-Artwork.unitypackage)
-
-The locked Visual Polish V2 artwork is integrated through a repeatable Unity authoring pass, with painted minigames, refreshed navigation and guided Practice. Standard retains `standard-v4` rules. [Integration, rebuild and verification](docs/visual-polish-v2/integration.md)
 
 Build the report with `./docs/assignment-1/build.sh`. Rebuild the presentation with `python docs/assignment-1/presentation/generate_slides.py --pdf`. Unity build and test commands are in the project README. The deployed API health endpoint is `https://wayoverbedtime-api.sliderboo.io.vn/health`.

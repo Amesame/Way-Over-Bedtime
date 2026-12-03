@@ -43,18 +43,4 @@ public class GuestSessionTests
         GuestSession.Clear();
         Assert.IsFalse(GuestSession.Load().IsRegistered);
     }
-#if UNITY_EDITOR
-    [Test] public void FailedPersistenceReportsFailureWithoutClaimingRegistration()
-    {
-        string previous=LocalStore.EditorRootOverride;
-        string obstruction=System.IO.Path.Combine(System.IO.Path.GetTempPath(),System.Guid.NewGuid().ToString());
-        try
-        {
-            System.IO.File.WriteAllText(obstruction,"preserve"); LocalStore.EditorRootOverride=obstruction;
-            Assert.IsFalse(GuestSession.TrySave(new GuestSessionData {guestId="guest",bearerToken="fixture"},out var error));
-            Assert.IsNotEmpty(error); Assert.AreEqual("preserve",System.IO.File.ReadAllText(obstruction));
-        }
-        finally { LocalStore.EditorRootOverride=previous; System.IO.File.Delete(obstruction); }
-    }
-#endif
 }

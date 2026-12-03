@@ -17,10 +17,7 @@ public sealed class RunResultPresenter : MonoBehaviour
     public Image nightSlip;
     public TMP_Text resultHint;
     public TMP_Text noteGame, noteTime, noteObjective, noteProgress;
-    public Image sceneArtwork;
-    public Sprite[] resultPlates = System.Array.Empty<Sprite>();
     private RunUiSummary run;
-    private int recommendedNight;
     private void Start()
     {
         run = UiSessionContext.Result;
@@ -28,17 +25,16 @@ public sealed class RunResultPresenter : MonoBehaviour
         choose.onClick.AddListener(() => Leave("ChooseNight"));
         submit.onClick.AddListener(() => Leave("Leaderboard"));
         retrySave.onClick.AddListener(() => { if (run != null) RunResultStore.Save(run); Render(); });
-        // Practice mode was removed; the result screen keeps retry, submit and night select.
-        help.gameObject.SetActive(false);
+        help.onClick.AddListener(() => guidance.OpenHelpFrom(view));
         submit.GetComponentInChildren<TMP_Text>().text="Submit time";
         Render();
     }
     private void Render()
     {
         bool valid = run != null;
-        if (nightSlip != null) nightSlip.enabled = valid && sceneArtwork == null;
+        if (nightSlip != null) nightSlip.enabled = valid;
         if (dawnArtwork != null) dawnArtwork.SetActive(valid && run.victory);
-        if (scorePaper != null) scorePaper.SetActive(valid && (sceneArtwork != null || !run.victory));
+        if (scorePaper != null) scorePaper.SetActive(valid && !run.victory);
         composition.SetActive(valid); emptyState.SetActive(!valid);
         view.title.text = valid ? (run.victory ? "Night cleared" : Explanation(run)) : "No recent run";
         view.kicker.text=valid ? "NIGHT " + run.night.ToString("00") : "";
@@ -59,17 +55,11 @@ public sealed class RunResultPresenter : MonoBehaviour
             }
         }
         bool saved = valid && run.saveOutcome == SaveStatus.Saved;
-        recommendedNight = 0;
-        if (valid && run.victory && saved)
-        {
-            new LocalStore().LoadProgress(out var progress);
-            for (int n = 1; n <= 3; n++)
-                if (System.Array.IndexOf(progress.completedNightIds ?? System.Array.Empty<int>(), n) < 0) { recommendedNight = n; break; }
-        }
         string outcome = "Progress saved";
         if (saved && run.victory)
         {
-            outcome = run.campaignComplete ? "Campaign complete" : run.replayedClear ? "Replay saved" : "Chapter cleared";
+            outcome = run.newlyUnlockedNight > 0 ? "Night " + run.newlyUnlockedNight + " unlocked"
+                : run.replayedClear ? "Replay saved" : run.night == 3 ? "Campaign complete" : "Chapter cleared";
         }
         view.status.text = !valid ? "" : saved ? outcome
             : run.saveOutcome == SaveStatus.FutureSchemaPreserved ? "Newer save preserved" : "Progress not saved";
@@ -86,17 +76,12 @@ public sealed class RunResultPresenter : MonoBehaviour
                 (advice.Length > 0 ? "\n" + advice : "") : "";
         }
         retrySave.gameObject.SetActive(valid && run.saveOutcome == SaveStatus.Failed);
-        submit.gameObject.SetActive(saved && run.mode == WayOverBedtime.Core.RunMode.Standard && run.submissionEligible);
+        submit.gameObject.SetActive(saved && run.submissionEligible);
         replay.gameObject.SetActive(valid && run.victory);
         choose.gameObject.SetActive(valid && !(run.victory && (run.night==3 || !saved)));
-        help.gameObject.SetActive(valid && !run.victory && run.defeatCause == WayOverBedtime.Core.DefeatCause.Obstacle);
-        view.primary.GetComponentInChildren<TMP_Text>().text = !valid ? "Nights" : !run.victory ? "Retry night" : recommendedNight > 0 ? "Next Night" : "Nights";
+        help.gameObject.SetActive(valid && !run.victory);
+        view.primary.GetComponentInChildren<TMP_Text>().text = !valid ? "Nights" : !run.victory ? "Retry night" : run.night < 3 && saved ? "Next Night" : "Nights";
         for (int i=0;i<variants.Length;i++) variants[i].SetActive(valid && i == Variant(run));
-        if (sceneArtwork != null)
-        {
-            sceneArtwork.gameObject.SetActive(valid);
-            if (valid && Variant(run) < resultPlates.Length) sceneArtwork.sprite = resultPlates[Variant(run)];
-        }
     }
     private static int Variant(RunUiSummary result) => result.victory ? result.night-1 : result.defeatCause == WayOverBedtime.Core.DefeatCause.Mother ? 3
         : result.defeatCause == WayOverBedtime.Core.DefeatCause.Father ? 4 : result.defeatCause == WayOverBedtime.Core.DefeatCause.Shadow ? 5 : result.night == 2 ? 6 : 7;
@@ -108,8 +93,8 @@ public sealed class RunResultPresenter : MonoBehaviour
     public void Primary()
     {
         if (run != null && run.victory && run.saveOutcome != SaveStatus.Saved) { Leave("ChooseNight"); return; }
-        if (run == null || (run.victory && recommendedNight == 0)) { Leave("ChooseNight"); return; }
-        Navigate(() => { UiSessionContext.NextMode = WayOverBedtime.Core.RunMode.Standard; UiSceneTransition.Load(UiSessionContext.SceneForNight(run.victory ? recommendedNight : run.night)); });
+        if (run == null || (run.victory && run.night == 3)) { Leave("ChooseNight"); return; }
+        Navigate(() => UiSceneTransition.Load(UiSessionContext.SceneForNight(run.victory ? run.night+1 : run.night)));
     }
     public void Replay() { if (run != null) Navigate(() => UiSceneTransition.Load(UiSessionContext.SceneForNight(run.night))); }
     private void Leave(string destination) => Navigate(() => { UiSessionContext.TitleDestination = destination; UiSceneTransition.Load("TitleScene"); });
@@ -119,7 +104,7 @@ public sealed class RunResultPresenter : MonoBehaviour
         {
             string message = run.saveOutcome == SaveStatus.FutureSchemaPreserved
                 ? "Your newer campaign save is protected. Leaving discards this run’s unsaved result."
-                : "This result has not been saved. Cancel to retry saving, or discard this run.";
+                : "This result and its unlocks have not been saved. Cancel to retry saving, or discard this run.";
             UiDialog.Confirm(transform, "Leave without saving?", message, "Discard run",
                 () => { UiSessionContext.Result = null; action(); });
         }

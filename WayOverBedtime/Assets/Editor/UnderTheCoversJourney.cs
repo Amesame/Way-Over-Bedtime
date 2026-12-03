@@ -10,7 +10,7 @@ public static partial class UnderTheCoversExpansion
     public static void AuthorPlayerJourney()
     {
         if (EditorApplication.isPlaying) throw new System.InvalidOperationException("Exit Play Mode before authoring.");
-        foreach (var plate in new[] { "LessonPhone", "LessonTwoFingers", "LessonFlashlight" })
+        foreach (var plate in new[] { "LessonPhone", "LessonTwoFingers", "LessonFlashlight", "LessonContact" })
             UnderTheCoversSlice.ImportSprite(plate);
         Edit(Runtime + "MetaViews.prefab", root => ChapterCards(root.GetComponent<MetaMenuView>()));
         Edit(Runtime + "Guidance.prefab", root => Lesson(root.GetComponent<NightBriefingPresenter>()));
@@ -101,8 +101,11 @@ public static partial class UnderTheCoversExpansion
         var footer = page.primary.transform.parent;
         FreeFooter(page);
         var adaptive = page.GetComponent<UiAdaptivePage>();
-        adaptive.normalOnly = adaptive.normalOnly.Where(item => item != guide.pageCounter.gameObject).ToArray();
+        adaptive.normalOnly = adaptive.normalOnly.Where(item => item != guide.helpArt.gameObject &&
+            item != guide.pageCounter.gameObject && item != guide.secondGesture.transform.parent.gameObject).ToArray();
+        guide.helpArt.gameObject.SetActive(true);
         guide.pageCounter.gameObject.SetActive(true);
+        guide.secondGesture.transform.parent.gameObject.SetActive(true);
         PlaceRegion(page, Descendant(page,"GestureFolio"),new Rect(.032f,.02f,.936f,.895f));
         PlaceRegion(page, Descendant(page,"Header"),new Rect(.035f,0,.93f,.145f));
         PlaceRegion(page, page.title,new Rect(0,0,1,1));
@@ -124,8 +127,20 @@ public static partial class UnderTheCoversExpansion
         PlaceRegion(page,scene,new Rect(0,0,.425f,.69f));
         guide.lessonIllustration = scene;
         guide.lessonPlates = plates;
-        // preserveAspect letterboxes the plate inside its frame; nothing is cropped.
+        var fitted = scene.transform.Find("IllustrationBounds") as RectTransform;
+        if (fitted == null) fitted = UiFactory.Rect(scene.transform,"IllustrationBounds");
+        var fit = fitted.GetComponent<AspectRatioFitter>() ?? fitted.gameObject.AddComponent<AspectRatioFitter>();
+        fit.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+        fit.aspectRatio = plates[0].rect.width / plates[0].rect.height;
+        var demo = scene.GetComponent<LessonGestureDemo>() ?? scene.gameObject.AddComponent<LessonGestureDemo>();
+        guide.gestureDemo = demo;
+        demo.plateBounds = fit;
+        demo.firstContact = ContactMark(fitted,"FirstContact",demo.phoneLow);
+        demo.secondContact = ContactMark(fitted,"SecondContact",demo.rightFinger);
+        demo.secondContact.gameObject.SetActive(false);
         guide.objectivePlates = new[]{Sprite("FightClear"),Sprite("JumpClear"),Sprite("LaneClear")};
+        PlaceRegion(page,guide.helpArt,new Rect(.055f,.68f,.19f,.32f));
+        PlaceRegion(page,guide.secondGesture,new Rect(.24f,.68f,.17f,.32f));
         guide.playingMarks = new Image[guide.musicExamples.Length];
         for (int i = 0; i < guide.musicExamples.Length; i++)
         {
@@ -192,14 +207,38 @@ public static partial class UnderTheCoversExpansion
             PlaceRegion(page, heading, new Rect(0,0,.53f,.25f));
             heading.alignment = TextAlignmentOptions.MidlineLeft;
             heading.text = "Listen for";
-            // Threats are a readable row; the old full-body portraits were too small to identify.
-            // The final composition owns the threat rows (pose + name + response); clear the old plate.
-            foreach (var stale in new[] { "MotherPortrait", "FatherPortrait", "ShadowPortrait", "Threats", "Threat0", "Threat1", "Threat2" })
-                foreach (Transform child in column.GetComponentsInChildren<Transform>(true).Where(t => t.name == stale).ToArray())
-                    Object.DestroyImmediate(child.gameObject);
-            PlaceRegion(page, view.controls, new Rect(0,.3f,1,.7f));
+            var portraits = new[] { "MotherPortrait", "FatherPortrait", "ShadowPortrait" };
+            view.threatPortraits = new Image[portraits.Length];
+            for (int i = 0; i < portraits.Length; i++)
+            {
+                var existing = column.Find(portraits[i]);
+                var box = new Rect(.45f + i * .185f, 0, .18f, .24f);
+                var image = existing != null ? existing.GetComponent<Image>() :
+                    UnderTheCoversSlice.ArtImage(column, portraits[i], portraits[i], box);
+                image.preserveAspect = true;
+                image.raycastTarget = false;
+                image.gameObject.SetActive(i == 0);
+                view.threatPortraits[i] = image;
+            }
+            PlaceRegion(page, view.controls, new Rect(0,.265f,1,.735f));
         });
         AssetDatabase.SaveAssets();
+    }
+
+    private static Image ContactMark(RectTransform parent, string name, Vector2 point)
+    {
+        var existing = parent.Find(name);
+        var image = existing != null ? existing.GetComponent<Image>() : UiFactory.Fill(parent,name,Color.white);
+        image.sprite = Sprite("LessonContact");
+        image.type = Image.Type.Filled;
+        image.fillMethod = Image.FillMethod.Radial360;
+        image.fillOrigin = (int)Image.Origin360.Top;
+        image.raycastTarget = false;
+        var half = new Vector2(.0325f,.065f);
+        image.rectTransform.anchorMin = point - half;
+        image.rectTransform.anchorMax = point + half;
+        image.rectTransform.offsetMin = image.rectTransform.offsetMax = Vector2.zero;
+        return image;
     }
 
     private static void Preflight(UiPageView page)

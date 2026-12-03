@@ -26,11 +26,8 @@ public sealed class NightHudPresenter : MonoBehaviour
         if (score != previousScore)
         {
             previousScore = score; feedback = .14f;
-            int goal = night.Minigame == MinigameId.FightPanda ? 60 : night.Minigame == MinigameId.JumpingPanda ? 50 : 50;
-            counter.text = night.Minigame == MinigameId.FightPanda
-                ? "Panda " + score + " HP"
-                : night.Minigame == MinigameId.JumpingPanda ? "Obstacles " + score + " / " + goal
-                : "Rows " + score + " / " + goal;
+            counter.text = night.Minigame == MinigameId.FightPanda ? "Panda " + score + " HP"
+                : night.Minigame == MinigameId.JumpingPanda ? "Obstacles " + score + " / 50" : "Rows " + score + " / 50";
         }
         if (!night.IsPaused)
         {
@@ -44,7 +41,7 @@ public sealed class NightHudPresenter : MonoBehaviour
             bool held = player.IsFlashlightHeld && !player.IsPhoneOn() && player.GetEyesOpenValue() > .1f;
             int percent=held ? Mathf.RoundToInt((ThreatDirector.Instance?.FlashlightProgress ?? 0) * 100) : -1;
             if(percent!=flashlightPercent)
-            { flashlightPercent=percent; flashlightLabel.text=held ? percent + "%" : ""; }
+            { flashlightPercent=percent; flashlightLabel.text=held ? "Flashlight " + percent + "%" : "Hold Flashlight"; }
         }
         if (health != null)
         {

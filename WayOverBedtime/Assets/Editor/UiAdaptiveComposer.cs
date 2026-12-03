@@ -22,7 +22,7 @@ public static class UiAdaptiveComposer
         }
         Rule(frame,.5f,.01f,0,.98f); Rule(header,0,.76f,1,.24f); Rule(body,0,.15f,1,.60f); Rule(footer,0,0,1,.14f);
         if(page.kicker==null) Rule(page.title,0,.1f,1,.9f);
-        else { Rule(page.kicker,0,.50f,1,.28f); Rule(page.title,0,0,1,.50f); }
+        else { Rule(page.kicker,0,.64f,1,.36f); Rule(page.title,0,0,1,.64f); }
         if(page.description.transform.parent==header && page.description.gameObject.activeSelf) normalOnly.Add(page.description.gameObject);
         void Pager(Transform parent,GameObject[] entries,GameObject[] actions)
         {
@@ -43,9 +43,7 @@ public static class UiAdaptiveComposer
                 for(int i=0;i<utility.Length;i++) Rule(utility[i],i%2*.5f,i<2 ?.5f:0,.5f,.49f);
                 Rule(Find(frame,"SoundRequirement"),.1f,0,.8f,.13f); break;
             case "Pause":
-                Rule(page.title,0,.82f,1,.16f); Rule(page.primary,.2f,.60f,.6f,.15f);
-                // Two button rows stay inside the paper at the target ratio.
-                Rule(footer,.06f,.16f,.88f,.40f);
+                Rule(page.title,0,.82f,1,.16f); Rule(page.primary,.2f,.63f,.6f,.15f); Rule(footer,0,.12f,1,.5f);
                 break;
             case "Confirmation":
                 Rule(page.description,.05f,.05f,.9f,.95f); break;
@@ -98,6 +96,7 @@ public static class UiAdaptiveComposer
             case "Help":
                 Rule(footer,0,0,1,.29f); Rule(body,0,.3f,1,.45f);
                 Rule(page.description.transform.parent.parent.parent,0,.05f,1,.95f);
+                normalOnly.Add(Find(body,"GestureIllustration").gameObject); normalOnly.Add(Find(body,"PageCounter").gameObject);
                 break;
             case "NightBriefing":
                 var columns=Find(body,"BriefingColumns"); Rule(columns,0,0,1,1);

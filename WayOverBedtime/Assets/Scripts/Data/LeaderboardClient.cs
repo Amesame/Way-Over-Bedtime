@@ -74,8 +74,6 @@ namespace WayOverBedtime.Data
         public IEnumerator SubmitRun(RunSubmission submission, string bearerToken,
             Action<ApiResult<RunSubmitResponse>> completed)
         {
-            if (submission == null || submission.mode != "Standard")
-                return null;
             return SendJson(
                 ApiHttpMethod.Post,
                 "/v1/runs",
@@ -84,7 +82,6 @@ namespace WayOverBedtime.Data
                 false,
                 completed);
         }
-
 
         public IEnumerator FetchLeaderboard(int nightId, string rulesVersion, int limit,
             Action<ApiResult<LeaderboardResponse>> completed)

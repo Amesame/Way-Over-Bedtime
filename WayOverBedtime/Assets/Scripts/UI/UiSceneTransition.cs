@@ -10,19 +10,11 @@ public sealed class UiSceneTransition : MonoBehaviour
     private static UiSceneTransition instance;
     public static bool Load(string scene)
     {
-        if (IsLoading) return false;
-        if (string.IsNullOrEmpty(scene) || !Application.CanStreamedLevelBeLoaded(scene))
-        {
-            var root = Object.FindFirstObjectByType<UiRoot>();
-            if (root != null) UiDialog.Confirm(root.transform,"Could not open this night", "Return Home and choose a night again.","Home",() => Load("TitleScene"));
-            return false;
-        }
+        if (IsLoading || string.IsNullOrEmpty(scene) || !Application.CanStreamedLevelBeLoaded(scene)) return false;
         var curtain = Resources.Load<CanvasGroup>("UI/SceneCurtain");
         if (curtain == null)
         {
             Debug.LogError("SceneCurtain prefab is missing. Author the Under the Covers play presentation in Edit Mode.");
-            var root = Object.FindFirstObjectByType<UiRoot>();
-            if (root != null) UiDialog.Notice(root.transform,"Unable to load", "The transition resource is missing. Restart the game.");
             return false;
         }
         if (instance == null)

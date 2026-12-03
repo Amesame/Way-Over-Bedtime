@@ -1,6 +1,6 @@
 # Way Over Bedtime - Game Specification
 
-Version 1.2, 26 November 2026. The report adds UI, architecture, API and acceptance detail. The three minigames retain `standard-v4` rules. Unity gameplay, the illustrated UI, local storage and the guest API are implemented; device acceptance remains pending. **Unity implements free selection of all three nights. The legacy browser walkthrough remains a historical artifact.** See the [development plan](development-plan.md) for recorded progress.
+Version 1.2, 26 November 2026. The report adds UI, architecture, API and acceptance detail. The three minigames retain `standard-v4` rules. Unity gameplay, the illustrated UI, local storage and the guest API are implemented; device acceptance remains pending. **Free selection of all three nights is approved here but is not yet implemented in the Unity selector or legacy browser walkthrough.** See the [development plan](development-plan.md) for recorded progress.
 
 ## 1. Campaign
 
@@ -57,7 +57,5 @@ The campaign works offline. A guest nickname and explicit Submit action can uplo
 ## 5. Scope and delivery
 
 Tutorials teach each minigame, the three music motifs, Father's false departure and Shadow's opposite response. Sound-off and hearing-access limitations are explicit; no visual/haptic threat substitute is promised. Practice is Should and cannot change Standard progress, badges or submissions.
-
-Guided Practice now provides reveal/hide and two-finger lessons, followed by 10 valid Fight hits or 8 Jump obstacles/Lane rows. Automatic threat scheduling is disabled; each threat present that night is rehearsed separately with the Standard encounter timings. Visual coaching defaults on in Practice and can be disabled for the session. Mistakes pause and retry the current lesson without a jumpscare. Completion is recorded only as an optional learning preference, independent of campaign progress, results, badges, best times and submissions. Standard retains its sound requirement and audio-only anticipatory cues.
 
 Target Android API 26+, ARM64, landscape; iOS 13+ is specified but unverified. Use Unity/URP 2D, Enhanced Touch, separated game rules/presentation/storage, and HTTPS for the leaderboard. The report defines measurable performance, accessibility and security checks. Email/password accounts, cloud saves, ads, purchases, multiplayer, extra rooms and unfinished-night saves are excluded.

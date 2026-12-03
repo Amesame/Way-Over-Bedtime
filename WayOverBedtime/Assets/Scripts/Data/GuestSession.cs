@@ -39,12 +39,7 @@ namespace WayOverBedtime.Data
                 return Parse(System.IO.File.Exists(path) ? System.IO.File.ReadAllText(path) : null);
 #endif
             string stored = PlayerPrefs.GetString(Key, string.Empty);
-            var session = Parse(stored);
-#if UNITY_ANDROID && !UNITY_EDITOR
-            if (session.IsRegistered && !stored.StartsWith(EncryptedPrefix, StringComparison.Ordinal) && !TrySave(session, out _))
-                return new GuestSessionData();
-#endif
-            return session;
+            return Parse(stored);
         }
 
         private static GuestSessionData Parse(string stored)
@@ -72,28 +67,17 @@ namespace WayOverBedtime.Data
 
         public static void Save(GuestSessionData data)
         {
-            if (!TrySave(data, out var error)) throw new InvalidOperationException(error);
-        }
-
-        public static bool TrySave(GuestSessionData data, out string error)
-        {
-            error = null;
-            try
-            {
-                string json = JsonUtility.ToJson(data ?? new GuestSessionData());
+            string json = JsonUtility.ToJson(data ?? new GuestSessionData());
 #if UNITY_EDITOR
-                if (FixturePath is string path)
-                {
-                    System.IO.Directory.CreateDirectory(LocalStore.EditorRootOverride);
-                    System.IO.File.WriteAllText(path, Encode(json));
-                    return true;
-                }
-#endif
-                PlayerPrefs.SetString(Key, Encode(json));
-                PlayerPrefs.Save();
-                return true;
+            if (FixturePath is string path)
+            {
+                System.IO.Directory.CreateDirectory(LocalStore.EditorRootOverride);
+                System.IO.File.WriteAllText(path, Encode(json));
+                return;
             }
-            catch (Exception) { error = "Guest identity could not be stored securely. Try again later."; return false; }
+#endif
+            PlayerPrefs.SetString(Key, Encode(json));
+            PlayerPrefs.Save();
         }
 
         public static void Clear()
@@ -125,14 +109,10 @@ namespace WayOverBedtime.Data
             }
             catch (Exception)
             {
-                throw new InvalidOperationException("Android Keystore unavailable.");
+                Debug.LogWarning("Android Keystore unavailable; storing the guest session in app-private preferences.");
             }
 #endif
-#if UNITY_ANDROID && !UNITY_EDITOR
-            throw new InvalidOperationException("Android Keystore returned no encrypted data.");
-#else
             return PlainPrefix + json;
-#endif
         }
 
         private static string Decode(string stored)

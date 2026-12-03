@@ -1,41 +1,21 @@
 # Way Over Bedtime — Development plan
 
-**Updated:** 29 November 2026
+**Updated:** 26 November 2026
 **Baseline:** report revision 1.2 / rules `standard-v4` (night access revised; per-night rules unchanged)
 **Current branch:** `main`, including the Hoang implementation merged on 11 November 2026.
 **Unity:** `6000.3.8f1` (Unity 6.3 LTS), URP 2D, Input System 1.18
-**Status:** Three night scenes/minigames, Father/Shadow encounters, illustrated Under the Covers UI, local storage, guest leaderboard/service and Android Keystore are implemented. The rebuilt Android APK includes independent night selection, audio Mix levels and the Android Must fixes below. Physical-device acceptance remains pending.
+**Status:** Three night scenes/minigames, Father/Shadow encounters, illustrated Under the Covers UI, local storage, guest leaderboard/service and Android Keystore are implemented. Current source includes independent audio Mix levels. Free night selection is approved in the report but still needs a code change. The latest delivered APK predates Mix work; physical-device acceptance remains pending.
 
-This plan is the implementation checklist. The [gameplay specification](mobile_game_spec.md) records the approved free-night selection policy and the unchanged per-night rules. Assignment 1 remains a separate academic deliverable.
+This plan is the working checklist. The report remains the acceptance contract; where this plan and the report disagree, the report wins and the difference must be logged in the [design changelog](assignment-1/CHANGELOG.md).
 
 ## Current priorities
 
 | Order | Work | Completion evidence |
 |---|---|---|
-| 1 | Complete: regression checks for independent night access, completion, encounter cues and active-only cooldown. | Fresh offline 3 → 2 → 1; independent completion; complete Father motif; frozen cooldown. |
-| 2 | Complete: verify pending capacity, guest ownership, retry delays, secure identity failures and per-night cache migration. | Automated state and transport fixtures; no accidental cross-guest upload. |
-| 3 | Complete: build the Android APK from the verified source. | Signature, ZIP integrity, 16 KiB ZIP alignment, ARM64 and API levels verified. |
-| 4 | Install on a phone and perform touch, interruption, audio and performance acceptance. | Physical-device measurements. No device is attached during this implementation session. |
-
-## Implementation — 29 November 2026
-
-Independent nights are implemented. Home Play opens the chooser. Completion, best times and campaign completion are separate from availability. Legacy unlock fields remain readable but do not gate play.
-
-The four-second approach is music-only. The door opens at inspection, and Father's motif continues through false departure and recheck. Fight Panda cooldown advances only during eligible visible-phone play. Shadow hold time is bounded by the remaining defence window.
-
-Online work adds pending ownership, a 20-item active queue limit with explicit removal, Retry-After handling, per-night board caches and guest replacement after 401. Android credential persistence fails closed if Keystore cannot encrypt. Existing saves and the old single-board cache stay readable. Practice, iOS and the unused reduced-flash setting remain outside this Android Must pass.
-
-Verification on 29 November:
-
-- A [Unity MCP route check](ui-redesign/under-the-covers/quality/evidence/android-2026-11-29/night-selection-smoke.json) opened Night 3 → 2 → 1 through the production button callbacks on an isolated empty profile. All transitions reached the correct scene while completion remained empty. This verifies wiring separately from the pointer-input suites.
-
-- [74/74 EditMode tests](ui-redesign/under-the-covers/quality/evidence/android-2026-11-29/editmode.xml) and [52/52 PlayMode tests](ui-redesign/under-the-covers/quality/evidence/android-2026-11-29/playmode.xml) passed with no skipped tests.
-- The final [26/26 focused checks](ui-redesign/under-the-covers/quality/evidence/android-2026-11-29/ui-final.xml) passed after UI readiness and deletion-receipt persistence adjustments. These include the new deletion-storage failure case. The full 52-case run predates that additional case.
-- UI pointer fixtures wait for stable layout, confirm the first raycast target and send real input events. PlayMode ran in the graphical Editor without batch mode. The earlier nine batch-mode UI failures remain historical evidence, not the current graphical result.
-- The Android build succeeded. Actual APK size is 60,003,220 bytes. SHA-256 is `4a78013cdfed1863517d2c99549715abd791a6eb2e4c29ec1d6003830f487a6e`. [Package verification](ui-redesign/under-the-covers/quality/evidence/android-2026-11-29/package-verification.txt) confirms six scenes, ARM64, minimum API 26, target API 36, signature validity and ZIP alignment. Its signing certificate matches the previous local APK.
-- ADB lists no attached devices. Touch, audio-focus, installation, Keystore operation and performance acceptance on physical Android hardware remain open.
-
-Historical results from 26 November are retained separately.
+| 1 | Implement report revision 1.2: allow Night 1/2/3 from first launch, including offline; keep completion and bests separate from access. **Not implemented during the report-update task.** | Fresh profile starts 3 → 2 → 1; loss, win, relaunch, reset, recovery and legacy saves retain access; Night 3 first records only Night 3. |
+| 2 | Validate the selector/entry guards and legacy saves, then rebuild an APK from the same committed source, including the current Mix controls. | Relevant automated tests, commit identity and new APK SHA-256; do not reuse an older artifact's evidence. |
+| 3 | Install on the reference phone and run the three nights and interruption/audio routes. | Real touch/hold/flashlight, Father recheck, audio focus, safe areas, IME, accessibility and performance observations. |
+| 4 | Refresh presentation/Figma/browser captures where needed and carry out planned usability sessions. | Submission visuals match the production UI and approved access policy; participant evidence is recorded separately. |
 
 ## Current progress — 26 November 2026
 
@@ -114,7 +94,7 @@ The current snapshot is recorded above. Earlier November 10–11 progress entrie
 | UI | Under the Covers illustrated navigation, briefings, Help, Pause, Settings, Records, Rankings and outcomes; older pixel mockups are historical |
 | Audio | Separate phone/threat sources; four persistent Mix levels and slider previews in current source |
 | Data and API | Atomic local store/recovery, results, guest UI/client and deployed service; Android Keystore implemented, iOS Keychain pending |
-| Night access | All three nights are playable immediately; completion is tracked separately. |
+| Night access | Approved: all nights available immediately. Current selector still applies `unlockedNight`; implementation pending |
 | Verification | Dated test XML and review captures linked above; physical-device and participant acceptance remain separate work |
 | Artwork | 61 original collection sprites, four A/B clips and 11 UI prefabs, plus later production UI; no additional generation needed before device review |
 

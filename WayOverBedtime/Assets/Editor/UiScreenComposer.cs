@@ -198,7 +198,7 @@ public static class UiScreenComposer
         UiFactory.Scroll(reading,"InstructionScroll",out var content);
         page.description.transform.SetParent(content,false);
         page.description.alignment=TextAlignmentOptions.TopLeft;
-        Move(Find(body,"LessonPlate"),body,0,.04f,.44f,.94f);
+        Move(Find(body,"GestureIllustration"),body,.64f,.2f,.34f,.75f);
         Move(Find(body,"PageCounter"),body,.83f,0,.15f,.12f);
         var footer=Find(page.transform,"Actions");
         foreach(var example in body.GetComponentsInChildren<Button>(true)) example.transform.SetParent(footer,false);
@@ -224,6 +224,7 @@ public static class UiScreenComposer
             data.best=UiFactory.Text(entry,"BestTime","",20); Place(data.best,0,0,1,.22f); Center(data.best); data.best.color=UiTheme.Current.agedPaper;
             data.stateIcon=UiFactory.Fill(entry,"StateIcon",Color.white); data.stateIcon.preserveAspect=true; Place(data.stateIcon,.02f,.26f,.09f,.16f);
             data.clearedIcon=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Artwork/UI/check-v01.png");
+            data.availableIcon=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Artwork/UI/play-v01.png");
             data.lockedIcon=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Artwork/UI/lock-v01.png");
         }
         var heading=UiFactory.Text(awards,"AchievementHeading","Achievements",28,true); Place(heading,.1f,.65f,.8f,.25f); Center(heading);

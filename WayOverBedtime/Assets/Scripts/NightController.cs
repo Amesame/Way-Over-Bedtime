@@ -29,15 +29,13 @@ public sealed class NightController : MonoBehaviour
     public int NightId => Mathf.Clamp(nightId, 1, 3);
     public int PreparationCount { get; private set; }
     public bool IsResumingRun { get; private set; }
-    public RunMode Mode { get; private set; }
     public event Action<NightPhase> PhaseChanged;
 
     public NightPhase Phase { get; private set; } = NightPhase.Menu;
     public MinigameId Minigame => minigame;
     public float ActiveElapsed => clock.ActiveElapsed;
     public bool IsTerminal => resultCommitted || Phase == NightPhase.Victory || Phase == NightPhase.Defeat;
-    public bool CanAcceptMinigameTap => !IsTerminal && (Phase == NightPhase.Playing || Phase == NightPhase.MusicLeadIn)
-        ;
+    public bool CanAcceptMinigameTap => !IsTerminal && (Phase == NightPhase.Playing || Phase == NightPhase.MusicLeadIn);
     public bool IsPaused => Phase == NightPhase.Paused || Phase == NightPhase.Preparation;
 
     private void Awake()
@@ -49,8 +47,6 @@ public sealed class NightController : MonoBehaviour
         }
 
         Instance = this;
-        Mode = UiSessionContext.NextMode;
-        UiSessionContext.NextMode = RunMode.Standard;
     }
 
     private void Start()
@@ -115,7 +111,6 @@ public sealed class NightController : MonoBehaviour
         AudioManagerScript.Instance?.ResumeSessionAudio();
         PhaseChanged?.Invoke(Phase);
     }
-
 
     public void SetPaused(bool paused)
     {
@@ -200,9 +195,7 @@ public sealed class NightController : MonoBehaviour
 
         if (minigame == MinigameId.JumpingPanda)
         {
-            bool jumped = JumpingPandaHost.Instance != null && JumpingPandaHost.Instance.TryJump();
-            if (jumped) player.PlayerVisual.GetComponent<PaintedPhoneFeedback>()?.AcceptedTap(false);
-            return jumped;
+            return JumpingPandaHost.Instance != null && JumpingPandaHost.Instance.TryJump();
         }
 
         if (minigame == MinigameId.LaneRunner)
@@ -214,14 +207,11 @@ public sealed class NightController : MonoBehaviour
             }
 
             player.PlayerVisual.Surface.TryNormalize(worldPoint, out Vector2 normalized);
-            bool moved = host.TryMove(normalized.x < .5f ? -1 : 1);
-            if (moved) player.PlayerVisual.GetComponent<PaintedPhoneFeedback>()?.AcceptedTap(normalized.x < .5f);
-            return moved;
+            return host.TryMove(normalized.x < .5f ? -1 : 1);
         }
 
         bool ready = player.AttackReady;
         player.Attack();
-        if (ready) player.PlayerVisual.GetComponent<PaintedPhoneFeedback>()?.AcceptedTap(false);
         return ready;
     }
 
@@ -286,7 +276,6 @@ public sealed class NightController : MonoBehaviour
             : (LaneRunnerHost.Instance?.Model.Score ?? 0);
         var summary = new RunUiSummary
         {
-            mode = Mode,
             runId = runId, night = NightId, minigame = minigame, victory = victory, defeatCause = cause,
             elapsedMs = (long)Math.Round(ActiveElapsed * 1000), objectiveProgress = progress,
             endedAtUtc = DateTime.UtcNow.ToString("o"), submissionEligible = victory,

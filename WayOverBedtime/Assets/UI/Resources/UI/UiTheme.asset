@@ -12,30 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc97237a3b9247469b5d9b7df24a6822, type: 3}
   m_Name: UiTheme
   m_EditorClassIdentifier: WayOverBedtime.Game::UiTheme
-  headingFont: {fileID: 11400000, guid: 7b9fd63b303edbbdeb84cbff22dd1539, type: 2}
-  bodyFont: {fileID: 11400000, guid: 7b9fd63b303edbbdeb84cbff22dd1539, type: 2}
-  semiboldFont: {fileID: 11400000, guid: 7b9fd63b303edbbdeb84cbff22dd1539, type: 2}
-  panelSlice: {fileID: 0}
-  primaryPaper: {fileID: 21300000, guid: fcbbdd608de2fbbc0b8a06bb7a44154e, type: 3}
-  secondaryPaper: {fileID: 21300000, guid: 9435530d13a8887ec91dcf09c2b80acc, type: 3}
-  pencilRule: {fileID: 21300000, guid: 5252a2636efc31dacb8ad8de9c8f60b4, type: 3}
-  transitionBackdrop: {fileID: 21300000, guid: 4ac97d8ea61a61e39a54494649adf74b, type: 3}
-  night: {r: 0.1254902, g: 0.105882354, b: 0.1882353, a: 1}
-  charcoal: {r: 0.1882353, g: 0.14901961, b: 0.22352941, a: 1}
-  raised: {r: 0.26666668, g: 0.20784314, b: 0.30980393, a: 1}
-  paper: {r: 0.9529412, g: 0.8980392, b: 0.8, a: 1}
-  agedPaper: {r: 0.8039216, g: 0.7294118, b: 0.6156863, a: 1}
-  lamplight: {r: 0.84705883, g: 0.6039216, b: 0.3137255, a: 1}
-  border: {r: 0.50980395, g: 0.62352943, b: 0.77254903, a: 1}
-  dawn: {r: 0.73333335, g: 0.7921569, b: 0.6509804, a: 1}
-  error: {r: 0.92156863, g: 0.6392157, b: 0.54509807, a: 1}
-  ink: {r: 0.1254902, g: 0.105882354, b: 0.1882353, a: 1}
+  headingFont: {fileID: 11400000, guid: ec54f853e3bcbde789c87de82440a39d, type: 2}
+  bodyFont: {fileID: 11400000, guid: d1bf5f442fd70fba88e7e36f1e6a6f79, type: 2}
+  semiboldFont: {fileID: 11400000, guid: 82cf6a60e6af75a20869bfe12f7220fe, type: 2}
+  panelSlice: {fileID: -1305517465363724001, guid: cd02e59c298bf3d62aadcbdb4398a415, type: 3}
+  night: {r: 0.07058824, g: 0.06666667, b: 0.05882353, a: 1}
+  charcoal: {r: 0.1254902, g: 0.11372549, b: 0.09803922, a: 1}
+  raised: {r: 0.16862746, g: 0.15294118, b: 0.12941177, a: 1}
+  paper: {r: 0.9411765, g: 0.88235295, b: 0.7764706, a: 1}
+  agedPaper: {r: 0.79607844, g: 0.72156864, b: 0.62352943, a: 1}
+  lamplight: {r: 0.8392157, g: 0.68235296, b: 0.4509804, a: 1}
+  border: {r: 0.49019608, g: 0.41568628, b: 0.3254902, a: 1}
+  dawn: {r: 0.7176471, g: 0.7647059, b: 0.6039216, a: 1}
+  error: {r: 0.85882354, g: 0.6039216, b: 0.5529412, a: 1}
+  ink: {r: 0.13333334, g: 0.10980392, b: 0.09019608, a: 1}
   buttonHeight: 80
   modalOpenSeconds: 0.18
   modalCloseSeconds: 0.14
-  pressSeconds: 0.07
-  releaseSeconds: 0.11
-  pressedScale: 0.98
-  pressEase: 6
-  releaseEase: 9
-  moonlightCycleSeconds: 8

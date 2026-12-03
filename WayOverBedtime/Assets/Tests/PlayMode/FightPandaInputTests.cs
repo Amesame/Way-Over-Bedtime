@@ -308,6 +308,7 @@ public class FightPandaInputTests
             InputSystem.RemoveDevice(virtualScreen);
         }
     }
+
     [UnityTest]
     public IEnumerator PhoneTurnsOnAfterDelayOnceFullyPulledOut()
     {
@@ -352,22 +353,6 @@ public class FightPandaInputTests
         player.PutPhoneAway();
         yield return new WaitForSeconds(1.2f);
         Assert.IsFalse(player.IsPhoneOn(), "Cancelled pull-out must never turn the phone on");
-    }
-
-    [UnityTest]
-    public IEnumerator CooldownFreezesWhileHiddenOrEyesClosed()
-    {
-        SceneManager.LoadScene("GameScene"); yield return null; yield return null;
-        var guide=Object.FindFirstObjectByType<NightBriefingPresenter>(); guide.CloseHelp(); guide.briefing.primary.onClick.Invoke();
-        while(NightController.Instance.Phase==WayOverBedtime.Core.NightPhase.Preparation) yield return null;
-        var player=PlayerScript.Instance; player.PullPhoneOut(); player.SetEyesOpenValue(1);
-        yield return WaitForPhoneOn(player);
-        player.Attack(); Assert.IsFalse(player.AttackReady);
-        yield return new WaitForSeconds(.2f); player.PutPhoneAway();
-        yield return new WaitForSeconds(1.2f); Assert.IsFalse(player.AttackReady);
-        player.PullPhoneOut(); player.SetEyesOpenValue(0);
-        yield return new WaitForSeconds(1.2f); Assert.IsFalse(player.AttackReady);
-        player.SetEyesOpenValue(1); yield return WaitForPhoneOn(player); yield return new WaitForSeconds(.85f); Assert.IsTrue(player.AttackReady);
     }
 
     private static IEnumerator WaitForPhoneOn(PlayerScript player, float timeout = 3f)

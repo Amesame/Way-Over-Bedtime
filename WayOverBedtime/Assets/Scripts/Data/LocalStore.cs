@@ -55,22 +55,7 @@ namespace WayOverBedtime.Data
         public string[] pendingSubmissionRunIds = Array.Empty<string>();
         public RunSubmission lastVictory;
         public PendingSubmission[] pendingSubmissions = Array.Empty<PendingSubmission>();
-        public LeaderboardCache leaderboardCache; // Legacy single-board cache.
-        public LeaderboardCache[] leaderboardCaches = Array.Empty<LeaderboardCache>();
-
-        public LeaderboardCache GetBoard(int night, string rules)
-        {
-            var found = Array.Find(leaderboardCaches ?? Array.Empty<LeaderboardCache>(), b => b != null && b.nightId == night && b.rulesVersion == rules);
-            return found ?? (leaderboardCache != null && leaderboardCache.nightId == night && leaderboardCache.rulesVersion == rules ? leaderboardCache : null);
-        }
-
-        public void PutBoard(LeaderboardCache board)
-        {
-            var boards = new System.Collections.Generic.List<LeaderboardCache>(leaderboardCaches ?? Array.Empty<LeaderboardCache>());
-            if (leaderboardCache != null && !boards.Exists(b => b.nightId == leaderboardCache.nightId && b.rulesVersion == leaderboardCache.rulesVersion)) boards.Add(leaderboardCache);
-            boards.RemoveAll(b => b.nightId == board.nightId && b.rulesVersion == board.rulesVersion);
-            boards.Add(board); leaderboardCaches = boards.ToArray(); leaderboardCache = board;
-        }
+        public LeaderboardCache leaderboardCache;
     }
 
     public enum LoadStatus

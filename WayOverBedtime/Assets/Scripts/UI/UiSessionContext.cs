@@ -5,7 +5,6 @@ using WayOverBedtime.Data;
 [Serializable]
 public sealed class RunUiSummary
 {
-    public RunMode mode;
     public string runId;
     public int night;
     public MinigameId minigame;
@@ -17,7 +16,6 @@ public sealed class RunUiSummary
     public int unlockedNight;
     public int newlyUnlockedNight;
     public bool replayedClear;
-    public bool campaignComplete;
     public bool submissionEligible;
     public SaveStatus saveOutcome;
     public string saveError;
@@ -27,7 +25,6 @@ public sealed class RunUiSummary
 
 public static class UiSessionContext
 {
-    public static RunMode NextMode;
     public static RunUiSummary Result;
     public static string TitleDestination;
     public static string BriefingOrigin;

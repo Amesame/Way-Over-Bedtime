@@ -7,11 +7,6 @@ public static class RunResultStore
 {
     public static SaveStatus Save(RunUiSummary run, LocalStore store = null)
     {
-        if (run.mode != WayOverBedtime.Core.RunMode.Standard)
-        {
-            run.saveError = "Practice does not create campaign results.";
-            return run.saveOutcome = SaveStatus.Failed;
-        }
         try
         {
             store = store ?? new LocalStore();
@@ -35,9 +30,10 @@ public static class RunResultStore
                 var completed = new List<int>(progress.completedNightIds ?? Array.Empty<int>());
                 if (!completed.Contains(run.night)) completed.Add(run.night);
                 else if (!runWasRecorded) run.replayedClear = true;
-                run.newlyUnlockedNight = 0;
+                if (run.night < 3 && progress.unlockedNight < run.night + 1)
+                    run.newlyUnlockedNight = run.night + 1;
                 completed.Sort(); progress.completedNightIds = completed.ToArray();
-                run.campaignComplete = completed.Contains(1) && completed.Contains(2) && completed.Contains(3);
+                progress.unlockedNight = Math.Min(3, Math.Max(progress.unlockedNight, run.night + 1));
                 var bests = new List<NightBest>(progress.bestTimes ?? Array.Empty<NightBest>());
                 var best = bests.Find(item => item.nightId == run.night && item.rulesVersion == "standard-v4");
                 if (best == null) bests.Add(new NightBest { nightId = run.night, rulesVersion = "standard-v4", elapsedMs = run.elapsedMs });

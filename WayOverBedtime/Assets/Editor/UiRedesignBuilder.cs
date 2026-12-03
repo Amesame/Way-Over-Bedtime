@@ -6,6 +6,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.TextCore.LowLevel;
 using UnityEngine.U2D;
 using UnityEditor.U2D;
 using UnityEngine.UI;
@@ -43,13 +44,29 @@ public static class UiRedesignBuilder
         AssetDatabase.Refresh();
         var theme=AssetDatabase.LoadAssetAtPath<UiTheme>(Ui+"UiTheme.asset");
         if (theme==null) { theme=ScriptableObject.CreateInstance<UiTheme>(); AssetDatabase.CreateAsset(theme,Ui+"UiTheme.asset"); }
-        theme.headingFont = theme.bodyFont = theme.semiboldFont = UnderTheCoversFonts.Schoolbell;
+        theme.headingFont=Font("Bitter-SemiBold"); theme.bodyFont=Font("SourceSans3-Regular"); theme.semiboldFont=Font("SourceSans3-Semibold");
+        var fallback=AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
+        foreach(var font in new[]{theme.headingFont,theme.bodyFont,theme.semiboldFont})
+        { if(fallback!=null && !font.fallbackFontAssetTable.Contains(fallback)) font.fallbackFontAssetTable.Add(fallback); EditorUtility.SetDirty(font); }
         theme.panelSlice=BuildSlice(); EditorUtility.SetDirty(theme); AssetDatabase.SaveAssets();
         BuildIcons();
         SavePage("Confirmation","Are you sure?","", "Confirm",null,"Cancel",true);
         BuildHelp(); BuildBriefing(); BuildPause(); BuildMeta(false); BuildMeta(true); BuildResults();
         BuildSharedControls();
         AssetDatabase.SaveAssets();
+    }
+    private static TMP_FontAsset Font(string name)
+    {
+        string path="Assets/UI/Fonts/"+name+" SDF.asset";
+        var existing=AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(path); if (existing!=null) return existing;
+        var source=AssetDatabase.LoadAssetAtPath<Font>("Assets/UI/Fonts/"+name+".ttf");
+        if (source==null) throw new InvalidOperationException("Missing font "+name);
+        var font=TMP_FontAsset.CreateFontAsset(source,64,8,GlyphRenderMode.SDFAA,1024,1024,AtlasPopulationMode.Dynamic,false);
+        font.name=name+" SDF"; AssetDatabase.CreateAsset(font,path);
+        string characters=new string(Enumerable.Range(32,95).Select(x=>(char)x).ToArray())+"·’‘“”–—…✓×←→↑↓";
+        font.TryAddCharacters(characters,out string missing); font.atlasPopulationMode=AtlasPopulationMode.Static;
+        AssetDatabase.AddObjectToAsset(font.atlasTexture,font); AssetDatabase.AddObjectToAsset(font.material,font);
+        EditorUtility.SetDirty(font); AssetDatabase.SaveAssets(); return font;
     }
     private static Sprite BuildSlice()
     {
@@ -75,7 +92,7 @@ public static class UiRedesignBuilder
     {
         Directory.CreateDirectory("Assets/UI/Icons");
         // Code-authored ink symbols; original character artwork is untouched.
-        foreach(var name in new[]{"gear","help","trophy","close","chevron","loading","impact"})
+        foreach(var name in new[]{"gear","help","trophy","close","chevron","loading","phone-mask","impact"})
         {
             string path="Assets/UI/Icons/"+name+".png";
             if (!File.Exists(path))
@@ -92,6 +109,7 @@ public static class UiRedesignBuilder
                         case "close": on=(Mathf.Abs(dx-dy)<3 || Mathf.Abs(dx+dy)<3) && r<28; break;
                         case "chevron": on=Mathf.Abs(dx+Mathf.Abs(dy)-10)<4 && Mathf.Abs(dy)<22; break;
                         case "loading": on=r>20 && r<26 && Mathf.Atan2(dy,dx)<2.4f; break;
+                        case "phone-mask": on=true; break;
                         case "impact": on=r<26 && Mathf.Abs(Mathf.Sin(Mathf.Atan2(dy,dx)*4))<.2f; break;
                     }
                     texture.SetPixel(x,y,on ? Color.white : Color.clear);
@@ -101,7 +119,6 @@ public static class UiRedesignBuilder
             AssetDatabase.ImportAsset(path);
             var importer=(TextureImporter)AssetImporter.GetAtPath(path); importer.textureType=TextureImporterType.Sprite; importer.mipmapEnabled=false; importer.isReadable=false; importer.SaveAndReimport();
         }
-        BuildPhoneMask();
         string atlasPath="Assets/UI/Icons.spriteatlas";
         var atlas=AssetDatabase.LoadAssetAtPath<SpriteAtlas>(atlasPath);
         if(atlas==null) { atlas=new SpriteAtlas(); AssetDatabase.CreateAsset(atlas,atlasPath); }
@@ -110,46 +127,6 @@ public static class UiRedesignBuilder
         var settings=atlas.GetTextureSettings(); settings.generateMipMaps=false; settings.readable=false; atlas.SetTextureSettings(settings);
         var android=atlas.GetPlatformSettings("Android"); android.overridden=true; android.format=TextureImporterFormat.ETC2_RGBA8; atlas.SetPlatformSettings(android);
         EditorUtility.SetDirty(atlas);
-    }
-    /// <summary>
-    /// Rounded glass mask: one antialiased pixel at the border, the same outline as the painted bezel.
-    /// Bytes are rewritten only when the shape changed so importing stays stable.
-    /// </summary>
-    public static Sprite BuildPhoneMask()
-    {
-        const string path="Assets/UI/Icons/phone-mask.png";
-        const int width=1016, height=427; const float radius=12f;
-        var pixels=new Color32[width*height];
-        float halfWidth=width*.5f, halfHeight=height*.5f;
-        float innerX=halfWidth-radius, innerY=halfHeight-radius;
-        for(int y=0;y<height;y++) for(int x=0;x<width;x++)
-        {
-            float px=Mathf.Abs(x+.5f-halfWidth)-innerX, py=Mathf.Abs(y+.5f-halfHeight)-innerY;
-            float outside=Mathf.Sqrt(Mathf.Max(px,0)*Mathf.Max(px,0)+Mathf.Max(py,0)*Mathf.Max(py,0));
-            float distance=Mathf.Min(Mathf.Max(px,py),0)+outside-radius;
-            // A one-pixel ramp keeps the rounded corners from stair-stepping at 1:1.
-            float alpha=Mathf.Clamp01(.5f-distance);
-            pixels[y*width+x]=new Color32(255,255,255,(byte)Mathf.RoundToInt(alpha*255));
-        }
-        var texture=new Texture2D(width,height,TextureFormat.RGBA32,false);
-        texture.SetPixels32(pixels); texture.Apply();
-        var bytes=texture.EncodeToPNG(); UnityEngine.Object.DestroyImmediate(texture);
-        if (!File.Exists(path) || !bytes.SequenceEqual(File.ReadAllBytes(path))) File.WriteAllBytes(path,bytes);
-        AssetDatabase.ImportAsset(path);
-        var importer=(TextureImporter)AssetImporter.GetAtPath(path);
-        string before=EditorJsonUtility.ToJson(importer);
-        importer.textureType=TextureImporterType.Sprite; importer.spriteImportMode=SpriteImportMode.Single;
-        importer.spritePixelsPerUnit=100; importer.mipmapEnabled=false; importer.isReadable=false;
-        importer.alphaIsTransparency=true; importer.wrapMode=TextureWrapMode.Clamp; importer.filterMode=FilterMode.Bilinear;
-        importer.maxTextureSize=2048; importer.textureCompression=TextureImporterCompression.Uncompressed;
-        var settings=new TextureImporterSettings(); importer.ReadTextureSettings(settings);
-        settings.spriteMeshType=SpriteMeshType.FullRect; settings.spriteAlignment=(int)SpriteAlignment.Center;
-        importer.SetTextureSettings(settings);
-        var android=importer.GetPlatformTextureSettings("Android");
-        android.name="Android"; android.overridden=true; android.maxTextureSize=2048; android.format=TextureImporterFormat.ASTC_4x4;
-        android.compressionQuality=100; importer.SetPlatformTextureSettings(android);
-        if (before!=EditorJsonUtility.ToJson(importer)) importer.SaveAndReimport();
-        return AssetDatabase.LoadAssetAtPath<Sprite>(path);
     }
     private static UiPageView Page(Transform parent,string name,string title,string description,bool modal=true)
     {
@@ -190,8 +167,8 @@ public static class UiRedesignBuilder
         var presenter=root.gameObject.AddComponent<NightBriefingPresenter>();
         presenter.help=Page(root,"Help","How to play","Sound required.");
         presenter.pageCounter=UiFactory.Text(presenter.help.content,"PageCounter","1 / 3",24);
-        presenter.lessonIllustration=Picture(presenter.help.content,"LessonPlate",Art("Tutorial/swipe-up-v01"),160);
-        presenter.lessonPlates=new[]{Art("Tutorial/swipe-up-v01"),Art("Tutorial/hold-two-v01"),Art("Tutorial/hold-flashlight-v01")};
+        presenter.helpArt=Picture(presenter.help.content,"GestureIllustration",Art("Tutorial/swipe-up-v01"),160);
+        presenter.gestureArt=new[]{Art("Tutorial/swipe-up-v01"),Art("Tutorial/hold-two-v01"),Art("Tutorial/hold-flashlight-v01")};
         presenter.musicExamples=new Button[4]; presenter.motifs=new AudioClip[4];
         string[] names={"Normal","Mother","Father","Shadow"};
         for(int i=0;i<4;i++)
@@ -251,7 +228,7 @@ public static class UiRedesignBuilder
             var title=Picture(view.home.content,"IllustratedTitle",Art("Hoang/Title"),180); title.transform.SetSiblingIndex(1);
             view.home.title.gameObject.SetActive(false); view.home.status.text="Sound required";
             view.home.content.GetComponent<VerticalLayoutGroup>().spacing=8;
-            view.play=UiFactory.Button(view.home.content,"PlayNightButton","Choose a night",true);
+            view.play=UiFactory.Button(view.home.content,"PlayNightButton","Play Night 1",true);
             view.choose=UiFactory.Button(view.home.content,"ChooseNightButton","Nights");
             var utility=UiFactory.Rect(view.home.content,"Utilities"); utility.gameObject.AddComponent<ResponsiveUtilities>();
             view.recordsAction=UiFactory.Button(utility,"RecordsButton","Records"); view.leaderboardAction=UiFactory.Button(utility,"LeaderboardButton","Leaderboard");
@@ -318,7 +295,7 @@ public static class UiRedesignBuilder
         }
         Actions(page,"Next Night",null,null);
         result.replay=UiFactory.Button(page.content,"Replay","Replay"); result.choose=UiFactory.Button(page.content,"ChooseNight","Nights");
-        result.retrySave=UiFactory.Button(page.content,"RetrySave","Retry Save",true); result.help=UiFactory.Button(page.content,"Help","How to play"); result.submit=UiFactory.Button(page.content,"Submit","Submit victory");
+        result.retrySave=UiFactory.Button(page.content,"RetrySave","Retry Save",true); result.help=UiFactory.Button(page.content,"Help","How to play"); result.submit=UiFactory.Button(page.content,"Submit","Submit victory (optional)");
         foreach(var action in new[]{page.primary,result.replay,result.choose,result.retrySave,result.help,result.submit}) action.transform.SetParent(summary,false);
         Save(page.gameObject,Ui+"ResultShell.prefab");
     }
@@ -341,7 +318,7 @@ public static class UiRedesignBuilder
         var row=UiFactory.Row(null,"ListRow"); UiFactory.Text(row,"Label","Label"); UiFactory.Text(row,"Value","Value"); Save(row.gameObject,"Assets/UI/Prefabs/ListRow.prefab");
         var status=UiFactory.Text(null,"Status","Pending",24); Save(status.gameObject,"Assets/UI/Prefabs/Status.prefab");
         var badge=UiFactory.Row(null,"NightStateBadges");
-        foreach(var word in new[]{"Cleared","Available","Locked","Pending"}) UiFactory.Text(badge,word,word,24);
+        foreach(var word in new[]{"✓ Cleared","Available","Locked","Pending"}) UiFactory.Text(badge,word,word,24);
         Save(badge.gameObject,"Assets/Artwork/Prefabs/NightStateBadges.prefab");
     }
     public static void MigrateCurrentScene()
@@ -385,7 +362,7 @@ public static class UiRedesignBuilder
         if(gameplay)
         {
             var binder=Ensure<GameUiBinder>(root.gameObject); binder.guidance=help;
-            var blackout=UiFactory.Fill(root.transform,"ClosedEyes",Color.black); blackout.sprite=null; UiFactory.Stretch(blackout.rectTransform); blackout.gameObject.SetActive(false); binder.eyesOcclusion=blackout.gameObject;
+            var blackout=UiFactory.Fill(safe,"ClosedEyes",Color.black); blackout.sprite=null; UiFactory.Stretch(blackout.rectTransform); blackout.gameObject.SetActive(false); binder.eyesOcclusion=blackout.gameObject;
             var pause= (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Artwork/Prefabs/Pause.prefab"),safe);
             binder.pause=pause.GetComponent<UiPageView>(); pause.SetActive(false);
             // Builder-time discovery is serialized; runtime never searches names.
@@ -399,7 +376,7 @@ public static class UiRedesignBuilder
             binder.pauseAction=UiFactory.Button(safe,"PauseHud","Pause");
             var rect=binder.pauseAction.GetComponent<RectTransform>(); rect.anchorMin=rect.anchorMax=new Vector2(0,1); rect.pivot=new Vector2(0,1); rect.anchoredPosition=new Vector2(24,-24); rect.sizeDelta=new Vector2(144,88);
             ConfigureGameplay(root.gameObject,safe);
-            blackout.transform.SetSiblingIndex(Mathf.Max(0, safe.GetSiblingIndex()));
+            blackout.transform.SetAsLastSibling();
             if (root.GetComponent<MetaMenuController>() != null) root.GetComponent<MetaMenuController>().view.transform.SetAsLastSibling();
             pause.transform.SetAsLastSibling(); briefing.transform.SetAsLastSibling();
             binder.preparation.transform.SetAsLastSibling(); binder.pauseAction.transform.SetAsLastSibling();
@@ -428,7 +405,7 @@ public static class UiRedesignBuilder
         var screen=visual.transform.Find("Screen"); var bg=screen.Find("GameBg").GetComponent<SpriteRenderer>();
         var surface=Ensure<PhoneScreenSurface>(screen.gameObject);
         // Glass measured in the original Phone sprite's local coordinates, excluding bezel/art margins.
-        surface.center=new Vector2(-.45f,2.1f); surface.size=new Vector2(23.3f,9.9f); surface.cornerRadius=.12f;
+        surface.center=new Vector2(-.45f,2.1f); surface.size=new Vector2(23.3f,9.9f);
         bg.transform.localPosition=surface.center;
         bg.transform.localScale=new Vector3(surface.size.x/bg.sprite.bounds.size.x,surface.size.y/bg.sprite.bounds.size.y,1);
         SetRef(visual,"phoneSurface",surface);
@@ -495,7 +472,7 @@ public static class UiRedesignBuilder
         var hud=Ensure<NightHudPresenter>(canvas); hud.counter=counter; hud.readiness=readiness; hud.health=fight ? health : null;
         if(sceneNight()==3)
         {
-            var flashlight=UiFactory.Button(safe,"FlashlightHud","Light"); flashlight.gameObject.AddComponent<FlashlightButton>();
+            var flashlight=UiFactory.Button(safe,"FlashlightHud","Hold Flashlight"); flashlight.gameObject.AddComponent<FlashlightButton>();
             var rect=flashlight.GetComponent<RectTransform>(); rect.anchorMin=rect.anchorMax=new Vector2(1,1); rect.pivot=new Vector2(1,1); rect.anchoredPosition=new Vector2(-24,-24); rect.sizeDelta=new Vector2(260,88);
             flashlight.GetComponent<Image>().color=new Color(.07f,.067f,.059f,.94f);
             var icon=UiFactory.Fill(flashlight.transform,"FlashlightIcon",Theme.lamplight); icon.sprite=Art("UI/flashlight-v01"); icon.preserveAspect=true;

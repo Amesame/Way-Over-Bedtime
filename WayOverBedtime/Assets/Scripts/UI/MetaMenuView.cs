@@ -32,6 +32,4 @@ public sealed class MetaMenuView : MonoBehaviour
     public PaperLedgerRow ledgerRow;
     public Image[] badgeStamps;
     public TMP_Text[] badgeStates;
-    public Image onlineArtwork;
-    public Sprite loadingArtwork, offlineArtwork, syncedArtwork;
 }

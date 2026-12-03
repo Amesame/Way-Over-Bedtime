@@ -41,7 +41,6 @@ public class SoundMixTests : UiPointerFixture
             Assert.IsTrue(saved.tutorialSeen);
 
             yield return Tap(view.play, true);
-            yield return Tap(Object.FindFirstObjectByType<MetaMenuController>().view.chapterActions[0], true);
             yield return new WaitForSecondsRealtime(.7f);
             var guide = Object.FindFirstObjectByType<NightBriefingPresenter>();
             yield return Tap(guide.briefing.secondary, true);
