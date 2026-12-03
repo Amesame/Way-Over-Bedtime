@@ -15,7 +15,7 @@ public sealed class ThreatDirector : MonoBehaviour
     [SerializeField] private float leadInSeconds = 4f;
     [SerializeField] private float checkDelaySeconds = 1.4f;
     [SerializeField] private float inspectionSeconds = 5f;
-    [SerializeField] private float fakeDepartureSeconds = 1f;
+    [SerializeField] private float fakeDepartureSeconds = 2f;
     [SerializeField] private float recheckSeconds = 3f;
     [SerializeField] private float shadowDefenceSeconds = 6f;
     [SerializeField] private float shadowHoldSeconds = 2f;
