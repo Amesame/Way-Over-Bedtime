@@ -825,6 +825,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   phoneSurface: {fileID: 2118503202}
+  revealedPosition: {x: -0.0264, y: -1.47, z: -2}
+  hiddenPosition: {x: -14.89, y: -12.19, z: -2}
   phoneVisual: {fileID: 2118503200}
   phoneOffVisual: {fileID: 62278892}
   pandaHealthUI: {fileID: 1064168037}
@@ -2888,7 +2890,7 @@ Transform:
   m_GameObject: {fileID: 705412187}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.58006, y: 24.34422, z: 0}
+  m_LocalPosition: {x: -0.58006, y: 25.9, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3269,7 +3271,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   nightId: 1
   leadInSeconds: 4
-  doorOpenLeadSeconds: 1.2
+  checkDelaySeconds: 1.4
   inspectionSeconds: 5
   fakeDepartureSeconds: 2
   recheckSeconds: 3
