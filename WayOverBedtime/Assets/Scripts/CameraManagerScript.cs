@@ -1,4 +1,5 @@
 using UnityEngine;
+using WayOverBedtime.Audio;
 
 public class CameraManagerScript : MonoBehaviour
 {
@@ -43,7 +44,7 @@ public class CameraManagerScript : MonoBehaviour
 
         if (!animator.GetBool("IsEyeOpen") && AudioManagerScript.Instance != null)
         {
-            AudioManagerScript.Instance.PlaySFX(AudioManagerScript.Instance.breatheClip2);
+            AudioManagerScript.Instance.PlaySFX(SoundIds.Breathe2);
         }
         
         animator.SetBool("IsEyeOpen", true);
@@ -56,7 +57,7 @@ public class CameraManagerScript : MonoBehaviour
 
         if (animator.GetBool("IsEyeOpen") && AudioManagerScript.Instance != null)
         {
-            AudioManagerScript.Instance.PlaySFX(AudioManagerScript.Instance.breatheClip1);
+            AudioManagerScript.Instance.PlaySFX(SoundIds.Breathe1);
         }
         
         animator.SetBool("IsEyeOpen", false);

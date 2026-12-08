@@ -348,7 +348,7 @@ public sealed class NightController : MonoBehaviour
 
         if (AudioManagerScript.Instance != null)
         {
-            AudioManagerScript.Instance.JumpScare();
+            AudioManagerScript.Instance.JumpScare(cause);
         }
 
         yield return new WaitForSeconds(2f);

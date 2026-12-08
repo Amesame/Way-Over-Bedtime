@@ -35,13 +35,22 @@ public sealed class NightBriefingPresenter : MonoBehaviour
     private static readonly string[] HelpTitles = { "The forbidden phone", "Pretend to be asleep", "Keep your eyes open" };
     private static readonly string[] HelpCopy = {
         "Swipe up from below the top edge. Tap the glass to play.\nSwipe down to hide it. Play freezes with your phone hidden or eyes closed.",
-        "Hide the phone. Hold two fingers to close your eyes.\nMother: wait for normal music. Father: hold through his false exit until his second cue ends.",
+        "Hide the phone. Hold two fingers to close your eyes.\nMother: wait for her to go away. Father: hold through his false exit until his second cue ends.",
         "Hear Shadow on Night 3? Hide the phone. Keep your eyes open.\nHold Flashlight for two full seconds. A second finger closes your eyes and cancels defence."
     };
     private void Awake()
     {
         exampleSource = gameObject.AddComponent<AudioSource>(); exampleSource.playOnAwake = false;
-        for (int i=0;i<musicExamples.Length;i++) { int index=i; SetCueLabel(index, false); musicExamples[i].onClick.AddListener(() => PlayExample(index)); }
+        if (musicExamples != null)
+        {
+            for (int i = 0; i < musicExamples.Length; i++)
+            {
+                if (musicExamples[i] != null)
+                {
+                    musicExamples[i].gameObject.SetActive(false);
+                }
+            }
+        }
         help.primary.onClick.AddListener(NextPage);
         help.back.onClick.AddListener(PreviousPage);
         if (briefing != null)
@@ -104,7 +113,16 @@ public sealed class NightBriefingPresenter : MonoBehaviour
         var scroll = help.description.GetComponentInParent<ScrollRect>(true);
         if (scroll != null) { scroll.StopMovement(); scroll.verticalNormalizedPosition = 1; }
         if (secondGesture != null) secondGesture.gameObject.SetActive(page == 0);
-        for (int i=0;i<musicExamples.Length;i++) musicExamples[i].gameObject.SetActive(page==0 ? i==0 : page==1 ? i==1 || i==2 : i==3);
+        if (musicExamples != null)
+        {
+            for (int i = 0; i < musicExamples.Length; i++)
+            {
+                if (musicExamples[i] != null)
+                {
+                    musicExamples[i].gameObject.SetActive(false);
+                }
+            }
+        }
         help.primary.GetComponentInChildren<TMP_Text>().text = page == 2 ? "Finish" : "Next";
     }
     private void PreviousPage()
@@ -173,9 +191,14 @@ public sealed class NightBriefingPresenter : MonoBehaviour
 
     private void SetCueLabel(int index, bool playing)
     {
+        if (musicExamples == null || index < 0 || index >= musicExamples.Length || musicExamples[index] == null)
+        {
+            return;
+        }
+
         var label = musicExamples[index].GetComponentInChildren<TMP_Text>(true);
-        label.text = (playing ? "Stop " : "Play ") + CueNames[index];
-        if (playingMarks != null && index < playingMarks.Length)
+        if (label != null) label.text = (playing ? "Stop " : "Play ") + CueNames[index];
+        if (playingMarks != null && index < playingMarks.Length && playingMarks[index] != null)
             playingMarks[index].gameObject.SetActive(playing);
     }
 

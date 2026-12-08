@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using WayOverBedtime.Audio;
 using WayOverBedtime.Core;
 
 /// <summary>
@@ -95,10 +96,10 @@ public sealed class ThreatDirector : MonoBehaviour
         night.SetPhase(NightPhase.MusicLeadIn);
         if (audio != null)
         {
-            audio.PlayEnemyMusic(audio.MusicFor(kind));
+            audio.PlayEnemyMusic(kind);
             if (kind != ThreatKind.Shadow)
             {
-                audio.PlaySFX(audio.parentFootstepsClip);
+                audio.PlaySFX(SoundIds.ParentFootsteps);
             }
         }
 
@@ -143,7 +144,7 @@ public sealed class ThreatDirector : MonoBehaviour
 
         if (audio != null)
         {
-            audio.PlaySFX(audio.parentCheckClip);
+            audio.PlaySFX(SoundIds.ParentCheck);
         }
 
         yield return new WaitForSeconds(checkDelaySeconds);
@@ -156,7 +157,7 @@ public sealed class ThreatDirector : MonoBehaviour
 
         if (audio != null)
         {
-            audio.PlaySFX(audio.parentBreatheClip);
+            audio.PlaySFX(SoundIds.ParentBreathe);
         }
 
         yield return StartCoroutine(SafetyPhase(inspectionSeconds));
@@ -178,7 +179,7 @@ public sealed class ThreatDirector : MonoBehaviour
 
         if (audio != null)
         {
-            audio.PlaySFX(audio.parentCheckClip);
+            audio.PlaySFX(SoundIds.ParentCheck);
         }
 
         yield return new WaitForSeconds(checkDelaySeconds);
@@ -191,7 +192,7 @@ public sealed class ThreatDirector : MonoBehaviour
 
         if (audio != null)
         {
-            audio.PlaySFX(audio.parentBreatheClip);
+            audio.PlaySFX(SoundIds.ParentBreathe);
         }
 
         yield return StartCoroutine(SafetyPhase(inspectionSeconds));
@@ -210,8 +211,8 @@ public sealed class ThreatDirector : MonoBehaviour
 
         if (audio != null)
         {
-            audio.PlaySFX(audio.parentLeaveClip);
-            audio.PlaySFX(audio.parentRunningFootstepsClip);
+            audio.PlaySFX(SoundIds.ParentLeave);
+            audio.PlaySFX(SoundIds.ParentRunningFootsteps);
         }
 
         yield return StartCoroutine(WaitEncounterDuration(fakeDepartureSeconds));
@@ -230,7 +231,7 @@ public sealed class ThreatDirector : MonoBehaviour
 
         if (audio != null)
         {
-            audio.PlaySFX(audio.parentCheckClip);
+            audio.PlaySFX(SoundIds.ParentCheck);
         }
 
         yield return new WaitForSeconds(checkDelaySeconds);
@@ -243,7 +244,7 @@ public sealed class ThreatDirector : MonoBehaviour
 
         if (audio != null)
         {
-            audio.PlaySFX(audio.parentBreatheClip);
+            audio.PlaySFX(SoundIds.ParentBreathe);
         }
 
         yield return StartCoroutine(SafetyPhase(recheckSeconds));
@@ -376,7 +377,7 @@ public sealed class ThreatDirector : MonoBehaviour
             audio.StopEnemyMusic();
             if (survived && kind != ThreatKind.Shadow)
             {
-                audio.PlaySFX(audio.parentLeaveClip);
+                audio.PlaySFX(SoundIds.ParentLeave);
             }
         }
 

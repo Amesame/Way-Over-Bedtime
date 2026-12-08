@@ -106,4 +106,61 @@ public class AudioSeparationTests
         Object.Destroy(enemyClip);
         Object.Destroy(phoneClip);
     }
+
+    [UnityTest]
+    public IEnumerator ShadowMusicUsesSeparateAudioSourcePlayer()
+    {
+        SceneManager.LoadScene("GameScene");
+        yield return null;
+        yield return null;
+
+        AudioManagerScript audio = Object.FindFirstObjectByType<AudioManagerScript>();
+        Assert.IsNotNull(audio);
+        Assert.IsNotNull(audio.MusicSource);
+        Assert.IsNotNull(audio.ShadowSource);
+        Assert.IsNotNull(audio.PhoneSource);
+        Assert.AreNotSame(audio.MusicSource, audio.ShadowSource, "Shadow music must have its own AudioSource");
+        Assert.AreNotSame(audio.PhoneSource, audio.ShadowSource, "Shadow music must be separate from phone audio");
+
+        AudioClip normalClip = audio.normalMusic;
+        audio.PlayEnemyMusic(ThreatKind.Mother);
+        Assert.AreSame(audio.motherMusic, audio.MusicSource.clip);
+        Assert.IsFalse(audio.ShadowSource.isPlaying);
+
+        audio.PlayEnemyMusic(ThreatKind.Shadow);
+        Assert.AreSame(audio.shadowMusic, audio.ShadowSource.clip, "Shadow music should play on ShadowSource");
+        Assert.IsTrue(audio.ShadowSource.isPlaying);
+        Assert.AreSame(normalClip, audio.MusicSource.clip, "Normal music should play on MusicSource while Shadow is active");
+        Assert.IsTrue(audio.MusicSource.isPlaying, "Normal music and Shadow music must play simultaneously");
+
+        audio.StopShadowMusic();
+        Assert.IsFalse(audio.ShadowSource.isPlaying);
+        Assert.IsTrue(audio.MusicSource.isPlaying, "Normal music should keep playing after Shadow music stops");
+    }
+
+    [UnityTest]
+    public IEnumerator JumpScarePersistsIntoDeathSceneAndReinitializesOnNextNight()
+    {
+        SceneManager.LoadScene("GameScene");
+        yield return null;
+        yield return null;
+
+        AudioManagerScript audio = AudioManagerScript.Instance;
+        Assert.IsNotNull(audio);
+
+        audio.JumpScare(DefeatCause.Mother);
+        SceneManager.LoadScene("DeathScene");
+        yield return null;
+        yield return null;
+
+        Assert.AreSame(audio, AudioManagerScript.Instance, "AudioManagerScript must persist into DeathScene");
+        Assert.IsFalse(audio.MusicSource.isPlaying, "Background music should stay stopped in DeathScene");
+
+        SceneManager.LoadScene("GameScene");
+        yield return null;
+        yield return null;
+
+        Assert.AreSame(audio, AudioManagerScript.Instance, "Persistent AudioManagerScript should remain the active singleton");
+        Assert.AreSame(audio.normalMusic, audio.MusicSource.clip, "Normal music should be re-initialized on reloading a night scene");
+    }
 }

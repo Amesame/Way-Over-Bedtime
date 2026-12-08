@@ -385,9 +385,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1571277212}
     m_Modifications:
+    - target: {fileID: 1626016417244230407, guid: 8f9dc05455ed34bcd995314e5e0e3f33, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3064532487652423884, guid: 8f9dc05455ed34bcd995314e5e0e3f33, type: 3}
       propertyPath: m_Name
       value: Guidance
+      objectReference: {fileID: 0}
+    - target: {fileID: 4232849931069398661, guid: 8f9dc05455ed34bcd995314e5e0e3f33, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7076738427633252672, guid: 8f9dc05455ed34bcd995314e5e0e3f33, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7092557539959503832, guid: 8f9dc05455ed34bcd995314e5e0e3f33, type: 3}
       propertyPath: gameArt.Array.size
@@ -405,6 +417,14 @@ PrefabInstance:
       propertyPath: 'gameArt.Array.data[2]'
       value: 
       objectReference: {fileID: 21300000, guid: 91915de4f0c6531d9474921e470c119a, type: 3}
+    - target: {fileID: 7092557539959503832, guid: 8f9dc05455ed34bcd995314e5e0e3f33, type: 3}
+      propertyPath: playingMarks.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7092557539959503832, guid: 8f9dc05455ed34bcd995314e5e0e3f33, type: 3}
+      propertyPath: musicExamples.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8505426658503363321, guid: 8f9dc05455ed34bcd995314e5e0e3f33, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -483,6 +503,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8505426658503363321, guid: 8f9dc05455ed34bcd995314e5e0e3f33, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9064805451840100881, guid: 8f9dc05455ed34bcd995314e5e0e3f33, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -861,6 +885,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7463622958442982660, guid: 75bb1be040fc69724abea71604cfe3f2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7467347583069088186, guid: 75bb1be040fc69724abea71604cfe3f2, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7467347583069088186, guid: 75bb1be040fc69724abea71604cfe3f2, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7467347583069088186, guid: 75bb1be040fc69724abea71604cfe3f2, type: 3}
+      propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7507082171683201783, guid: 75bb1be040fc69724abea71604cfe3f2, type: 3}

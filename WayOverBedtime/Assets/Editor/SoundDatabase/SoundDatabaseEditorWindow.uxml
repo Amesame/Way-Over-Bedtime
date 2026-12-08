@@ -1,0 +1,106 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:Style src="SoundDatabaseEditorWindow.uss" />
+    <ui:VisualElement name="root" class="root">
+        <ui:VisualElement name="headerBar" class="header-bar">
+            <ui:VisualElement name="headerLeft" class="header-left">
+                <ui:Label name="windowTitle" text="Sound Database" class="window-title" />
+                <uie:ObjectField name="databaseField" class="database-field" />
+            </ui:VisualElement>
+            <ui:VisualElement name="headerActions" class="header-actions">
+                <ui:Button name="syncDefaultsButton" text="Sync Defaults" class="action-button" tooltip="Ensure all built-in game sound entries exist in the database without overwriting your edits." />
+                <ui:Button name="addSoundButton" text="+ Add Sound" class="action-button primary-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="filterBar" class="filter-bar">
+            <ui:VisualElement name="categoryTabs" class="category-tabs">
+                <ui:Button name="tabAll" text="All" class="category-tab category-tab-active" />
+                <ui:Button name="tabSfx" text="SFX" class="category-tab" />
+                <ui:Button name="tabMusic" text="Music" class="category-tab" />
+                <ui:Button name="tabAmbience" text="Ambience" class="category-tab" />
+                <ui:Button name="tabPhone" text="Phone" class="category-tab" />
+            </ui:VisualElement>
+            <ui:VisualElement name="searchContainer" class="search-container">
+                <uie:ToolbarSearchField name="searchField" class="search-field" />
+                <ui:Label name="countLabel" text="0 sounds" class="count-label" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="emptyDatabaseState" class="empty-database-state hidden">
+            <ui:Label text="No Sound Database Selected" class="empty-title" />
+            <ui:Label text="Create the default SoundDatabase asset in Assets/Resources/Audio/SoundDatabase.asset or assign an existing one above." class="empty-subtitle" />
+            <ui:Button name="createDatabaseButton" text="Create Default Sound Database" class="action-button primary-button" />
+        </ui:VisualElement>
+
+        <ui:TwoPaneSplitView name="splitView" fixed-pane-initial-dimension="290" orientation="Horizontal" class="split-view">
+            <ui:VisualElement name="leftPane" class="left-pane">
+                <ui:ListView name="soundList" class="sound-list" />
+                <ui:Label name="dropHint" text="Drag &amp; drop AudioClips here to add new sounds" class="drop-hint" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="rightPane" class="right-pane">
+                <ui:VisualElement name="noSelectionState" class="no-selection-state">
+                    <ui:Label text="Select a Sound" class="empty-title" />
+                    <ui:Label text="Pick a sound from the list on the left to swap its AudioClip, tune volume &amp; pitch, or add new scalable entries." class="empty-subtitle" />
+                </ui:VisualElement>
+
+                <ui:ScrollView name="detailsScroll" class="details-scroll hidden">
+                    <ui:VisualElement name="detailsHeader" class="details-header">
+                        <ui:VisualElement name="detailsTitleGroup" class="details-title-group">
+                            <ui:Label name="detailsCategoryBadge" text="SFX" class="category-badge badge-sfx" />
+                            <ui:Label name="detailsTitle" text="Sound Name" class="details-title" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="detailsActions" class="details-actions">
+                            <ui:Button name="duplicateButton" text="Duplicate" class="action-button" />
+                            <ui:Button name="deleteButton" text="Delete" class="action-button danger-button" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement name="identitySection" class="section-card">
+                        <ui:Label text="IDENTITY" class="section-title" />
+                        <ui:TextField name="idField" label="Sound ID" class="field-row" />
+                        <ui:Label name="idWarning" text="Sound ID must be unique and non-empty." class="warning-banner hidden" />
+                        <ui:TextField name="displayNameField" label="Display Name" class="field-row" />
+                        <ui:EnumField name="categoryField" label="Category" class="field-row" />
+                    </ui:VisualElement>
+
+                    <ui:VisualElement name="clipSection" class="section-card">
+                        <ui:Label text="AUDIO CLIP" class="section-title" />
+                        <uie:ObjectField name="clipField" label="Clip" class="field-row" />
+                        <ui:Label name="clipMetaLabel" text="No clip assigned" class="clip-meta" />
+                        <ui:VisualElement name="previewControls" class="preview-controls">
+                            <ui:Button name="playPreviewButton" text="Play Preview" class="action-button primary-button preview-button" />
+                            <ui:Button name="stopPreviewButton" text="Stop" class="action-button preview-button" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement name="playbackSection" class="section-card">
+                        <ui:Label text="PLAYBACK SETTINGS" class="section-title" />
+                        <ui:VisualElement class="slider-row">
+                            <ui:Slider name="volumeSlider" label="Volume" low-value="0" high-value="1" class="slider-control" />
+                            <ui:Label name="volumeValueLabel" text="100%" class="slider-value" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="slider-row">
+                            <ui:Slider name="pitchSlider" label="Pitch" low-value="0.5" high-value="2" class="slider-control" />
+                            <ui:Label name="pitchValueLabel" text="1.00" class="slider-value" />
+                        </ui:VisualElement>
+                        <ui:Toggle name="loopToggle" label="Loop" class="field-row" />
+                        <ui:Toggle name="randomizePitchToggle" label="Randomize Pitch" class="field-row" />
+                        <ui:VisualElement name="pitchVarianceRow" class="slider-row">
+                            <ui:Slider name="pitchVarianceSlider" label="Pitch Variance" low-value="0" high-value="0.5" class="slider-control" />
+                            <ui:Label name="pitchVarianceValueLabel" text="±0.10" class="slider-value" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement name="usageSection" class="section-card">
+                        <ui:Label text="PLAY FROM CODE" class="section-title" />
+                        <ui:VisualElement class="snippet-row">
+                            <ui:Label name="usageSnippetLabel" text="AudioManagerScript.Instance.Play(&quot;&quot;);" class="snippet-label" />
+                            <ui:Button name="copySnippetButton" text="Copy" class="action-button" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:ScrollView>
+            </ui:VisualElement>
+        </ui:TwoPaneSplitView>
+    </ui:VisualElement>
+</ui:UXML>

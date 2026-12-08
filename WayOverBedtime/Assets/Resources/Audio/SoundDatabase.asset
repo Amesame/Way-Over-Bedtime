@@ -1,0 +1,204 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d2605acabb3d4e438e86016c5b191e8, type: 3}
+  m_Name: SoundDatabase
+  m_EditorClassIdentifier: WayOverBedtime.Game::WayOverBedtime.Audio.SoundDatabase
+  sounds:
+  - id: NormalMusic
+    displayName: Normal Music
+    category: 1
+    clip: {fileID: 8300000, guid: 173ab2f0df8973e45ad019f686028cb0, type: 3}
+    volume: 1
+    pitch: 1
+    randomizePitch: 0
+    pitchVariance: 0
+    loop: 1
+  - id: MotherMusic
+    displayName: Mother Threat Music
+    category: 1
+    clip: {fileID: 8300000, guid: c31677a0d47a25141a608b0aed32fe5a, type: 3}
+    volume: 1
+    pitch: 1
+    randomizePitch: 0
+    pitchVariance: 0
+    loop: 1
+  - id: FatherMusic
+    displayName: Father Threat Music
+    category: 1
+    clip: {fileID: 8300000, guid: c31677a0d47a25141a608b0aed32fe5a, type: 3}
+    volume: 1
+    pitch: 1
+    randomizePitch: 0
+    pitchVariance: 0
+    loop: 1
+  - id: ShadowMusic
+    displayName: Shadow Threat Music
+    category: 1
+    clip: {fileID: 8300000, guid: 64ad314be56c67143a788e3c9e29d3fc, type: 3}
+    volume: 1
+    pitch: 1
+    randomizePitch: 0
+    pitchVariance: 0
+    loop: 1
+  - id: Ambience1
+    displayName: Room Ambience 1 (Vent)
+    category: 2
+    clip: {fileID: 8300000, guid: 3eba8533008d58f4d9fa074763893b80, type: 3}
+    volume: 1
+    pitch: 1
+    randomizePitch: 0
+    pitchVariance: 0
+    loop: 1
+  - id: Ambience2
+    displayName: Room Ambience 2 (Clock)
+    category: 2
+    clip: {fileID: 8300000, guid: 784837c593de3614982bc9716481378e, type: 3}
+    volume: 1
+    pitch: 1
+    randomizePitch: 0
+    pitchVariance: 0
+    loop: 1
+  - id: PhonePowerToggle
+    displayName: Phone Minigame Audio
+    category: 3
+    clip: {fileID: 8300000, guid: 88c65a6ee3d07114c8b2730baf355fae, type: 3}
+    volume: 1
+    pitch: 1
+    randomizePitch: 0
+    pitchVariance: 0
+    loop: 1
+  - id: PhoneToggle
+    displayName: Phone Toggle
+    category: 0
+    clip: {fileID: 8300000, guid: ba19183bf63de3d46b5e4830a39f09bb, type: 3}
+    volume: 1
+    pitch: 1
+    randomizePitch: 1
+    pitchVariance: 0.1
+    loop: 0
+  - id: ParentFootsteps
+    displayName: Parent Footsteps
+    category: 0
+    clip: {fileID: 8300000, guid: 56fb0e77f10fb9c4f9618175955451b3, type: 3}
+    volume: 1
+    pitch: 1
+    randomizePitch: 1
+    pitchVariance: 0.1
+    loop: 0
+  - id: ParentRunningFootsteps
+    displayName: Parent Running Footsteps
+    category: 0
+    clip: {fileID: 8300000, guid: 5fe084b9e22f0904fb06f19904de78ea, type: 3}
+    volume: 1
+    pitch: 1
+    randomizePitch: 1
+    pitchVariance: 0.1
+    loop: 0
+  - id: ParentCheck
+    displayName: Parent Door Check
+    category: 0
+    clip: {fileID: 8300000, guid: c361ecaf66d573f468fcc22063ba27a5, type: 3}
+    volume: 1
+    pitch: 1
+    randomizePitch: 1
+    pitchVariance: 0.1
+    loop: 0
+  - id: ParentBreathe
+    displayName: Parent Breathe
+    category: 0
+    clip: {fileID: 8300000, guid: cf36d61679aadde4084497660dd4f448, type: 3}
+    volume: 1
+    pitch: 1
+    randomizePitch: 1
+    pitchVariance: 0.1
+    loop: 0
+  - id: ParentLeave
+    displayName: Parent Leave
+    category: 0
+    clip: {fileID: 8300000, guid: b0c5cc561002c5945a58e4ec2f4ca8b8, type: 3}
+    volume: 1
+    pitch: 1
+    randomizePitch: 1
+    pitchVariance: 0.1
+    loop: 0
+  - id: Breathe1
+    displayName: Player Close Eyes Breathe
+    category: 0
+    clip: {fileID: 8300000, guid: aab9d6ecc37afc04483a0f98125df80e, type: 3}
+    volume: 1
+    pitch: 1
+    randomizePitch: 1
+    pitchVariance: 0.1
+    loop: 0
+  - id: Breathe2
+    displayName: Player Open Eyes Breathe
+    category: 0
+    clip: {fileID: 8300000, guid: 3f41fafbdca78944a92a589206bbe3ae, type: 3}
+    volume: 1
+    pitch: 1
+    randomizePitch: 1
+    pitchVariance: 0.1
+    loop: 0
+  - id: JumpScare
+    displayName: Jump Scare
+    category: 0
+    clip: {fileID: 8300000, guid: 001cdeb84bc2bcf4899f11cf89ecd95f, type: 3}
+    volume: 1
+    pitch: 1
+    randomizePitch: 0
+    pitchVariance: 0
+    loop: 0
+  - id: MotherJumpScare
+    displayName: Mother Jump Scare
+    category: 0
+    clip: {fileID: 8300000, guid: 001cdeb84bc2bcf4899f11cf89ecd95f, type: 3}
+    volume: 1
+    pitch: 1
+    randomizePitch: 0
+    pitchVariance: 0
+    loop: 0
+  - id: FatherJumpScare
+    displayName: Father Jump Scare
+    category: 0
+    clip: {fileID: 8300000, guid: 001cdeb84bc2bcf4899f11cf89ecd95f, type: 3}
+    volume: 1
+    pitch: 1
+    randomizePitch: 0
+    pitchVariance: 0
+    loop: 0
+  - id: ShadowJumpScare
+    displayName: Shadow Jump Scare
+    category: 0
+    clip: {fileID: 8300000, guid: 17e1df3efb23dd841aed7d91b52e0140, type: 3}
+    volume: 1
+    pitch: 1
+    randomizePitch: 0
+    pitchVariance: 0
+    loop: 0
+  - id: PandaJumpScare
+    displayName: Panda Jump Scare
+    category: 0
+    clip: {fileID: 8300000, guid: 17e1df3efb23dd841aed7d91b52e0140, type: 3}
+    volume: 1
+    pitch: 1
+    randomizePitch: 0
+    pitchVariance: 0.5
+    loop: 1
+  - id: UiMusic
+    displayName: UI / Menu Music
+    category: 1
+    clip: {fileID: 8300000, guid: 976d2dd205c7d384b93b37aef0985d64, type: 3}
+    volume: 1
+    pitch: 1
+    randomizePitch: 0
+    pitchVariance: 0
+    loop: 1

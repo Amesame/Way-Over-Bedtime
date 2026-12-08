@@ -1,4 +1,5 @@
 using UnityEngine;
+using WayOverBedtime.Audio;
 
 public class PlayerScript : MonoBehaviour
 {
@@ -109,7 +110,7 @@ public class PlayerScript : MonoBehaviour
             {
                 playerVisual.SetPhone(true);
             }
-            AudioManagerScript.Instance.PlaySFX(AudioManagerScript.Instance.phoneToggleClip);
+            AudioManagerScript.Instance.PlaySFX(SoundIds.PhoneToggle);
         }
 
         if (!isPhoneOn && !pendingPhonePowerOn)
@@ -131,7 +132,7 @@ public class PlayerScript : MonoBehaviour
             {
                 playerVisual.SetPhone(false);
             }
-            AudioManagerScript.Instance.PlaySFX(AudioManagerScript.Instance.phoneToggleClip);
+            AudioManagerScript.Instance.PlaySFX(SoundIds.PhoneToggle);
         }
 
         if (isPhoneOn)
@@ -157,7 +158,7 @@ public class PlayerScript : MonoBehaviour
             {
                 playerVisual.SetPhonePower(true);
             }
-            AudioManagerScript.Instance.PlayPhoneAudio(AudioManagerScript.Instance.phonePowerToggleClip);
+            AudioManagerScript.Instance.PlayPhoneAudio(SoundIds.PhonePowerToggle);
         }
     }
 
@@ -174,7 +175,7 @@ public class PlayerScript : MonoBehaviour
 
         if (isPhoneOn)
         {
-            AudioManagerScript.Instance.PlayPhoneAudio(AudioManagerScript.Instance.phonePowerToggleClip);
+            AudioManagerScript.Instance.PlayPhoneAudio(SoundIds.PhonePowerToggle);
         } else
         {
             AudioManagerScript.Instance.PausePhoneAudio();
