@@ -38,6 +38,17 @@ public class MinigameHostFreezeTests
         yield return WaitForPhoneOn(player);
         yield return new WaitForSeconds(0.3f);
         Assert.Greater(host.Model.SimulationTime, before);
+
+        float beforeEyesClosed = host.Model.SimulationTime;
+        player.SetEyesOpenValue(0f);
+        yield return new WaitForSeconds(0.2f);
+        Assert.Greater(host.Model.SimulationTime, beforeEyesClosed, "JumpingPanda should keep running when eyes are closed while phone is on");
+
+        player.SetEyesOpenValue(1f);
+        float beforeInspection = host.Model.SimulationTime;
+        NightController.Instance.SetPhase(WayOverBedtime.Core.NightPhase.Inspection);
+        yield return new WaitForSeconds(0.2f);
+        Assert.Greater(host.Model.SimulationTime, beforeInspection, "JumpingPanda should keep running during enemy inspection while phone is on");
     }
 
     [UnityTest]
@@ -72,6 +83,17 @@ public class MinigameHostFreezeTests
         yield return WaitForPhoneOn(player);
         yield return new WaitForSeconds(0.3f);
         Assert.Greater(host.Model.SimulationTime, before);
+
+        float beforeEyesClosed = host.Model.SimulationTime;
+        player.SetEyesOpenValue(0f);
+        yield return new WaitForSeconds(0.2f);
+        Assert.Greater(host.Model.SimulationTime, beforeEyesClosed, "LaneRunner should keep running when eyes are closed while phone is on");
+
+        player.SetEyesOpenValue(1f);
+        float beforeInspection = host.Model.SimulationTime;
+        NightController.Instance.SetPhase(WayOverBedtime.Core.NightPhase.Inspection);
+        yield return new WaitForSeconds(0.2f);
+        Assert.Greater(host.Model.SimulationTime, beforeInspection, "LaneRunner should keep running during enemy inspection while phone is on");
     }
 
     private static IEnumerator WaitForPhoneOn(PlayerScript player, float timeout = 3f)

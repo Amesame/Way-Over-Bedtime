@@ -35,7 +35,7 @@ public sealed class NightController : MonoBehaviour
     public MinigameId Minigame => minigame;
     public float ActiveElapsed => clock.ActiveElapsed;
     public bool IsTerminal => resultCommitted || Phase == NightPhase.Victory || Phase == NightPhase.Defeat;
-    public bool CanAcceptMinigameTap => !IsTerminal && (Phase == NightPhase.Playing || Phase == NightPhase.MusicLeadIn);
+    public bool CanAcceptMinigameTap => !IsTerminal && !IsPaused && Phase != NightPhase.Menu;
     public bool IsPaused => Phase == NightPhase.Paused || Phase == NightPhase.Preparation;
 
     private void Awake()

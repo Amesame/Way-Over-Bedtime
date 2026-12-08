@@ -3,8 +3,8 @@ using WayOverBedtime.Core;
 
 /// <summary>
 /// Night 2 presentation adapter for the Jumping Panda rule model.
-/// The model ticks only while the phone is out, eyes are open and the run phase
-/// is Playing or MusicLeadIn; hidden/paused/threat states freeze the same state.
+/// The model ticks whenever the run is active and the in-game phone is powered on;
+/// powering off/hiding the phone pauses it, while closing eyes or enemy checks do not.
 /// </summary>
 public sealed class JumpingPandaHost : MonoBehaviour
 {
@@ -56,9 +56,9 @@ public sealed class JumpingPandaHost : MonoBehaviour
         }
 
         bool acceptsSimulation = !night.IsTerminal
-            && (night.Phase == NightPhase.Playing || night.Phase == NightPhase.MusicLeadIn)
-            && player.IsPhoneOn()
-            && player.GetEyesOpenValue() > 0.1f;
+            && !night.IsPaused
+            && night.Phase != NightPhase.Menu
+            && player.IsPhoneOn();
 
         if (acceptsSimulation)
         {

@@ -2,8 +2,9 @@ using UnityEngine;
 using WayOverBedtime.Core;
 
 /// <summary>
-/// Night 3 presentation adapter for the lane-v1 rule model. The model only
-/// advances while the phone is out, eyes are open and no threat/pause is active.
+/// Night 3 presentation adapter for the lane-v1 rule model.
+/// The model ticks whenever the run is active and the in-game phone is powered on;
+/// powering off/hiding the phone pauses it, while closing eyes or enemy checks do not.
 /// </summary>
 public sealed class LaneRunnerHost : MonoBehaviour
 {
@@ -50,9 +51,9 @@ public sealed class LaneRunnerHost : MonoBehaviour
         }
 
         bool acceptsSimulation = !night.IsTerminal
-            && (night.Phase == NightPhase.Playing || night.Phase == NightPhase.MusicLeadIn)
-            && player.IsPhoneOn()
-            && player.GetEyesOpenValue() > 0.1f;
+            && !night.IsPaused
+            && night.Phase != NightPhase.Menu
+            && player.IsPhoneOn();
 
         if (acceptsSimulation)
         {
