@@ -23,6 +23,7 @@ public class AudioManagerScript : MonoBehaviour
     public AudioClip phoneToggleClip;
     public AudioClip phonePowerToggleClip;
     public AudioClip parentFootstepsClip;
+    public AudioClip parentRunningFootstepsClip;
     public AudioClip parentCheckClip;
     public AudioClip parentBreatheClip;
     public AudioClip parentLeaveClip;
@@ -42,6 +43,7 @@ public class AudioManagerScript : MonoBehaviour
 
     public AudioSource EnemySource => musicSource;
     public AudioSource PhoneSource => phoneAudioSource;
+    public event System.Action<AudioClip> SfxPlayed;
 
     private void Awake()
     {
@@ -239,6 +241,7 @@ public class AudioManagerScript : MonoBehaviour
 
         sfxSource.pitch = clip != jumpScareClip ? Random.Range(0.9f, 1.1f) : 1f;
         sfxSource.PlayOneShot(clip);
+        SfxPlayed?.Invoke(clip);
     }
 
     public void JumpScare()

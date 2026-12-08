@@ -492,6 +492,7 @@ public static class UiRedesignBuilder
         {
             audio.normalMusic=AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/UI/Audio/Normal.wav"); audio.motherMusic=AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/UI/Audio/Mother.wav");
             audio.fatherMusic=AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/UI/Audio/Father.wav"); audio.shadowMusic=AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/UI/Audio/Shadow.wav");
+            audio.parentRunningFootstepsClip=AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/Horror SFX Free/Character/Footsteps_ running.wav");
         }
         Ensure<GameplayViewport>(Camera.main.gameObject);
         var parent=UnityEngine.Object.FindFirstObjectByType<ParentVisualScript>(); if(parent!=null) foreach(var renderer in parent.GetComponentsInChildren<SpriteRenderer>(true)) renderer.enabled=false;

@@ -211,11 +211,12 @@ public sealed class ThreatDirector : MonoBehaviour
         if (audio != null)
         {
             audio.PlaySFX(audio.parentLeaveClip);
+            audio.PlaySFX(audio.parentRunningFootstepsClip);
         }
 
-        yield return StartCoroutine(SafetyPhase(fakeDepartureSeconds));
+        yield return StartCoroutine(WaitEncounterDuration(fakeDepartureSeconds));
         while (night.IsPaused && !night.IsTerminal) yield return null;
-        if (!phaseSafe)
+        if (night.IsTerminal)
         {
             encounterSurvived = false;
             yield break;
@@ -230,6 +231,18 @@ public sealed class ThreatDirector : MonoBehaviour
         if (audio != null)
         {
             audio.PlaySFX(audio.parentCheckClip);
+        }
+
+        yield return new WaitForSeconds(checkDelaySeconds);
+        while (night.IsPaused && !night.IsTerminal) yield return null;
+        if (night.IsTerminal)
+        {
+            encounterSurvived = false;
+            yield break;
+        }
+
+        if (audio != null)
+        {
             audio.PlaySFX(audio.parentBreatheClip);
         }
 
@@ -273,6 +286,27 @@ public sealed class ThreatDirector : MonoBehaviour
         }
 
         encounterSurvived = false;
+    }
+
+    private IEnumerator WaitEncounterDuration(float duration)
+    {
+        float elapsed = 0f;
+        while (elapsed < duration || (NightController.Instance != null && NightController.Instance.IsPaused))
+        {
+            if (NightController.Instance == null || NightController.Instance.IsTerminal)
+            {
+                yield break;
+            }
+
+            if (NightController.Instance.IsPaused || NightController.Instance.Phase == NightPhase.Menu)
+            {
+                yield return null;
+                continue;
+            }
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
     }
 
     private IEnumerator SafetyPhase(float duration)

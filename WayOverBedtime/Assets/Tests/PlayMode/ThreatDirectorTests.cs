@@ -332,6 +332,88 @@ public class ThreatDirectorTests
         Assert.AreEqual(NightPhase.Defeat, night.Phase);
     }
 
+    [UnityTest]
+    public IEnumerator FatherEncounter_PlaysFootstepsBetweenChecksAndAllowsOpeningEyesDuringFakeDeparture()
+    {
+        SceneManager.LoadScene("Night2Scene");
+        yield return null;
+        yield return null;
+        var guidance = Object.FindFirstObjectByType<NightBriefingPresenter>();
+        guidance.CloseHelp();
+        guidance.briefing.primary.onClick.Invoke();
+        while (NightController.Instance.Phase == NightPhase.Preparation) yield return null;
+
+        NightController night = NightController.Instance;
+        ThreatDirector threat = ThreatDirector.Instance;
+        PlayerScript player = PlayerScript.Instance;
+        AudioManagerScript audio = AudioManagerScript.Instance;
+        Assert.IsNotNull(night);
+        Assert.IsNotNull(threat);
+        Assert.IsNotNull(player);
+        Assert.IsNotNull(audio);
+        Assert.IsNotNull(audio.parentRunningFootstepsClip);
+
+        bool playedFootstepsDuringFakeDeparture = false;
+        void OnSfxPlayed(AudioClip clip)
+        {
+            if (night.Phase == NightPhase.FakeDeparture && clip == audio.parentRunningFootstepsClip)
+            {
+                playedFootstepsDuringFakeDeparture = true;
+            }
+        }
+
+        audio.SfxPlayed += OnSfxPlayed;
+        try
+        {
+            player.SetEyesOpenValue(0f);
+            player.PutPhoneAway();
+            SetField(threat, "leadInSeconds", 0.02f);
+            SetField(threat, "checkDelaySeconds", 0.15f);
+            SetField(threat, "inspectionSeconds", 0.1f);
+            SetField(threat, "fakeDepartureSeconds", 0.25f);
+            SetField(threat, "recheckSeconds", 0.1f);
+
+            StartEncounter(threat, ThreatKind.Father);
+
+            float deadline = Time.realtimeSinceStartup + 3f;
+            while (night.Phase != NightPhase.FakeDeparture && Time.realtimeSinceStartup < deadline)
+            {
+                yield return null;
+            }
+
+            Assert.AreEqual(NightPhase.FakeDeparture, night.Phase);
+            Assert.IsTrue(playedFootstepsDuringFakeDeparture, "Expected footsteps SFX to play between Father's fake check and real recheck.");
+
+            // Open eyes in the middle between the two checks.
+            player.SetEyesOpenValue(1f);
+            yield return new WaitForSeconds(0.15f);
+            Assert.IsFalse(night.IsTerminal, "Opening eyes during Father's fake departure must not defeat the player.");
+
+            // Close eyes again before recheck safety evaluation completes.
+            while (night.Phase != NightPhase.Recheck && Time.realtimeSinceStartup < deadline)
+            {
+                yield return null;
+            }
+
+            Assert.AreEqual(NightPhase.Recheck, night.Phase);
+            Assert.IsFalse(night.IsTerminal, "Player should have checkDelaySeconds to close eyes when Father rechecks.");
+            player.SetEyesOpenValue(0f);
+
+            while (threat.IsEncounterActive && Time.realtimeSinceStartup < deadline)
+            {
+                yield return null;
+            }
+
+            Assert.IsFalse(threat.IsEncounterActive);
+            Assert.IsFalse(night.IsTerminal, "Player who opened eyes during fake departure and closed them for recheck should survive.");
+            Assert.AreEqual(NightPhase.Playing, night.Phase);
+        }
+        finally
+        {
+            audio.SfxPlayed -= OnSfxPlayed;
+        }
+    }
+
     private static void SetVisualField(ParentVisualScript visual, string name, float value)
     {
         FieldInfo field = typeof(ParentVisualScript).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic);
