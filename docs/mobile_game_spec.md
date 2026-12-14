@@ -32,7 +32,7 @@ Jumping Panda and Lane Runner advance while powered, including during threats an
 | Father | 4 s cue, 1.4 s entry delay, 5 s inspection, 2 s false departure with running footsteps, 1.4 s return delay and 3 s recheck. | Hide the phone and close both eyes for both checks. Opening the eyes during the false departure is safe. |
 | Shadow | Night 3 only: 4 s music lead-in, then a 6 s defence window. | Phone hidden, eyes open; hold Flashlight continuously for 2 s within defence. |
 
-Music identifies each threat. Parent footsteps accompany the cue. There is no threat banner, countdown, warning flash, vibration pulse or checking/safe text. Mother uses a low repeated motif, Father an unresolved lower motif, and Shadow a rising dissonant motif. Normal music resumes only after the whole encounter. Father always makes one false departure; his motif continues through it and the recheck. The timings are design choices, not measured balance.
+Music distinguishes parents from Shadow. Parent footsteps accompany the cue. There is no threat banner, countdown, warning flash, vibration pulse or checking/safe text. Mother and Father share one warning clip with independent levels. Shadow has its own track. Normal music returns after a parent encounter and continues under Shadow music. Father makes one false departure with running footsteps before his recheck.
 
 Enemy music continues with the phone hidden or eyes closed; only minigame audio follows the phone. Sound is required, stated in setup/tutorial/settings. Silent play has no equivalent threat cue.
 

@@ -37,7 +37,10 @@ public class MetaMenuTests
                 foreach (var entry in menu.view.campaignViews) Assert.AreEqual("Available", entry.state.text);
                 menu.ShowChooseNight();
                 menu.view.chapterActions[night - 1].onClick.Invoke();
-                yield return new WaitForSecondsRealtime(.7f);
+                float deadline = Time.realtimeSinceStartup + 15f;
+                while (UiSceneTransition.IsLoading && Time.realtimeSinceStartup < deadline) yield return null;
+                Assert.IsFalse(UiSceneTransition.IsLoading, "Timed out loading night " + night);
+                yield return null;
                 Assert.AreEqual(UiSessionContext.SceneForNight(night), SceneManager.GetActiveScene().name);
                 Assert.IsTrue(Object.FindFirstObjectByType<NightBriefingPresenter>().briefing.gameObject.activeInHierarchy);
                 store.LoadProgress(out var progress);
