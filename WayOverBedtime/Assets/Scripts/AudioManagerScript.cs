@@ -52,6 +52,8 @@ public class AudioManagerScript : MonoBehaviour
     private PreferencesData mix = new PreferencesData();
     private float musicVolume = 1f;
     private float effectsVolume = 1f;
+    // Two sound IDs may share a clip but still have independent player settings.
+    private string currentMusicId;
     private float currentMusicEntryVolume = 1f;
     private float currentShadowEntryVolume = 1f;
     private float currentPhoneEntryVolume = 1f;
@@ -325,7 +327,9 @@ public class AudioManagerScript : MonoBehaviour
     {
         var clip = musicSource.clip;
         float gain = 1f;
-        if (clip != null && clip == motherMusic) gain = mix.soundMix[(int)MixChannel.Mother];
+        if (currentMusicId == SoundIds.MotherMusic) gain = mix.soundMix[(int)MixChannel.Mother];
+        else if (currentMusicId == SoundIds.FatherMusic) gain = mix.soundMix[(int)MixChannel.Father];
+        else if (clip != null && clip == motherMusic) gain = mix.soundMix[(int)MixChannel.Mother];
         else if (clip != null && clip == fatherMusic) gain = mix.soundMix[(int)MixChannel.Father];
         else if (clip != null && clip == shadowMusic) gain = mix.soundMix[(int)MixChannel.Shadow];
         musicSource.volume = musicVolume * gain * currentMusicEntryVolume;
@@ -473,6 +477,7 @@ public class AudioManagerScript : MonoBehaviour
 
         StopShadowMusic();
         currentMusicEntryVolume = Mathf.Clamp01(entry.volume);
+        currentMusicId = entry.id;
         musicSource.clip = entry.clip;
         musicSource.pitch = entry.ResolvePitch();
         musicSource.loop = entry.loop;
@@ -500,6 +505,7 @@ public class AudioManagerScript : MonoBehaviour
 
         StopShadowMusic();
         currentMusicEntryVolume = 1f;
+        currentMusicId = null;
         musicSource.clip = clip;
         musicSource.pitch = 1f;
         UpdateCueVolume();
@@ -585,6 +591,7 @@ public class AudioManagerScript : MonoBehaviour
 
         SoundEntry entry = GetSound(SoundIds.NormalMusic);
         currentMusicEntryVolume = entry != null ? Mathf.Clamp01(entry.volume) : 1f;
+        currentMusicId = SoundIds.NormalMusic;
         musicSource.clip = entry != null && entry.clip != null ? entry.clip : normal;
         musicSource.pitch = entry != null ? entry.ResolvePitch() : 1f;
         musicSource.loop = entry != null ? entry.loop : true;

@@ -16,9 +16,12 @@ public class GuidancePointerTests : UiPointerFixture
         {
             store.SavePreferences(new PreferencesData());
             SceneManager.LoadScene("TitleScene");
+            yield return null;
             yield return new WaitForSecondsRealtime(.5f);
-            yield return Tap(Object.FindFirstObjectByType<MetaMenuController>().view.play, true);
-            yield return new WaitForSecondsRealtime(.8f);
+            var menu = Object.FindFirstObjectByType<MetaMenuController>();
+            yield return Tap(menu.view.choose, true);
+            yield return Tap(menu.view.chapterActions[0], true);
+            yield return WaitForSceneTransition();
             var guide = Object.FindFirstObjectByType<NightBriefingPresenter>();
             Assert.IsTrue(guide.help.gameObject.activeInHierarchy);
             Assert.IsFalse(guide.briefing.gameObject.activeInHierarchy);
@@ -29,13 +32,8 @@ public class GuidancePointerTests : UiPointerFixture
             yield return Tap(guide.briefing.secondary, true);
             yield return Tap(guide.help.primary, true);
             Assert.AreEqual("Pretend to be asleep", guide.help.title.text);
-            yield return Tap(guide.musicExamples[1], true);
-            var audio = guide.GetComponent<AudioSource>();
-            Assert.AreSame(guide.motifs[1], audio.clip);
-            yield return Tap(guide.musicExamples[1], true);
-            Assert.IsFalse(audio.isPlaying);
-            yield return Tap(guide.musicExamples[2], true);
-            Assert.AreSame(guide.motifs[2], audio.clip);
+            foreach (var example in guide.musicExamples)
+                if (example != null) Assert.IsFalse(example.gameObject.activeInHierarchy);
             yield return Tap(guide.help.back, true);
             Assert.AreEqual("The forbidden phone", guide.help.title.text);
             yield return Tap(guide.help.primary, true);
@@ -69,6 +67,7 @@ public class GuidancePointerTests : UiPointerFixture
             store.SaveProgress(new ProgressData { unlockedNight = 3, completedNightIds = new[] { 1, 2 } });
             store.SavePreferences(new PreferencesData { tutorialSeen = true });
             SceneManager.LoadScene("TitleScene");
+            yield return null;
             yield return new WaitForSecondsRealtime(.5f);
             var menu = Object.FindFirstObjectByType<MetaMenuController>();
             yield return Tap(menu.view.choose, true);
@@ -77,7 +76,7 @@ public class GuidancePointerTests : UiPointerFixture
                 menu = Object.FindFirstObjectByType<MetaMenuController>();
                 Assert.IsTrue(menu.ChooseNightVisible);
                 yield return Tap(menu.view.chapterActions[night - 1], true);
-                yield return new WaitForSecondsRealtime(.7f);
+                yield return WaitForSceneTransition();
                 Assert.AreEqual(UiSessionContext.SceneForNight(night), SceneManager.GetActiveScene().name);
                 var guide = Object.FindFirstObjectByType<NightBriefingPresenter>();
                 yield return Tap(guide.briefing.secondary, true);
@@ -88,7 +87,7 @@ public class GuidancePointerTests : UiPointerFixture
                 Assert.IsTrue(guide.briefing.gameObject.activeInHierarchy);
                 Assert.AreEqual(NightPhase.Menu, NightController.Instance.Phase);
                 yield return Tap(guide.briefing.back, true);
-                yield return new WaitForSecondsRealtime(.7f);
+                yield return WaitForSceneTransition();
             }
             Assert.IsTrue(Object.FindFirstObjectByType<MetaMenuController>().ChooseNightVisible);
         }
@@ -102,6 +101,7 @@ public class GuidancePointerTests : UiPointerFixture
     [UnityTest] public IEnumerator HomeAndDefeatRestoreTheirOwningPage()
     {
         SceneManager.LoadScene("TitleScene");
+        yield return null;
         yield return new WaitForSecondsRealtime(.4f);
         var menu = Object.FindFirstObjectByType<MetaMenuController>();
         yield return Tap(menu.view.helpAction);
@@ -112,13 +112,14 @@ public class GuidancePointerTests : UiPointerFixture
         {
             UiSessionContext.Result = new RunUiSummary { night = 1, defeatCause = DefeatCause.Mother, saveOutcome = SaveStatus.Saved };
             SceneManager.LoadScene("DeathScene");
+            yield return null;
             yield return new WaitForSecondsRealtime(.4f);
             var result = Object.FindFirstObjectByType<RunResultPresenter>();
             yield return Tap(result.help);
             yield return Tap(result.guidance.help.back);
             Assert.IsTrue(result.view.gameObject.activeInHierarchy);
             yield return Tap(result.view.primary);
-            yield return new WaitForSecondsRealtime(.6f);
+            yield return WaitForSceneTransition();
             Assert.AreEqual("GameScene", SceneManager.GetActiveScene().name);
         }
         finally { UiSessionContext.Result = prior; }

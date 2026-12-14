@@ -58,8 +58,7 @@ public sealed class RunResultPresenter : MonoBehaviour
         string outcome = "Progress saved";
         if (saved && run.victory)
         {
-            outcome = run.newlyUnlockedNight > 0 ? "Night " + run.newlyUnlockedNight + " unlocked"
-                : run.replayedClear ? "Replay saved" : run.night == 3 ? "Campaign complete" : "Chapter cleared";
+            outcome = run.replayedClear ? "Replay saved" : run.campaignComplete ? "Campaign complete" : "Chapter cleared";
         }
         view.status.text = !valid ? "" : saved ? outcome
             : run.saveOutcome == SaveStatus.FutureSchemaPreserved ? "Newer save preserved" : "Progress not saved";

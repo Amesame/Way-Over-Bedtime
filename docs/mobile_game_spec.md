@@ -1,6 +1,6 @@
 # Way Over Bedtime - Game Specification
 
-Version 1.2, 26 November 2026. The report adds UI, architecture, API and acceptance detail. The three minigames retain `standard-v4` rules. Unity gameplay, the illustrated UI, local storage and the guest API are implemented; device acceptance remains pending. **Free selection of all three nights is approved here but is not yet implemented in the Unity selector or legacy browser walkthrough.** See the [development plan](development-plan.md) for recorded progress.
+14 December 2026. The Unity client uses `standard-v4`. Choose **Nights** on Home to start any night offline. Older builds and the browser walkthrough may still show locked chapters.
 
 ## 1. Campaign
 
@@ -9,30 +9,30 @@ A child secretly plays on a phone after bedtime. Complete the minigame while res
 | Night | Minigame and victory | Enemies |
 |---|---|---|
 | 1 | Fight Panda: 60 HP, 1 damage per valid tap, at least 1 s between hits; win at 0 HP. | Mother |
-| 2 | Jumping Panda: tap to jump over obstacles; each passed obstacle adds exactly 1 point; win at 100. Collision loses the night. | Mother + Father |
+| 2 | Jumping Panda: tap to jump over obstacles; each passed obstacle adds exactly 1 point; win at 50. Collision loses the night. | Mother + Father |
 | 3 | Panda Lane Runner: tap left/right to change lanes; pass 50 obstacle rows for 50 points. Collision loses the night. | Mother + Father + Shadow |
 
 ## 2. Controls and minigame rules
 
-- Swipe up/down by at least 48 dp to reveal/hide the phone. Swipes start in the right or lower half of the display; a swipe never becomes a tap.
+- Swipe vertically by at least 48 dp to reveal or hide the phone. Start in the right or lower half or on the phone. A held phone can be lowered from anywhere.
 - Hold at least two fingers anywhere to close the eyes. The second contact cancels any single-finger action; start a fresh touch afterwards.
 - A released tap with travel below 48 dp acts only inside the selected phone game, while the phone is visible, eyes open and play is running. Other movement is discarded.
-- Jumping Panda auto-runs a fixed course: obstacle crossings every 2 s of minigame time, first at 2 s; a jump lasts 0.8 s. Accept jumps only on the ground; no queued or double jumps. Actual hitboxes determine collision. Each obstacle can score once, after passing safely.
+- Jumping Panda auto-runs a fixed course: obstacle crossings every 2 s of minigame time, first at 2 s; a jump lasts 0.8 s. Accept jumps only on the ground; no queued or double jumps. At each crossing the jump must be 0.2 to 0.6 s old, inclusive. Each obstacle can score once, after passing safely.
 - Panda Lane Runner auto-runs in three lanes and starts in the centre. Inside-phone left/right tap targets move one lane; outward taps at an edge do nothing. No queued movement, jumping, sliding, power-ups or speed increase.
 - Fixed course `lane-v1` passes one obstacle row every 3 s of minigame time, first at 3 s. Exactly one lane is blocked, repeating left, centre, right; two lanes stay open. Current-lane hitbox overlap loses; safely passing each row scores 1 once. At 50 points, win. These initial settings need playtesting.
 - UI buttons own their contacts and cannot also create a game tap or swipe. Flashlight uses a separate held contact.
 
-Minigame motion, cooldown and input freeze while the phone is hidden, eyes are closed, during inspections/Father's false departure/Shadow defence, pause or preparation. Restore the same state; hiding cannot pass an obstacle or add points. Visible-phone play remains allowed during the music lead-in. Threat clocks and active elapsed time still advance during hidden-phone Playing.
+Jumping Panda and Lane Runner advance while powered, including during threats and with closed eyes. Taps require open eyes. Hiding cuts power and freezes the course. The attack cooldown continues while hidden. Pause and preparation freeze simulation. The run clock includes hidden time and encounters.
 
 ## 3. Bedroom threats
 
 | Enemy | Encounter | Required response |
 |---|---|---|
-| Mother | 4 s music lead-in, then 5 s inspection. | Phone hidden and at least two fingers held for every inspection frame. |
-| Father | 4 s music lead-in, 5 s inspection, 1 s fake departure, then immediate 3 s recheck with no new lead-in. | Keep the phone hidden and two fingers held throughout inspection, false departure and recheck. |
+| Mother | 4 s music lead-in, 1.4 s entry delay, then 5 s inspection. | Phone hidden and at least two fingers held for every inspection frame. |
+| Father | 4 s cue, 1.4 s entry delay, 5 s inspection, 2 s false departure with running footsteps, 1.4 s return delay and 3 s recheck. | Hide the phone and close both eyes for both checks. Opening the eyes during the false departure is safe. |
 | Shadow | Night 3 only: 4 s music lead-in, then a 6 s defence window. | Phone hidden, eyes open; hold Flashlight continuously for 2 s within defence. |
 
-Music is the only anticipatory cue: no threat banner, countdown, warning flash, vibration pulse or checking/safe text. Mother uses a low repeated motif, Father an unresolved lower motif, and Shadow a rising dissonant motif. Normal music resumes only after the whole encounter. Father always makes one false departure; his motif continues through it and the recheck. The timings are design choices, not measured balance.
+Music distinguishes parents from Shadow. Parent footsteps accompany the cue. There is no threat banner, countdown, warning flash, vibration pulse or checking/safe text. Mother and Father share one warning clip with independent levels. Shadow has its own track. Normal music returns after a parent encounter and continues under Shadow music. Father makes one false departure with running footsteps before his recheck.
 
 Enemy music continues with the phone hidden or eyes closed; only minigame audio follows the phone. Sound is required, stated in setup/tutorial/settings. Silent play has no equivalent threat cue.
 
@@ -52,10 +52,10 @@ Elapsed time includes music lead-ins, inspections, false departure/recheck and d
 
 Fresh, recovered and legacy profiles must allow all three valid night IDs. The legacy `unlockedNight` field may remain readable for compatibility but must not gate access in the revised implementation. Resetting progress must not lock a night.
 
-The campaign works offline. A guest nickname and explicit Submit action can upload a Standard victory. Rank active elapsed time within one night and rules version; older results cannot enter `standard-v4` boards. Retry uses the same run ID. Validate the matching minigame and objective, not a global 60-hit rule. Client-reported results are not cheat-proof. Guest deletion affects remote scores, not campaign progress.
+The campaign works offline. A guest nickname and explicit Submit action can upload a Standard victory. Rank active elapsed time within one night and rules version; older results cannot enter `standard-v4` boards. Retry uses the same run ID. Validate the matching minigame and objective, not a global 60-hit rule. Client-reported results are not cheat-proof. Guest deletion affects remote scores, not campaign progress. The Night 2 API validator still expects 100 obstacles. A local win at 50 is rejected with HTTP 422 and remains saved on the device.
 
 ## 5. Scope and delivery
 
-Tutorials teach each minigame, the three music motifs, Father's false departure and Shadow's opposite response. Sound-off and hearing-access limitations are explicit; no visual/haptic threat substitute is promised. Practice is Should and cannot change Standard progress, badges or submissions.
+Help uses text and illustrations without audio preview buttons. It explains the gestures, Father's false departure and Shadow's opposite response. Sound-off and hearing-access limitations are explicit; no visual/haptic threat substitute is promised. Practice is Should and cannot change Standard progress, badges or submissions.
 
 Target Android API 26+, ARM64, landscape; iOS 13+ is specified but unverified. Use Unity/URP 2D, Enhanced Touch, separated game rules/presentation/storage, and HTTPS for the leaderboard. The report defines measurable performance, accessibility and security checks. Email/password accounts, cloud saves, ads, purchases, multiplayer, extra rooms and unfinished-night saves are excluded.

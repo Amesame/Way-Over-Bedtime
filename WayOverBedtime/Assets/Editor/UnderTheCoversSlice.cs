@@ -112,10 +112,8 @@ public static class UnderTheCoversSlice
             var frame = page.transform.Find("ScreenFrame");
             Move(page, Find<Image>(page,"IllustratedTitle").rectTransform, frame,
                 new Rect(.068f,.028f,.388f,.341f), new Rect(.052f,.025f,.38f,.277f));
-            Move(page, (RectTransform)view.play.transform, frame,
-                new Rect(.087f,.353f,.324f,.128f), new Rect(.077f,.305f,.50f,.148f));
             Move(page, (RectTransform)view.choose.transform, frame,
-                new Rect(.111f,.496f,.276f,.108f), new Rect(.092f,.455f,.44f,.126f));
+                new Rect(.087f,.353f,.324f,.128f), new Rect(.077f,.305f,.50f,.148f));
             foreach (var button in new[] {view.recordsAction,view.leaderboardAction,view.settingsAction,view.helpAction})
                 Box(button.GetComponentInChildren<TMP_Text>(true).rectTransform,new Rect(.32f,0,.68f,1));
         }
@@ -157,10 +155,8 @@ public static class UnderTheCoversSlice
         Decoration(frame, "HomeTallyRight", new Rect(.438f, .174f, .051f, .152f));
         Decoration(frame, "HomeTallyLower", new Rect(.906f, .820f, .072f, .124f));
 
-        HomeAction(page, frame, view.play, audio, true, new Rect(.087f,.353f,.324f,.128f),
+        HomeAction(page, frame, view.choose, audio, true, new Rect(.087f,.353f,.324f,.128f),
             new Rect(.077f,.305f,.635f,.148f));
-        HomeAction(page, frame, view.choose, audio, false, new Rect(.111f,.496f,.276f,.108f),
-            new Rect(.092f,.455f,.53f,.126f));
 
         var sound = Find<TMP_Text>(page, "SoundRequirement");
         Move(page, sound.rectTransform, frame, new Rect(.195f,.604f,.226f,.079f),

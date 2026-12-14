@@ -40,10 +40,6 @@ public sealed class MetaMenuController : MonoBehaviour
         if (!Gameplay)
         {
             view.home.Show();
-            int night = Mathf.Clamp(progress.unlockedNight,1,3);
-            bool complete = Array.IndexOf(progress.completedNightIds ?? Array.Empty<int>(),3) >= 0;
-            view.play.GetComponentInChildren<TMP_Text>().text = (complete ? "Replay Night " : "Play Night ") + night;
-            view.play.onClick.AddListener(() => LoadNight(night));
             string destination = UiSessionContext.TitleDestination; UiSessionContext.TitleDestination = null;
             if (destination == "ChooseNight") ShowChooseNight();
             if (destination == "Leaderboard")
@@ -119,21 +115,20 @@ public sealed class MetaMenuController : MonoBehaviour
     public void ShowChooseNight()
     {
         ReloadProgress(); Open(view.chooseNight);
-        int unlocked = Mathf.Clamp(progress.unlockedNight,1,3);
         for (int i=0;i<3;i++)
         {
             int night=i+1; bool cleared=Array.IndexOf(progress.completedNightIds ?? Array.Empty<int>(),night)>=0;
-            view.chapterActions[i].interactable=night<=unlocked;
-            view.chapterStatus[i].color=cleared ? UiTheme.Current.dawn : night<=unlocked ? UiTheme.Current.lamplight : UiTheme.Current.agedPaper;
-            view.chapterStatus[i].text = cleared ? "Replay night" : night <= unlocked ? "Play night" : "Locked";
+            view.chapterActions[i].interactable=true;
+            view.chapterStatus[i].color=cleared ? UiTheme.Current.dawn : UiTheme.Current.lamplight;
+            view.chapterStatus[i].text = cleared ? "Replay night" : "Play night";
             var best=Array.Find(progress.bestTimes ?? Array.Empty<NightBest>(),item=>item.nightId==night && item.rulesVersion=="standard-v4");
-            view.chapterBests[i].text = night > unlocked ? "Clear Night " + i : best == null ? "No best yet" : "Best " + RecordsSummary.FormatTime(best.elapsedMs);
-            view.chapterActions[i].GetComponentInParent<PaperChapter>()?.Present(night <= unlocked);
+            view.chapterBests[i].text = best == null ? "No best yet" : "Best " + RecordsSummary.FormatTime(best.elapsedMs);
+            view.chapterActions[i].GetComponentInParent<PaperChapter>()?.Present(true);
         }
     }
     private void LoadNight(int night)
     {
-        ReloadProgress(); if (night<1 || night>Mathf.Clamp(progress.unlockedNight,1,3)) return;
+        if (night<1 || night>3) return;
         UiSessionContext.BriefingOrigin = ChooseNightVisible ? "ChooseNight" : null;
         UiSceneTransition.Load(UiSessionContext.SceneForNight(night));
     }
@@ -233,7 +228,7 @@ public sealed class MetaMenuController : MonoBehaviour
         {
             var best=Array.Find(progress.bestTimes ?? Array.Empty<NightBest>(),item=>item.nightId==night && item.rulesVersion=="standard-v4");
             bool cleared=Array.IndexOf(progress.completedNightIds ?? Array.Empty<int>(),night)>=0;
-            view.campaignViews[night-1].Present(NightBriefingPresenter.Titles[night-1],cleared,night<=progress.unlockedNight,
+            view.campaignViews[night-1].Present(NightBriefingPresenter.Titles[night-1],cleared,true,
                 best!=null ? RecordsSummary.FormatTime(best.elapsedMs) : null,night-1);
         }
         var badges = progress.badgeIds ?? Array.Empty<string>();

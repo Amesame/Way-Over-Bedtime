@@ -12,10 +12,22 @@ public class RunResultStoreTests
     [TearDown] public void Cleanup() { Directory.Delete(root,true); }
     private static RunUiSummary Victory(int night=2,string id="stable-run") => new RunUiSummary
     {
-        runId=id,night=night,minigame=night==2 ? MinigameId.JumpingPanda : MinigameId.FightPanda,
-        victory=true,elapsedMs=234000,objectiveProgress=100,endedAtUtc="2026-11-18T00:00:00Z",
-        submission=new RunSubmission { runId=id,nightId=night,elapsedMs=234000,objectiveProgress=100 }
+        runId=id,night=night,minigame=night==3 ? MinigameId.LaneRunner : night==2 ? MinigameId.JumpingPanda : MinigameId.FightPanda,
+        victory=true,elapsedMs=234000,objectiveProgress=night==1 ? 60 : 50,endedAtUtc="2026-11-18T00:00:00Z",
+        submission=new RunSubmission { runId=id,nightId=night,elapsedMs=234000,objectiveProgress=night==1 ? 60 : 50 }
     };
+    [Test] public void CampaignRequiresThreeDistinctWinsInAnyOrder()
+    {
+        foreach (int night in new[] { 3, 3, 1, 2 })
+        {
+            var run = Victory(night, Guid.NewGuid().ToString());
+            Assert.AreEqual(SaveStatus.Saved, RunResultStore.Save(run, store));
+            store.LoadProgress(out var progress);
+            Assert.AreEqual(night == 2, run.campaignComplete);
+            Assert.AreEqual(night == 2, Array.Exists(progress.badgeIds, id => id == "Wide Awake"));
+            if (night == 3) CollectionAssert.AreEqual(new[] { 3 }, progress.completedNightIds);
+        }
+    }
     [Test] public void RetryReloadsAndMergesWithoutDuplicatingOrLosingSubmissionState()
     {
         var run=Victory(); Assert.AreEqual(SaveStatus.Saved,RunResultStore.Save(run,store));

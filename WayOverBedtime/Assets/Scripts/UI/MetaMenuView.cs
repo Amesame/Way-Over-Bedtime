@@ -5,7 +5,7 @@ using UnityEngine.UI;
 public sealed class MetaMenuView : MonoBehaviour
 {
     public UiPageView home, chooseNight, settings, records, leaderboard;
-    public Button play, choose, settingsAction, recordsAction, leaderboardAction, helpAction;
+    public Button choose, settingsAction, recordsAction, leaderboardAction, helpAction;
     public Button[] chapterActions;
     public TMP_Text[] chapterStatus;
     public TMP_Text[] chapterBests;

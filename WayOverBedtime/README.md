@@ -57,7 +57,7 @@ Open `WayOverBedtime` from Unity Hub. The current build scenes are `TitleScene`,
 
 All three night scenes contain their minigames and eligible threats, including Father's recheck and Shadow defence. The illustrated Under the Covers UI provides chapter briefings, Help, Pause, Settings/Mix, Records, Rankings and outcome flows. Local save/recovery, guest submission/cache/deletion and Android Keystore are implemented. Physical-device acceptance and iOS Keychain remain open.
 
-Report revision 1.2 approves selecting any night from first launch. **The current Unity selector still gates later nights through `unlockedNight`; that code change is pending.** Completion and best records must remain independent of access when it is implemented. The delivered APK also predates current Mix source changes.
+All three nights are selectable from first launch through **Nights** on the home screen; there is no separate quick-play button. Completion and best records remain independent of access. Previously built APKs must be rebuilt to include this menu change.
 
 ## Artwork
 

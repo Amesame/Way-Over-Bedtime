@@ -30,8 +30,6 @@ public static class RunResultStore
                 var completed = new List<int>(progress.completedNightIds ?? Array.Empty<int>());
                 if (!completed.Contains(run.night)) completed.Add(run.night);
                 else if (!runWasRecorded) run.replayedClear = true;
-                if (run.night < 3 && progress.unlockedNight < run.night + 1)
-                    run.newlyUnlockedNight = run.night + 1;
                 completed.Sort(); progress.completedNightIds = completed.ToArray();
                 progress.unlockedNight = Math.Min(3, Math.Max(progress.unlockedNight, run.night + 1));
                 var bests = new List<NightBest>(progress.bestTimes ?? Array.Empty<NightBest>());
@@ -42,7 +40,8 @@ public static class RunResultStore
                 var badges = new List<string>(progress.badgeIds ?? Array.Empty<string>());
                 var earned = new List<string>(run.awardedBadges ?? Array.Empty<string>());
                 if (run.night == 1 && !badges.Contains("First Night")) { badges.Add("First Night"); if (!earned.Contains("First Night")) earned.Add("First Night"); }
-                if (completed.Contains(1) && completed.Contains(2) && completed.Contains(3) && !badges.Contains("Wide Awake"))
+                run.campaignComplete = completed.Contains(1) && completed.Contains(2) && completed.Contains(3);
+                if (run.campaignComplete && !badges.Contains("Wide Awake"))
                 { badges.Add("Wide Awake"); if (!earned.Contains("Wide Awake")) earned.Add("Wide Awake"); }
                 progress.badgeIds = badges.ToArray();
                 run.awardedBadges = earned.ToArray();
@@ -50,7 +49,6 @@ public static class RunResultStore
                 bool newerVictory = results.Exists(item => item.runId != run.runId && item.outcome == "Victory"
                     && string.CompareOrdinal(item.endedAtUtc, run.endedAtUtc) > 0);
                 if (!newerVictory) progress.lastVictory = run.submission;
-                run.unlockedNight = progress.unlockedNight;
             }
             run.saveOutcome = store.SaveProgress(progress);
             run.saveError = run.saveOutcome == SaveStatus.Saved ? null : run.saveOutcome == SaveStatus.FutureSchemaPreserved

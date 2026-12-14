@@ -13,8 +13,7 @@ public sealed class RunUiSummary
     public long elapsedMs;
     public int objectiveProgress;
     public string[] awardedBadges = Array.Empty<string>();
-    public int unlockedNight;
-    public int newlyUnlockedNight;
+    public bool campaignComplete;
     public bool replayedClear;
     public bool submissionEligible;
     public SaveStatus saveOutcome;

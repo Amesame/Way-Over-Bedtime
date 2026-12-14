@@ -16,6 +16,7 @@ public class SoundMixTests : UiPointerFixture
         {
             store.SavePreferences(new PreferencesData { musicVolume = .7f, effectsVolume = .6f });
             SceneManager.LoadScene("TitleScene");
+            yield return null;
             yield return new WaitForSecondsRealtime(.5f);
             var view = Object.FindFirstObjectByType<MetaMenuController>().view;
             yield return Tap(view.helpAction, true);
@@ -40,13 +41,13 @@ public class SoundMixTests : UiPointerFixture
             CollectionAssert.AreEqual(levels, saved.soundMix);
             Assert.IsTrue(saved.tutorialSeen);
 
-            yield return Tap(view.play, true);
-            yield return new WaitForSecondsRealtime(.7f);
+            yield return Tap(view.choose, true);
+            yield return Tap(view.chapterActions[0], true);
+            yield return WaitForSceneTransition();
             var guide = Object.FindFirstObjectByType<NightBriefingPresenter>();
             yield return Tap(guide.briefing.secondary, true);
             yield return Tap(guide.help.primary, true);
-            yield return Tap(guide.musicExamples[1], true);
-            Assert.AreEqual(levels[1] * .7f, guide.GetComponent<AudioSource>().volume, .001f);
+            Assert.IsFalse(guide.GetComponent<AudioSource>().isPlaying);
             yield return Tap(guide.help.back, true);
             yield return Tap(guide.help.back, true);
             yield return Tap(guide.briefing.primary, true);
@@ -58,7 +59,7 @@ public class SoundMixTests : UiPointerFixture
             Assert.AreEqual(levels[0] * .6f, audio.PhoneSource.volume, .001f);
             for (int i = 1; i < levels.Length; i++)
             {
-                audio.PlayEnemyMusic(guide.motifs[i]);
+                audio.PlayEnemyMusic((WayOverBedtime.Core.ThreatKind)(i - 1));
                 Assert.AreEqual(levels[i] * .7f, audio.EnemySource.volume, .001f);
             }
             var binder = Object.FindFirstObjectByType<GameUiBinder>();

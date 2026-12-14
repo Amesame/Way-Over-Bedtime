@@ -26,6 +26,14 @@ public abstract class UiPointerFixture
         InputSystem.RemoveDevice(touch);
     }
 
+    protected static IEnumerator WaitForSceneTransition()
+    {
+        float deadline = Time.realtimeSinceStartup + 15f;
+        while (UiSceneTransition.IsLoading && Time.realtimeSinceStartup < deadline) yield return null;
+        Assert.IsFalse(UiSceneTransition.IsLoading, "Scene transition timed out");
+        yield return null;
+    }
+
     protected IEnumerator TwoFingerTap(Selectable control)
     {
         var rect = (RectTransform)control.transform;
