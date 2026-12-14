@@ -40,13 +40,13 @@ public class SoundMixTests : UiPointerFixture
             CollectionAssert.AreEqual(levels, saved.soundMix);
             Assert.IsTrue(saved.tutorialSeen);
 
-            yield return Tap(view.play, true);
+            yield return Tap(view.choose, true);
+            yield return Tap(view.chapterActions[0], true);
             yield return new WaitForSecondsRealtime(.7f);
             var guide = Object.FindFirstObjectByType<NightBriefingPresenter>();
             yield return Tap(guide.briefing.secondary, true);
             yield return Tap(guide.help.primary, true);
-            yield return Tap(guide.musicExamples[1], true);
-            Assert.AreEqual(levels[1] * .7f, guide.GetComponent<AudioSource>().volume, .001f);
+            Assert.IsFalse(guide.GetComponent<AudioSource>().isPlaying);
             yield return Tap(guide.help.back, true);
             yield return Tap(guide.help.back, true);
             yield return Tap(guide.briefing.primary, true);

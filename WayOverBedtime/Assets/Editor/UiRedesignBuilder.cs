@@ -228,7 +228,6 @@ public static class UiRedesignBuilder
             var title=Picture(view.home.content,"IllustratedTitle",Art("Hoang/Title"),180); title.transform.SetSiblingIndex(1);
             view.home.title.gameObject.SetActive(false); view.home.status.text="Sound required";
             view.home.content.GetComponent<VerticalLayoutGroup>().spacing=8;
-            view.play=UiFactory.Button(view.home.content,"PlayNightButton","Play Night 1",true);
             view.choose=UiFactory.Button(view.home.content,"ChooseNightButton","Nights");
             var utility=UiFactory.Rect(view.home.content,"Utilities"); utility.gameObject.AddComponent<ResponsiveUtilities>();
             view.recordsAction=UiFactory.Button(utility,"RecordsButton","Records"); view.leaderboardAction=UiFactory.Button(utility,"LeaderboardButton","Leaderboard");

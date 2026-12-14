@@ -48,7 +48,7 @@ namespace WayOverBedtime.Data
     {
         public int schemaVersion = LocalStore.SchemaVersion;
         public int[] completedNightIds = Array.Empty<int>();
-        public int unlockedNight = 1;
+        public int unlockedNight = 1; // Legacy save field. Access is independent of progress.
         public NightBest[] bestTimes = Array.Empty<NightBest>();
         public string[] badgeIds = Array.Empty<string>();
         public RunRecord[] recentResults = Array.Empty<RunRecord>();

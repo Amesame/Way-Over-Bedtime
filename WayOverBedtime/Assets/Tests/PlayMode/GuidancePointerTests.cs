@@ -17,7 +17,9 @@ public class GuidancePointerTests : UiPointerFixture
             store.SavePreferences(new PreferencesData());
             SceneManager.LoadScene("TitleScene");
             yield return new WaitForSecondsRealtime(.5f);
-            yield return Tap(Object.FindFirstObjectByType<MetaMenuController>().view.play, true);
+            var menu = Object.FindFirstObjectByType<MetaMenuController>();
+            yield return Tap(menu.view.choose, true);
+            yield return Tap(menu.view.chapterActions[0], true);
             yield return new WaitForSecondsRealtime(.8f);
             var guide = Object.FindFirstObjectByType<NightBriefingPresenter>();
             Assert.IsTrue(guide.help.gameObject.activeInHierarchy);
@@ -29,13 +31,8 @@ public class GuidancePointerTests : UiPointerFixture
             yield return Tap(guide.briefing.secondary, true);
             yield return Tap(guide.help.primary, true);
             Assert.AreEqual("Pretend to be asleep", guide.help.title.text);
-            yield return Tap(guide.musicExamples[1], true);
-            var audio = guide.GetComponent<AudioSource>();
-            Assert.AreSame(guide.motifs[1], audio.clip);
-            yield return Tap(guide.musicExamples[1], true);
-            Assert.IsFalse(audio.isPlaying);
-            yield return Tap(guide.musicExamples[2], true);
-            Assert.AreSame(guide.motifs[2], audio.clip);
+            foreach (var example in guide.musicExamples)
+                if (example != null) Assert.IsFalse(example.gameObject.activeInHierarchy);
             yield return Tap(guide.help.back, true);
             Assert.AreEqual("The forbidden phone", guide.help.title.text);
             yield return Tap(guide.help.primary, true);

@@ -36,8 +36,7 @@ public static class UiAdaptiveComposer
         {
             case "Home":
                 Rule(Find(frame,"IllustratedTitle"),.3f,.73f,.4f,.25f);
-                Rule(Find(frame,"PlayNightButton"),.25f,.58f,.5f,.13f);
-                Rule(Find(frame,"ChooseNightButton"),.25f,.43f,.5f,.13f);
+                Rule(Find(frame,"ChooseNightButton"),.25f,.58f,.5f,.13f);
                 Rule(Find(frame,"Utilities"),0,.13f,1,.28f);
                 var utility=Find(frame,"Utilities").GetComponentsInChildren<Button>(true);
                 for(int i=0;i<utility.Length;i++) Rule(utility[i],i%2*.5f,i<2 ?.5f:0,.5f,.49f);

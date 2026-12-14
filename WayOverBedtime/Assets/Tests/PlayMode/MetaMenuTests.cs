@@ -9,6 +9,52 @@ using TMPro;
 public class MetaMenuTests
 {
     [UnityTest]
+    public IEnumerator FreshProgressCanPlayEveryNightWithoutCompletingAnother()
+    {
+        string previousRoot = WayOverBedtime.Data.LocalStore.EditorRootOverride;
+        string root = System.IO.Path.Combine(Application.temporaryCachePath, "free-nights-" + System.Guid.NewGuid());
+        WayOverBedtime.Data.LocalStore.EditorRootOverride = root;
+        try
+        {
+            var store = new WayOverBedtime.Data.LocalStore();
+            store.SavePreferences(new WayOverBedtime.Data.PreferencesData { tutorialSeen = true, reducedMotion = true });
+            for (int night = 1; night <= 3; night++)
+            {
+                UiSessionContext.TitleDestination = null;
+                SceneManager.LoadScene("TitleScene");
+                yield return new WaitForSecondsRealtime(.4f);
+                var menu = Object.FindFirstObjectByType<MetaMenuController>();
+                Assert.IsNull(Find(menu.view.home.transform, "PlayNightButton"));
+                menu.view.choose.onClick.Invoke();
+                yield return new WaitForSecondsRealtime(.2f);
+                for (int i = 0; i < 3; i++)
+                {
+                    Assert.IsTrue(menu.view.chapterActions[i].interactable);
+                    Assert.AreEqual("Play night", menu.view.chapterStatus[i].text);
+                    Assert.AreEqual("No best yet", menu.view.chapterBests[i].text);
+                }
+                menu.ShowRecords();
+                foreach (var entry in menu.view.campaignViews) Assert.AreEqual("Available", entry.state.text);
+                menu.ShowChooseNight();
+                menu.view.chapterActions[night - 1].onClick.Invoke();
+                yield return new WaitForSecondsRealtime(.7f);
+                Assert.AreEqual(UiSessionContext.SceneForNight(night), SceneManager.GetActiveScene().name);
+                Assert.IsTrue(Object.FindFirstObjectByType<NightBriefingPresenter>().briefing.gameObject.activeInHierarchy);
+                store.LoadProgress(out var progress);
+                Assert.IsEmpty(progress.completedNightIds);
+                Assert.IsEmpty(progress.bestTimes);
+                Assert.AreEqual(1, progress.unlockedNight);
+            }
+        }
+        finally
+        {
+            WayOverBedtime.Data.LocalStore.EditorRootOverride = previousRoot;
+            UiSessionContext.TitleDestination = null;
+            if (System.IO.Directory.Exists(root)) System.IO.Directory.Delete(root, true);
+        }
+    }
+
+    [UnityTest]
     public IEnumerator TitleSceneBuildsSettingsAndRecordsPanels()
     {
         SceneManager.LoadScene("TitleScene");

@@ -140,8 +140,8 @@ public static class UiScreenComposer
         page.GetComponent<Image>().color=new Color(0,0,0,.28f);
         page.description.gameObject.SetActive(false); page.status.gameObject.SetActive(false);
         var logo=Find(body,"IllustratedTitle"); Move(logo,frame,.27f,.52f,.46f,.43f);
-        var play=Find(body,"PlayNightButton"); var choose=Find(body,"ChooseNightButton");
-        Move(play,frame,.35f,.36f,.3f,.09f); Move(choose,frame,.35f,.25f,.3f,.09f);
+        var choose=Find(body,"ChooseNightButton");
+        Move(choose,frame,.35f,.36f,.3f,.09f);
         var utility=Find(body,"Utilities"); RemoveLayout(utility); Move(utility,frame,.1f,.1f,.8f,.08f);
         var items=utility.GetComponentsInChildren<Button>(true);
         for(int i=0;i<items.Length;i++) Place(items[i],i*.25f,0,.25f,1);

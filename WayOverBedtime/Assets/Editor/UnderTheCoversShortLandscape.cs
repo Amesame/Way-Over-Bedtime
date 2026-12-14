@@ -95,8 +95,7 @@ public static partial class UnderTheCoversExpansion
         var page = view.home;
         var layout = new ShortPage(page);
         layout.Place(Descendant(page,"IllustratedTitle"),new Rect(.07f,.008f,.39f,.31f),new Rect(.055f,0,.38f,.195f));
-        layout.Place(view.play,new Rect(.086f,.318f,.325f,.16f),new Rect(.065f,.195f,.49f,.166f));
-        layout.Place(view.choose,new Rect(.106f,.503f,.286f,.148f),new Rect(.08f,.37f,.43f,.165f));
+        layout.Place(view.choose,new Rect(.086f,.318f,.325f,.16f),new Rect(.065f,.195f,.49f,.166f));
         layout.Place(Descendant(page,"SoundRequirement"),new Rect(.192f,.659f,.38f,.112f),new Rect(.129f,.531f,.56f,.15f));
         layout.Place(Descendant(page,"AudioRequired"),new Rect(.15f,.677f,.036f,.064f),new Rect(.071f,.552f,.046f,.084f));
         var links = new[] {view.recordsAction,view.leaderboardAction,view.settingsAction,view.helpAction};

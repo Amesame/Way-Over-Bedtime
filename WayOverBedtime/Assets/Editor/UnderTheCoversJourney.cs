@@ -87,10 +87,9 @@ public static partial class UnderTheCoversExpansion
             UnderTheCoversSlice.SetType(best,false,23,TextAlignmentOptions.Center,21);
             var captions = new[] { night, title, label, best };
             card.GetComponent<PaperChapter>().Configure(stock,Sprite("ChapterPaper"),Sprite("ChapterCharcoal"),captions);
-            var unlocked = i == 0;
-            card.GetComponent<PaperChapter>().Present(unlocked);
-            label.text = unlocked ? "Play night" : "Locked";
-            best.text = unlocked ? "No best yet" : "Clear Night " + i;
+            card.GetComponent<PaperChapter>().Present(true);
+            label.text = "Play night";
+            best.text = "No best yet";
         }
     }
 
